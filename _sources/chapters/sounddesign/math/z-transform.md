@@ -42,14 +42,14 @@ It is a mathematical tool used in [digital signal processing](sec-dsp) (DSP) to 
 It generalizes the [Fourier transform](sec-fourier-transform) and the *Laplace transform* for discrete-time signals. In fact, it can be considered as a discrete-time equivalent of the *Laplace transform* and is a generalization of the *discrete-time Fourier transform (DTFT)* (not to be confused with the discrete Fourier transform), see [Difference between DFT and DTFT](sec-dft-vs-dtft).
 
 ````{admonition} (Unilateral) $z$-Transform
-:name: def-fourier-transform-exp
+:name: def-unilateral-z-transform
 :class: definition
 
 For a discrete-time signal $x[n]$ the (unilateral) $z$*-transform* of $x[n]$ is the formal power series
 
 $$\mathcal{Z}\{x\} = X(z) = \sum\limits_{n=0}^\infty x[n] z^{-n},$$
 
-where $n \in \mathbb{Z}$ and $z \in \mathbb{C}$ is a [complex number](sec-complex-numbers).
+where $n \in \mathbb{N}_0$ and $z \in \mathbb{C}$ is a [complex number](sec-complex-numbers).
 $z$ is often written as $z = re^{i\omega}$ (magnitude $r$ and angle $\omega$).
 This version is used in cases where $x[n]$ is defined only for $n \geq 0$.
 
@@ -58,14 +58,14 @@ This version is used in cases where $x[n]$ is defined only for $n \geq 0$.
 In signal processing, this definition can be used to evaluate the unilateral $z$-transform of the unit impulse response of a discrete-time causal system.
 
 ````{admonition} (Bilateral) $z$-Transform
-:name: def-fourier-transform-exp-biliteral
+:name: def-bilateral-z-transform
 :class: definition
 
 For a discrete-time signal $x[n]$ the (bilateral) $z$*-transform* of $x[n]$ is the formal power series
 
 $$\mathcal{Z}\{x\} = X(z) = \sum\limits_{n=-\infty}^\infty x[n] z^{-n},$$
 
-where $n \in \mathbb{N}_0$ and $z \in \mathbb{C}$ is a [complex number](sec-complex-numbers).
+where $n \in \mathbb{Z}$ and $z \in \mathbb{C}$ is a [complex number](sec-complex-numbers).
 $z$ is often written as $z = re^{i\omega}$ (magnitude $r$ and angle $\omega$).
 
 ````
@@ -116,7 +116,7 @@ $$
 &= \sum_{m=0}^\infty y[m] z^{-m}z^{-k} = z^{-k} \sum_{m=0}^\infty y[m]z^{-m} = z^{-k}\mathcal{Z}\{y[n]\}
 $$
 
-````{admonition} $z$-tranform of Delayed Signal
+````{admonition} $z$-transform of Delayed Signal
 :name: theorem-ztransfer-decay
 :class: theorem
 
@@ -146,7 +146,7 @@ $$H(z) = \frac{Y(z)}{X(z)} = \frac{1}{1-0.7z^{-1}}.$$
 Remember that $z = a + bi$ with $a,b \in \mathbb{R}$ represents a sinusoid $r \cdot (\cos(\phi) + i\sin(\phi))$ with $r^2 = a^2 + b^2$ and $\phi = \cos^{-1}(a/r)$ and that the product of two complex numbers is the product of their magnitudes and the sum of their angles (see section [Complex Numbers](sec-complex-numbers)).
 Therefore, multiplying a sinusoid by 
 
-$$e^{-i\omega} = \cos(\omega) + i\sin(\omega) = a + bi$$
+$$e^{-i\omega} = \cos(\omega) - i\sin(\omega) = a + bi$$
 
 is equivalent to shifting the sinusoid by $\omega$.
 
@@ -184,13 +184,13 @@ In the $z$-domain:
 
 This is why filter transfer functions look like:
 
-$$H(z) = \frac{b_0 + b_1 z^{-1} + b_2 z^{-2} + \ldots }{1 + a_1 + z^{-1} + a_2 z^{-2} + \ldots }$$
+$$H(z) = \frac{b_0 + b_1 z^{-1} + b_2 z^{-2} + \ldots }{1 + a_1 z^{-1} + a_2 z^{-2} + \ldots }$$
 
 (top = feedforward delays, bottom = feedback delays).
 
 By analyzing $H(z)$ we get the most important information:
-[Zeros](sec-z-transform-poles) i.e (**roots of numerator**) kill/cancel frequencies near their angle on the unit circle.
-[Poles](sec-z-transform-poles), i.e. (**roots of denominator**) boost frequencies near their angle (resonances).
+[Zeros](sec-z-transform-poles), i.e. (**roots of numerator**), kill/cancel frequencies near their angle on the unit circle.
+[Poles](sec-z-transform-poles), i.e. (**roots of denominator**), boost frequencies near their angle (resonances).
 And the closer a pole/zero is to the unit circle, the stronger its effect.
 
 The unit circle acts as the frequency axis.
@@ -227,7 +227,7 @@ If it does not converge, the $z$-transform of the signal does not exist (for tha
 
 ### Example 1
 
-For example, let us look at a delayed impulse $x[n] = \delta[n-n_0]$ with $n \geq n_0$.
+For example, let us look at a delayed impulse $x[n] = \delta[n-n_0]$ with $n_0 > 0$.
 Here $\delta$ is the [Kronecker $\delta$-function](def-kronecker-delta).
 We get
 
@@ -263,7 +263,7 @@ $$\frac{1}{1-r} = +\sum_{n=0}^\infty r^{+n}, \quad |r| < 1$$
 
 and 
 
-$$\frac{1}{1-r} = -\sum_{n=0}^\infty r^{-n}, \quad |r| > 1$$
+$$\frac{1}{1-r} = -\sum_{n=1}^\infty r^{-n}, \quad |r| > 1$$
 
 is true.
 
@@ -362,7 +362,7 @@ ax.grid(True);
 
 Let us look at another example:
 
-$$\mathcal{Z}\left\{ \left( \frac{1}{4} \right) u[n] + \left( \frac{-1}{2}\right)^n u[n]\right\} = X(z) = \frac{z}{z-1/4} + \frac{z}{z + 1/2}, \quad |z| > 1/2$$
+$$\mathcal{Z}\left\{ \left( \frac{1}{4} \right)^n u[n] + \left( \frac{-1}{2}\right)^n u[n]\right\} = X(z) = \frac{z}{z-1/4} + \frac{z}{z + 1/2}, \quad |z| > 1/2$$
 
 Using some algebra, we get
 
@@ -406,7 +406,7 @@ ax.grid(True);
 
 ### Example 3
 
-Let us look at another example were 
+Let us look at another example where 
 
 $$
 x[n] = \begin{cases}
@@ -430,14 +430,14 @@ Remember that when we multiply a [complex number](sec-complex-numbers) by anothe
 The equation $z^N = \alpha^N$ should have $N$ solutions.
 [De Moivre's theorem](theorem-de-moivre) states that for $z = r \cdot e^{i \phi}$
 
-$$z^N = r^N \cdot \underbrace{e^{i \cdot n \cdot \phi}}_{\text{rotation}}.$$
+$$z^N = r^N \cdot \underbrace{e^{i \cdot N \cdot \phi}}_{\text{rotation}}.$$
 
 If we set $r = \alpha$ we get
 
 $$z^N = r^N \cdot e^{i \cdot N \cdot \phi} = \alpha^N \cdot e^{i \cdot N \cdot \phi} = \alpha^N.$$
 
 Note that $|e^{i \cdot N \cdot \phi}| = 1$.
-So we search angles $\phi_k$ such that rotating $\alpha^N$ $n$-times with angle $\phi_k$ gives us $\alpha^N$.
+So we search angles $\phi_k$ such that rotating $\alpha^N$ $N$ times by the angle $\phi_k$ gives us $\alpha^N$.
 If we rotate by 360 degrees, i.e. $2\pi$ we clearly land on $\alpha^N$!
 Therefore,
 
@@ -500,7 +500,7 @@ $$X(z) = 1 + 3z^{-1} - 4z^{-4}$$
 
 we can write this like
 
-$$X(z) = x[0] z^0 + x[1] z^{-1} - x[4] z^{-4},$$
+$$X(z) = x[0] z^0 + x[1] z^{-1} + x[4] z^{-4}, \quad x[0] = 1, \ x[1] = 3, \ x[4] = -4,$$
 
 thus
 
@@ -522,7 +522,7 @@ $$1 - 1/2 z^{-1} - 1/4 z^{-2} - 1/8 z^{-3} - 1/16 z ^{-4} - \ldots$$
 
 thus
 
-$$x[n] = 2\delta[0] -\left( \frac{1}{2} \right)^n u[n].$$
+$$x[n] = 2\delta[n] -\left( \frac{1}{2} \right)^n u[n].$$
 
 ## Partial Fraction Expansion
 
@@ -542,7 +542,7 @@ The process to compute the partial fraction expansion (PFE) involves the followi
 
 The case of first-order terms is the simplest and most fundamental, that is, we have
 
-$$H(z) = \frac{B(z)}{A(z)} = \frac{b_0 + b_1 z^{-1} + b_2z^{-2} + \ldots + b_m z^{-M}}{1 + a_1 z^{-1} + a_2 z^{-2} + \ldots + a_N z^{-N}},$$
+$$H(z) = \frac{B(z)}{A(z)} = \frac{b_0 + b_1 z^{-1} + b_2z^{-2} + \ldots + b_M z^{-M}}{1 + a_1 z^{-1} + a_2 z^{-2} + \ldots + a_N z^{-N}},$$
 
 where $M < N$ and we want to compute
 
@@ -574,7 +574,7 @@ $$r_2 = (1-0.5z^{-1}) H(z)|_{z=0.5} = \frac{1-0.5z^{-1}}{(1-z^{-1}) (1-0.5 z^{-1
 
 Therefore, we can conclude that
 
-$$H(z) = \frac{2}{^-z^{-1}} - \frac{1}{1-0.5z^{}-1}.$$
+$$H(z) = \frac{2}{1-z^{-1}} - \frac{1}{1-0.5z^{-1}}.$$
 
 ### Complex Example
 
@@ -582,7 +582,7 @@ Consider the filter defined by
 
 $$H(z) = \frac{a}{1+z^{-2}}, \quad a \in \mathbb{C}.$$
 
-The poles are $p_1 = i$ and $p_2 = -i$ since $i^{-2} = (-i)^{-2} = i^{2} = 1$.
+The poles are $p_1 = i$ and $p_2 = -i$ since $i^{-2} = (-i)^{-2} = -1$.
 Thus we can rewrite $H(z)$ in factored form
 
 $$H(z) = \frac{a}{(1-i z^{-1}) (1+i z^{-1})}.$$
@@ -738,7 +738,7 @@ $$y[n] - 1/4 \cdot y[n-1] - 1/8 \cdot y[n-2] = x[n] + 2 \cdot x[n-1] + x[n-2]$$
 
 Thus the *filter* is defined by
 
-$$y[n] = x[n] + 2 \cdot x[n-1] + x[n-2] - 1/4 \cdot y[n-1] - 1/8 \cdot y[n-2].$$
+$$y[n] = x[n] + 2 \cdot x[n-1] + x[n-2] + 1/4 \cdot y[n-1] + 1/8 \cdot y[n-2].$$
 
 <!--
 ### Inverse System

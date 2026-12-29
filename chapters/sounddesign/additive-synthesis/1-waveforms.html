@@ -545,8 +545,8 @@ If it is the other way around, there is no longer a pitch and we call the sound 
 Drums and bells have an <em>inharmonic</em> sound while the piano, a guitar and strings have a <em>harmonic</em> sound.
 The <a class="reference internal" href="../../misc/terms.html#sec-timbre"><span class="std std-ref">timbre</span></a> of a sound is determined by the power distribution within the overtones of the sound, i.e. how much a certain frequency above the fundamental is present.</p>
 <p>To understand the sound of a specific signal it is very useful to look at the amount of <em>harmonic</em> and <em>inharmonic</em> overtones.
-The <a class="reference internal" href="../math/z-transform.html#def-fourier-transform-exp"><span class="std std-ref">Fourier transform</span></a> and especially the <a class="reference internal" href="../math/dft.html#def-discrete-fourier-transform"><span class="std std-ref">discrete Fourier transform</span></a> can help us with if we want to analyse a given signal.</p>
-<p>Using the <a class="reference internal" href="../math/z-transform.html#def-fourier-transform-exp"><span class="std std-ref">Fourier transform</span></a>, one can extend the concept of the <a class="reference internal" href="../math/fourier-series.html#def-fourier-series-exp"><span class="std std-ref">Fourier series</span></a> to non-periodic functions.
+The <a class="reference internal" href="../math/fourier-transform.html#def-fourier-transform-exp"><span class="std std-ref">Fourier transform</span></a> and especially the <a class="reference internal" href="../math/dft.html#def-discrete-fourier-transform"><span class="std std-ref">discrete Fourier transform</span></a> can help us with if we want to analyse a given signal.</p>
+<p>Using the <a class="reference internal" href="../math/fourier-transform.html#def-fourier-transform-exp"><span class="std std-ref">Fourier transform</span></a>, one can extend the concept of the <a class="reference internal" href="../math/fourier-series.html#def-fourier-series-exp"><span class="std std-ref">Fourier series</span></a> to non-periodic functions.
 I call functions with these properties, including non-periodic ones, <em>signals</em>.
 Functions that describe an amplitude <span class="math notranslate nohighlight">\(y(t)\)</span> over the time <span class="math notranslate nohighlight">\(t\)</span> are <em>audio signals</em> and have these qualities.</p>
 <p>To better understand a signal, it is essential to understand its <a class="reference internal" href="../math/fourier-series.html#def-fourier-series-exp"><span class="std std-ref">Fourier series</span></a>.
@@ -576,11 +576,11 @@ The sine or cosine wave is the most basic waveform there is.
 Its <a class="reference internal" href="../math/fourier-series.html#def-fourier-series-exp"><span class="std std-ref">Fourier series</span></a> is equivalent to Eq. <a class="reference internal" href="#equation-eq-sine">(53)</a>.
 Note that I also use the exponential form introduced in section <a class="reference internal" href="../math/complex.html#sec-complex-numbers"><span class="std std-ref">Complex Numbers</span></a> but do not worry, it is not that important here.
 The sine or cosine wave, consists of only the fundamental frequency <span class="math notranslate nohighlight">\(f\)</span> and is theoretically the basis for all other signals.
-Sine is equals to cosine shifted by <span class="math notranslate nohighlight">\(\pi/2\)</span>.</p>
+Sine is equal to cosine shifted by <span class="math notranslate nohighlight">\(\pi/2\)</span>.</p>
 <figure class="align-default" id="fig-sine">
 <a class="reference internal image-reference" href="../../../_images/sine.png"><img alt="../../../_images/sine.png" src="../../../_images/sine.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 38 </span><span class="caption-text">The sine wave with a frequency and amplitude of 1.</span><a class="headerlink" href="#fig-sine" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 39 </span><span class="caption-text">The sine wave with a frequency and amplitude of 1.</span><a class="headerlink" href="#fig-sine" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>A sine wave is purely <em>harmonic</em> but it has no overtones.
@@ -606,28 +606,28 @@ It can also be used to add a certain <em>harmonic</em> to a sound.</p>
 <div class="math notranslate nohighlight" id="equation-eq-saw">
 <span class="eqno">(54)<a class="headerlink" href="#equation-eq-saw" title="Permalink to this equation">#</a></span>\[    y_\text{saw}(t) = A \cdot 2 \left( f \cdot t -  \left \lfloor{ \frac{1}{2} + f \cdot t} \right \rfloor  \right),\]</div>
 <p>where <span class="math notranslate nohighlight">\(A\)</span> is the amplitude and <span class="math notranslate nohighlight">\(f\)</span> is the frequency of the wave.
-The problem with implementing Eq. <a class="reference internal" href="#equation-eq-saw">(54)</a> directly is that infinitely high frequencies are present and in the digital world frequencies above half the <a class="reference internal" href="../math/sampling.html#theorem-sampling"><span class="std std-ref">Nyquist frequency</span></a> are projected back into lower most certainly inharmonic frequencies, see section <a class="reference internal" href="../math/sampling.html#sec-sampling"><span class="std std-ref">Sampling</span></a>.
+The problem with implementing Eq. <a class="reference internal" href="#equation-eq-saw">(54)</a> directly is that infinitely high frequencies are present and in the digital world frequencies above the <a class="reference internal" href="../math/sampling.html#theorem-sampling"><span class="std std-ref">Nyquist frequency</span></a>, i.e., above half the sample rate, are projected back into lower most certainly inharmonic frequencies, see section <a class="reference internal" href="../math/sampling.html#sec-sampling"><span class="std std-ref">Sampling</span></a>.
 The unit generator <a class="reference external" href="https://doc.sccode.org/Classes/LFSaw.html">LFSaw</a> is such a non-band-limited sawtooth wave.
 LF stands for low frequency.
 <a class="reference external" href="https://doc.sccode.org/Classes/Saw.html">Saw</a> is a band-limited sawtooth generator which can be used for high frequencies.</p>
 <figure class="align-default" id="fig-sawtooth">
 <a class="reference internal image-reference" href="../../../_images/sawtooth.png"><img alt="../../../_images/sawtooth.png" src="../../../_images/sawtooth.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 39 </span><span class="caption-text">The non-band-limited sawtooth wave with a frequency and amplitude of 1.</span><a class="headerlink" href="#fig-sawtooth" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 40 </span><span class="caption-text">The non-band-limited sawtooth wave with a frequency and amplitude of 1.</span><a class="headerlink" href="#fig-sawtooth" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>I generated this plot using <code class="docutils literal notranslate"><span class="pre">Python</span></code> but we can do the same in <code class="docutils literal notranslate"><span class="pre">sclang</span></code>.
 However, the <span class="math notranslate nohighlight">\(x\)</span>-axis will be always the number of the sample.
-Let us generate the plot in <a class="reference internal" href="#fig-sawtooth"><span class="std std-numref">Fig. 39</span></a> using <code class="docutils literal notranslate"><span class="pre">sclang</span></code>:</p>
+Let us generate the plot in <a class="reference internal" href="#fig-sawtooth"><span class="std std-numref">Fig. 40</span></a> using <code class="docutils literal notranslate"><span class="pre">sclang</span></code>:</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
-<span class="kd">var</span> <span class="nx">trifunc</span> <span class="o">=</span> <span class="p">{</span>
+<span class="kd">var</span> <span class="nx">sawfunc</span> <span class="o">=</span> <span class="p">{</span>
     <span class="kd">arg</span> <span class="nx">t</span><span class="p">;</span>
     <span class="kd">var</span> <span class="nx">freq</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="nx">amp</span><span class="p">;</span>
-    <span class="nx">amp</span> <span class="o">=</span> <span class="p">(</span><span class="nx">freq</span><span class="o">*</span><span class="nx">t</span> <span class="o">-</span> <span class="nx">floor</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="nx">freq</span><span class="o">*</span><span class="nx">t</span><span class="p">)));</span>
+    <span class="nx">amp</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="nx">freq</span><span class="o">*</span><span class="nx">t</span> <span class="o">-</span> <span class="nx">floor</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="nx">freq</span><span class="o">*</span><span class="nx">t</span><span class="p">)));</span>
 <span class="p">};</span>
 
 <span class="kd">var</span> <span class="nx">t</span> <span class="o">=</span> <span class="nc">Array</span><span class="p">.</span><span class="nx">interpolation</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
-<span class="kd">var</span> <span class="nx">y</span> <span class="o">=</span> <span class="nx">t</span><span class="p">.</span><span class="nx">collect</span><span class="p">({</span><span class="kd">arg</span> <span class="nx">t</span><span class="p">;</span> <span class="nx">trifunc</span><span class="p">.</span><span class="nx">value</span><span class="p">(</span><span class="nx">t</span><span class="p">);});</span>
+<span class="kd">var</span> <span class="nx">y</span> <span class="o">=</span> <span class="nx">t</span><span class="p">.</span><span class="nx">collect</span><span class="p">({</span><span class="kd">arg</span> <span class="nx">t</span><span class="p">;</span> <span class="nx">sawfunc</span><span class="p">.</span><span class="nx">value</span><span class="p">(</span><span class="nx">t</span><span class="p">);});</span>
 
 <span class="nx">y</span><span class="p">.</span><span class="nx">plot</span><span class="p">();</span>
 <span class="p">)</span>
@@ -635,21 +635,21 @@ Let us generate the plot in <a class="reference internal" href="#fig-sawtooth"><
 </div>
 <p>To understand the <a class="reference internal" href="#sec-sawtooth-wave"><span class="std std-ref">sawtooth wave</span></a> musically, we have to look at its Fourier series:</p>
 <div class="math notranslate nohighlight" id="equation-eq-saw-fourier">
-<span class="eqno">(55)<a class="headerlink" href="#equation-eq-saw-fourier" title="Permalink to this equation">#</a></span>\[    y_\text{saw}(t) = A \left( \frac{1}{2} - \frac{1}{\pi} \sum_{k=1}^{\infty} (-1)^k \frac{\sin(2\pi k f t)}{k} \right).\]</div>
+<span class="eqno">(55)<a class="headerlink" href="#equation-eq-saw-fourier" title="Permalink to this equation">#</a></span>\[    y_\text{saw}(t) = -\frac{2A}{\pi} \sum_{k=1}^{\infty} (-1)^k \frac{\sin(2\pi k f t)}{k}.\]</div>
 <p>We can approximate the series by only summing up the first <span class="math notranslate nohighlight">\(n\)</span> terms:</p>
 <div class="math notranslate nohighlight" id="equation-eq-saw-fourier-n">
-<span class="eqno">(56)<a class="headerlink" href="#equation-eq-saw-fourier-n" title="Permalink to this equation">#</a></span>\[    y_{\text{saw},n}(t) = A \left( \frac{1}{2} - \frac{1}{\pi} \sum_{k=1}^{n} (-1)^k \frac{\sin(2\pi k f t)}{k} \right).\]</div>
+<span class="eqno">(56)<a class="headerlink" href="#equation-eq-saw-fourier-n" title="Permalink to this equation">#</a></span>\[    y_{\text{saw},n}(t) = -\frac{2A}{\pi} \sum_{k=1}^{n} (-1)^k \frac{\sin(2\pi k f t)}{k}.\]</div>
 <figure class="align-default" id="fig-sawtooth-20">
 <a class="reference internal image-reference" href="../../../_images/sawtooth_20.png"><img alt="../../../_images/sawtooth_20.png" src="../../../_images/sawtooth_20.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 40 </span><span class="caption-text">An approximation for the Fourier series of the sawtooth wave with a frequency and amplitude of 1 using <span class="math notranslate nohighlight">\(n=20\)</span>.</span><a class="headerlink" href="#fig-sawtooth-20" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 41 </span><span class="caption-text">An approximation for the Fourier series of the sawtooth wave with a frequency and amplitude of 1 using <span class="math notranslate nohighlight">\(n=20\)</span>.</span><a class="headerlink" href="#fig-sawtooth-20" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
-<p>The evaluation of many sine functions is computational more expensive than evaluating Eq. <a class="reference internal" href="#equation-eq-saw">(54)</a>.
+<p>The evaluation of many sine functions is computationally more expensive than evaluating Eq. <a class="reference internal" href="#equation-eq-saw">(54)</a>.
 However, we learn from Eq. <a class="reference internal" href="#equation-eq-saw-fourier">(55)</a> that</p>
 <ol class="arabic simple">
 <li><p>each harmonic of <span class="math notranslate nohighlight">\(k \cdot f\)</span> with <span class="math notranslate nohighlight">\(k \in \mathbb{N}\)</span> of the fundamental <span class="math notranslate nohighlight">\(f\)</span> is present and</p></li>
-<li><p>the amplitude of the harmonic <span class="math notranslate nohighlight">\(k\)</span> decrease by <span class="math notranslate nohighlight">\(1/k\)</span>.</p></li>
+<li><p>the amplitude of the harmonic <span class="math notranslate nohighlight">\(k\)</span> decreases with <span class="math notranslate nohighlight">\(1/k\)</span>.</p></li>
 </ol>
 <p>We can compute an approximation of the <a class="reference internal" href="#sec-sawtooth-wave"><span class="std std-ref">sawtooth wave</span></a> by the technique of additive synthesis using Eq. <a class="reference internal" href="#equation-eq-saw-fourier-n">(56)</a>.</p>
 <p>Even if the sawtooth wave does not quite sound like a string instrument, its properties are similar to the audio signal generated by string instruments.
@@ -685,7 +685,7 @@ In general, the <a class="reference internal" href="#sec-sawtooth-wave"><span cl
 <figure class="align-default" id="fig-square">
 <a class="reference internal image-reference" href="../../../_images/square.png"><img alt="../../../_images/square.png" src="../../../_images/square.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 41 </span><span class="caption-text">The square wave with a frequency and amplitude of 1.</span><a class="headerlink" href="#fig-square" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 42 </span><span class="caption-text">The square wave with a frequency and amplitude of 1.</span><a class="headerlink" href="#fig-square" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Let’s look at its Fourier series:</p>
@@ -694,13 +694,13 @@ In general, the <a class="reference internal" href="#sec-sawtooth-wave"><span cl
 <p>Again we learn from the Fourier series Eq. <a class="reference internal" href="#equation-eq-square-fourier">(59)</a> that</p>
 <ol class="arabic simple">
 <li><p>each odd harmonic <span class="math notranslate nohighlight">\((2k-1)f\)</span> with <span class="math notranslate nohighlight">\(k \in \mathbb{N}\)</span> of the fundamental <span class="math notranslate nohighlight">\(f\)</span> is present and</p></li>
-<li><p>the amplitude of the harmonic <span class="math notranslate nohighlight">\(2k - 1\)</span> decreases with <span class="math notranslate nohighlight">\(4/(2k - 1)\)</span></p></li>
+<li><p>the amplitude of the harmonic <span class="math notranslate nohighlight">\(2k - 1\)</span> decreases with <span class="math notranslate nohighlight">\(4/(\pi(2k - 1))\)</span></p></li>
 </ol>
-<p>The amplitudes also decrease linearly with increasing frequencies.</p>
+<p>As for the sawtooth wave, the amplitudes are inversely proportional to the frequencies.</p>
 <figure class="align-default" id="fig-square-20">
 <a class="reference internal image-reference" href="../../../_images/square_20.png"><img alt="../../../_images/square_20.png" src="../../../_images/square_20.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 42 </span><span class="caption-text">An approximation for the Fourier series of the square wave with a frequency and amplitude of 1 using <span class="math notranslate nohighlight">\(n=20\)</span>.</span><a class="headerlink" href="#fig-square-20" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 43 </span><span class="caption-text">An approximation for the Fourier series of the square wave with a frequency and amplitude of 1 using <span class="math notranslate nohighlight">\(n=20\)</span>.</span><a class="headerlink" href="#fig-square-20" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The square wave has more <em>harmonics</em> than the sine wave but fewer than the sawtooth wave.
@@ -708,7 +708,7 @@ Without any additions, it sounds rather hollow but also rich.
 It resembles the sound of old video games.
 The <a class="reference internal" href="#sec-square-wave"><span class="std std-ref">square wave</span></a> comes often with a special parameter to control its width.
 The more asymmetric the wave, the more metallic and nasal the sound.</p>
-<p>The signal of some wind instruments, like the clarinet, is similar to square wave.
+<p>The signal of some wind instruments, like the clarinet, is similar to a square wave.
 Their sound contains mostly odd harmonics.</p>
 <p>In <code class="docutils literal notranslate"><span class="pre">sclang</span></code> we can generate the sound of a <a class="reference internal" href="#sec-square-wave"><span class="std std-ref">square wave</span></a> using the <a class="reference internal" href="../../supercollider/synths/1-ugens.html#sec-ugens"><span class="std std-ref">unit generator</span></a> <a class="reference external" href="https://doc.sccode.org/Classes/Pulse.html">Pulse</a>:</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nc">Pulse</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">220</span><span class="o">!</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.25</span><span class="p">;}.</span><span class="nx">play</span><span class="p">;</span>
@@ -723,7 +723,7 @@ Their sound contains mostly odd harmonics.</p>
                 </audio>
               </div></div>
 </div>
-<p>SuperCollider provides two versions of a square wave: <a class="reference external" href="https://doc.sccode.org/Classes/Pulse.html">Pulse</a> a band-limited version and a non-band-limited version <a class="reference external" href="https://doc.sccode.org/Classes/Pulse.html">LFPulse</a>.</p>
+<p>SuperCollider provides two versions of a square wave: <a class="reference external" href="https://doc.sccode.org/Classes/Pulse.html">Pulse</a> a band-limited version and a non-band-limited version <a class="reference external" href="https://doc.sccode.org/Classes/LFPulse.html">LFPulse</a>.</p>
 </section>
 <section id="the-triangle-wave">
 <span id="sec-triangle-wave"></span><h2>The Triangle Wave<a class="headerlink" href="#the-triangle-wave" title="Permalink to this headline">#</a></h2>
@@ -739,7 +739,7 @@ Their sound contains mostly odd harmonics.</p>
 <figure class="align-default" id="fig-triangle">
 <a class="reference internal image-reference" href="../../../_images/triangle.png"><img alt="../../../_images/triangle.png" src="../../../_images/triangle.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 43 </span><span class="caption-text">The triangle wave with a frequency and amplitude of 1.</span><a class="headerlink" href="#fig-triangle" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 44 </span><span class="caption-text">The triangle wave with a frequency and amplitude of 1.</span><a class="headerlink" href="#fig-triangle" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Let’s look at its Fourier series:</p>
@@ -748,13 +748,13 @@ Their sound contains mostly odd harmonics.</p>
 <p>Again we learn from the Fourier series Eq. <a class="reference internal" href="#equation-eq-triangle-fourier">(62)</a> that</p>
 <ol class="arabic simple">
 <li><p>each odd harmonic <span class="math notranslate nohighlight">\((2k+1)f\)</span> with <span class="math notranslate nohighlight">\(k \in \mathbb{N}_0\)</span> of the fundamental <span class="math notranslate nohighlight">\(f\)</span> is present and</p></li>
-<li><p>the amplitude of the harmonic <span class="math notranslate nohighlight">\(2k+1\)</span> decreases with <span class="math notranslate nohighlight">\(8/\pi^2(2k + 1)^2\)</span></p></li>
+<li><p>the amplitude of the harmonic <span class="math notranslate nohighlight">\(2k+1\)</span> decreases with <span class="math notranslate nohighlight">\(8/(\pi^2(2k + 1)^2)\)</span></p></li>
 </ol>
 <p>The amplitudes decrease <strong>quadratically</strong> with increasing frequencies.</p>
 <figure class="align-default" id="fig-triangle-20">
 <a class="reference internal image-reference" href="../../../_images/triangle_5.png"><img alt="../../../_images/triangle_5.png" src="../../../_images/triangle_5.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 44 </span><span class="caption-text">An approximation for the Fourier series of the triangle wave with a frequency and amplitude of 1 using <span class="math notranslate nohighlight">\(n=5\)</span>.</span><a class="headerlink" href="#fig-triangle-20" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 45 </span><span class="caption-text">An approximation for the Fourier series of the triangle wave with a frequency and amplitude of 1 using <span class="math notranslate nohighlight">\(n=5\)</span>.</span><a class="headerlink" href="#fig-triangle-20" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The triangle wave is half way between the sine and the square wave, both in softness and in harmonic richness.
@@ -789,7 +789,7 @@ representations of the waveforms.</p>
 <ol class="arabic simple">
 <li><p><a class="reference internal" href="#sec-sine-wave"><span class="std std-ref">sine wave</span></a> (<a class="reference external" href="https://doc.sccode.org/Classes/SinOsc.html">SinOsc</a>),</p></li>
 <li><p><a class="reference internal" href="#sec-triangle-wave"><span class="std std-ref">triangle wave</span></a> (<a class="reference external" href="https://doc.sccode.org/Classes/LFTri.html">LFTri</a>),</p></li>
-<li><p><a class="reference internal" href="#sec-square-wave"><span class="std std-ref">square wave</span></a> (<a class="reference external" href="https://doc.sccode.org/Classes/LFPulse.html">LFPulse</a>, <a class="reference external" href="https://doc.sccode.org/Classes/Pluse.html">Pluse</a>), and</p></li>
+<li><p><a class="reference internal" href="#sec-square-wave"><span class="std std-ref">square wave</span></a> (<a class="reference external" href="https://doc.sccode.org/Classes/LFPulse.html">LFPulse</a>, <a class="reference external" href="https://doc.sccode.org/Classes/Pulse.html">Pulse</a>), and</p></li>
 <li><p><a class="reference internal" href="#sec-sawtooth-wave"><span class="std std-ref">sawtooth wave</span></a> (<a class="reference external" href="https://doc.sccode.org/Classes/LFSaw.html">LFSaw</a>, <a class="reference external" href="https://doc.sccode.org/Classes/Saw.html">Saw</a>)</p></li>
 </ol>
 </section>

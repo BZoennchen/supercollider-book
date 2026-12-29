@@ -73,7 +73,7 @@ We just have to look for the message ``.ar`` or ``.kr``.
 
 A unit generator runs at a specific rate, i.e. the rate it can spit out or process floating point numbers.
 If your machine runs at 44100 Hz sample rate, a ``SinOsc.ar`` will generate 44100 samples per second.
-Using ``kr`` will generate only 44100 / 64 = 700 samples per second.
+Using ``kr`` will generate only 44100 / 64 $\approx$ 689 samples per second.
 
 ```{admonition} Usage of Control Rate
 :name: remark-control-rate
@@ -134,7 +134,7 @@ Blip.ar(500, 8, 0.1)
 Blip.ar([500, 601], 8, 0.1)
 
 // two unit generators created.
-Blip.ar(rrand, 8, 0.1) 
+Blip.ar({rrand(200.0,300.0)}!2, 8, 0.1) 
 
 // sixteen unit generators created
 Blip.ar({rrand(200.0,300.0)}!16, 8, 0.1) 
@@ -146,13 +146,13 @@ If there is a mismatch in length, the largest array determines the number of uni
 
 ```isc
 // three unit generators created
-Blip.ar(freq: [300,400,600], numharm: [5,7], 0.1)
+Blip.ar(freq: [300,400,600], numharm: [5,7], mul: 0.1)
 
 /* equivalent to
 [
-Blip.ar(freq: 300, numharm: 5, 0.1),
-Blip.ar(freq: 400, numharm: 7, 0.1),
-Blip.ar(freq: 600, numharm: 5, 0.1)
+Blip.ar(freq: 300, numharm: 5, mul: 0.1),
+Blip.ar(freq: 400, numharm: 7, mul: 0.1),
+Blip.ar(freq: 600, numharm: 5, mul: 0.1)
 ]
 */
 ```

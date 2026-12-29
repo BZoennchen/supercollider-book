@@ -522,7 +522,7 @@ The signal flows from the <em>head</em> of the tree to its <em>tail</em>.
 This wording seems confusing, since one would expect the terms <em>root</em> and <em>leafs</em>.
 Just remember that the order goes from <em>head</em> to <em>tail</em> because it is important if you create your synth on the audio server.</p>
 <div class="remark admonition">
-<p class="admonition-title">Note Tree</p>
+<p class="admonition-title">Node Tree</p>
 <p>In SuperCollider the signal flows from the <em>head</em> of the <em>node tree</em> to its <em>tail</em>.</p>
 </div>
 <p>If our synth does not represent the whole signal flow graph, there has to be a possibility to read the signal and to somehow manipulate it.
@@ -550,8 +550,8 @@ A stereo signal requires two busses and the <a class="reference external" href="
 Therefore we have to position it at the tail.
 The impulse should be at the head, and the saw wave should be in between.
 At this point it is not necessary that you fully understand these <a class="reference external" href="https://doc.sccode.org/Classes/SynthDef.html">SynthDefs</a>.
-When ever <code class="docutils literal notranslate"><span class="pre">\impuse</span></code> outputs an impulse, i.e., trigger, <a class="reference external" href="https://doc.sccode.org/Classes/TExpRand.html">TExpRand</a> spits out a value between 40 and 100.
-It is a so called <a class="reference internal" href="../sugens/2-triggers.html#sec-demand-ugens"><span class="std std-ref">demand unit generator</span></a>.
+Whenever <code class="docutils literal notranslate"><span class="pre">\impulse</span></code> outputs an impulse, i.e., trigger, <a class="reference external" href="https://doc.sccode.org/Classes/TExpRand.html">TExpRand</a> spits out a value between 40 and 100.
+It outputs a new random value each time it is triggered, similar to the <a class="reference internal" href="../sugens/2-triggers.html#sec-demand-ugens"><span class="std std-ref">demand unit generators</span></a>.
 I use <a class="reference external" href="https://doc.sccode.org/Classes/Dust.html">Dust</a> as a random impulse.
 Its frequency determines the density of the randomly generated impulses.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
@@ -579,17 +579,17 @@ Its frequency determines the density of the randomly generated impulses.</p>
 <span class="p">)</span>
 </pre></div>
 </div>
-<p>The <a class="reference external" href="https://doc.sccode.org/Classes/In.html">In</a> unit generator read a signal from a bus and its counterpart <a class="reference external" href="https://doc.sccode.org/Classes/Out.html">Out</a> writes the signal to a bus.
+<p>The <a class="reference external" href="https://doc.sccode.org/Classes/In.html">In</a> unit generator reads a signal from a bus and its counterpart <a class="reference external" href="https://doc.sccode.org/Classes/Out.html">Out</a> writes the signal to a bus.
 Note that our default values would not work because each synth would write to bus 0.
 In the following, I use <a class="reference external" href="https://doc.sccode.org/Classes/Bus.html">Bus</a> objects that are handy to organize busses client-side.
 However, these objects have no effect on the server, i.e., they do not actually create new busses but manage bus numbers.
 If we execute the following, we do not hear any sound:</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
-<span class="o">~</span><span class="nx">b_impuse</span> <span class="o">=</span> <span class="nc">Bus</span><span class="p">.</span><span class="nx">audio</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+<span class="o">~</span><span class="nx">b_impulse</span> <span class="o">=</span> <span class="nc">Bus</span><span class="p">.</span><span class="nx">audio</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
 <span class="o">~</span><span class="nx">b_fx</span> <span class="o">=</span> <span class="nc">Bus</span><span class="p">.</span><span class="nx">audio</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
 
-<span class="nc">Synth</span><span class="p">(</span><span class="ss">\impulse</span><span class="p">,</span> <span class="p">[</span><span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impuse</span><span class="p">]);</span>
-<span class="nc">Synth</span><span class="p">(</span><span class="ss">\saw</span><span class="p">,</span> <span class="p">[</span><span class="ss">\in</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impuse</span><span class="p">,</span> <span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_fx</span><span class="p">]);</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\impulse</span><span class="p">,</span> <span class="p">[</span><span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impulse</span><span class="p">]);</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\saw</span><span class="p">,</span> <span class="p">[</span><span class="ss">\in</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impulse</span><span class="p">,</span> <span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_fx</span><span class="p">]);</span>
 <span class="nc">Synth</span><span class="p">(</span><span class="ss">\reverb</span><span class="p">,</span> <span class="p">[</span><span class="ss">\in</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_fx</span><span class="p">,</span> <span class="ss">\out</span><span class="o">:</span> <span class="mi">0</span><span class="p">]);</span>
 <span class="p">)</span>
 </pre></div>
@@ -601,12 +601,12 @@ Then <code class="docutils literal notranslate"><span class="pre">\saw</span></c
 The overall result is silence.</p>
 <p>We can fix this by changing the order in which we create our synths.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
-<span class="o">~</span><span class="nx">b_impuse</span> <span class="o">=</span> <span class="nc">Bus</span><span class="p">.</span><span class="nx">audio</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+<span class="o">~</span><span class="nx">b_impulse</span> <span class="o">=</span> <span class="nc">Bus</span><span class="p">.</span><span class="nx">audio</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
 <span class="o">~</span><span class="nx">b_fx</span> <span class="o">=</span> <span class="nc">Bus</span><span class="p">.</span><span class="nx">audio</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
 
 <span class="nc">Synth</span><span class="p">(</span><span class="ss">\reverb</span><span class="p">,</span> <span class="p">[</span><span class="ss">\in</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_fx</span><span class="p">,</span> <span class="ss">\out</span><span class="o">:</span> <span class="mi">0</span><span class="p">]);</span>
-<span class="nc">Synth</span><span class="p">(</span><span class="ss">\saw</span><span class="p">,</span> <span class="p">[</span><span class="ss">\in</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impuse</span><span class="p">,</span> <span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_fx</span><span class="p">]);</span>
-<span class="nc">Synth</span><span class="p">(</span><span class="ss">\impulse</span><span class="p">,</span> <span class="p">[</span><span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impuse</span><span class="p">]);</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\saw</span><span class="p">,</span> <span class="p">[</span><span class="ss">\in</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impulse</span><span class="p">,</span> <span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_fx</span><span class="p">]);</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\impulse</span><span class="p">,</span> <span class="p">[</span><span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impulse</span><span class="p">]);</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -623,11 +623,11 @@ The overall result is silence.</p>
 We can also use extra arguments when creating a synth to control where it will be added.
 The following approach will work as well:</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
-<span class="o">~</span><span class="nx">b_impuse</span> <span class="o">=</span> <span class="nc">Bus</span><span class="p">.</span><span class="nx">audio</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+<span class="o">~</span><span class="nx">b_impulse</span> <span class="o">=</span> <span class="nc">Bus</span><span class="p">.</span><span class="nx">audio</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
 <span class="o">~</span><span class="nx">b_fx</span> <span class="o">=</span> <span class="nc">Bus</span><span class="p">.</span><span class="nx">audio</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
 
-<span class="nc">Synth</span><span class="p">(</span><span class="ss">\impulse</span><span class="p">,</span> <span class="p">[</span><span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impuse</span><span class="p">]);</span>
-<span class="nc">Synth</span><span class="p">(</span><span class="ss">\saw</span><span class="p">,</span> <span class="p">[</span><span class="ss">\in</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impuse</span><span class="p">,</span> <span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_fx</span><span class="p">],</span> <span class="na">addAction:</span> <span class="ss">\addToTail</span><span class="p">);</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\impulse</span><span class="p">,</span> <span class="p">[</span><span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impulse</span><span class="p">]);</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\saw</span><span class="p">,</span> <span class="p">[</span><span class="ss">\in</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impulse</span><span class="p">,</span> <span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_fx</span><span class="p">],</span> <span class="na">addAction:</span> <span class="ss">\addToTail</span><span class="p">);</span>
 <span class="nc">Synth</span><span class="p">(</span><span class="ss">\reverb</span><span class="p">,</span> <span class="p">[</span><span class="ss">\in</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_fx</span><span class="p">,</span> <span class="ss">\out</span><span class="o">:</span> <span class="mi">0</span><span class="p">],</span> <span class="na">addAction:</span> <span class="ss">\addToTail</span><span class="p">);</span>
 <span class="p">)</span>
 </pre></div>
@@ -635,11 +635,11 @@ The following approach will work as well:</p>
 <p>We can also add a synth relative to another synth.
 The following also works just fine:</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
-<span class="o">~</span><span class="nx">b_impuse</span> <span class="o">=</span> <span class="nc">Bus</span><span class="p">.</span><span class="nx">audio</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+<span class="o">~</span><span class="nx">b_impulse</span> <span class="o">=</span> <span class="nc">Bus</span><span class="p">.</span><span class="nx">audio</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
 <span class="o">~</span><span class="nx">b_fx</span> <span class="o">=</span> <span class="nc">Bus</span><span class="p">.</span><span class="nx">audio</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
 
-<span class="o">~</span><span class="nx">impulse</span> <span class="o">=</span> <span class="nc">Synth</span><span class="p">(</span><span class="ss">\impulse</span><span class="p">,</span> <span class="p">[</span><span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impuse</span><span class="p">]);</span>
-<span class="nc">Synth</span><span class="p">(</span><span class="ss">\saw</span><span class="p">,</span> <span class="p">[</span><span class="ss">\in</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impuse</span><span class="p">,</span> <span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_fx</span><span class="p">],</span> <span class="na">target:</span> <span class="o">~</span><span class="nx">impulse</span><span class="p">,</span> <span class="na">addAction:</span> <span class="ss">\addAfter</span><span class="p">);</span>
+<span class="o">~</span><span class="nx">impulse</span> <span class="o">=</span> <span class="nc">Synth</span><span class="p">(</span><span class="ss">\impulse</span><span class="p">,</span> <span class="p">[</span><span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impulse</span><span class="p">]);</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\saw</span><span class="p">,</span> <span class="p">[</span><span class="ss">\in</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impulse</span><span class="p">,</span> <span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_fx</span><span class="p">],</span> <span class="na">target:</span> <span class="o">~</span><span class="nx">impulse</span><span class="p">,</span> <span class="na">addAction:</span> <span class="ss">\addAfter</span><span class="p">);</span>
 <span class="nc">Synth</span><span class="p">(</span><span class="ss">\reverb</span><span class="p">,</span> <span class="p">[</span><span class="ss">\in</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_fx</span><span class="p">,</span> <span class="ss">\out</span><span class="o">:</span> <span class="mi">0</span><span class="p">],</span> <span class="na">addAction:</span> <span class="ss">\addToTail</span><span class="p">);</span>
 <span class="p">)</span>
 </pre></div>
@@ -652,7 +652,7 @@ For example, if you only apply at most one effect to any signal, you could put a
 <p class="admonition-title">Reset Busses</p>
 <p>To reset the bus numbering, you can call <code class="docutils literal notranslate"><span class="pre">s.newBusAllocators;</span></code>.</p>
 </div>
-<p><a class="reference external" href="https://doc.sccode.org/Classes/In.html">Out</a> will add the signal to the bus.
+<p><a class="reference external" href="https://doc.sccode.org/Classes/Out.html">Out</a> will add the signal to the bus.
 If we use <a class="reference external" href="https://doc.sccode.org/Classes/ReplaceOut.html">ReplaceOut</a>, it will override the current signal on the bus.
 Let me show you what happens if we read and write to the same bus, i.e. bus 0.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
@@ -673,7 +673,7 @@ Let me show you what happens if we read and write to the same bus, i.e. bus 0.</
 </div>
 <p>It still works but we can hear all three synths.
 Especially the impulse, the short click, stands out here.
-If we replace all <a class="reference external" href="https://doc.sccode.org/Classes/In.html">Out</a> by <a class="reference external" href="https://doc.sccode.org/Classes/ReplaceOut.html">ReplaceOut</a> within our synth definitions, the above code creates the desired result.</p>
+If we replace all <a class="reference external" href="https://doc.sccode.org/Classes/Out.html">Out</a> by <a class="reference external" href="https://doc.sccode.org/Classes/ReplaceOut.html">ReplaceOut</a> within our synth definitions, the above code creates the desired result.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\impulse</span><span class="p">,{</span>
     <span class="c1">// since it is the first signal, Out or ReplaceOut will work</span>

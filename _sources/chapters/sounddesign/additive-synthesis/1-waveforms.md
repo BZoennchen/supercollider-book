@@ -74,7 +74,7 @@ The sine or cosine wave is the most basic waveform there is.
 Its [Fourier series](def-fourier-series-exp) is equivalent to Eq. {eq}`eq:sine`. 
 Note that I also use the exponential form introduced in section [Complex Numbers](sec-complex-numbers) but do not worry, it is not that important here.
 The sine or cosine wave, consists of only the fundamental frequency $f$ and is theoretically the basis for all other signals.
-Sine is equals to cosine shifted by $\pi/2$.
+Sine is equal to cosine shifted by $\pi/2$.
 
 ```{figure} ../../../figs/sounddesign/sine.png
 ---
@@ -111,7 +111,7 @@ The first more complicated and important waveform I want to discuss is the so-ca
 ```
 
 where $A$ is the amplitude and $f$ is the frequency of the wave.
-The problem with implementing Eq. {eq}`eq:saw` directly is that infinitely high frequencies are present and in the digital world frequencies above half the [Nyquist frequency](theorem-sampling) are projected back into lower most certainly inharmonic frequencies, see section [Sampling](sec-sampling).
+The problem with implementing Eq. {eq}`eq:saw` directly is that infinitely high frequencies are present and in the digital world frequencies above the [Nyquist frequency](theorem-sampling), i.e., above half the sample rate, are projected back into lower most certainly inharmonic frequencies, see section [Sampling](sec-sampling).
 The unit generator [LFSaw](https://doc.sccode.org/Classes/LFSaw.html) is such a non-band-limited sawtooth wave.
 LF stands for low frequency.
 [Saw](https://doc.sccode.org/Classes/Saw.html) is a band-limited sawtooth generator which can be used for high frequencies.
@@ -130,14 +130,14 @@ Let us generate the plot in {numref}`Fig. {number} <fig-sawtooth>` using ``sclan
 
 ```isc
 (
-var trifunc = {
+var sawfunc = {
     arg t;
     var freq = 1, amp;
-    amp = (freq*t - floor(1/2 + (freq*t)));
+    amp = 2 * (freq*t - floor(1/2 + (freq*t)));
 };
 
 var t = Array.interpolation(100, 0, 1);
-var y = t.collect({arg t; trifunc.value(t);});
+var y = t.collect({arg t; sawfunc.value(t);});
 
 y.plot();
 )
@@ -147,14 +147,14 @@ To understand the [sawtooth wave](sec-sawtooth-wave) musically, we have to look 
 
 ```{math}
 :label: eq:saw:fourier
-    y_\text{saw}(t) = A \left( \frac{1}{2} - \frac{1}{\pi} \sum_{k=1}^{\infty} (-1)^k \frac{\sin(2\pi k f t)}{k} \right).
+    y_\text{saw}(t) = -\frac{2A}{\pi} \sum_{k=1}^{\infty} (-1)^k \frac{\sin(2\pi k f t)}{k}.
 ```
 
 We can approximate the series by only summing up the first $n$ terms:
 
 ```{math}
 :label: eq:saw:fourier:n
-    y_{\text{saw},n}(t) = A \left( \frac{1}{2} - \frac{1}{\pi} \sum_{k=1}^{n} (-1)^k \frac{\sin(2\pi k f t)}{k} \right).
+    y_{\text{saw},n}(t) = -\frac{2A}{\pi} \sum_{k=1}^{n} (-1)^k \frac{\sin(2\pi k f t)}{k}.
 ```
 
 ```{figure} ../../../figs/sounddesign/sawtooth_20.png
@@ -165,11 +165,11 @@ name: fig-sawtooth-20
 An approximation for the Fourier series of the sawtooth wave with a frequency and amplitude of 1 using $n=20$.
 ```
 
-The evaluation of many sine functions is computational more expensive than evaluating Eq. {eq}`eq:saw`.
+The evaluation of many sine functions is computationally more expensive than evaluating Eq. {eq}`eq:saw`.
 However, we learn from Eq. {eq}`eq:saw:fourier` that
 
 1. each harmonic of $k \cdot f$ with $k \in \mathbb{N}$ of the fundamental $f$ is present and
-2. the amplitude of the harmonic $k$ decrease by $1/k$.
+2. the amplitude of the harmonic $k$ decreases with $1/k$.
 
 We can compute an approximation of the [sawtooth wave](sec-sawtooth-wave) by the technique of additive synthesis using Eq. {eq}`eq:saw:fourier:n`.
 
@@ -229,9 +229,9 @@ Let's look at its Fourier series:
 Again we learn from the Fourier series Eq. {eq}`eq:square:fourier` that
 
 1. each odd harmonic $(2k-1)f$ with $k \in \mathbb{N}$ of the fundamental $f$ is present and
-2. the amplitude of the harmonic $2k - 1$ decreases with $4/(2k - 1)$
+2. the amplitude of the harmonic $2k - 1$ decreases with $4/(\pi(2k - 1))$
 
-The amplitudes also decrease linearly with increasing frequencies.
+As for the sawtooth wave, the amplitudes are inversely proportional to the frequencies.
 
 ```{figure} ../../../figs/sounddesign/square_20.png
 ---
@@ -247,7 +247,7 @@ It resembles the sound of old video games.
 The [square wave](sec-square-wave) comes often with a special parameter to control its width.
 The more asymmetric the wave, the more metallic and nasal the sound.
 
-The signal of some wind instruments, like the clarinet, is similar to square wave.
+The signal of some wind instruments, like the clarinet, is similar to a square wave.
 Their sound contains mostly odd harmonics.
 
 In ``sclang`` we can generate the sound of a [square wave](sec-square-wave) using the [unit generator](sec-ugens) [Pulse](https://doc.sccode.org/Classes/Pulse.html):
@@ -262,7 +262,7 @@ audio_path = '../../../sounds/square.mp3'
 ipd.Audio(audio_path)
 ```
 
-SuperCollider provides two versions of a square wave: [Pulse](https://doc.sccode.org/Classes/Pulse.html) a band-limited version and a non-band-limited version [LFPulse](https://doc.sccode.org/Classes/Pulse.html).
+SuperCollider provides two versions of a square wave: [Pulse](https://doc.sccode.org/Classes/Pulse.html) a band-limited version and a non-band-limited version [LFPulse](https://doc.sccode.org/Classes/LFPulse.html).
 
 (sec-triangle-wave)=
 ## The Triangle Wave
@@ -303,7 +303,7 @@ Let's look at its Fourier series:
 Again we learn from the Fourier series Eq. {eq}`eq:triangle:fourier` that
 
 1. each odd harmonic $(2k+1)f$ with $k \in \mathbb{N}_0$ of the fundamental $f$ is present and
-2. the amplitude of the harmonic $2k+1$ decreases with $8/\pi^2(2k + 1)^2$
+2. the amplitude of the harmonic $2k+1$ decreases with $8/(\pi^2(2k + 1)^2)$
 
 The amplitudes decrease **quadratically** with increasing frequencies.
 
@@ -348,5 +348,5 @@ From soft (and smooth), to rich (and aggressive), we can order the basic wavefor
 
 1. [sine wave](sec-sine-wave) ([SinOsc](https://doc.sccode.org/Classes/SinOsc.html)), 
 2. [triangle wave](sec-triangle-wave) ([LFTri](https://doc.sccode.org/Classes/LFTri.html)), 
-3. [square wave](sec-square-wave) ([LFPulse](https://doc.sccode.org/Classes/LFPulse.html), [Pluse](https://doc.sccode.org/Classes/Pluse.html)), and 
+3. [square wave](sec-square-wave) ([LFPulse](https://doc.sccode.org/Classes/LFPulse.html), [Pulse](https://doc.sccode.org/Classes/Pulse.html)), and 
 4. [sawtooth wave](sec-sawtooth-wave) ([LFSaw](https://doc.sccode.org/Classes/LFSaw.html), [Saw](https://doc.sccode.org/Classes/Saw.html))

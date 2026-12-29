@@ -38,7 +38,7 @@ sns.set_style("whitegrid")
 
 Convolution is an operation that takes two functions and outputs a new function.
 In that sense, it is very similar to addition or multiplication.
-Given two function $y_1, y_2$ we can compute a new function
+Given two functions $y_1, y_2$ we can compute a new function
 
 $$y_3(t) = (y_1 \cdot y_2)(t) = y_1(t) \cdot y_2(t).$$
 
@@ -74,7 +74,7 @@ name: fig-array-conv
 Visualization of the computation of a convolution of two discrete signals (arrays of numbers).
 ```
 
-Given $y_1 = [1,2,3,4]$ and $y_2 = [ -1, 6, -3, 1]$, we use sliding window to compute the new function by a weighted sum.
+Given $y_1 = [1,2,3,4]$ and $y_2 = [-1, 3, -1, 3]$, we use a sliding window to compute the new function by a weighted sum.
 
 \begin{equation*}
 \begin{split}
@@ -88,9 +88,9 @@ y[+3] &= +3 \cdot 4 &= 12
 \end{split}
 \end{equation*}
 
-Interestingly, the lengths of the signals do not have to match, and the new length of the new signal is equal to the sum of the length of the original signals minus 2.
+Interestingly, the lengths of the signals do not have to match, and the new length of the new signal is equal to the sum of the length of the original signals minus 1.
 
-The following ``sclang`` function computes the convolution of two discrete function:
+The following ``sclang`` function computes the convolution of two discrete functions:
 
 ```isc
 (
@@ -120,7 +120,7 @@ The following ``sclang`` function computes the convolution of two discrete funct
 Given two discrete and finite signals $y_1, y_2 : \mathbb{N} \rightarrow \mathbb{R}$ of length $N_1$ and $N_2$ respectively. Then the convolution of those two signals is defined by
 
 \begin{equation}
-(y_1 * y_2)[n] = y[n] = \sum\limits_{k=0, n-k\geq 0}^{N_1} y_1[k] \cdot y_2[n-k],
+(y_1 * y_2)[n] = y[n] = \sum\limits_{k=0, \, 0 \leq n-k < N_2}^{N_1-1} y_1[k] \cdot y_2[n-k],
 \end{equation}
 
 where $y: \{0, \ldots, N_1 + N_2 - 2\} \rightarrow \mathbb{R}$.
@@ -197,7 +197,7 @@ If $y_1, y_2$ are continuous functions then the sum becomes an integral.
 Given two functions $y_1, y_2 : \mathbb{R} \rightarrow \mathbb{R}$ then the *convolution* is defined by 
 
 \begin{equation}
-(y_1 * y_2)(t) = y(t) = \int_{-\infty}^{\infty} y_1(\tau) \cdot y_2(t-\tau) d\tau,
+(y_1 * y_2)(t) = y(t) = \int_{-\infty}^{\infty} y_1(\tau) \cdot y_2(t-\tau) d\tau.
 \end{equation}
 ````
 
@@ -369,12 +369,12 @@ As you can see, we get the expected result!
 width: 400px
 name: fig-sc-convolution-saw
 ---
-Convoluting two sawtooth waves results in parabola-like wave.
+Convoluting two sawtooth waves results in a parabola-like wave.
 ```
 
 To compute ‘perfect’ convolution in the time domain, one requires all function values beforehand. 
 This would make real-time processing impossible! Therefore, [Convolution](https://doc.sccode.org/Classes/Convolution.html) computes a windowed Fourier transform, i.e., the [Fourier transform](def-fourier-transform-exp) of a short snippet of the functions (input and the kernel).
-Based on that, it computes the convolution of those snippets. To do so, the unit generator has to fill a buffer of a specific size (twice the number of framesize). 
+Based on that, it computes the convolution of those snippets. To do so, the unit generator has to fill a buffer of a specific size (twice the framesize). 
 Before the convolution can start, the buffer has to be filled; therefore, the result is zero at the beginning.
 The larger the buffer, the more expensive the operation gets and the more zeros there are at the beginning. 
 If one period of the signals fits approximately into the buffer, the result will look approximately similar to a ‘perfect’ convolution.

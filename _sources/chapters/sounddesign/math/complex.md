@@ -57,7 +57,7 @@ x^2 + 2 = 0?
 We require [*complex numbers*](def-complex-number).
 These numbers extend real numbers by definition, but their definition is not arbitrary.
 Instead, it has been meticulously crafted so that complex numbers possess all necessary properties to be integrated into all known and accepted theories.
-To define complex numbers, we introduce a special symbol $i$ (some prefer to use $j$), which is defined as follows *imaginary number*:
+To define complex numbers, we introduce a special symbol $i$ (some prefer to use $j$), called the *imaginary unit*, which is defined as follows:
 
 ```{math}
 :label: eq:complex:i
@@ -96,7 +96,7 @@ A *complex number*
 z = (a + bi) \in \mathbb{C},
 \end{equation}
 
-with $i = \sqrt{-1}$, is the sum of a *real number* $a = \textbf{Re}(z) \in \mathbb{R}$ and an *imaginary number* $b = \textbf{Im}(z)$. 
+with $i = \sqrt{-1}$, is the sum of a *real number* $a = \textbf{Re}(z) \in \mathbb{R}$ and an *imaginary number* $bi$ with $b = \textbf{Im}(z) \in \mathbb{R}$. 
 ```
 
 A complex number $z$ has two parts: a real ``real`` and an imaginary ``imag`` part.
@@ -276,8 +276,8 @@ The product of two complex numbers equates to scaling and rotating by magnitude 
 The product of two complex numbers is the product of their magnitudes and the sum of their angles.
 ```
 
-Since $i = 1 \cdot (a \cos(90) + i\sin(90))$ holds, multiplying by $i$ equates to a counterclock rotation by 90 degrees.
-Since $-i = 1 \cdot (a \cos(90) - i\sin(90)) = 1 \cdot (a \cos(90) + i\sin(-90))$, dividing by $i$ equates to multiplying by $-i$ thus
+Since $i = 1 \cdot (\cos(90) + i\sin(90))$ holds, multiplying by $i$ equates to a counterclockwise rotation by 90 degrees.
+Since $-i = 1 \cdot (\cos(90) - i\sin(90)) = 1 \cdot (\cos(-90) + i\sin(-90))$, dividing by $i$ equates to multiplying by $-i$ thus
 
 $$\frac{1}{i} = -i$$
 
@@ -312,8 +312,8 @@ Let $y(t)$ be a real or complex-valued function that is infinitely differentiabl
 
 \begin{equation}
 \begin{split}
-T_{y(z)}(t) &= y(z) + \frac{y'(z)}{1!}(t-z) + \frac{y''(z)}{2!}(t-z)^2 + \frac{y'''(z)}{3!}(t-z) + \ldots \\
-&= \sum\limits_{k=0}^{\infty} \frac{y^{(k)}(z)}{k!}(t-z) = y(t)
+T_{y(z)}(t) &= y(z) + \frac{y'(z)}{1!}(t-z) + \frac{y''(z)}{2!}(t-z)^2 + \frac{y'''(z)}{3!}(t-z)^3 + \ldots \\
+&= \sum\limits_{k=0}^{\infty} \frac{y^{(k)}(z)}{k!}(t-z)^k = y(t)
 \end{split}
 \end{equation}
 
@@ -337,7 +337,7 @@ Therefore, we get
 ```{math}
 :label: eq:taylor:sin
 \begin{split}
-\sin(t) &= T_{\sin(0)}(t) = \sum\limits_{k=0}^{\infty} \frac{\sin^{(k)}(0)}{k!}(t)\\
+\sin(t) &= T_{\sin(0)}(t) = \sum\limits_{k=0}^{\infty} \frac{\sin^{(k)}(0)}{k!}t^k\\
 &= 0 + t - 0 - \frac{t^3}{3!} + 0 + \frac{t^5}{5!} - 0 - \frac{t^7}{7!} + \ldots \\
 &= t - \frac{t^3}{3!} +  \frac{t^5}{5!} - \frac{t^7}{7!} + \ldots
 \end{split}
@@ -358,7 +358,7 @@ And we get
 ```{math}
 :label: eq:taylor:cos
 \begin{split}
-\cos(t) &= T_{\cos(0)}(t) = \sum\limits_{k=0}^{\infty} \frac{\cos^{(k)}(0)}{k!}(t)\\
+\cos(t) &= T_{\cos(0)}(t) = \sum\limits_{k=0}^{\infty} \frac{\cos^{(k)}(0)}{k!}t^k\\
 &= 1 - 0 - \frac{t^2}{2!} + 0 + \frac{t^4}{4!} - 0 - \frac{t^6}{6!} + \ldots \\
 &= 1 - \frac{t^2}{2!} + \frac{t^4}{4!} - \frac{t^6}{6!} + \ldots
 \end{split}
@@ -408,7 +408,7 @@ e^{\phi i} &= T_{e^0}(\phi i) = \sum\limits_{k=0}^{\infty} \frac{(\phi i)^k}{k!}
 \end{split}
 ```
 
-We arrive at *Euler's formula* which links the hyperbolic functions, involving $e$, to trigonometric functions, involving $\pi$!
+We arrive at *Euler's formula* which links the exponential function, involving $e$, to trigonometric functions, involving $\pi$!
 
 ````{admonition} Euler's Formula
 :name: theorem-euler-formula
@@ -498,7 +498,7 @@ ax.text(0,1.8,r'Re',size=20)
 
 ax.grid(True);
 ```
-Furthermore, we can see that the discrete function $g(k): \mathbb{Z} \rightarrow \mathbb{C}, \ g(z) = z^k$ is periodic and that its period is $N$:
+Furthermore, we can see that the discrete function $g(k): \mathbb{Z} \rightarrow \mathbb{C}, \ g(k) = z^k$ is periodic and that its period is $N$:
 
 $$g(N+1) = \left( e^{i \frac{2\pi}{N}} \right)^{N+1} = e^{i \frac{2\pi (N+1)}{N}} = e^{i 2\pi} \cdot e^{i \frac{2\pi}{N}} = e^{i 0} \cdot e^{i \frac{2\pi}{N}} = 1 \cdot e^{i \frac{2\pi}{N}} = z = g(1).$$
 
@@ -517,7 +517,7 @@ Therefore, we get
 
 For the sine, we start with
 
-$$(\cos(\phi) + i\sin(\phi)) - (\cos(\phi) - i\sin(\phi)) = 2i \sin(\phi) = e^{i\pi} - e^{-i\pi}.$$
+$$(\cos(\phi) + i\sin(\phi)) - (\cos(\phi) - i\sin(\phi)) = 2i \sin(\phi) = e^{i\phi} - e^{-i\phi}.$$
 
 Therefore, we get
 
@@ -549,13 +549,13 @@ We can define any sinusoid of the form
 y(t) = r \cdot \cos(2\pi f t + \phi)
 \end{equation}
 
-using the **only the real part** of
+using **only the real part** of
 
 \begin{equation}
 \begin{split}
 \underbrace{\hat{r}_\phi}_{\text{phasor}} \cdot \underbrace{e^{i 2\pi f t}}_{\text{circular motion}} &= r e^{i\phi} \cdot e^{i 2\pi f t} = r e^{i (2\pi f t + \phi)}\\
 &= r \cdot (\cos(2\pi f t + \phi) + i \sin(2\pi f t + \phi))\\
-&= y(t) + i r \sin(2\pi f t + \phi)),
+&= y(t) + i r \sin(2\pi f t + \phi),
 \end{split}
 \end{equation}
 
@@ -565,7 +565,7 @@ The *phasor* $\hat{r}_\phi$ tells us everything about the amplitude and the phas
 In many text books you will find 
 
 \begin{equation}
-r e^{i (\omega t + \phi)} = r \cdot (\cos(\omega t + \phi) + i \sin(\omega t + \phi)) = y(t) + i r \sin(\omega t + \phi))
+r e^{i (\omega t + \phi)} = r \cdot (\cos(\omega t + \phi) + i \sin(\omega t + \phi)) = y(t) + i r \sin(\omega t + \phi)
 \end{equation}
 
 instead, where $\omega = 2\pi f$ is the *angular speed* or *speed of rotation*.

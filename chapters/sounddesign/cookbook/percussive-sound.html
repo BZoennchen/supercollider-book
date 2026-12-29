@@ -547,7 +547,7 @@ Clearly, at the points where the membrane is fixed it can not move up and down, 
 If we look at a perpendicular slice (we reduce the dimension to one) of the membrane we would see a very similar motion compared to a string.</p>
 <p>However, we cannot just place our finger one-third of the way from the center to the rim to create an overtone of exactly three times the frequency of the fundamental.
 It is not that simple!
-Instead, the so called <em>Bessel function</em> tells us that the first zero point is 42.6 percent of the distance from the center to the rim.
+Instead, the so called <em>Bessel function</em> tells us that the first zero point is 43.6 percent of the distance from the center to the rim.
 The next odd harmonic of the vibrating string has five equally spaced sections, and oscillates at exactly five times the fundamental frequency.
 The equivalence for the circular drum skin has zero points at 27.8 percent and 63.8 percent of distance from the center to the rim, and it oscillates at a frequency 3.6 times that of the fundamental.</p>
 <p>If, for some reason, we do not hit the drum exactly at the center—how dare we— it vibrates in completely different ways.
@@ -657,7 +657,7 @@ In the section <a class="reference internal" href="../additive-synthesis/additiv
 </pre></div>
 </div>
 <p>We can achieve the same by using a special <em>unit generator</em> that is built to generate the sum of sine waves.
-<a class="reference external" href="http://doc.sccode.org/Classes/Klang.html">Klang</a> is a bank of sine oscillators that takes arrays of frequencies, amplitudes and phase as arguments.
+<a class="reference external" href="http://doc.sccode.org/Classes/Klank.html">Klank</a> is a bank of resonators that takes arrays of frequencies, amplitudes and ring times as arguments.
 It allows us to specify a set of frequencies to be filtered and <strong>resonated</strong>, matching amplitudes, and decay rates.
 This is part of <em>physical modelling</em> where we try not to replicate the sound directly but indirectly by modelling the bodies that generate it.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
@@ -666,7 +666,7 @@ This is part of <em>physical modelling</em> where we try not to replicate the so
     <span class="kd">var</span> <span class="nx">envBurst</span><span class="p">,</span> <span class="nx">burstLength</span> <span class="o">=</span> <span class="mf">0.0001</span><span class="p">;</span>
 
     <span class="nx">envBurst</span> <span class="o">=</span> <span class="nc">EnvGen</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nc">Env</span><span class="p">.</span><span class="nx">perc</span><span class="p">(</span><span class="na">attackTime:</span> <span class="mi">0</span><span class="p">,</span> <span class="na">releaseTime:</span> <span class="nx">burstLength</span><span class="p">),</span> <span class="na">gate:</span> <span class="nc">Impulse</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">1</span><span class="p">));</span>
-    <span class="nx">sigBurst</span> <span class="o">=</span> <span class="nc">PinkNoise</span><span class="p">.</span><span class="k">ar</span><span class="p">()</span> <span class="o">*</span> <span class="nx">envBurst</span><span class="p">;</span> <span class="c1">// scale factor multipied by all frequencies at init time</span>
+    <span class="nx">sigBurst</span> <span class="o">=</span> <span class="nc">PinkNoise</span><span class="p">.</span><span class="k">ar</span><span class="p">()</span> <span class="o">*</span> <span class="nx">envBurst</span><span class="p">;</span> <span class="c1">// scale factor multiplied by all frequencies at init time</span>
 
     <span class="nx">freqSpecs</span> <span class="o">=</span> <span class="o">`</span><span class="p">[</span>
         <span class="p">{</span><span class="nx">rrand</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">1200</span><span class="p">)}.</span><span class="nx">dup</span><span class="p">(</span><span class="nx">totalHarm</span><span class="p">),</span>                         <span class="c1">// freqs</span>

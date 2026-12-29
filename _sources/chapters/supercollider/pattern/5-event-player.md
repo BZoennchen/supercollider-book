@@ -67,9 +67,9 @@ The same can be achieved by using the ``legato`` parameter:
 (
 p = Pbind(
     \instrument, \default,
-    \freq, Pseq([440, 220, 330], 3),
+    \freq, Pseq([440, 220, 330], 4),
     \dur, 0.25,
-    \legato, 1.0 // two times dur overlap
+    \legato, 2.0 // sustain is two times dur
 ).play;
 )
 ```

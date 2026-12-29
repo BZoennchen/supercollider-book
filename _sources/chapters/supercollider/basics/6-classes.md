@@ -152,7 +152,7 @@ reverse {
 First the original array ``this`` is copied.
 Then elements are swapped accordingly.
 And finally the copy ``res`` is returned.
-The expression ``res.size div: 2;`` is equivalent to ``res.size / 2;`` or ``res.size.div(2);``.
+The expression ``res.size div: 2;`` is an *integer division* and equivalent to ``res.size.div(2);``. Note that ``res.size / 2`` would give us a floating point number if ``res.size`` is odd.
 
 ## Getter and Setter
 

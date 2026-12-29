@@ -530,7 +530,7 @@ We switch from a <em>discrete superposition</em> to a <em>continuous superpositi
 Of course, the <em>Fourier transform</em> can also deal with periodic functions.
 Therefore, one might say that it is more powerful.</p>
 <div class="definition admonition" id="def-fourier-transform-exp">
-<p class="admonition-title">Fourier Transform (TF)</p>
+<p class="admonition-title">Fourier Transform (FT)</p>
 <p>The <em>Fourier transform (FT)</em> of a complex-valued <em>(Lebesgue) integrable</em> function <span class="math notranslate nohighlight">\(y : \mathbb{R} \rightarrow \mathbb{C}\)</span> is defined by</p>
 <div class="math notranslate nohighlight" id="equation-eq-fourier-transform-exp">
 <span class="eqno">(31)<a class="headerlink" href="#equation-eq-fourier-transform-exp" title="Permalink to this equation">#</a></span>\[\mathcal{F}\{y\} = Y(f) = \int\limits_{-\infty}^\infty y(t) e^{-i 2\pi f t} dt, \quad \forall f \in \mathbb{R}.\]</div>
@@ -542,18 +542,18 @@ First remember, for a <span class="math notranslate nohighlight">\(T-\)</span>pe
 \[y(t) = \sum\limits_{n=-\infty}^{\infty} c_n e^{i 2 \pi n t / T}\]</div>
 <p>where the coefficients are</p>
 <div class="math notranslate nohighlight">
-\[c_n = \frac{1}{T} \int_T y(t) e^{-i 2 \pi n t / T}\]</div>
+\[c_n = \frac{1}{T} \int_T y(t) e^{-i 2 \pi n t / T} dt\]</div>
 <p>So:</p>
 <ul class="simple">
-<li><p>The spectrum consists of discrete frequencies at integer multiples of <span class="math notranslate nohighlight">\(2\pi / T\)</span>.</p></li>
-<li><p>The spacing between frequencies is <span class="math notranslate nohighlight">\(2\pi / T\)</span>.</p></li>
+<li><p>The spectrum consists of discrete frequencies at integer multiples of <span class="math notranslate nohighlight">\(1 / T\)</span>.</p></li>
+<li><p>The spacing between frequencies is <span class="math notranslate nohighlight">\(1 / T\)</span>.</p></li>
 </ul>
 <p>Consider now an infinite period, i.e., <span class="math notranslate nohighlight">\(T\)</span> goes to infinity, that is, <span class="math notranslate nohighlight">\(T \rightarrow \infty\)</span>.
 Then the fundamental frequency <span class="math notranslate nohighlight">\(1 / T = f_0\)</span> becomes very small—it approaches zero.
 Therefore, the harmonic frequencies <span class="math notranslate nohighlight">\(f_n = n f_0 = n / T\)</span> get closer and closer together as <span class="math notranslate nohighlight">\(T\)</span> approaches infinity.</p>
 <p>Let us define</p>
 <div class="math notranslate nohighlight">
-\[Y_T(f) := Tc_n = \int_T y(t) e^{-i 2 \pi n t / T}\]</div>
+\[Y_T(f) := Tc_n = \int_T y(t) e^{-i 2 \pi n t / T} dt, \quad f = n / T\]</div>
 <p>making the corresponding Fourier series</p>
 <div class="math notranslate nohighlight">
 \[y_T(t) = \sum\limits_{n=-\infty}^{\infty} Y_T(f) e^{i 2 \pi n t / T} \frac{1}{T}.\]</div>
@@ -564,8 +564,8 @@ The sum becomes an integral, that is,</p>
 <p>Let’s do it a little more slowly in multiple steps.</p>
 <div class="math notranslate nohighlight" id="equation-eq-transform-step1">
 <span class="eqno">(32)<a class="headerlink" href="#equation-eq-transform-step1" title="Permalink to this equation">#</a></span>\[\begin{split}y(t) =&amp; \lim_{T \rightarrow \infty} \sum\limits_{n=-\infty}^{\infty} (Tc_n) e^{i 2 \pi n t / T} \frac{1}{T}\\
-=&amp; \lim_{T \rightarrow \infty} \sum\limits_{n=-\infty}^{\infty} \int_T y(t) e^{-i 2 \pi n t / T} e^{i 2 \pi n t / T} \frac{1}{T}\\
-=&amp; \int_{-\infty}^{\infty} y(t) e^{-i 2 \pi f t} e^{i 2 \pi f t} df\\
+=&amp; \lim_{T \rightarrow \infty} \sum\limits_{n=-\infty}^{\infty} \left( \int_T y(\tau) e^{-i 2 \pi n \tau / T} d\tau \right) e^{i 2 \pi n t / T} \frac{1}{T}\\
+=&amp; \int_{-\infty}^{\infty} \left( \int_{-\infty}^{\infty} y(\tau) e^{-i 2 \pi f \tau} d\tau \right) e^{i 2 \pi f t} df\\
 =&amp; \int_{-\infty}^\infty Y(f) e^{i 2 \pi f t} df\end{split}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\Delta f = f_0 = 1 / T\)</span> thus for <span class="math notranslate nohighlight">\(T \rightarrow \infty\)</span>, <span class="math notranslate nohighlight">\(\Delta f\)</span> approaches <span class="math notranslate nohighlight">\(df\)</span> and with</p>
 <div class="math notranslate nohighlight">
@@ -583,10 +583,10 @@ So the component that was at <span class="math notranslate nohighlight">\(f\)</s
 The integral produces its amplitude because all the other components are orthogonal and consequently integrate to zero over an infinite interval.
 In section <a class="reference internal" href="fourier-series.html#sec-similarity-of-functions"><span class="std std-ref">Similarity of Periodic Functions</span></a>, I tried to give an intuition for this phenomenon.</p>
 <div class="definition admonition" id="def-inverse-fourier-transform-exp">
-<p class="admonition-title">Inverse Fourier Transform (ITF)</p>
+<p class="admonition-title">Inverse Fourier Transform (IFT)</p>
 <p>Under suitable conditions <span class="math notranslate nohighlight">\(y: \mathbb{R} \rightarrow \mathbb{C}\)</span> can be represented as a recombination of <em>complex exponentials</em> of all possible frequencies, called <em>inverse Fourier transform (IFT)</em>:</p>
 <div class="math notranslate nohighlight" id="equation-eq-inverse-fourier-transform-exp">
-<span class="eqno">(33)<a class="headerlink" href="#equation-eq-inverse-fourier-transform-exp" title="Permalink to this equation">#</a></span>\[\mathcal{F}\{Y\} = y(t) = \int\limits_{-\infty}^\infty Y(f) e^{i2\pi f t} df, \quad \forall t \in \mathbb{R}.\]</div>
+<span class="eqno">(33)<a class="headerlink" href="#equation-eq-inverse-fourier-transform-exp" title="Permalink to this equation">#</a></span>\[\mathcal{F}^{-1}\{Y\} = y(t) = \int\limits_{-\infty}^\infty Y(f) e^{i2\pi f t} df, \quad \forall t \in \mathbb{R}.\]</div>
 <p>The inverse transform of function <span class="math notranslate nohighlight">\(Y(f)\)</span> at time <span class="math notranslate nohighlight">\(t\)</span> is given by the complex number <span class="math notranslate nohighlight">\(y(t)\)</span>.</p>
 </div>
 <p>The pair <span class="math notranslate nohighlight">\((y, Y)\)</span> are called <em>Fourier integral pair</em> or <em>Fourier transform pair</em> and we define <span class="math notranslate nohighlight">\(\mathcal{F}\)</span> to be the Fourier transform operator with</p>
@@ -595,7 +595,7 @@ In section <a class="reference internal" href="fourier-series.html#sec-similarit
 <p>We are dealing with real-valued functions, but this is not a problem since <span class="math notranslate nohighlight">\(\mathbb{R} \subset \mathbb{C}\)</span>.
 Real-valued functions are just a special case where <span class="math notranslate nohighlight">\(y(t) = \overline{y(t)}\)</span> which implies</p>
 <div class="math notranslate nohighlight">
-\[Y(f) = Y(-f),\]</div>
+\[Y(-f) = \overline{Y(f)},\]</div>
 <p>i.e., we do not have to remember or compute anything for negative frequencies.</p>
 </section>
 

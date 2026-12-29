@@ -2,7 +2,7 @@
 
 Control filters are UGens that process control rate signals. They can perform various functions, such as smoothing a control signal, downsampling an audio signal to a control signal, or performing mathematical operations on control signals.
 
-To use a control filter, you need to create an instance of the control filter [UGen](http://doc.sccode.org/Classes/UGen.htm), connect a control signal to its input, and then connect the output of the control filter to the parameter you want to control. 
+To use a control filter, you need to create an instance of the control filter [UGen](http://doc.sccode.org/Classes/UGen.html), connect a control signal to its input, and then connect the output of the control filter to the parameter you want to control. 
 The control filter will process the control signal and the resulting signal will control the parameter.
 
 (sec-lag)=
@@ -10,7 +10,7 @@ The control filter will process the control signal and the resulting signal will
 
 The [Lag](http://doc.sccode.org/Classes/Lag.html) unit generator is a simple control filter that's very useful for smoothing rapid changes in a control signal. This is often used to avoid clicks or pops that might occur when a parameter changes suddenly.
 
-It is similar to [OnePole](http://doc.sccode.org/Classes/OnePole.html) but it has a more meaningful parameter, called ``lagTime`` which is the time it takes for the output value to reach 63.2% of the way towards the target value after the input changes.
+It is similar to [OnePole](http://doc.sccode.org/Classes/OnePole.html) but it has a more meaningful parameter, called ``lagTime`` which is the time it takes for the output value to converge to the target value to within 0.1% (-60 dB) after the input changes.
 The higher the ``lagTime``, the slower the output will respond to changes in the input, and the smoother the transition will be.
 
 The following code plots the signal of a noise generator which generates a random value every ``1/freq`` seconds.

@@ -63,7 +63,7 @@ Filtering can be achieved by multiplication in the spectral domain and by convol
 
 ```
 
-For instance, if we aim to entirely filter out all high frequencies up to a cutoff frequency $f_c$, without affecting the low frequencies $(f \leq f_c)$, our ideal brick wall filter would exhibit an amplitude frequency response resembling the plot shown below.
+For instance, if we aim to entirely filter out all high frequencies above a cutoff frequency $f_c$, without affecting the low frequencies $(f \leq f_c)$, our ideal brick wall filter would exhibit an amplitude frequency response resembling the plot shown below.
 
 ```{code-cell} python3
 ---
@@ -91,13 +91,13 @@ ax.set_xlabel('Frequency $f$');
 ax.set_ylabel(r'Gain $G(f)$');
 ```
 
-Such *ideal filter* is the simplest lowpass filter.
-The gain is 1 in the *passband*, which pans frequencies from 0 Hz to the *cutoff frequency* $f_c$ Hz, and its gain is 0 in the *stopband* (all frequencies above $f_c$).
+Such an *ideal filter* is the simplest lowpass filter.
+The gain is 1 in the *passband*, which spans frequencies from 0 Hz to the *cutoff frequency* $f_c$ Hz, and its gain is 0 in the *stopband* (all frequencies above $f_c$).
 The output spectrum is obtained by multiplying the input spectrum by the amplitude response of the filter.
 
 Apart from changing the level of specific frequencies, filters often change the phase of the signal, e.g., $\sin(2\pi t)$ is transformed to $\sin(2\pi t + 0.5\pi)$.
 Some filters primarily apply such phase shifts and we might not think of them as filters.
-For example, the *allpass filter* passes all frequencies untouched but attunes phases.
+For example, the *allpass filter* passes all frequencies untouched but alters phases.
 
 *Lowpass filters* are used everywhere because they can smoothen the harshness of a sound.
 

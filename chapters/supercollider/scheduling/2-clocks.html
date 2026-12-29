@@ -532,14 +532,14 @@ There are three different types of clocks:</p>
 <ul class="simple">
 <li><p><a class="reference external" href="https://doc.sccode.org/Classes/SystemClock.html">SystemClock</a>,</p></li>
 <li><p><a class="reference external" href="https://doc.sccode.org/Classes/AppClock.html">AppClock</a>, and</p></li>
-<li><p><a class="reference external" href="https://doc.sccode.org/Classes/TempoClock.html">TempClock</a>.</p></li>
+<li><p><a class="reference external" href="https://doc.sccode.org/Classes/TempoClock.html">TempoClock</a>.</p></li>
 </ul>
 <p>A <a class="reference external" href="https://doc.sccode.org/Classes/SystemClock.html">SystemClock</a> is more accurate than <a class="reference external" href="https://doc.sccode.org/Classes/AppClock.html">AppClock</a>, but it cannot call GUI primitives.
-<a class="reference external" href="https://doc.sccode.org/Classes/TempoClock.html">TempClock</a>, on the other hand, does not work in seconds but in beats per second (bps).
+<a class="reference external" href="https://doc.sccode.org/Classes/TempoClock.html">TempoClock</a>, on the other hand, does not work in seconds but in beats per second (bps).
 It is the clock that is supposed to be used to schedule musical events.</p>
 <section id="basics">
 <h2>Basics<a class="headerlink" href="#basics" title="Permalink to this headline">#</a></h2>
-<p>Let us define <a class="reference external" href="https://doc.sccode.org/Classes/TempoClock.html">TempClock</a> that runs at 120 bpm, i.e., 2 beats per seconds, and lets post <code class="docutils literal notranslate"><span class="pre">'Hello!'</span></code> at every beat:</p>
+<p>Let us define <a class="reference external" href="https://doc.sccode.org/Classes/TempoClock.html">TempoClock</a> that runs at 120 bpm, i.e., 2 beats per second, and lets post <code class="docutils literal notranslate"><span class="pre">'Hello!'</span></code> at every beat:</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="nx">t</span> <span class="o">=</span> <span class="nc">TempoClock</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
 
@@ -548,7 +548,7 @@ It is the clock that is supposed to be used to schedule musical events.</p>
 <span class="p">)</span>
 </pre></div>
 </div>
-<p><a class="reference external" href="https://doc.sccode.org/Classes/TempoClock.html">TempClock</a> keeps track of time and allows tasks to be scheduled at some point in time in the future (<code class="docutils literal notranslate"><span class="pre">sched</span></code>, <code class="docutils literal notranslate"><span class="pre">schedAbs</span></code> or <code class="docutils literal notranslate"><span class="pre">play</span></code>).
+<p><a class="reference external" href="https://doc.sccode.org/Classes/TempoClock.html">TempoClock</a> keeps track of time and allows tasks to be scheduled at some point in time in the future (<code class="docutils literal notranslate"><span class="pre">sched</span></code>, <code class="docutils literal notranslate"><span class="pre">schedAbs</span></code> or <code class="docutils literal notranslate"><span class="pre">play</span></code>).
 <code class="docutils literal notranslate"><span class="pre">sched</span></code> schedules relative to the time of calling while <code class="docutils literal notranslate"><span class="pre">schedAbs</span></code> schedules at an absolute time.
 We can get its current beat by calling <code class="docutils literal notranslate"><span class="pre">t.beats</span></code> and its next bar by calling <code class="docutils literal notranslate"><span class="pre">t.nextBar</span></code>.
 By default a clock uses 4 beats per bar.
@@ -588,7 +588,7 @@ If the value returned by the function is a number, the task is automatically <st
 <h2>Scheduling Pbinds<a class="headerlink" href="#scheduling-pbinds" title="Permalink to this headline">#</a></h2>
 <p>Using a <em>gated</em> envelope makes it difficult to use a plain scheduler since we have to set the gate of the synth to <code class="docutils literal notranslate"><span class="pre">0</span></code> manually, i.e. by another scheduled function.
 For example, the <code class="docutils literal notranslate"><span class="pre">default</span></code> instrument consists of a gated envelope.
-The following ugly code plays it by using a <a class="reference external" href="https://doc.sccode.org/Classes/TempoClock.html">TempClock</a>.</p>
+The following ugly code plays it by using a <a class="reference external" href="https://doc.sccode.org/Classes/TempoClock.html">TempoClock</a>.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="nx">t</span> <span class="o">=</span> <span class="nc">TempoClock</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
 <span class="o">~</span><span class="nx">synth</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">;</span>
@@ -614,7 +614,7 @@ The following ugly code plays it by using a <a class="reference external" href="
 <p>But as we know from section <a class="reference internal" href="../pattern/pattern.html#sec-playing-pattern"><span class="std std-ref">Playing Pattern</span></a>, we can use a <a class="reference external" href="https://doc.sccode.org/Classes/Pbind.html">Pbind</a> to play an event pattern.
 In fact we can play it on a specific clock!</p>
 <p>The following code should generate the same result.
-Play around with the <code class="docutils literal notranslate"><span class="pre">tempo</span></code> of the <a class="reference external" href="https://doc.sccode.org/Classes/TempoClock.html">TempClock</a> and listen how the sound changes.
+Play around with the <code class="docutils literal notranslate"><span class="pre">tempo</span></code> of the <a class="reference external" href="https://doc.sccode.org/Classes/TempoClock.html">TempoClock</a> and listen how the sound changes.
 You can change the <code class="docutils literal notranslate"><span class="pre">tempo</span></code> by evaluating the last line.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="nx">t</span> <span class="o">=</span> <span class="nc">TempoClock</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
@@ -683,7 +683,7 @@ If we naively do this, we most likely will not achieve the desired result:</p>
               </div></div>
 </div>
 <p>However, we can use a <a class="reference external" href="https://doc.sccode.org/Classes/TempoClock.html">TempoClock</a> to manage the <strong>quantized</strong> scheduling!
-Let us assume we want 120 beats per second and 3 beats per bar and a clock that is permanent, i.e. does not die when we press <code class="docutils literal notranslate"><span class="pre">CMD</span> <span class="pre">+</span> <span class="pre">.</span></code>, the following works:</p>
+Let us assume we want 120 beats per minute and 3 beats per bar and a clock that is permanent, i.e. does not die when we press <code class="docutils literal notranslate"><span class="pre">CMD</span> <span class="pre">+</span> <span class="pre">.</span></code>, the following works:</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">t</span> <span class="o">=</span> <span class="nc">TempoClock</span><span class="p">(</span><span class="mi">120</span><span class="o">/</span><span class="mi">60</span><span class="p">).</span><span class="nx">permanent_</span><span class="p">(</span><span class="kc">true</span><span class="p">).</span><span class="nx">schedAbs</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">{</span><span class="nx">t</span><span class="p">.</span><span class="nx">beatsPerBar_</span><span class="p">(</span><span class="mi">3</span><span class="p">)}</span> <span class="p">);</span>
 </pre></div>
 </div>

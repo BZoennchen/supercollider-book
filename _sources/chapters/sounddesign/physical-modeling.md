@@ -211,6 +211,7 @@ SynthDef(\delay, {
     LocalOut.ar(local);
 
     DetectSilence.ar(sig, doneAction: Done.freeSelf);
+    sig = Balance2.ar(sig[0], sig[1], \pan.kr(0));
     Out.ar(0, sig);
 }).add;
 )
@@ -261,6 +262,7 @@ SynthDef(\pluck, {
     );
 
     DetectSilence.ar(sig, doneAction: Done.freeSelf);
+    sig = Balance2.ar(sig[0], sig[1], \pan.kr(0));
     Out.ar(0, sig);
 }).add;
 )
@@ -291,6 +293,6 @@ Some useful filter UGens for modelling instrument bodies and oscillators for sou
 + [Decay](https://doc.sccode.org/Classes/Decay.html)
 + [Formant](https://doc.sccode.org/Classes/Formant.html)
 + [Formlet](https://doc.sccode.org/Classes/Formlet.html)
-+ [Srping](https://doc.sccode.org/Classes/Spring.html)
++ [Spring](https://doc.sccode.org/Classes/Spring.html)
 + [Ball](https://doc.sccode.org/Classes/Ball.html)
 + [TBall](https://doc.sccode.org/Classes/TBall.html)

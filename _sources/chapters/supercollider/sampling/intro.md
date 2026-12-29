@@ -301,7 +301,7 @@ d = Buffer.alloc(s, 44100 * 4.0, 1);
 ```
 
 It might look strange to call ``play`` to start recording but this is exactly what is happening.
-Note also that we can record into a full buffer and control the mixing by ``recLevel`` (amplitude of the buffer content) and ``preLevel`` (amplitude of what is recorded).
+Note also that we can record into a full buffer and control the mixing by ``recLevel`` (amplitude of what is recorded) and ``preLevel`` (amplitude of the already existing buffer content).
 
 This can be interesting to create even more complex audio files.
 We can combine purely synthesized signal with multiple audio files played back very differently.

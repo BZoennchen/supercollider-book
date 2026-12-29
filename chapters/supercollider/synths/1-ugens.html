@@ -587,7 +587,7 @@ This is reflected in the code since it is rather easy to spot a unit generator i
 We just have to look for the message <code class="docutils literal notranslate"><span class="pre">.ar</span></code> or <code class="docutils literal notranslate"><span class="pre">.kr</span></code>.</p>
 <p>A unit generator runs at a specific rate, i.e. the rate it can spit out or process floating point numbers.
 If your machine runs at 44100 Hz sample rate, a <code class="docutils literal notranslate"><span class="pre">SinOsc.ar</span></code> will generate 44100 samples per second.
-Using <code class="docutils literal notranslate"><span class="pre">kr</span></code> will generate only 44100 / 64 = 700 samples per second.</p>
+Using <code class="docutils literal notranslate"><span class="pre">kr</span></code> will generate only 44100 / 64 <span class="math notranslate nohighlight">\(\approx\)</span> 689 samples per second.</p>
 <div class="remark admonition" id="remark-control-rate">
 <p class="admonition-title">Usage of Control Rate</p>
 <p>If precision is not important (e.g. in case of <a class="reference internal" href="../../misc/terms.html#sec-lfo"><span class="std std-ref">low frequency oscillators (LFOs)</span></a>) one should use the control rate <code class="docutils literal notranslate"><span class="pre">kr</span></code> to save CPU resources.</p>
@@ -639,7 +639,7 @@ This powerful behaviour is called <em>multichannel expansion</em>.</p>
 <span class="nc">Blip</span><span class="p">.</span><span class="k">ar</span><span class="p">([</span><span class="mi">500</span><span class="p">,</span> <span class="mi">601</span><span class="p">],</span> <span class="mi">8</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>
 
 <span class="c1">// two unit generators created.</span>
-<span class="nc">Blip</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">rrand</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span> 
+<span class="nc">Blip</span><span class="p">.</span><span class="k">ar</span><span class="p">({</span><span class="nx">rrand</span><span class="p">(</span><span class="mf">200.0</span><span class="p">,</span><span class="mf">300.0</span><span class="p">)}</span><span class="o">!</span><span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span> 
 
 <span class="c1">// sixteen unit generators created</span>
 <span class="nc">Blip</span><span class="p">.</span><span class="k">ar</span><span class="p">({</span><span class="nx">rrand</span><span class="p">(</span><span class="mf">200.0</span><span class="p">,</span><span class="mf">300.0</span><span class="p">)}</span><span class="o">!</span><span class="mi">16</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span> 
@@ -649,13 +649,13 @@ This powerful behaviour is called <em>multichannel expansion</em>.</p>
 If there are multiple arrays, each of the same size <span class="math notranslate nohighlight">\(n\)</span>, there will be <span class="math notranslate nohighlight">\(n\)</span> ugens generated, each receiving the respective argument.
 If there is a mismatch in length, the largest array determines the number of unit generators and all the other arrays are wrapped as needed.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="c1">// three unit generators created</span>
-<span class="nc">Blip</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="na">freq:</span> <span class="p">[</span><span class="mi">300</span><span class="p">,</span><span class="mi">400</span><span class="p">,</span><span class="mi">600</span><span class="p">],</span> <span class="na">numharm:</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span><span class="mi">7</span><span class="p">],</span> <span class="mf">0.1</span><span class="p">)</span>
+<span class="nc">Blip</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="na">freq:</span> <span class="p">[</span><span class="mi">300</span><span class="p">,</span><span class="mi">400</span><span class="p">,</span><span class="mi">600</span><span class="p">],</span> <span class="na">numharm:</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span><span class="mi">7</span><span class="p">],</span> <span class="na">mul:</span> <span class="mf">0.1</span><span class="p">)</span>
 
 <span class="cm">/* equivalent to</span>
 <span class="cm">[</span>
-<span class="cm">Blip.ar(freq: 300, numharm: 5, 0.1),</span>
-<span class="cm">Blip.ar(freq: 400, numharm: 7, 0.1),</span>
-<span class="cm">Blip.ar(freq: 600, numharm: 5, 0.1)</span>
+<span class="cm">Blip.ar(freq: 300, numharm: 5, mul: 0.1),</span>
+<span class="cm">Blip.ar(freq: 400, numharm: 7, mul: 0.1),</span>
+<span class="cm">Blip.ar(freq: 600, numharm: 5, mul: 0.1)</span>
 <span class="cm">]</span>
 <span class="cm">*/</span>
 </pre></div>

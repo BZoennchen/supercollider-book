@@ -2,9 +2,10 @@
 
 >[The mechanical engine] might act upon other things besides numbers, were objects found whose mutual fundamental relations could be expressed by those of the abstract science of operations, and which should be also susceptible of adaptations to the action of the operating notation and mechanism of the engine. [...] Supposing, for instance, that the fundamental relations of pitched sounds in the science of harmony and of musical composition were susceptible of such expression and adaptations, the engine might compose elaborate and scientific pieces of music of any degree of complexity or extent. -- *Ada Lovelace*
 
-This quote by *Ada Lovelace*, one of the most famous and first programmers of all time, shows that the foundations of *algorithmic* and *artificial compositions* are over a thousand years old.
+This quote from 1843 by *Ada Lovelace*, one of the most famous and first programmers of all time, shows that the idea of *artificial composition* is much older than the modern computer.
 It is remarkable how she already envisioned complex algorithmic composition executed by *the engine*.
 
+The foundations of *algorithmic composition* are even older, that is, roughly a thousand years.
 Around 1026 the music theoretician and Benedictine *Guido d'Arezzo* developed one of the first known techniques to construct melodies semi-automatically by parsing Latin text into chords.
 He mapped each vowel contained in the Latin text to a specific pitch determined by a table.
 His method supplied three choices for each vowel such that for a text with $n$ vowels, there were $3^n$ possible outcomes.

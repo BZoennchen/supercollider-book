@@ -622,15 +622,15 @@ Therefore, I introduce a global variable <code class="docutils literal notransla
 </pre></div>
 </div>
 <p>This works as long as we only play one note at a time.
-If two <code class="docutils literal notranslate"><span class="pre">noteOn</span></code> messages arrive before any <code class="docutils literal notranslate"><span class="pre">noteOff</span></code>message does, the reference of the first synth is lost, and we can no longer terminate it.</p>
+If two <code class="docutils literal notranslate"><span class="pre">noteOn</span></code> messages arrive before any <code class="docutils literal notranslate"><span class="pre">noteOff</span></code> message does, the reference of the first synth is lost, and we can no longer terminate it.</p>
 <p>Since it is impossible to press the same key twice before releasing it, we can save each synth reference within an array where the index of the array slot corresponds to the key number <code class="docutils literal notranslate"><span class="pre">num</span></code>.
 To be absolutely safe, we only play a new synth if the old one got removed.
 The MIDI key numbers on my keyboard range from 0 to 120.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
-<span class="o">~</span><span class="nx">synths</span> <span class="o">=</span> <span class="nc">Array</span><span class="p">.</span><span class="nx">fill</span><span class="p">(</span><span class="mi">127</span><span class="p">,</span> <span class="kc">nil</span><span class="p">);</span>
+<span class="o">~</span><span class="nx">synths</span> <span class="o">=</span> <span class="nc">Array</span><span class="p">.</span><span class="nx">fill</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="kc">nil</span><span class="p">);</span>
 <span class="nc">MIDIdef</span><span class="p">.</span><span class="nx">noteOn</span><span class="p">(</span><span class="ss">\on</span><span class="p">,</span> <span class="p">{</span>
     <span class="kd">arg</span> <span class="nx">val</span><span class="p">,</span> <span class="nx">num</span><span class="p">,</span> <span class="nx">chan</span><span class="p">,</span><span class="nx">src</span><span class="p">;</span>
-    <span class="k">if</span><span class="p">(</span><span class="o">~</span><span class="nx">synths</span><span class="p">[</span><span class="nx">num</span><span class="p">]</span> <span class="o">==</span> <span class="kc">nil</span><span class="p">,</span> <span class="p">{</span>  <span class="c1">// To be absolutely save</span>
+    <span class="k">if</span><span class="p">(</span><span class="o">~</span><span class="nx">synths</span><span class="p">[</span><span class="nx">num</span><span class="p">]</span> <span class="o">==</span> <span class="kc">nil</span><span class="p">,</span> <span class="p">{</span>  <span class="c1">// To be absolutely safe</span>
         <span class="o">~</span><span class="nx">synths</span><span class="p">[</span><span class="nx">num</span><span class="p">]</span> <span class="o">=</span> <span class="nc">Synth</span><span class="p">(</span><span class="ss">\tri</span><span class="p">,</span> <span class="p">[</span>
             <span class="ss">\amp</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> 
             <span class="ss">\freq</span><span class="p">,</span> <span class="nx">num</span><span class="p">.</span><span class="nx">midicps</span><span class="p">,</span> 
@@ -640,7 +640,7 @@ The MIDI key numbers on my keyboard range from 0 to 120.</p>
 
 <span class="nc">MIDIdef</span><span class="p">.</span><span class="nx">noteOff</span><span class="p">(</span><span class="ss">\off</span><span class="p">,</span> <span class="p">{</span>
     <span class="kd">arg</span> <span class="nx">val</span><span class="p">,</span> <span class="nx">num</span><span class="p">,</span> <span class="nx">chan</span><span class="p">,</span><span class="nx">src</span><span class="p">;</span>
-    <span class="k">if</span><span class="p">(</span><span class="o">~</span><span class="nx">synths</span><span class="p">[</span><span class="nx">num</span><span class="p">]</span> <span class="o">!=</span> <span class="kc">nil</span><span class="p">,</span> <span class="p">{</span>  <span class="c1">// To be absolutely save</span>
+    <span class="k">if</span><span class="p">(</span><span class="o">~</span><span class="nx">synths</span><span class="p">[</span><span class="nx">num</span><span class="p">]</span> <span class="o">!=</span> <span class="kc">nil</span><span class="p">,</span> <span class="p">{</span>  <span class="c1">// To be absolutely safe</span>
         <span class="o">~</span><span class="nx">synths</span><span class="p">[</span><span class="nx">num</span><span class="p">].</span><span class="nx">set</span><span class="p">(</span><span class="ss">\gate</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
         <span class="o">~</span><span class="nx">synths</span><span class="p">[</span><span class="nx">num</span><span class="p">]</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">;</span>    <span class="c1">// Remove the reference</span>
     <span class="p">});</span>
@@ -648,7 +648,7 @@ The MIDI key numbers on my keyboard range from 0 to 120.</p>
 <span class="p">)</span>
 </pre></div>
 </div>
-<p>I use 127 here since this will give us <span class="math notranslate nohighlight">\(2^7\)</span> possibilities, guessing that <code class="docutils literal notranslate"><span class="pre">num</span></code> is expressed via 7 bit.</p>
+<p>I use 128 here since MIDI note numbers are expressed via 7 bits which gives us <span class="math notranslate nohighlight">\(2^7 = 128\)</span> possibilities, i.e., 0 to 127.</p>
 </section>
 <section id="beyond-playing-synths">
 <h2>Beyond Playing Synths<a class="headerlink" href="#beyond-playing-synths" title="Permalink to this headline">#</a></h2>

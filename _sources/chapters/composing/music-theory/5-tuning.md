@@ -104,7 +104,7 @@ The primary reason for its use is that it is extremely easy to tune, as its buil
 An *equal temperament* is a *tuning system* that approximates just intervals, such as the [Pythagorean tuning system](sec-p-tuning), by dividing an octave (or another interval) into equal steps.
 It was first introduced in 1584 by *Zhu Zaiyu* who achieved an exact calculation of the well-known *twelve-tone equal temperament tuning (12-TET)* in China.
 One year later, the Flemish mathematician *Simon Stevin* was also able to develop this flexible *tuning*.
-Instead of using *simple ratios*, *equal temperament tunings* use real numbers such that an *octave* is divided into equally tempered (equally spaced) on a logarithmic scale.
+Instead of using *simple ratios*, *equal temperament tunings* use real numbers such that an *octave* is divided into equally tempered steps, i.e., steps that are equally spaced on a logarithmic scale.
 
 In the case of the *twelve-tone*, the ratio is equal to the 12th root of 2, i.e.,
 

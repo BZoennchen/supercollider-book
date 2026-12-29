@@ -527,7 +527,7 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="harmonic-series">
 <span id="sec-harmonic-series"></span><h1>Harmonic Series<a class="headerlink" href="#harmonic-series" title="Permalink to this headline">#</a></h1>
-<p>Let us recreate or approximate  the <a class="reference internal" href="1-waveforms.html#sec-square-wave"><span class="std std-ref">sawtooth wave</span></a> without using the <a class="reference external" href="https://doc.sccode.org/Classes/LFTri.html">LFSaw</a> or <a class="reference external" href="https://doc.sccode.org/Classes/Saw.html">Saw</a> unit generator.
+<p>Let us recreate or approximate  the <a class="reference internal" href="1-waveforms.html#sec-sawtooth-wave"><span class="std std-ref">sawtooth wave</span></a> without using the <a class="reference external" href="https://doc.sccode.org/Classes/LFSaw.html">LFSaw</a> or <a class="reference external" href="https://doc.sccode.org/Classes/Saw.html">Saw</a> unit generator.
 Instead, we use a bunch of <a class="reference external" href="https://doc.sccode.org/Classes/SinOsc.html">SinOsc</a> oscillators.
 This gives us full control over the amplitude of each frequency, i.e. full control over the power distribution.</p>
 <p>The following code generates the sound of the Fourier series approximation.
@@ -556,12 +556,12 @@ You can change <code class="docutils literal notranslate"><span class="pre">n</s
               </div></div>
 </div>
 <div class="attention admonition" id="attention-invalid-synthdef-arguments">
-<p class="admonition-title">Client vs Sever</p>
+<p class="admonition-title">Client vs Server</p>
 <p>We are tempted to convert the variable <code class="docutils literal notranslate"><span class="pre">n</span></code> into an argument that we can change while the synth is playing!
 Here we enter the limits of a synth or, in other words, the difference between <code class="docutils literal notranslate"><span class="pre">sclang</span></code> and the code running on the audio server.</p>
 <p><code class="docutils literal notranslate"><span class="pre">sclang</span></code> is executed on the client.
-Therefore, the <code class="docutils literal notranslate"><span class="pre">do</span></code>-construct is executed on the client before the synth definition is sent to the server.
-In some sense, the synth definition is compiled, and <code class="docutils literal notranslate"><span class="pre">n</span></code> is a variable that is fixed at run time.
+Therefore, the <code class="docutils literal notranslate"><span class="pre">collect</span></code>-construct is executed on the client before the synth definition is sent to the server.
+In some sense, the synth definition is compiled, and <code class="docutils literal notranslate"><span class="pre">n</span></code> is a variable that is fixed as soon as the synth runs.
 Consequently, changing <code class="docutils literal notranslate"><span class="pre">n</span></code> while the synth is playing will not change anything.</p>
 </div>
 <p>My machine has no problem running over hundred oscillators (<code class="docutils literal notranslate"><span class="pre">n=100</span></code>).
@@ -569,14 +569,14 @@ The CPU workload is at about 8-9 percent.
 If we only use the first ten harmonics, the sound is much more dull, and it becomes crispier by adding more and more harmonics.
 However, for me, at least, at some point, it is hard to perceive any difference if I add even more harmonics.</p>
 <p>Ok, so far so good.
-Of course, it makes no real sense to recreate the <em>pure</em> <a class="reference internal" href="1-waveforms.html#sec-square-wave"><span class="std std-ref">sawtooth wave</span></a> by multiple oscillators because it is much more computational expensive.
-But if we introduce modulation we can create many different sounds that can not be produced by only one <a class="reference internal" href="1-waveforms.html#sec-square-wave"><span class="std std-ref">sawtooth wave</span></a>.
+Of course, it makes no real sense to recreate the <em>pure</em> <a class="reference internal" href="1-waveforms.html#sec-sawtooth-wave"><span class="std std-ref">sawtooth wave</span></a> by multiple oscillators because it is computationally much more expensive.
+But if we introduce modulation we can create many different sounds that can not be produced by only one <a class="reference internal" href="1-waveforms.html#sec-sawtooth-wave"><span class="std std-ref">sawtooth wave</span></a>.
 Even with filters this can be quite challenging or impossible.</p>
-<p>For example, a string of a <em>perfect</em> violin makes a sound that can be described by a <a class="reference internal" href="1-waveforms.html#sec-square-wave"><span class="std std-ref">sawtooth wave</span></a> – each harmonic of the fundamental is present.
+<p>For example, a string of a <em>perfect</em> violin makes a sound that can be described by a <a class="reference internal" href="1-waveforms.html#sec-sawtooth-wave"><span class="std std-ref">sawtooth wave</span></a> – each harmonic of the fundamental is present.
 However, there is no globally determining envelope.
 Instead, each frequency changes its power over time independently.
 This gives the violin its distinct <a class="reference internal" href="../../misc/terms.html#sec-timbre"><span class="std std-ref">timbre</span></a>.
-A real violin sounds completely different than a <a class="reference internal" href="1-waveforms.html#sec-square-wave"><span class="std std-ref">sawtooth wave</span></a> combined with an <a class="reference internal" href="../../misc/terms.html#sec-envelope"><span class="std std-ref">envelope</span></a>.
+A real violin sounds completely different than a <a class="reference internal" href="1-waveforms.html#sec-sawtooth-wave"><span class="std std-ref">sawtooth wave</span></a> combined with an <a class="reference internal" href="../../misc/terms.html#sec-envelope"><span class="std std-ref">envelope</span></a>.
 Furthermore, the world is imperfect, and so is the violin – there is always some distortion, also within the frequencies.
 Fortunately, our ears like this slight imperfection.
 By introducing imperfections, the sound becomes more gentle.
@@ -649,7 +649,7 @@ It is hard to explain what exactly happens with our <code class="docutils litera
 \[[f \cdot (1-\epsilon); f \cdot (1+\epsilon)].\]</div>
 <p>In the code below, I call <span class="math notranslate nohighlight">\(\epsilon\)</span> <code class="docutils literal notranslate"><span class="pre">detune</span></code>.
 The detune changes over time.
-The updated version of <code class="docutils literal notranslate"><span class="pre">\sine_sum</span></code> looks like the following:</p>
+The updated version of <code class="docutils literal notranslate"><span class="pre">\saw_approx</span></code> looks like the following:</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="nc">Ndef</span><span class="p">(</span><span class="ss">\saw_approx</span><span class="p">,</span> <span class="p">{</span>
     <span class="kd">var</span> <span class="nx">sig</span><span class="p">,</span> <span class="nx">amp</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="nx">n</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="nx">env</span><span class="p">,</span> <span class="nx">harmonics</span><span class="p">;</span>
@@ -744,13 +744,13 @@ Compare the following two plots.</p>
 <figure class="align-default" id="fig-add-synth-env-2">
 <a class="reference internal image-reference" href="../../../_images/add-synth-env_2.png"><img alt="../../../_images/add-synth-env_2.png" src="../../../_images/add-synth-env_2.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 45 </span><span class="caption-text">The effect of Eq. <a class="reference internal" href="#equation-eq-env-amplified">(63)</a> for <span class="math notranslate nohighlight">\(k = 2\)</span>.</span><a class="headerlink" href="#fig-add-synth-env-2" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 46 </span><span class="caption-text">The effect of Eq. <a class="reference internal" href="#equation-eq-env-amplified">(63)</a> for <span class="math notranslate nohighlight">\(k = 2\)</span>.</span><a class="headerlink" href="#fig-add-synth-env-2" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <figure class="align-default" id="fig-add-synth-env-10">
 <a class="reference internal image-reference" href="../../../_images/add-synth-env_10.png"><img alt="../../../_images/add-synth-env_10.png" src="../../../_images/add-synth-env_10.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 46 </span><span class="caption-text">The effect of Eq. <a class="reference internal" href="#equation-eq-env-amplified">(63)</a> for <span class="math notranslate nohighlight">\(k = 10\)</span>.</span><a class="headerlink" href="#fig-add-synth-env-10" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 47 </span><span class="caption-text">The effect of Eq. <a class="reference internal" href="#equation-eq-env-amplified">(63)</a> for <span class="math notranslate nohighlight">\(k = 10\)</span>.</span><a class="headerlink" href="#fig-add-synth-env-10" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Fourthly, I removed the <code class="docutils literal notranslate"><span class="pre">doneAction:</span> <span class="pre">Done.freeSelf</span></code> from the envelopes because this would shut down the synth as soon as the first envelope reached its end.

@@ -20,15 +20,15 @@ There are three different types of clocks:
 
 + [SystemClock](https://doc.sccode.org/Classes/SystemClock.html),
 + [AppClock](https://doc.sccode.org/Classes/AppClock.html), and
-+ [TempClock](https://doc.sccode.org/Classes/TempoClock.html).
++ [TempoClock](https://doc.sccode.org/Classes/TempoClock.html).
 
 A [SystemClock](https://doc.sccode.org/Classes/SystemClock.html) is more accurate than [AppClock](https://doc.sccode.org/Classes/AppClock.html), but it cannot call GUI primitives.
-[TempClock](https://doc.sccode.org/Classes/TempoClock.html), on the other hand, does not work in seconds but in beats per second (bps).
+[TempoClock](https://doc.sccode.org/Classes/TempoClock.html), on the other hand, does not work in seconds but in beats per second (bps).
 It is the clock that is supposed to be used to schedule musical events.
 
 ## Basics
 
-Let us define [TempClock](https://doc.sccode.org/Classes/TempoClock.html) that runs at 120 bpm, i.e., 2 beats per seconds, and lets post ``'Hello!'`` at every beat:
+Let us define [TempoClock](https://doc.sccode.org/Classes/TempoClock.html) that runs at 120 bpm, i.e., 2 beats per second, and lets post ``'Hello!'`` at every beat:
 
 ```isc
 (
@@ -39,7 +39,7 @@ t.sched(0, {'Hello'.postln; 1});
 )
 ```
 
-[TempClock](https://doc.sccode.org/Classes/TempoClock.html) keeps track of time and allows tasks to be scheduled at some point in time in the future (``sched``, ``schedAbs`` or ``play``).
+[TempoClock](https://doc.sccode.org/Classes/TempoClock.html) keeps track of time and allows tasks to be scheduled at some point in time in the future (``sched``, ``schedAbs`` or ``play``).
 ``sched`` schedules relative to the time of calling while ``schedAbs`` schedules at an absolute time.
 We can get its current beat by calling ``t.beats`` and its next bar by calling ``t.nextBar``.
 By default a clock uses 4 beats per bar.
@@ -78,7 +78,7 @@ ipd.Audio(audio_path)
 
 Using a *gated* envelope makes it difficult to use a plain scheduler since we have to set the gate of the synth to ``0`` manually, i.e. by another scheduled function.
 For example, the ``default`` instrument consists of a gated envelope.
-The following ugly code plays it by using a [TempClock](https://doc.sccode.org/Classes/TempoClock.html).
+The following ugly code plays it by using a [TempoClock](https://doc.sccode.org/Classes/TempoClock.html).
 
 ```isc
 (
@@ -104,7 +104,7 @@ But as we know from section [Playing Pattern](sec-playing-pattern), we can use a
 In fact we can play it on a specific clock!
 
 The following code should generate the same result.
-Play around with the ``tempo`` of the [TempClock](https://doc.sccode.org/Classes/TempoClock.html) and listen how the sound changes.
+Play around with the ``tempo`` of the [TempoClock](https://doc.sccode.org/Classes/TempoClock.html) and listen how the sound changes.
 You can change the ``tempo`` by evaluating the last line.
 
 ```isc
@@ -172,7 +172,7 @@ ipd.Audio(audio_path)
 ```
 
 However, we can use a [TempoClock](https://doc.sccode.org/Classes/TempoClock.html) to manage the **quantized** scheduling!
-Let us assume we want 120 beats per second and 3 beats per bar and a clock that is permanent, i.e. does not die when we press ``CMD + .``, the following works:
+Let us assume we want 120 beats per minute and 3 beats per bar and a clock that is permanent, i.e. does not die when we press ``CMD + .``, the following works:
 
 ```isc
 t = TempoClock(120/60).permanent_(true).schedAbs(0, {t.beatsPerBar_(3)} );

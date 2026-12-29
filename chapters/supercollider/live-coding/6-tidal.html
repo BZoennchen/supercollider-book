@@ -554,7 +554,8 @@ For example,</p>
 <div class="highlight-haskell notranslate"><div class="highlight"><pre><span></span><span class="nf">d1</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="s">&quot;hh&quot;</span>
 </pre></div>
 </div>
-<p>plays the sample “hh” (hi-hat) starting the sample at the beginning cycle for duration of one cycle which lasts for <code class="docutils literal notranslate"><span class="pre">0.5625</span></code> seconds by default.
+<p>plays the sample “hh” (hi-hat) starting the sample at the beginning cycle for the duration of one cycle.
+By default, Tidal plays <code class="docutils literal notranslate"><span class="pre">0.5625</span></code> cycles per second, that is, one cycle lasts for approximately <code class="docutils literal notranslate"><span class="pre">1.78</span></code> seconds.
 In fact, <code class="docutils literal notranslate"><span class="pre">d1</span> <span class="pre">$</span> <span class="pre">s</span> <span class="pre">&quot;hh&quot;</span></code> is a <em>pattern</em> which is a connection to the <a class="reference external" href="https://github.com/musikinformatik/SuperDirt">SuperDirt</a> synthesizer one can use to play audio samples, synthesizers, and so on.
 We can use <code class="docutils literal notranslate"><span class="pre">d1,</span> <span class="pre">d2,</span> <span class="pre">...,</span> <span class="pre">d9</span></code> and even our own named patterns.</p>
 <p>One can change the <em>cycle per second</em> using <code class="docutils literal notranslate"><span class="pre">setcps</span></code>:</p>
@@ -736,11 +737,11 @@ You can <strong>not</strong> write it like this:</p>
 </div>
 <p>The second one, <code class="docutils literal notranslate"><span class="pre">d2</span></code>, plays samples from the <code class="docutils literal notranslate"><span class="pre">clap</span></code> directory in my samples folder.
 The gain function takes the control pattern (cpattern) on the left and sets the amplitude to the number provided as the first argument, in this case, <code class="docutils literal notranslate"><span class="pre">(slow</span> <span class="pre">8</span> <span class="pre">$</span> <span class="pre">range</span> <span class="pre">0.8</span> <span class="pre">1.2</span> <span class="pre">sine)</span></code>.
-Although <code class="docutils literal notranslate"><span class="pre">sine</span></code> produces numbers ranging from -1 to 1, using range 0.8 1.2 modifies these values to</p>
-<div class="highlight-haskell notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="o">+-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">upper</span><span class="o">-</span><span class="n">lower</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">lower</span>
+In Tidal, <code class="docutils literal notranslate"><span class="pre">sine</span></code> produces numbers <code class="docutils literal notranslate"><span class="pre">x</span></code> ranging from 0 to 1 (and not from -1 to 1). Using <code class="docutils literal notranslate"><span class="pre">range</span> <span class="pre">0.8</span> <span class="pre">1.2</span></code> modifies these values to</p>
+<div class="highlight-haskell notranslate"><div class="highlight"><pre><span></span><span class="nf">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">upper</span><span class="o">-</span><span class="n">lower</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">lower</span>
 </pre></div>
 </div>
-<p>resulting in a range of 0.4 to 1.2. The function <code class="docutils literal notranslate"><span class="pre">speed</span> <span class="pre">2</span></code> raises the pitch of a sample by approximately one octave.</p>
+<p>resulting in a range of 0.8 to 1.2. The function <code class="docutils literal notranslate"><span class="pre">speed</span> <span class="pre">2</span></code> raises the pitch of a sample by approximately one octave.</p>
 <p>The structure of the pattern is defined by <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">&quot;3</span> <span class="pre">~</span> <span class="pre">0</span> <span class="pre">[~</span> <span class="pre">3]&quot;</span></code>. Here, <code class="docutils literal notranslate"><span class="pre">~</span></code> represents a rest.
 Thus, sample <code class="docutils literal notranslate"><span class="pre">3</span></code> is triggered at the onset of the cycle with a duration of 1/4 cycle.
 This is followed by a rest of the same length.

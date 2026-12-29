@@ -5,14 +5,14 @@ Before we dive into the topic of sound design via sound synthesis it is worth me
 1. abstract digital sound synthesis, and
 2. physical modeling.
 
-In abstract digital sound synthesis we try to synthesize sound by focusing **perception** while in physical modeling we focus on the **physical world** (objects and their properties) and try to model them via, e.g., differential equations.
+In abstract digital sound synthesis we try to synthesize sound by focusing on **perception** while in physical modeling we focus on the **physical world** (objects and their properties) and try to model them via, e.g., differential equations.
 
 The advantage of physical modeling is that we have well interpretable parameters.
 Therefore, it is much easier for the composer to generate the sound she desires.
 In contrast, abstract synthesis such as [additive synthesis](sec-additive-synthesis), [subtractive synthesis](sec-filters) or [frequency modulation](sec-fm) lack this interpretability.
 Furthermore, these methods often require thousands of parameters to generate interesting sounds which makes it hard to control them or to explore the high-dimensional space they span.
 However, the downside of *physical modeling* is that it requires a lot of computation.
-For example, in *FM synthesis* we achieve a rich sound by using only two oscillators, which is computational cheap.
+For example, in *FM synthesis* we achieve a rich sound by using only two oscillators, which is computationally cheap.
 To generate the same richness using *physical modeling* requires much more operations.
 
 The following techniques fall under the category of *abstract digital sound synthesis*:

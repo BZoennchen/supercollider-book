@@ -49,7 +49,7 @@ The theoretical foundation for this view was laid in the 1930s by Alonzo Church'
 
 >any effectively calculable function can be computed by a Turing machine.
 
-Today, the concept of an algorithm underpins all areas of computer science, from artificial intelligence and machine learning to cryptography, computer graphics, and software engineering. Algorithms are commonly associated with terms like procedure, routine, recipe, or mechanism, but their importance goes far beyond metaphor. They are formal, analyzable objects that can be optimized for time and space complexity. For example, comparison-based sorting has a known lower bound of $\mathcal{O}(n\log(n))$ time and $\mathcal{O}(n)$ space in the worst case, and many efficient algorithms (e.g., merge sort, heapsort) meet this bound.
+Today, the concept of an algorithm underpins all areas of computer science, from artificial intelligence and machine learning to cryptography, computer graphics, and software engineering. Algorithms are commonly associated with terms like procedure, routine, recipe, or mechanism, but their importance goes far beyond metaphor. They are formal, analyzable objects that can be optimized for time and space complexity. For example, comparison-based sorting has a known lower bound of $\Omega(n\log(n))$ time in the worst case, and many efficient algorithms (e.g., merge sort, heapsort) meet this bound.
 
 Moreover, algorithm design often involves not just logical correctness but also resource-aware structuring.
 For instance, choosing appropriate data representations or applying heuristic or probabilistic strategies to reduce computational overhead.
@@ -94,8 +94,6 @@ Algorithmic music exposes both dimensions: the passage of sound in real time, an
 At this point, the connection to Spencer-Brown's *Laws of Form* {cite}`brown:1969` becomes clear.
 In that work, time is not the stage on which forms appear; rather, it comes into being as soon as a form is drawn, erased, and drawn again.
 The rhythm of distinction itself generates what we later name "earlier" and "later". 
-As Spencer-Brown writes:
-
 The act of **making a distinction**---of marking one side from another---is not only the foundation of form but a generative operation that can produce time.
 Time, in this view, emerges from the operation that re-enters itself: recursion.
 This self-reference gives rise to a *trace of states,* and thus to **memory**.
@@ -198,8 +196,8 @@ Given $n, m \in \mathbb{N}$, the goal is to find the largest number $d$ such tha
 $$\exists k_1, k_2 \in \mathbb{N} : n = k_1 \cdot d \quad \text{and} \quad m = k_2 \cdot d,$$
 
 and no larger number satisfies this condition. 
-If one of the numbers is a multiple of the other, the solution is immediate. Otherwise, we assume without loss of generality that \( n > m \).
-The key insight is that subtracting the smaller number from the larger does not change the GCD. In fact, \( \gcd(n, m) = \gcd(n - m, m) \), because:
+If one of the numbers is a multiple of the other, the solution is immediate. Otherwise, we assume without loss of generality that $n > m$.
+The key insight is that subtracting the smaller number from the larger does not change the GCD. In fact, $\gcd(n, m) = \gcd(n - m, m)$, because every common divisor of $n$ and $m$ also divides $n - m$ (and vice versa, every common divisor of $n - m$ and $m$ also divides $n$).
 
 To visualize this, imagine two sticks of lengths  $n$ and $m$. 
 If a third stick $d$ can evenly divide both, it must divide the shorter stick—and thus, also the *remainder* when the longer is reduced by the shorter.
@@ -244,8 +242,8 @@ while({(n < m) || (m < n)}, {
 
 A more mathematically elegant form is the recursive version:
 
-```{prf:algorithm} Euclid's Algorithm (recursivly)
-:label: alg-euclid-recusive
+```{prf:algorithm} Euclid's Algorithm (recursively)
+:label: alg-euclid-recursive
 
 **Inputs:** Two numbers $n, m \in \mathbb{N}$.
 
@@ -265,11 +263,12 @@ A more mathematically elegant form is the recursive version:
 ~gcd = {
   arg n, m;
   [n,m].postln;
-  if(m == n, {^n;});
-  if(m > n, 
-    {^~gcd.(m,n);},
-    {^~gcd.(n-m,m);}
-  );
+  if(m == n, {n}, {
+    if(m > n,
+      {~gcd.(m,n)},
+      {~gcd.(n-m,m)}
+    )
+  });
 };
 ~gcd.(84,378).postln;
 )
@@ -368,7 +367,7 @@ In a recent report {cite}`morrill:2022` Thomas Morrill outlined a strategy to co
 He proposes the *Euclidean matrix* consisting of three rows.
 The first row, called *index row*, is equal to $(-1, 0, 1, 2, \ldots, n-1)^\top$.
 The second one, called *integer row*, is equal to the first one multiplied by $m$.
-The entries of row 3, called *residue row*, are each equal to the corresponding.
+The entries of row 3, called *residue row*, are each equal to the corresponding entry of the *integer row* modulo $n$.
 
 After the computation of the *Euclidean matrix* we can write down a 1 at index $i$ if the $i$-th entry of the *residue row* is larger than the $i+1$-th entry. 
 Otherwise we write down a 0.
@@ -539,7 +538,7 @@ We do not experience a raw "real" but a linguistically filtered version of it.
 Language is already a technology in a Heideggerian sense.
 Even what we think of as direct experience is shaped by linguistic categories---time, object, cause, identity, etc.
 
->Everything we take as given—including reality—is already interpreted through signs. If knowledge is only valid when it is perfectly grounded, then no knowledge is ever valid. But maybe knowledge never needed perfect ground to be meaningful, useful, or rich. We are not standing on a foundation but on a sailing ship with imperfect intruments and changes in wind but we still get somewhere; we still orient ourselves, even if there's no final, fixed land; we probe, test, revise---forever.
+>Everything we take as given—including reality—is already interpreted through signs. If knowledge is only valid when it is perfectly grounded, then no knowledge is ever valid. But maybe knowledge never needed perfect ground to be meaningful, useful, or rich. We are not standing on a foundation but on a sailing ship with imperfect instruments and changes in wind but we still get somewhere; we still orient ourselves, even if there's no final, fixed land; we probe, test, revise---forever.
 
 What a wonderful world it is.
 An open world free from the tyranny of metaphysical absolutes and full of plurality, ambiguity, and revision.

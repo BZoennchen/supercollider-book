@@ -563,26 +563,29 @@ As a consequence of the success of <em>FM synthesis</em>, the company sold milli
 <section id="theory">
 <h2>Theory<a class="headerlink" href="#theory" title="Permalink to this headline">#</a></h2>
 <p>Let us start with the very basic equation of a sine wave.</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7c84b890-dab3-4311-8623-9deb786a55fe">
-<span class="eqno">(90)<a class="headerlink" href="#equation-7c84b890-dab3-4311-8623-9deb786a55fe" title="Permalink to this equation">#</a></span>\[\begin{equation}
-y(t) = A \cdot \sin(2\pi f(t) \cdot t),
+<div class="amsmath math notranslate nohighlight" id="equation-3691441a-0fee-4d24-95d5-7efd3ff328c3">
+<span class="eqno">(90)<a class="headerlink" href="#equation-3691441a-0fee-4d24-95d5-7efd3ff328c3" title="Permalink to this equation">#</a></span>\[\begin{equation}
+y(t) = A \cdot \sin\left(2\pi \int_0^t f(\tau) d\tau \right),
 \end{equation}\]</div>
 <p>where <span class="math notranslate nohighlight">\(t\)</span> is the time, <span class="math notranslate nohighlight">\(f(t)\)</span> is the frequency and <span class="math notranslate nohighlight">\(A\)</span> the (maximal) amplitude.
+If the frequency is constant, i.e. <span class="math notranslate nohighlight">\(f(t) = f\)</span>, this is the well-known <span class="math notranslate nohighlight">\(A \cdot \sin(2\pi f t)\)</span>.
+However, if the frequency changes over time, we have to sum up, i.e. integrate, all past frequencies to get the current phase.
+This is exactly what an oscillator such as <a class="reference external" href="https://doc.sccode.org/Classes/SinOsc.html">SinOsc</a> does for us if we modulate its <code class="docutils literal notranslate"><span class="pre">freq</span></code> argument.
 For frequency modulation, <span class="math notranslate nohighlight">\(f(t)\)</span> is not a constant but a function over time which looks like the following</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ad01922c-eb87-4515-b08d-1043a7a76b59">
-<span class="eqno">(91)<a class="headerlink" href="#equation-ad01922c-eb87-4515-b08d-1043a7a76b59" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-7a7bb9f3-b0eb-4e9b-98ea-f0c004d411f8">
+<span class="eqno">(91)<a class="headerlink" href="#equation-7a7bb9f3-b0eb-4e9b-98ea-f0c004d411f8" title="Permalink to this equation">#</a></span>\[\begin{equation}
 f(t) = \left[ f_\text{car} + A_{\text{mod}} \cdot \sin(2\pi f_{\text{mod}} \cdot t) \right].
 \end{equation}\]</div>
 <p>In summary, we get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-dc582825-5b5d-422d-ab5e-b0480e217762">
-<span class="eqno">(92)<a class="headerlink" href="#equation-dc582825-5b5d-422d-ab5e-b0480e217762" title="Permalink to this equation">#</a></span>\[\begin{equation}
-y(t) = A_{\text{car}} \cdot \sin(2\pi \left[ f_\text{car} + A_{\text{mod}} \cdot \sin(2\pi f_{\text{mod}} \cdot t) \right] \cdot t),
+<div class="amsmath math notranslate nohighlight" id="equation-b7e2107a-638b-426b-bbf1-33d963321a0f">
+<span class="eqno">(92)<a class="headerlink" href="#equation-b7e2107a-638b-426b-bbf1-33d963321a0f" title="Permalink to this equation">#</a></span>\[\begin{equation}
+y(t) = A_{\text{car}} \cdot \sin\left(2\pi f_\text{car} \cdot t + \frac{A_{\text{mod}}}{f_{\text{mod}}} \cdot \left[ 1 - \cos(2\pi f_{\text{mod}} \cdot t) \right] \right),
 \end{equation}\]</div>
 <p>which looks very intimidating but don’t worry and just experiment with it!</p>
 <p><span class="math notranslate nohighlight">\(f_\text{car}\)</span> is called <em>carrier frequency</em>, <span class="math notranslate nohighlight">\(f_{\text{mod}}\)</span> <em>modulator frequency</em> and <span class="math notranslate nohighlight">\(A_{\text{car}}\)</span>, <span class="math notranslate nohighlight">\(A_{\text{mod}}\)</span> are the respective <em>amplitudes</em>.
 Those numbers and their relation influence the generated sound fundamentally.
 We can also use different oscillators and modulate the frequency of the most outer oscillator by multiple modulators!</p>
-<p>FM is a very powerful technique to generate a rich spectrum in a very computational efficient way.
+<p>FM is a very powerful technique to generate a rich spectrum in a computationally very efficient way.
 Above we only use two oscillators but as you will see, we already achieve a quite complex spectrum.</p>
 </section>
 <section id="vibrato-sirens">
@@ -676,7 +679,7 @@ To make the distortion more prominent, we have to increase the amplitude of the 
 </section>
 <section id="harmonic-relation">
 <h2>Harmonic Relation<a class="headerlink" href="#harmonic-relation" title="Permalink to this headline">#</a></h2>
-<p>Let us look at this distortion by plotting <span class="math notranslate nohighlight">\(y(t)\)</span> for <span class="math notranslate nohighlight">\(f_{\text{car}} = f_{\text{mod}} = A_{\text{mod}} = \beta = 200\)</span>:</p>
+<p>Let us look at this distortion by plotting <span class="math notranslate nohighlight">\(y(t)\)</span> for <span class="math notranslate nohighlight">\(f_{\text{car}} = f_{\text{mod}} = A_{\text{mod}} = 200\)</span>:</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
     <span class="p">({</span>
     <span class="kd">var</span> <span class="nx">freq</span><span class="p">,</span> <span class="nx">mod</span><span class="p">,</span> <span class="nx">sig</span><span class="p">;</span>
@@ -691,7 +694,7 @@ To make the distortion more prominent, we have to increase the amplitude of the 
 <figure class="align-default" id="fig-fm-cycle-high-freq">
 <a class="reference internal image-reference" href="../../_images/fm-cycle-high-freq.png"><img alt="../../_images/fm-cycle-high-freq.png" src="../../_images/fm-cycle-high-freq.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 65 </span><span class="caption-text">One cycle of <span class="math notranslate nohighlight">\(y(t)\)</span> for a high frequency modulation frequency.</span><a class="headerlink" href="#fig-fm-cycle-high-freq" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 66 </span><span class="caption-text">One cycle of <span class="math notranslate nohighlight">\(y(t)\)</span> for a high frequency modulation frequency.</span><a class="headerlink" href="#fig-fm-cycle-high-freq" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>If we look at the stethoscope, we observe multiple sidebands, i.e., there are numerous frequencies apart from the fundamental frequency (which is equal to the carrier frequency) present.
@@ -704,7 +707,7 @@ Fortunately, there is a formula for the frequencies <span class="math notranslat
 <figure class="align-default" id="fig-fm-side-band-frequencies">
 <a class="reference internal image-reference" href="../../_images/fm-side-band-frequencies.png"><img alt="../../_images/fm-side-band-frequencies.png" src="../../_images/fm-side-band-frequencies.png" style="width: 200px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 66 </span><span class="caption-text">Snapshot of the stethoscope using a logarithmic frequency scale (<span class="math notranslate nohighlight">\(x\)</span>-axis).</span><a class="headerlink" href="#fig-fm-side-band-frequencies" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 67 </span><span class="caption-text">Snapshot of the stethoscope using a logarithmic frequency scale (<span class="math notranslate nohighlight">\(x\)</span>-axis).</span><a class="headerlink" href="#fig-fm-side-band-frequencies" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>If we want to keep the same sideband relation for different carrier frequencies, we have to compute the <em>modulation frequency</em> based on the <em>carrier frequency</em>.
@@ -719,13 +722,13 @@ In other words, we have to correlate these two frequencies.</p>
 <p>such that</p>
 <div class="math notranslate nohighlight">
 \[f_\text{mod} = f_\text{car} \cdot r^{-1}_{\text{mod}}.\]</div>
-<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="c1">// fm using the ratio to keep the bandwidth realtion the same</span>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="c1">// fm using the ratio to keep the bandwidth relation the same</span>
 <span class="c1">// while varying the carrier frequency</span>
 <span class="p">(</span>
 <span class="nc">Spec</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="ss">\ratio</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="o">/</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">]);</span>
 <span class="nc">Spec</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="ss">\freq_car</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1000</span><span class="p">]);</span>
 <span class="nc">Ndef</span><span class="p">(</span><span class="ss">\fm_low_mod</span><span class="p">,</span> <span class="p">{</span>
-    <span class="kd">var</span> <span class="nx">freq_mod</span> <span class="o">=</span> <span class="ss">\freq_car</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">400</span><span class="p">)</span> <span class="o">*</span> <span class="ss">\ratio</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">freq_mod</span> <span class="o">=</span> <span class="ss">\freq_car</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">400</span><span class="p">)</span> <span class="o">/</span> <span class="ss">\ratio</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
     <span class="kd">var</span> <span class="nx">mod</span> <span class="o">=</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">freq_mod</span><span class="p">)</span> <span class="o">*</span> <span class="ss">\freq_car</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">400</span><span class="p">);</span>
     <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="ss">\freq_car</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">400</span><span class="p">)</span> <span class="o">+</span> <span class="nx">mod</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">!</span> <span class="mi">2</span><span class="p">;</span>
 <span class="p">}).</span><span class="nx">play</span><span class="p">;</span>
@@ -745,9 +748,9 @@ This implies that we can not control the amplitude of each individual sideband.
 We can only control their amplitudes as a whole!</p>
 <p>Also, the <em>modulator’s amplitude</em> is not solely responsible for this effect, but the relationship between it and the <em>modulation frequency</em> <span class="math notranslate nohighlight">\(f_{\text{mod}}\)</span>.
 The so-called <em>modulation index</em> gives us this relationship.
-It is equal to the ratio of frequency deviation of <span class="math notranslate nohighlight">\(y(t)\)</span> and the modulation frequency <span class="math notranslate nohighlight">\(f_{\text{mod}}\)</span>:</p>
+It is equal to the ratio of the frequency deviation of <span class="math notranslate nohighlight">\(y(t)\)</span> from <span class="math notranslate nohighlight">\(f_\text{car}\)</span> and the modulation frequency <span class="math notranslate nohighlight">\(f_{\text{mod}}\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[\beta(t) = A_{\text{mod}} \frac{d \sin(2\pi f_{\text{mod}} \cdot t)}{dt} \cdot f_{\text{mod}}^{-1}\]</div>
+\[\beta(t) = \frac{A_{\text{mod}} \cdot \sin(2\pi f_{\text{mod}} \cdot t)}{f_{\text{mod}}}.\]</div>
 <p>We can compute the <em>maximum modulation index</em> <span class="math notranslate nohighlight">\(\beta_{\text{max}}\)</span> by</p>
 <div class="math notranslate nohighlight">
 \[\beta_{ \text{max} } = \frac{ A_{\text{mod}} }{ f_{\text{mod}} }.\]</div>
@@ -763,16 +766,16 @@ However, if we also want the same tone, we also have to adapt <span class="math 
 <p>Ok, but wait, we still have no formula for the amplitude of each pair of sidebands with frequency <span class="math notranslate nohighlight">\(f_{\text{sb},n^{\pm}}\)</span>.
 This amplitude is given by the <em>Bessel function (of first kind)</em>:</p>
 <div class="math notranslate nohighlight">
-\[A_{ \text{sb},n^{\pm} } = J_n(\beta_\text{max}) = \sum^{\infty}_{k=0} \frac{ (-1)^k \cdot \left(\frac{\beta_\text{max}}{2}\right)^{n+2k} }{k! \cdot (n+k)!}.\]</div>
-<p>The series is a converging series and especially in our case where <span class="math notranslate nohighlight">\(\beta_\text{max}\)</span> is not too large, the values of each term become very small very quick.</p>
+\[\left| A_{ \text{sb},n^{\pm} } \right| = A_\text{car} \cdot \left| J_n(\beta_\text{max}) \right|, \quad J_n(\beta_\text{max}) = \sum^{\infty}_{k=0} \frac{ (-1)^k \cdot \left(\frac{\beta_\text{max}}{2}\right)^{n+2k} }{k! \cdot (n+k)!}.\]</div>
+<p>The series is a converging series and especially in our case where <span class="math notranslate nohighlight">\(\beta_\text{max}\)</span> is not too large, the values of each term become very small very quickly.</p>
 <figure class="align-default" id="fig-bessel-function">
 <a class="reference internal image-reference" href="../../_images/bessel-function.png"><img alt="../../_images/bessel-function.png" src="../../_images/bessel-function.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 67 </span><span class="caption-text">Plot of Bessel function of the first kind, <span class="math notranslate nohighlight">\(J_n(x)\)</span>, for integer orders <span class="math notranslate nohighlight">\(n = 0, 1, 2\)</span>.
+<p><span class="caption-number">Fig. 68 </span><span class="caption-text">Plot of Bessel function of the first kind, <span class="math notranslate nohighlight">\(J_n(x)\)</span>, for integer orders <span class="math notranslate nohighlight">\(n = 0, 1, 2\)</span>.
 Figure made by Inductiveload - Own work, made with Inkscape, Public Domain, <a class="reference external" href="https://commons.wikimedia.org/w/index.php?curid=3564725">link</a>.</span><a class="headerlink" href="#fig-bessel-function" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
-<p>As we can see, <span class="math notranslate nohighlight">\(A_{ \text{sb},n^{\pm} }\)</span> depend only on <span class="math notranslate nohighlight">\(\beta_\text{max}\)</span> but oscillate for increasing <span class="math notranslate nohighlight">\(\beta_\text{max}\)</span>!</p>
+<p>As we can see, <span class="math notranslate nohighlight">\(A_{ \text{sb},n^{\pm} }\)</span> depend, apart from <span class="math notranslate nohighlight">\(A_\text{car}\)</span>, only on <span class="math notranslate nohighlight">\(\beta_\text{max}\)</span> but oscillate for increasing <span class="math notranslate nohighlight">\(\beta_\text{max}\)</span>!</p>
 </section>
 <section id="bandwidth">
 <h2>Bandwidth<a class="headerlink" href="#bandwidth" title="Permalink to this headline">#</a></h2>
@@ -788,8 +791,8 @@ The larger the index, the larger the bandwidth.</p>
 <section id="summary">
 <h2>Summary<a class="headerlink" href="#summary" title="Permalink to this headline">#</a></h2>
 <p>Given <span class="math notranslate nohighlight">\(f_\text{car}\)</span>, <span class="math notranslate nohighlight">\(r_\text{mod}\)</span>, <span class="math notranslate nohighlight">\(\beta_\text{max}\)</span> we compute <span class="math notranslate nohighlight">\(f_\text{mod}\)</span> and  <span class="math notranslate nohighlight">\(A_\text{mod}\)</span> by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7d70c1c7-9569-4f95-b45e-6ce7a229613e">
-<span class="eqno">(93)<a class="headerlink" href="#equation-7d70c1c7-9569-4f95-b45e-6ce7a229613e" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-86231a2a-d4a4-4c16-baf0-61e2474b1a7f">
+<span class="eqno">(93)<a class="headerlink" href="#equation-86231a2a-d4a4-4c16-baf0-61e2474b1a7f" title="Permalink to this equation">#</a></span>\[\begin{equation}
 f_\text{mod} = f_\text{car} \cdot r^{-1}_\text{mod} \text{ and } A_\text{mod} = f_\text{mod} \cdot \beta_\text{max}.
 \end{equation}\]</div>
 </section>
@@ -824,7 +827,7 @@ Furthermore, we added some naturalization (distortion and more) to achieve a mor
     <span class="nx">modFreq2</span> <span class="o">=</span> <span class="nx">f</span> <span class="o">*</span> <span class="ss">\ratio2</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">3</span><span class="p">).</span><span class="nx">reciprocal</span> <span class="o">+</span> <span class="p">{</span><span class="nc">Rand</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)}.</span><span class="nx">dup</span><span class="p">;</span>
     <span class="nx">modFreq3</span> <span class="o">=</span> <span class="nx">f</span> <span class="o">*</span> <span class="ss">\ratio3</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">4</span><span class="p">).</span><span class="nx">reciprocal</span> <span class="o">+</span> <span class="p">{</span><span class="nc">Rand</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)}.</span><span class="nx">dup</span><span class="p">;</span>
 
-    <span class="c1">// (11.4b) A_mod = f_mod + beta_max</span>
+    <span class="c1">// (11.4b) A_mod = f_mod * beta_max</span>
     <span class="nx">ampmod1</span> <span class="o">=</span> <span class="nx">modFreq1</span> <span class="o">*</span> <span class="ss">\modIndex1</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
     <span class="nx">ampmod2</span> <span class="o">=</span> <span class="nx">modFreq2</span> <span class="o">*</span> <span class="ss">\modIndex2</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mf">0.5</span><span class="p">);</span>
     <span class="nx">ampmod3</span> <span class="o">=</span> <span class="nx">modFreq3</span> <span class="o">*</span> <span class="ss">\modIndex3</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mf">0.8</span><span class="p">);</span>
@@ -835,7 +838,7 @@ Furthermore, we added some naturalization (distortion and more) to achieve a mor
     <span class="nx">mod2</span> <span class="o">=</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">modFreq2</span><span class="p">)</span> <span class="o">*</span> <span class="nx">ampmod2</span> <span class="o">*</span> <span class="nx">env</span><span class="p">;</span>
     <span class="nx">mod3</span> <span class="o">=</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">modFreq3</span><span class="p">)</span> <span class="o">*</span> <span class="nx">ampmod3</span> <span class="o">*</span> <span class="nx">env</span><span class="p">;</span>
 
-    <span class="c1">// (11.1 or 11.3) y(t) = A_car * sin(f_car + A_mid * sin(2pi*f_mod t) t)</span>
+    <span class="c1">// (11.1 or 11.3) f(t) = f_car + A_mod * sin(2pi*f_mod t), SinOsc integrates f(t)</span>
     <span class="nx">car</span> <span class="o">=</span> <span class="ss">\amp</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span>
         <span class="c1">// f_car</span>
         <span class="nx">f</span> <span class="o">+</span>

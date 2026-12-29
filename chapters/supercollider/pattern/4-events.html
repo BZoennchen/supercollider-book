@@ -657,8 +657,8 @@ Of course, defining midi note and simultaneously frequency does not really make 
 SuperCollider will always take the most substantial value, e.g., frequency over the midi note.</p>
 <section id="timing">
 <h3>Timing<a class="headerlink" href="#timing" title="Permalink to this headline">#</a></h3>
-<p>First of all, time is measured in beats per second (bps), and events are scheduled on a specific <a class="reference external" href="https://doc.sccode.org/Tutorials/Getting-Started/14-Scheduling-Events.html">TempoClock</a> that runs at a particular bps.
-The default clock runs at 60 beats per second.
+<p>First of all, time is measured in beats, and events are scheduled on a specific <a class="reference external" href="https://doc.sccode.org/Tutorials/Getting-Started/14-Scheduling-Events.html">TempoClock</a> that runs at a particular number of beats per second (bps).
+The default clock runs at 60 beats per minute, i.e., 1 beat per second.
 We will discuss later how we can change this.</p>
 <p>Let us look at the parameters determining the timing of a stream of events <span class="math notranslate nohighlight">\(e_1, \ldots, e_n\)</span>.
 Let <span class="math notranslate nohighlight">\(t_{i}\)</span> be the start time of the event <span class="math notranslate nohighlight">\(e_i\)</span> (scheduled on our clock).
@@ -776,7 +776,7 @@ You can hear this if we increase the value to 0.5.</p>
 In fact, there are many ways to define the pitch of the event, i.e., the played synth, and many of them are more relevant for musicians who are used to them.</p>
 <p>One of the concepts are the so-called <em>midi notes</em>.
 It is baked into <a class="reference internal" href="../communication/1-midi.html#sec-midi"><span class="std std-ref">MIDI</span></a>.
-This system assigns ascending numbers to the keys of a piano, defining C3 to be the midi note 60.
+This system assigns ascending numbers to the keys of a piano, defining C4 to be the midi note 60.
 The argument works together with <code class="docutils literal notranslate"><span class="pre">\ctranspose</span></code> and <code class="docutils literal notranslate"><span class="pre">\harmonics</span></code>.
 <code class="docutils literal notranslate"><span class="pre">\ctranspose</span></code> is added to <code class="docutils literal notranslate"><span class="pre">\midinote</span></code>.
 The overall formula looks like the following:</p>
@@ -820,7 +820,7 @@ Variable and argument names matter; they should mean something.</p>
 </pre></div>
 </div>
 <p>We can also use the <a class="reference internal" href="../../composing/music-theory/3-scales.html#sec-chromatic-scale"><span class="std std-ref">chromatic note index</span></a> <code class="docutils literal notranslate"><span class="pre">\note</span></code> to compute the <code class="docutils literal notranslate"><span class="pre">\midinote</span></code>, which is handy if we do not want to work with midi notation but with a more musical-related notation that gives us a more flexible way to change certain properties of a note, e.g., the root and the specific octave we are playing it in.
-By default <code class="docutils literal notranslate"><span class="pre">\note:</span> <span class="pre">0</span></code> maps to <code class="docutils literal notranslate"><span class="pre">\midinote:</span> <span class="pre">60</span></code>, i.e., C3.
+By default <code class="docutils literal notranslate"><span class="pre">\note:</span> <span class="pre">0</span></code> maps to <code class="docutils literal notranslate"><span class="pre">\midinote:</span> <span class="pre">60</span></code>, i.e., C4.
 The following formula shows the exact relationship:</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="na">midinote:</span> <span class="o">#</span><span class="p">{</span>    <span class="c1">// midinote is the midinote (continuous intermediate values)</span>
     <span class="p">((</span><span class="o">~</span><span class="nx">note</span><span class="p">.</span><span class="nx">value</span> <span class="o">+</span> <span class="o">~</span><span class="nx">gtranspose</span> <span class="o">+</span> <span class="o">~</span><span class="nx">root</span><span class="p">)</span> <span class="o">/</span> <span class="o">~</span><span class="nx">stepsPerOctave</span> <span class="o">+</span> <span class="o">~</span><span class="nx">octave</span><span class="p">)</span> <span class="o">*</span> <span class="mf">12.0</span><span class="p">;</span>
@@ -890,8 +890,8 @@ Furthermore, in chapter <a class="reference internal" href="../../composing/musi
 <p><code class="docutils literal notranslate"><span class="pre">\db:</span> <span class="pre">0</span></code> equals <code class="docutils literal notranslate"><span class="pre">\amp:</span> <span class="pre">1.0</span></code>.</p>
 </div>
 <p>Note that <code class="docutils literal notranslate"><span class="pre">\db</span></code> is a logarithmic unit used to measure sound level.
-Doubling the amplitude is approximately equal to adding 3 dB.</p>
-<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="mi">6</span><span class="p">.</span><span class="nx">dpamp</span>    <span class="c1">// 0.50118723362727</span>
+Doubling the amplitude is approximately equal to adding 6 dB.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="mi">6</span><span class="p">.</span><span class="nx">dbamp</span>    <span class="c1">// 0.50118723362727</span>
 <span class="mi">0</span><span class="p">.</span><span class="nx">dbamp</span>     <span class="c1">// 1.0</span>
 <span class="mi">6</span><span class="p">.</span><span class="nx">dbamp</span>     <span class="c1">// 1.9952623149689</span>
 <span class="mi">12</span><span class="p">.</span><span class="nx">dbamp</span>    <span class="c1">// 3.981071705535</span>
@@ -974,8 +974,8 @@ Otherwise, we can not make use of the full potential of SuperCollider’s patter
                 </audio>
               </div></div>
 </div>
-<p>First, we add a very simple synth, then we play it for a duration of <code class="docutils literal notranslate"><span class="pre">0.2</span></code> beats per second (bps).</p>
-<p>If we look closely, we can observe that there is a <code class="docutils literal notranslate"><span class="pre">sustain</span></code> argument that is set to 80 percent of the duration, i.e. to <code class="docutils literal notranslate"><span class="pre">0.16</span></code> beats per seconds.
+<p>First, we add a very simple synth, then we play it for a duration of <code class="docutils literal notranslate"><span class="pre">0.2</span></code> beats.</p>
+<p>If we look closely, we can observe that there is a <code class="docutils literal notranslate"><span class="pre">sustain</span></code> argument that is set to 80 percent of the duration, i.e. to <code class="docutils literal notranslate"><span class="pre">0.16</span></code> beats.
 This is because the default values of our arguments are defined as follows.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="s1">&#39;dur&#39;</span><span class="o">:</span> <span class="mf">1.0</span><span class="p">,</span>
 <span class="s1">&#39;stretch&#39;</span><span class="o">:</span> <span class="mf">1.0</span><span class="p">,</span>

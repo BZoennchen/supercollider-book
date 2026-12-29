@@ -14,7 +14,7 @@ kernelspec:
 # Filtering by Delays
 
 Delays are one of the building blocks of music synthesis and musical performances.
-In the digital world and in its basic form, it comes down to playing a signal $x$ again after a certain amount of time,, s.t. the result $y$ is defined by
+In the digital world and in its basic form, it comes down to playing a signal $x$ again after a certain amount of time, s.t. the result $y$ is defined by
 
 \begin{equation}
 y[n] = \begin{cases} x[n] + \alpha \cdot x[n-k], & \text{ for } n \geq k\\ x[n], & \text{ else } \end{cases}
@@ -25,7 +25,7 @@ This kind of delay is called *feedforward comb filter* and $\alpha$ is the *feed
 
 In SuperCollider we can use the most basic delay called [DelayN](https://doc.sccode.org/Classes/DelayN.html).
 However, this unit generator will output $\alpha \cdot x[n-k]$ without the original signal which we have to add manually. 
-Do not confuse [Comb](https://doc.sccode.org/Classes/Comb.html) with a *feedforward comb filter* since it is a **feedback** *comb filter*!
+Do not confuse [CombN](https://doc.sccode.org/Classes/CombN.html) with a *feedforward comb filter* since it is a **feedback** *comb filter*!
 
 Delays are the building blocks for two other central concepts in digital signal processing:
 
@@ -52,7 +52,7 @@ y_1(t) = \sin(2\pi f t) + \sin(2\pi f t) = 2 \sin(2\pi f t),
 and then two where the second one is phase-shifted by $\pi$, that is,
 
 \begin{equation}
-y_1(t) = \sin(2\pi f t) + \sin(2\pi f t + \pi) = \sin(2\pi f t) - \sin(2\pi f t + \pi) = 0.
+y_2(t) = \sin(2\pi f t) + \sin(2\pi f t + \pi) = \sin(2\pi f t) - \sin(2\pi f t) = 0.
 \end{equation}
 
 ```isc
@@ -186,9 +186,9 @@ y[n] = \begin{cases} x[n] + \beta \cdot y[n-k], & \text{ for } n \geq k\\ x[n], 
 \end{equation}
 
 The [impulse response](sec-impulse-response) of this type of delay gives us infinite peaks.
-If the *feedback coefficient* $\beta < 1.0$ consecutive peaks decrease (stable network), if $\beta > 1.0$ (unstable) they increase, and if $\beta = 1$ (also considered as unstable) they stay at a constant amplitude.
+If the magnitude of the *feedback coefficient* $|\beta| < 1.0$ consecutive peaks decrease (stable network), if $|\beta| > 1.0$ (unstable) they increase, and if $|\beta| = 1$ (also considered as unstable) they stay at a constant amplitude.
 
-Again, the comb filter amplifies/attenuate certain frequencies.
+Again, the comb filter amplifies/attenuates certain frequencies.
 Therefore, a *feedback comb filter* is a *filter*!
 A *feedback comb filter* is an [infinite impulse response filter](def-iir-filter).
 
@@ -225,7 +225,7 @@ ipd.Audio(audio_path)
 :class: remark
 
 *Delays* and *filtering* are intimately tied together.
-Creating one almost always invariably creates the other!
+Creating one almost invariably creates the other!
 ```
 
 As discussed above, delaying a signal and adding it to its original can amplify certain frequencies.
