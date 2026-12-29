@@ -576,26 +576,29 @@ Often, the need arises for a simple yet unique filter, different from the conven
 </section>
 <section id="an-impossible-filter">
 <h2>An Impossible Filter<a class="headerlink" href="#an-impossible-filter" title="Permalink to this headline">#</a></h2>
-<p>If we aim to entirely filter out all high frequencies up to a cutoff frequency <span class="math notranslate nohighlight">\(f_c\)</span>, without affecting the low frequencies <span class="math notranslate nohighlight">\((f \leq f_c)\)</span>, our ideal <em>brick wall filter</em> would exhibit an <em>amplitude (frequency) response</em> resembling the plot shown below.</p>
+<p>If we aim to entirely filter out all high frequencies above a cutoff frequency <span class="math notranslate nohighlight">\(f_c\)</span>, without affecting the low frequencies <span class="math notranslate nohighlight">\((f \leq f_c)\)</span>, our ideal <em>brick wall filter</em> would exhibit an <em>amplitude (frequency) response</em> resembling the plot shown below.</p>
 <div class="cell tag_remove-input docutils container">
 <div class="cell_output docutils container">
 <figure class="align-default" id="fig-brick-wall-filter">
 <a class="reference internal image-reference" href="../../../_images/02b983631e68a10fbee300eebcc0327c71d884a47f52a3ee90a179d74724f92c.png"><img alt="../../../_images/02b983631e68a10fbee300eebcc0327c71d884a47f52a3ee90a179d74724f92c.png" src="../../../_images/02b983631e68a10fbee300eebcc0327c71d884a47f52a3ee90a179d74724f92c.png" style="width: 600px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 30 </span><span class="caption-text">Amplitude response (gain versus frequency) specification for the ideal lowpass filter.</span><a class="headerlink" href="#fig-brick-wall-filter" title="Permalink to this image">#</a></p>
+</figcaption>
 </figure>
 </div>
 </div>
-<p>Such <em>ideal filter</em> is the simplest theoretical <em>lowpass filter</em>.
-The gain is 1 in the <em>passband</em>, which pans frequencies from 0 Hz to the <em>cutoff frequency</em> <span class="math notranslate nohighlight">\(f_c\)</span> Hz, and its gain is 0 in the <em>stopband</em> (all frequencies above <span class="math notranslate nohighlight">\(f_c\)</span>).
-Such a perfect lowpass filter has magnitude responses</p>
+<p>Such an <em>ideal filter</em> is the simplest theoretical <em>lowpass filter</em>.
+The gain is 1 in the <em>passband</em>, which spans frequencies from 0 Hz to the <em>cutoff frequency</em> <span class="math notranslate nohighlight">\(f_c\)</span> Hz, and its gain is 0 in the <em>stopband</em> (all frequencies above <span class="math notranslate nohighlight">\(f_c\)</span>).
+Such a perfect lowpass filter has the magnitude response</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}H(e^{i\omega}) = \begin{cases} 1, &amp; |\omega| \leq \omega_c \\ 0, &amp; |\omega| &gt; \omega_c \end{cases}\end{split}\]</div>
 <p>such that it passes all frequencies below cutoff <span class="math notranslate nohighlight">\(\omega_c\)</span> and completely blocks all frequencies above the cutoff.
 The transition is <strong>infinitely sharp</strong>!
-In practice this is impossible because we would need an infinite-length impulse responses and negative-time samples (but we cannot look into the future).</p>
+In practice this is impossible because we would need an infinite-length impulse response and negative-time samples (but we cannot look into the future).</p>
 </section>
 <section id="a-very-simple-filter">
 <h2>A Very Simple Filter<a class="headerlink" href="#a-very-simple-filter" title="Permalink to this headline">#</a></h2>
-<p>Another simple (and by no means ideal) lowpass filter that we can define by a simple formula is given by the differential equation:</p>
+<p>Another simple (and by no means ideal) lowpass filter that we can define by a simple formula is given by the difference equation:</p>
 <div class="math notranslate nohighlight" id="equation-eq-simple-filter">
 <span class="eqno">(45)<a class="headerlink" href="#equation-eq-simple-filter" title="Permalink to this equation">#</a></span>\[y[n] = x[n] + x[n-1]\]</div>
 <p>where <span class="math notranslate nohighlight">\(x[n]\)</span> is the filter input amplitude at time (or sample) <span class="math notranslate nohighlight">\(n\)</span>, and <span class="math notranslate nohighlight">\(y[n]\)</span> is the output amplitude at time <span class="math notranslate nohighlight">\(n\)</span>.
@@ -603,7 +606,7 @@ We can also draw a <em>signal flow graph</em> for this little filter:</p>
 <figure class="align-default" id="fig-sfg-simple-filter">
 <a class="reference internal image-reference" href="../../../_images/sfg-simple-filter.png"><img alt="../../../_images/sfg-simple-filter.png" src="../../../_images/sfg-simple-filter.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 30 </span><span class="caption-text">Signal flow graph of the differential equation filter.</span><a class="headerlink" href="#fig-sfg-simple-filter" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 31 </span><span class="caption-text">Signal flow graph of the difference equation filter.</span><a class="headerlink" href="#fig-sfg-simple-filter" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The <span class="math notranslate nohighlight">\(z^{-1}\)</span> symbol means a <em>delay</em> of one sample, i.e., <span class="math notranslate nohighlight">\(z^{-1} x[n] = x[n-1]\)</span>.</p>
@@ -616,7 +619,7 @@ It is convenient in digital signal processing to omit <span class="math notransl
 <p>We can easily define such a filter in <code class="docutils literal notranslate"><span class="pre">sclang</span></code>:</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="kd">var</span> <span class="nx">simpleFilter</span> <span class="o">=</span> <span class="p">{</span> <span class="o">|</span><span class="nx">in</span><span class="p">,</span> <span class="nx">xm1</span><span class="o">=</span><span class="mi">0</span><span class="o">|</span>
-  <span class="kd">var</span> <span class="nx">out</span> <span class="o">=</span> <span class="nc">Array</span><span class="p">.</span><span class="nx">newClear</span><span class="p">(</span><span class="nx">x</span><span class="p">.</span><span class="nx">size</span><span class="p">);</span>
+  <span class="kd">var</span> <span class="nx">out</span> <span class="o">=</span> <span class="nc">Array</span><span class="p">.</span><span class="nx">newClear</span><span class="p">(</span><span class="nx">in</span><span class="p">.</span><span class="nx">size</span><span class="p">);</span>
   <span class="nx">out</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="nx">in</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="nx">xm1</span><span class="p">;</span>
   <span class="k">for</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nx">in</span><span class="p">.</span><span class="nx">size</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">{</span> <span class="o">|</span><span class="nx">n</span><span class="o">|</span>
     <span class="nx">out</span><span class="p">[</span><span class="nx">n</span><span class="p">]</span> <span class="o">=</span> <span class="nx">in</span><span class="p">[</span><span class="nx">n</span><span class="p">]</span> <span class="o">+</span> <span class="nx">in</span><span class="p">[</span><span class="nx">n</span><span class="o">-</span><span class="mi">1</span><span class="p">];</span>
@@ -646,7 +649,7 @@ Let</p>
 \[x[n] = A_1 \sin(2 \pi f n T + \phi_1).\]</div>
 <p>If we apply Eq. <a class="reference internal" href="#equation-eq-simple-filter">(45)</a>, we get</p>
 <div class="math notranslate nohighlight">
-\[y[n] = A_1 \sin(2 \pi f n T + \phi_1) + A_1 \sin(2 \pi f (n+1) T + \phi_1).\]</div>
+\[y[n] = A_1 \sin(2 \pi f n T + \phi_1) + A_1 \sin(2 \pi f (n-1) T + \phi_1).\]</div>
 <p>Let us use <span class="math notranslate nohighlight">\(A_1 = 1\)</span> and <span class="math notranslate nohighlight">\(f = f_s/4 = 1/(4T)\)</span> and <span class="math notranslate nohighlight">\(\phi_1 = 0\)</span>.
 Then the output sinusoid is given by</p>
 <div class="math notranslate nohighlight">
@@ -716,7 +719,7 @@ Furthermore, writing <span class="math notranslate nohighlight">\(H(e^{i \omega 
 We have to keep in mind that by defining the frequency response as a function of <span class="math notranslate nohighlight">\(e^{i \omega T}\)</span>, we place the frequency ‘axis’ on the <em>unit circle</em> in the complex <span class="math notranslate nohighlight">\(z\)</span>-plane, since <span class="math notranslate nohighlight">\(|e^{i \omega T}| = 1\)</span>.</p>
 <p>As a result, adding multiples of the sampling frequency to <span class="math notranslate nohighlight">\(\omega\)</span> corresponds to traversing the whole cycles around the unit circle, since</p>
 <div class="math notranslate nohighlight">
-\[e^{i (\omega + k 2\pi f)T} = e^{i (\omega T + k 2 \pi)} = e^{i \omega T},\]</div>
+\[e^{i (\omega + k 2\pi f_s)T} = e^{i (\omega T + k 2 \pi)} = e^{i \omega T},\]</div>
 <p>whenever <span class="math notranslate nohighlight">\(k\)</span> is an integer.
 Since every discrete-time spectrum repeats in frequency with a ‘period’ equal to the sampling rate, we may restrict <span class="math notranslate nohighlight">\(\omega T\)</span> to one traversal of the unit circle.
 A typical choice is</p>
@@ -727,8 +730,8 @@ A typical choice is</p>
 <div class="definition admonition" id="def-frequency-response">
 <p class="admonition-title">Frequency, Amplitude, and Phase Response</p>
 <p>The <em>frequency response</em> of a <em>linear time-invariant filter</em> can be represented in one formula:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a97578db-0687-44df-b38e-07b691fd00c9">
-<span class="eqno">(46)<a class="headerlink" href="#equation-a97578db-0687-44df-b38e-07b691fd00c9" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-80fe27f1-53d8-474e-95f9-c0b72b45da4b">
+<span class="eqno">(46)<a class="headerlink" href="#equation-80fe27f1-53d8-474e-95f9-c0b72b45da4b" title="Permalink to this equation">#</a></span>\[\begin{equation}
 H(e^{i \omega T}) = \underbrace{G(\omega T)}_{\text{Amplitude}} \cdot \underbrace{e^{i \mathcal{\Theta}(\omega T)}}_{\text{Phase}},
 \end{equation}\]</div>
 <p>where <span class="math notranslate nohighlight">\(G(\omega T) := |H(e^{i \omega T})|\)</span> is the <em>amplitude (frequency) response</em> and <span class="math notranslate nohighlight">\(\mathcal{\Theta}(\omega T) := \angle H(e^{i \omega T})\)</span> the <em>phase response</em> of the filter.</p>
@@ -738,8 +741,8 @@ H(e^{i \omega T}) = \underbrace{G(\omega T)}_{\text{Amplitude}} \cdot \underbrac
 <span id="sec-analysis-simple-filter"></span><h2>Analysis of a Simple Filter<a class="headerlink" href="#analysis-of-a-simple-filter" title="Permalink to this headline">#</a></h2>
 <p>Let <span class="math notranslate nohighlight">\(x[n]\)</span> be an input signal, <span class="math notranslate nohighlight">\(y[n]\)</span> the output signal of the filter and <span class="math notranslate nohighlight">\(f_s = \frac{1}{T}\)</span> the sample rate.
 Let us start with a very <em>simple filter</em>:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3287a775-d173-4bd9-a29e-53d5ea926330">
-<span class="eqno">(47)<a class="headerlink" href="#equation-3287a775-d173-4bd9-a29e-53d5ea926330" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-7c94003e-3a71-4b68-be08-38bf749bbadb">
+<span class="eqno">(47)<a class="headerlink" href="#equation-7c94003e-3a71-4b68-be08-38bf749bbadb" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y[n] = x[n] + x[n-1], \quad n = 0, 1, 2, \ldots
 \end{equation}\]</div>
 <p>Note that <span class="math notranslate nohighlight">\(x[t]\)</span> is defined for <span class="math notranslate nohighlight">\(t = n T\)</span> with <span class="math notranslate nohighlight">\(n = 0, 1, 2, \ldots\)</span>
@@ -780,9 +783,9 @@ x[n] = e^{i \omega n T}.
 \[\begin{equation*}
 \begin{split}
 y[n] &amp;= e^{i \omega n T} + e^{i \omega (n-1) T}\\
-&amp;= e^{i \omega n T} + e^{i \omega n T} \cdot e^{-i \omega n T}\\
+&amp;= e^{i \omega n T} + e^{i \omega n T} \cdot e^{-i \omega T}\\
 &amp;= (1 + e^{-i \omega T}) \cdot e^{i \omega n T}\\
-&amp;= (1 + e^{-i \omega T}) \cdot x[n] = H(e^{i \omega} T) \cdot x[n].
+&amp;= (1 + e^{-i \omega T}) \cdot x[n] = H(e^{i \omega T}) \cdot x[n].
 \end{split}
 \end{equation*}\]</div>
 <p>We get the same solution as we got using the <a class="reference internal" href="z-transform.html#sec-simple-filter-example"><span class="std std-ref"><span class="math notranslate nohighlight">\(z\)</span>-transform</span></a>.
@@ -791,7 +794,7 @@ The <em>gain</em> for this filter is</p>
 \[G(\omega T) = |(1 + e^{-i \omega T})|\]</div>
 <p>and the phase response is</p>
 <div class="math notranslate nohighlight">
-\[\mathcal{\Theta}(\omega T) = \angle 1 + e^{-i \omega T}.\]</div>
+\[\mathcal{\Theta}(\omega T) = \angle \left( 1 + e^{-i \omega T} \right).\]</div>
 <p>We can further manipulate the formula for the <em>gain</em> by the following:</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
@@ -802,7 +805,7 @@ The <em>gain</em> for this filter is</p>
 \end{equation*}\]</div>
 <p>using</p>
 <div class="math notranslate nohighlight">
-\[\cos(\phi) = \frac{e^{i\phi} - e^{-i \phi} }{2}\]</div>
+\[\cos(\phi) = \frac{e^{i\phi} + e^{-i \phi} }{2}\]</div>
 <p>we get</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
@@ -860,12 +863,12 @@ This linear dependence is actually necessary.</p>
 <div class="definition admonition" id="def-form-lti-filter">
 <p class="admonition-title">General Form of a LTI Filter</p>
 <p>An LTI filter may be expressed in general as follows:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e384797b-970d-4486-9020-4b5aaf1893bc">
-<span class="eqno">(48)<a class="headerlink" href="#equation-e384797b-970d-4486-9020-4b5aaf1893bc" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-d76661ba-2c71-482e-8ddd-8e49d59cc531">
+<span class="eqno">(48)<a class="headerlink" href="#equation-d76661ba-2c71-482e-8ddd-8e49d59cc531" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \begin{split}
 y[n] &amp;= \text{Transfer function} \cdot \text{Circular motion}\\
-&amp;= G(\omega T) \cdot e^{i \mathcal{\Theta}(\omega T)} \cdot A \cdot e^{i \omega n T + \phi}\\
-&amp;= G(\omega T) A \cdot e^{i(\omega n T + \Theta(\omega) + \phi)}
+&amp;= G(\omega T) \cdot e^{i \mathcal{\Theta}(\omega T)} \cdot A \cdot e^{i (\omega n T + \phi)}\\
+&amp;= G(\omega T) A \cdot e^{i(\omega n T + \Theta(\omega T) + \phi)}
 \end{split}
 \end{equation}\]</div>
 </div>
@@ -881,37 +884,37 @@ The particular kind of filter implemented depends only on the definition of <spa
 We can use the <a class="reference internal" href="z-transform.html#sec-trensfer-function"><span class="std std-ref">transfer function</span></a> of <a class="reference internal" href="#def-form-lti-filter"><span class="std std-ref">LTI filters</span></a> to analyse the effects of the filter.
 Using the Z-transform, we get</p>
 <div class="math notranslate nohighlight">
-\[\mathcal{Z}\{ y[n] \} = \frac{(1 - |\alpha|) + \alpha \cdot z^{-1}}{1} = 1 - |\alpha| + \alpha \cdot z^{-1} = H(z).\]</div>
-<p>There is a <em>pole</em> at <span class="math notranslate nohighlight">\(z = \infty\)</span> and a <em>zero</em> at <span class="math notranslate nohighlight">\(z = \frac{\alpha}{|\alpha|-1}\)</span>.
+\[H(z) = \frac{\mathcal{Z}\{ y[n] \}}{\mathcal{Z}\{ x[n] \}} = \frac{(1 - |\alpha|) + \alpha \cdot z^{-1}}{1} = 1 - |\alpha| + \alpha \cdot z^{-1}.\]</div>
+<p>There is a <em>pole</em> at <span class="math notranslate nohighlight">\(z = 0\)</span> and a <em>zero</em> at <span class="math notranslate nohighlight">\(z = \frac{\alpha}{|\alpha|-1}\)</span>.
 Therefore,</p>
 <div class="math notranslate nohighlight">
 \[H(z) = (1 - |\alpha|) \cdot \left(1 - \frac{\alpha}{|\alpha|-1} z^{-1}\right)\]</div>
 <p>If we evaluate the <a class="reference internal" href="z-transform.html#theorem-transfer-function"><span class="std std-ref">transfer function</span></a> <span class="math notranslate nohighlight">\(H(z)\)</span> for <span class="math notranslate nohighlight">\(\alpha = 0.5\)</span> at the frequencies of interest we get the <a class="reference internal" href="#def-frequency-response"><span class="std std-ref">frequency response</span></a>:</p>
 <div class="math notranslate nohighlight">
 \[H(e^{i \omega T}) = 0.5 \cdot (1 + e^{-i\omega T})\]</div>
-<p>which is similar result we got in the last section!</p>
+<p>which is, up to the factor <span class="math notranslate nohighlight">\(0.5\)</span>, the result we got in the last section!</p>
 <p>Let us plot the <em>gain</em> in frequency for <span class="math notranslate nohighlight">\(T = 1\)</span> and different <span class="math notranslate nohighlight">\(\alpha\)</span>:</p>
 <div class="cell tag_remove-input docutils container">
 <div class="cell_output docutils container">
 <figure class="align-default" id="fig-one-zero">
 <a class="reference internal image-reference" href="../../../_images/ba833c92b55993dd948698727dce0c69e2cf395238d49194abd794b90420df34.png"><img alt="../../../_images/ba833c92b55993dd948698727dce0c69e2cf395238d49194abd794b90420df34.png" src="../../../_images/ba833c92b55993dd948698727dce0c69e2cf395238d49194abd794b90420df34.png" style="width: 600px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 31 </span><span class="caption-text">Gain of zero one filters with respect to the parameter <span class="math notranslate nohighlight">\(\alpha\)</span>. There is no parameter for the cutoff frequency.</span><a class="headerlink" href="#fig-one-zero" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 32 </span><span class="caption-text">Gain of one zero filters with respect to the parameter <span class="math notranslate nohighlight">\(\alpha\)</span>. There is no parameter for the cutoff frequency.</span><a class="headerlink" href="#fig-one-zero" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
 </div>
-<p>The unit generator <a class="reference external" href="http://doc.sccode.org/Classes/OneZero.html">OneZero</a> got his name by the fact that it has <strong>one zero</strong>.</p>
-<p>Remember that the filter completely filters <span class="math notranslate nohighlight">\(f_s/2\)</span>.
+<p>The unit generator <a class="reference external" href="http://doc.sccode.org/Classes/OneZero.html">OneZero</a> got its name by the fact that it has <strong>one zero</strong>.</p>
+<p>Remember that, for <span class="math notranslate nohighlight">\(\alpha = 0.5\)</span>, the filter completely filters <span class="math notranslate nohighlight">\(f_s/2\)</span>.
 But since <span class="math notranslate nohighlight">\(f_s = 44100\)</span> the overall effect of the filter is hardly audible.
 Without a <em>pole</em> the filtering effect is weak.
 This can be illustrated by using <span class="math notranslate nohighlight">\(T = 1/f_s\)</span> with <span class="math notranslate nohighlight">\(f_s = 44 100\)</span> for the plot combined with a log-scale:</p>
 <div class="cell tag_remove-input docutils container">
 <div class="cell_output docutils container">
 <figure class="align-default" id="fig-one-zero-log-scale">
-<a class="reference internal image-reference" href="../../../_images/20c6d9e9903c219c83db28e2d1f2b99ec1be9fe45e4bff042b2ce30b06f534b9.png"><img alt="../../../_images/20c6d9e9903c219c83db28e2d1f2b99ec1be9fe45e4bff042b2ce30b06f534b9.png" src="../../../_images/20c6d9e9903c219c83db28e2d1f2b99ec1be9fe45e4bff042b2ce30b06f534b9.png" style="width: 600px;" /></a>
+<a class="reference internal image-reference" href="../../../_images/a0c36728ce30dfdfd6ea058815d022a05846fe85ee2c05c7217bc99a804b1fd2.png"><img alt="../../../_images/a0c36728ce30dfdfd6ea058815d022a05846fe85ee2c05c7217bc99a804b1fd2.png" src="../../../_images/a0c36728ce30dfdfd6ea058815d022a05846fe85ee2c05c7217bc99a804b1fd2.png" style="width: 600px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 32 </span><span class="caption-text">Gain of zero one (lowpass) filters in dB with respect to the parameter <span class="math notranslate nohighlight">\(\alpha\)</span> on a log-scale using <span class="math notranslate nohighlight">\(T = 1 / 44100\)</span>. There is no parameter for the cutoff frequency.</span><a class="headerlink" href="#fig-one-zero-log-scale" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 33 </span><span class="caption-text">Gain of one zero (lowpass) filters in dB with respect to the parameter <span class="math notranslate nohighlight">\(\alpha\)</span> on a log-scale using <span class="math notranslate nohighlight">\(T = 1 / 44100\)</span>. There is no parameter for the cutoff frequency.</span><a class="headerlink" href="#fig-one-zero-log-scale" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -956,11 +959,8 @@ This can be illustrated by using <span class="math notranslate nohighlight">\(T 
 <p>we have <span class="math notranslate nohighlight">\(N = 1\)</span> and <span class="math notranslate nohighlight">\(M = 0, a_0 = 1, a_1 = -\alpha, b_0 = (1 - |\alpha|)\)</span>
 Therefore,</p>
 <div class="math notranslate nohighlight">
-\[\mathcal{Z}\{ y[n] \} = \frac{(1 - |\alpha|)}{1 - \alpha z^{-1}} = H(z).\]</div>
-<p>There is a <em>pole</em> at <span class="math notranslate nohighlight">\(z = \alpha\)</span> and a <em>zero</em> at <span class="math notranslate nohighlight">\(z = \infty\)</span>.
-Therefore,</p>
-<div class="math notranslate nohighlight">
-\[H(z) = \frac{(1 - |\alpha|)}{1 - \alpha z^{-1}}.\]</div>
+\[H(z) = \frac{\mathcal{Z}\{ y[n] \}}{\mathcal{Z}\{ x[n] \}} = \frac{(1 - |\alpha|)}{1 - \alpha z^{-1}}.\]</div>
+<p>There is a <em>pole</em> at <span class="math notranslate nohighlight">\(z = \alpha\)</span> and a <em>zero</em> at <span class="math notranslate nohighlight">\(z = 0\)</span>.</p>
 <p>If we evaluate <span class="math notranslate nohighlight">\(H(z)\)</span> for <span class="math notranslate nohighlight">\(\alpha = 0.5\)</span> at the frequencies of interest we can see the <em>frequency response</em>:</p>
 <div class="math notranslate nohighlight">
 \[H(e^{i \omega T}) = \frac{0.5}{1 - 0.5 e^{-i \omega T}} = \frac{1}{2 - e^{-i \omega T}}.\]</div>
@@ -970,16 +970,16 @@ Therefore,</p>
 <figure class="align-default" id="fig-one-pole">
 <a class="reference internal image-reference" href="../../../_images/6c6ffbd45e8a620df9eda2c90a7ca7abefcafec26d8aa6fe60e8f3947687526e.png"><img alt="../../../_images/6c6ffbd45e8a620df9eda2c90a7ca7abefcafec26d8aa6fe60e8f3947687526e.png" src="../../../_images/6c6ffbd45e8a620df9eda2c90a7ca7abefcafec26d8aa6fe60e8f3947687526e.png" style="width: 600px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 33 </span><span class="caption-text">Gain of one pole filters with respect to the parameter <span class="math notranslate nohighlight">\(\alpha\)</span>. There is no parameter for the cutoff frequency.</span><a class="headerlink" href="#fig-one-pole" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 34 </span><span class="caption-text">Gain of one pole filters with respect to the parameter <span class="math notranslate nohighlight">\(\alpha\)</span>. There is no parameter for the cutoff frequency.</span><a class="headerlink" href="#fig-one-pole" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
 </div>
-<p>This explains the name of the unit generator <a class="reference external" href="http://doc.sccode.org/Classes/OneZero.html">OnePole</a>.
-It got his name by the fact that it has <strong>one pole</strong>.
+<p>This explains the name of the unit generator <a class="reference external" href="http://doc.sccode.org/Classes/OnePole.html">OnePole</a>.
+It got its name by the fact that it has <strong>one pole</strong>.
 Compared to the <em>one zero filter</em> it is able to have a much steeper drop / increase in <em>gain</em>.
 Similar to the <em>one zero filter</em> it is a low pass filter for positive <span class="math notranslate nohighlight">\(\alpha\)</span> and high pass filter for negative <span class="math notranslate nohighlight">\(\alpha\)</span>.
-For both these filters, the cutoff frequency <span class="math notranslate nohighlight">\(f_c\)</span> is equal to 0 Hz, i.e., all frequencies are effected.</p>
+For both these filters, the cutoff frequency <span class="math notranslate nohighlight">\(f_c\)</span> is equal to 0 Hz, i.e., all frequencies are affected.</p>
 <p>If we use a sample frequency <span class="math notranslate nohighlight">\(f_s = 44 100\)</span> Hz, then we get the following realistic result below.
 As you can see, we have to choose <span class="math notranslate nohighlight">\(\alpha\)</span> close to <span class="math notranslate nohighlight">\(1.0\)</span> to achieve a drop in gain across audible frequencies.</p>
 <div class="cell tag_remove-input docutils container">
@@ -987,7 +987,7 @@ As you can see, we have to choose <span class="math notranslate nohighlight">\(\
 <figure class="align-default" id="fig-one-pole-log-scale">
 <a class="reference internal image-reference" href="../../../_images/6ac59a3b7c7f8cc200df3bfb0af9b6de8474f74c6ff4c371b8773f6b882fa52d.png"><img alt="../../../_images/6ac59a3b7c7f8cc200df3bfb0af9b6de8474f74c6ff4c371b8773f6b882fa52d.png" src="../../../_images/6ac59a3b7c7f8cc200df3bfb0af9b6de8474f74c6ff4c371b8773f6b882fa52d.png" style="width: 600px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 34 </span><span class="caption-text">Gain of one pole (lowpass) filters in dB with respect to the parameter <span class="math notranslate nohighlight">\(\alpha\)</span> on a log-scale using <span class="math notranslate nohighlight">\(T = 1 / 44100\)</span>. There is no parameter for the cutoff frequency.</span><a class="headerlink" href="#fig-one-pole-log-scale" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 35 </span><span class="caption-text">Gain of one pole (lowpass) filters in dB with respect to the parameter <span class="math notranslate nohighlight">\(\alpha\)</span> on a log-scale using <span class="math notranslate nohighlight">\(T = 1 / 44100\)</span>. There is no parameter for the cutoff frequency.</span><a class="headerlink" href="#fig-one-pole-log-scale" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -1031,27 +1031,28 @@ They are <em>2nd order Butterworth low-/highpass filter</em>.</p>
 <section id="analog-butterworth-filter">
 <h3>Analog Butterworth Filter<a class="headerlink" href="#analog-butterworth-filter" title="Permalink to this headline">#</a></h3>
 <p>A Butterworth filter is defined in the analog domain (Laplace transform, <span class="math notranslate nohighlight">\(H(s)\)</span>), not natively in the <span class="math notranslate nohighlight">\(z\)</span>-domain.
-The gain <span class="math notranslate nohighlight">\(G(\Omega)\)</span> of the a <span class="math notranslate nohighlight">\(n\)</span>-order <strong>analog</strong> Butterworth low-/highpass filter is defined by:</p>
+The gain <span class="math notranslate nohighlight">\(G(\Omega)\)</span> of an <span class="math notranslate nohighlight">\(n\)</span>-order <strong>analog</strong> Butterworth lowpass filter is defined by:</p>
 <div class="math notranslate nohighlight">
 \[G(\Omega) = |H(i \Omega)| = \frac{1}{\sqrt{1+ (\frac{\Omega}{\Omega_c})^{2n}}},\]</div>
 <p>where <span class="math notranslate nohighlight">\(\Omega_c\)</span> is the cutoff frequency (radian/seconds).
-Note that we are currently looking at an anlalog signal thus we do not use <span class="math notranslate nohighlight">\(H(e^{i \omega T})\)</span> but <span class="math notranslate nohighlight">\(H(i \Omega)\)</span>.</p>
+For the highpass filter, the fraction is inverted, i.e., it becomes <span class="math notranslate nohighlight">\(\Omega_c / \Omega\)</span>.
+Note that we are currently looking at an analog signal thus we do not use <span class="math notranslate nohighlight">\(H(e^{i \omega T})\)</span> but <span class="math notranslate nohighlight">\(H(i \Omega)\)</span>.</p>
 <p>The poles of <span class="math notranslate nohighlight">\(H(s)\)</span> are placed evenly on a semicircle in the left-half <span class="math notranslate nohighlight">\(s\)</span>-plane.
 So in the Laplace domain:</p>
 <div class="math notranslate nohighlight">
-\[H(s) = \frac{1}{\prod_{k=1}^n (s-s_k)},\]</div>
+\[H(s) = \frac{\Omega_c^n}{\prod_{k=1}^n (s-s_k)},\]</div>
 <p>where <span class="math notranslate nohighlight">\(s_k\)</span> are the Butterworth poles.</p>
 <p>The <em><a class="reference internal" href="#def-frequency-response"><span class="std std-ref">frequency response</span></a></em> of a <em>2nd order <strong>analog</strong> Butterworth lowpass filter</em> is illustrated below.
 <span class="math notranslate nohighlight">\(n\)</span> is the order as well as the number of <em>poles</em> of the filter.
 The filter reduces the gain (amplitude) for frequencies above the cutoff frequency and shifts their phases.
-Well, that is not entirely true because the cutoff frequency is also reduced by 6 <a class="reference internal" href="../../misc/terms.html#sec-intensity"><span class="std std-ref">decibel (dB)</span></a>, so the reduction starts a little bit below the cutoff frequency.
-Reducing the loudness by 6 dB means that the perceived level is reduced by a factor of 4.</p>
+Well, that is not entirely true because the gain at the cutoff frequency is already reduced by approximately 3 <a class="reference internal" href="../../misc/terms.html#sec-intensity"><span class="std std-ref">decibel (dB)</span></a>, so the reduction starts a little bit below the cutoff frequency.
+A reduction by 3 dB means that the amplitude is multiplied by <span class="math notranslate nohighlight">\(1/\sqrt{2} \approx 0.707\)</span>, i.e., the intensity is halved.</p>
 <div class="cell tag_remove-input docutils container">
 <div class="cell_output docutils container">
 <figure class="align-default" id="fig-gain-butterworth">
 <a class="reference internal image-reference" href="../../../_images/50ef69cd36e8d1f77a086e569ff047613e2afeb909b95e9b32cf84d3262b3673.png"><img alt="../../../_images/50ef69cd36e8d1f77a086e569ff047613e2afeb909b95e9b32cf84d3262b3673.png" src="../../../_images/50ef69cd36e8d1f77a086e569ff047613e2afeb909b95e9b32cf84d3262b3673.png" style="width: 600px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 35 </span><span class="caption-text">Gain of the analog Butterworth filters of order <span class="math notranslate nohighlight">\(n\)</span> where the cutoff frequency is equal to 1.0.</span><a class="headerlink" href="#fig-gain-butterworth" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 36 </span><span class="caption-text">Gain of the analog Butterworth filters of order <span class="math notranslate nohighlight">\(n\)</span> where the cutoff frequency is equal to 1.0.</span><a class="headerlink" href="#fig-gain-butterworth" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -1062,7 +1063,7 @@ Reducing the loudness by 6 dB means that the perceived level is reduced by a fac
 <figure class="align-default" id="fig-gain-butterworth-log-scale">
 <a class="reference internal image-reference" href="../../../_images/e3f32686f386b1413a2e32cfea9f9b01da63d0af668c49192bbab04474ed1a4a.png"><img alt="../../../_images/e3f32686f386b1413a2e32cfea9f9b01da63d0af668c49192bbab04474ed1a4a.png" src="../../../_images/e3f32686f386b1413a2e32cfea9f9b01da63d0af668c49192bbab04474ed1a4a.png" style="width: 600px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 36 </span><span class="caption-text">Gain in dB of the analog Butterworth lowpass filters of order <span class="math notranslate nohighlight">\(n\)</span> on a log-scale where the cutoff frequency is equal to 1.0.</span><a class="headerlink" href="#fig-gain-butterworth-log-scale" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 37 </span><span class="caption-text">Gain in dB of the analog Butterworth lowpass filters of order <span class="math notranslate nohighlight">\(n\)</span> on a log-scale where the cutoff frequency is equal to 1.0.</span><a class="headerlink" href="#fig-gain-butterworth-log-scale" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -1078,7 +1079,7 @@ It is a first order Padé approximant of the natural logarithm function that is 
 <p>When the <em>Laplace transform</em> is performed on a discrete-time signal (with each element of the discrete-time sequence attached to a correspondingly delayed unit impulse), the result is precisely the <a class="reference internal" href="z-transform.html#sec-z-transform"><span class="std std-ref"><span class="math notranslate nohighlight">\(z\)</span>-transform</span></a> of the discrete-time sequence with the substitution of</p>
 <div class="math notranslate nohighlight">
 \[z = e^{sT} = e^{i \omega T} = \frac{e^{i \omega T / 2}}{e^{- i \omega T / 2}} \approx \frac{1 + i \omega T / 2}{1 - i \omega T / 2}.\]</div>
-<p>The inverse of this mapping (and its first-order bilinear appoximation) is</p>
+<p>The inverse of this mapping (and its first-order bilinear approximation) is</p>
 <div class="math notranslate nohighlight">
 \[s = \frac{1}{T} \ln(z) \approx \frac{2}{T} \frac{z-1}{z+1} = \frac{2}{T} \frac{1-z^{-1}}{1+z^{-1}},\]</div>
 <p>where <span class="math notranslate nohighlight">\(T = 1/f_s\)</span> is the sampling period.
@@ -1089,17 +1090,21 @@ After substitution, the analog transfer function <span class="math notranslate n
 <div class="math notranslate nohighlight">
 \[H(z) = \frac{B(z^{-1})}{A(z^{-1})},\]</div>
 <p>where <span class="math notranslate nohighlight">\(B\)</span> and <span class="math notranslate nohighlight">\(A\)</span> are polynomials determined by filter order and cutoff.</p>
-<p>The <strong>approximated</strong> gain <span class="math notranslate nohighlight">\(G(\omega T)\)</span> of the a <span class="math notranslate nohighlight">\(n\)</span>-order <strong>digital</strong> Butterworth low-/highpass filter is defined by:</p>
+<p>On the unit circle, i.e., for <span class="math notranslate nohighlight">\(z = e^{i \omega T}\)</span>, we get</p>
 <div class="math notranslate nohighlight">
-\[G(\omega T) \approx \frac{1}{\sqrt{1+ (\frac{2}{T} \frac{e^{i \omega T}-1}{e^{i \omega T}+1})^{2n}}}\]</div>
-<p>Plotting this function gives not the same result compared to the analog version.
-There is a clear difference.</p>
+\[s = \frac{2}{T} \frac{e^{i \omega T}-1}{e^{i \omega T}+1} = i \frac{2}{T} \tan\left( \frac{\omega T}{2} \right).\]</div>
+<p>In other words, the digital frequency <span class="math notranslate nohighlight">\(\omega\)</span> corresponds to the analog frequency <span class="math notranslate nohighlight">\(\Omega = \frac{2}{T} \tan(\omega T / 2)\)</span>.
+Therefore, the gain <span class="math notranslate nohighlight">\(G(\omega T)\)</span> of an <span class="math notranslate nohighlight">\(n\)</span>-order <strong>digital</strong> Butterworth lowpass filter is defined by:</p>
+<div class="math notranslate nohighlight">
+\[G(\omega T) = \frac{1}{\sqrt{1+ \left(\frac{2}{T \Omega_c} \tan\left( \frac{\omega T}{2} \right) \right)^{2n}}}\]</div>
+<p>Plotting this function does not give the same result compared to the analog version.
+There is a clear difference: the frequency axis is warped such that the gain drops to zero at the Nyquist frequency.</p>
 <div class="cell tag_remove-input docutils container">
 <div class="cell_output docutils container">
 <figure class="align-default" id="fig-gain-butterworth-digital">
-<a class="reference internal image-reference" href="../../../_images/68db4ff667af2bf4bd675caf80a977f31714f098279f7b07e2ba737de17cf378.png"><img alt="../../../_images/68db4ff667af2bf4bd675caf80a977f31714f098279f7b07e2ba737de17cf378.png" src="../../../_images/68db4ff667af2bf4bd675caf80a977f31714f098279f7b07e2ba737de17cf378.png" style="width: 600px;" /></a>
+<a class="reference internal image-reference" href="../../../_images/2a1ed81e592bc14f5f39c29440701c424dfa2c53ce7976cd9dd7f2faf167d471.png"><img alt="../../../_images/2a1ed81e592bc14f5f39c29440701c424dfa2c53ce7976cd9dd7f2faf167d471.png" src="../../../_images/2a1ed81e592bc14f5f39c29440701c424dfa2c53ce7976cd9dd7f2faf167d471.png" style="width: 600px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 37 </span><span class="caption-text">Gain of the approximation of the digital Butterworth filters of order <span class="math notranslate nohighlight">\(n\)</span> where the cutoff frequency is equal to 1.0.</span><a class="headerlink" href="#fig-gain-butterworth-digital" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 38 </span><span class="caption-text">Gain of the digital Butterworth filters of order <span class="math notranslate nohighlight">\(n\)</span> for <span class="math notranslate nohighlight">\(T = 1\)</span> where the analog cutoff frequency is equal to 1.0.</span><a class="headerlink" href="#fig-gain-butterworth-digital" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -1147,7 +1152,7 @@ We have</p>
 \[\phi_k = \frac{\pi}{2} + \frac{(2k+1)\pi}{2n}, \quad k=0,1.\]</div>
 <p>For <span class="math notranslate nohighlight">\(n=2\)</span>, the poles are at 135 and 225 degrees:</p>
 <div class="math notranslate nohighlight">
-\[s_{1,2} = \Omega_c e^{\pm 3\pi /4}.\]</div>
+\[s_{1,2} = \Omega_c e^{\pm i 3\pi /4}.\]</div>
 <p>The denominator polynomial (monic) formed from these poles is</p>
 <div class="math notranslate nohighlight">
 \[(s-s_1)(s-s_2) = s^2 - (s_1+s_2)s + s_1s_2 = s^2 + \sqrt{2}\Omega_c s + \Omega_c^2.\]</div>
@@ -1186,15 +1191,15 @@ The output of the filter <span class="math notranslate nohighlight">\(y[n]\)</sp
 <div class="definition admonition" id="def-impulse-response">
 <p class="admonition-title">Impulse Response</p>
 <p>The <em>impulse response</em>, or <em>impulse response function (IRF)</em>, of a filter is its output when presented with a brief input signal, called an <em>impulse</em> <span class="math notranslate nohighlight">\(\delta(t)\)</span>.
-In the discrete case this the impulse is defined by the <a class="reference internal" href="#def-kronecker-delta"><span class="std std-ref">Kronecker <span class="math notranslate nohighlight">\(\delta\)</span>-function</span></a> <span class="math notranslate nohighlight">\(\delta[n]\)</span>.</p>
+In the discrete case, the impulse is defined by the <a class="reference internal" href="#def-kronecker-delta"><span class="std std-ref">Kronecker <span class="math notranslate nohighlight">\(\delta\)</span>-function</span></a> <span class="math notranslate nohighlight">\(\delta[n]\)</span>.</p>
 </div>
-<p>The <em>Dirac delta distribution</em> (<span class="math notranslate nohighlight">\(\delta\)</span> distribution), also known as <em>unit impulse</em>, is a generalized function or distribution over the real numbers, whose value is zero everywhere expect at zero, and whose integral over the entire real line is equal to one:</p>
+<p>The <em>Dirac delta distribution</em> (<span class="math notranslate nohighlight">\(\delta\)</span> distribution), also known as <em>unit impulse</em>, is a generalized function or distribution over the real numbers, whose value is zero everywhere except at zero, and whose integral over the entire real line is equal to one:</p>
 <div class="math notranslate nohighlight">
-\[\delta(t) = 0 \Rightarrow t \neq 0 \quad \land \quad \int_{-\infty}^\infty \delta(t) dt = 1.\]</div>
-<p>Strictly speaking <span class="math notranslate nohighlight">\(\delta(t)\)</span> not a function because it is not defined for <span class="math notranslate nohighlight">\(\delta(0)\)</span>.
+\[t \neq 0 \Rightarrow \delta(t) = 0 \quad \land \quad \int_{-\infty}^\infty \delta(t) dt = 1.\]</div>
+<p>Strictly speaking <span class="math notranslate nohighlight">\(\delta(t)\)</span> is not a function because <span class="math notranslate nohighlight">\(\delta(0)\)</span> is not defined.
 One can define</p>
 <div class="math notranslate nohighlight">
-\[\delta(t) = \lim\limits_{b \rightarrow 0} \frac{1}{|b| \sqrt{\pi}} e^{-(x/b)^2}.\]</div>
+\[\delta(t) = \lim\limits_{b \rightarrow 0} \frac{1}{|b| \sqrt{\pi}} e^{-(t/b)^2}.\]</div>
 <p>Interestingly, the Dirac delta function is the neutral element of the <a class="reference internal" href="convolution.html#sec-convolution"><span class="std std-ref">convolution</span></a>, that is,</p>
 <div class="math notranslate nohighlight">
 \[(y * \delta) = (\delta * y) = y.\]</div>
@@ -1202,8 +1207,8 @@ One can define</p>
 <div class="definition admonition" id="def-kronecker-delta">
 <p class="admonition-title">Kronecker <span class="math notranslate nohighlight">\(\delta\)</span>-Function</p>
 <p>The <em>Kronecker delta function</em> <span class="math notranslate nohighlight">\(\delta : \mathbb{Z} \rightarrow \{0, 1\}\)</span> is defined by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-9217ae6c-3652-4bc9-8528-d65138376e6c">
-<span class="eqno">(51)<a class="headerlink" href="#equation-9217ae6c-3652-4bc9-8528-d65138376e6c" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-d64656c4-3fd9-4b2e-a4f9-cd508beba706">
+<span class="eqno">(51)<a class="headerlink" href="#equation-d64656c4-3fd9-4b2e-a4f9-cd508beba706" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \delta[n] = \begin{cases}
 1, &amp; \text{if } n = 0,\\
 0, &amp; \text{otherwise}.
@@ -1217,19 +1222,19 @@ For example, the filter response of our <em>simple filter</em> is</p>
 <p>which gives us <span class="math notranslate nohighlight">\(h[0] = h[1] = 1\)</span> and <span class="math notranslate nohighlight">\(h[n] = 0\)</span> for all <span class="math notranslate nohighlight">\(n \geq 2\)</span>.
 Note that any signal <span class="math notranslate nohighlight">\(x[\cdot]\)</span> can be expressed as a combination of weighted delta functions, i.e.,</p>
 <div class="math notranslate nohighlight">
-\[x[n] = \delta_n[n] \cdot x[n] \text{ with } \delta_n[k] = \delta[k-n].\]</div>
+\[x[n] = \sum\limits_{k=-\infty}^{\infty} x[k] \cdot \delta[n-k].\]</div>
 <div class="definition admonition" id="def-fir-filter">
 <p class="admonition-title">FIR Filter</p>
 <p>A filter with a finite impulse response, e.g. echoes, is called a <em>finite impulse response (FIR)</em> filter.
 All filters of the form</p>
-<div class="amsmath math notranslate nohighlight" id="equation-02378d4e-fac8-492d-a54b-1cdc71826cd7">
-<span class="eqno">(52)<a class="headerlink" href="#equation-02378d4e-fac8-492d-a54b-1cdc71826cd7" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-166edcc8-b903-4f18-98ec-268556ae1b5b">
+<span class="eqno">(52)<a class="headerlink" href="#equation-166edcc8-b903-4f18-98ec-268556ae1b5b" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y[n] = \sum\limits_{k=0}^M b_k x[n-k]
 \end{equation}\]</div>
 <p>are <em>FIR filters</em>.</p>
 </div>
 <p>A <a class="reference internal" href="#sec-one-zero-analysis"><span class="std std-ref">one zero filter</span></a> is a FIR filter.
-A <a class="reference internal" href="#sec-one-pole-analysis"><span class="std std-ref">one pole filter</span></a> is a <em>infinite impulse response (IIR)</em> filter since the feedback process will create an endless number of decaying impulses.</p>
+A <a class="reference internal" href="#sec-one-pole-analysis"><span class="std std-ref">one pole filter</span></a> is an <em>infinite impulse response (IIR)</em> filter since the feedback process will create an endless number of decaying impulses.</p>
 <div class="definition admonition" id="def-iir-filter">
 <p class="admonition-title">IIR Filter</p>
 <p>A filter with an infinite impulse response, e.g. echo with feedback, is called an <em>infinite impulse response (IIR)</em> filter.</p>
@@ -1237,15 +1242,15 @@ A <a class="reference internal" href="#sec-one-pole-analysis"><span class="std s
 <p>Let’s look at the <em>one pole filter</em> with <span class="math notranslate nohighlight">\(\alpha = 0.5\)</span> for simplification.
 We get</p>
 <div class="math notranslate nohighlight">
-\[h[n] = 0.5 \delta[n] + 0.5 h[n-1] = 0.5 \delta[n] + 0.5 h[n-1]\]</div>
-<p>with <span class="math notranslate nohighlight">\(h[0] = \delta[0] = 0.5\)</span>.
+\[h[n] = 0.5 \delta[n] + 0.5 h[n-1]\]</div>
+<p>with <span class="math notranslate nohighlight">\(h[0] = 0.5 \delta[0] = 0.5\)</span>.
 It follows that <span class="math notranslate nohighlight">\(h[1] = 0.25\)</span>, <span class="math notranslate nohighlight">\(h[2] = 0.125\)</span> and in general</p>
 <div class="math notranslate nohighlight">
 \[h[n] = 0.5^{n+1}, \quad n = 0, 1, 2, \ldots\]</div>
-<p>In other words the impulse response <span class="math notranslate nohighlight">\(h\)</span> converges to zero <span class="math notranslate nohighlight">\(\lim_{n \leftarrow \infty} h[n] = 0\)</span> but never reaches it.
+<p>In other words the impulse response <span class="math notranslate nohighlight">\(h\)</span> converges to zero <span class="math notranslate nohighlight">\(\lim_{n \rightarrow \infty} h[n] = 0\)</span> but never reaches it.
 If we compute the <em>discrete-time Fourier transform</em> of <span class="math notranslate nohighlight">\(h[\cdot]\)</span> we should get the frequency response <span class="math notranslate nohighlight">\(H(e^{i \omega T})\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[\sum\limits_{n-=\infty}^\infty h[n] e^{-i \omega n T} = \sum\limits_{n = 0}^\infty 0.5^{n+1} e^{-i \omega n T} = \frac{1}{2-e^{i \omega T}}\]</div>
+\[\sum\limits_{n=-\infty}^\infty h[n] e^{-i \omega n T} = \sum\limits_{n = 0}^\infty 0.5^{n+1} e^{-i \omega n T} = \frac{1}{2-e^{-i \omega T}}\]</div>
 <p>Note that the last step is non-trivial!</p>
 <!-- TODO? --></section>
 </section>

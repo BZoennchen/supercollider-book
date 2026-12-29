@@ -13,7 +13,7 @@ kernelspec:
 (sec-harmonic-series)=
 # Harmonic Series
 
-Let us recreate or approximate  the [sawtooth wave](sec-square-wave) without using the [LFSaw](https://doc.sccode.org/Classes/LFTri.html) or [Saw](https://doc.sccode.org/Classes/Saw.html) unit generator.
+Let us recreate or approximate  the [sawtooth wave](sec-sawtooth-wave) without using the [LFSaw](https://doc.sccode.org/Classes/LFSaw.html) or [Saw](https://doc.sccode.org/Classes/Saw.html) unit generator.
 Instead, we use a bunch of [SinOsc](https://doc.sccode.org/Classes/SinOsc.html) oscillators.
 This gives us full control over the amplitude of each frequency, i.e. full control over the power distribution.
 
@@ -42,15 +42,15 @@ audio_path = '../../../sounds/saw-approx.mp3'
 ipd.Audio(audio_path)
 ```
 
-```{admonition} Client vs Sever
+```{admonition} Client vs Server
 :name: attention-invalid-synthdef-arguments
 :class: attention
 We are tempted to convert the variable ``n`` into an argument that we can change while the synth is playing!
 Here we enter the limits of a synth or, in other words, the difference between ``sclang`` and the code running on the audio server.
 
 ``sclang`` is executed on the client.
-Therefore, the ``do``-construct is executed on the client before the synth definition is sent to the server.
-In some sense, the synth definition is compiled, and ``n`` is a variable that is fixed at run time.
+Therefore, the ``collect``-construct is executed on the client before the synth definition is sent to the server.
+In some sense, the synth definition is compiled, and ``n`` is a variable that is fixed as soon as the synth runs.
 Consequently, changing ``n`` while the synth is playing will not change anything.
 ```
 
@@ -60,15 +60,15 @@ If we only use the first ten harmonics, the sound is much more dull, and it beco
 However, for me, at least, at some point, it is hard to perceive any difference if I add even more harmonics.
 
 Ok, so far so good.
-Of course, it makes no real sense to recreate the *pure* [sawtooth wave](sec-square-wave) by multiple oscillators because it is much more computational expensive.
-But if we introduce modulation we can create many different sounds that can not be produced by only one [sawtooth wave](sec-square-wave).
+Of course, it makes no real sense to recreate the *pure* [sawtooth wave](sec-sawtooth-wave) by multiple oscillators because it is computationally much more expensive.
+But if we introduce modulation we can create many different sounds that can not be produced by only one [sawtooth wave](sec-sawtooth-wave).
 Even with filters this can be quite challenging or impossible.
 
-For example, a string of a *perfect* violin makes a sound that can be described by a [sawtooth wave](sec-square-wave) -- each harmonic of the fundamental is present.
+For example, a string of a *perfect* violin makes a sound that can be described by a [sawtooth wave](sec-sawtooth-wave) -- each harmonic of the fundamental is present.
 However, there is no globally determining envelope.
 Instead, each frequency changes its power over time independently.
 This gives the violin its distinct [timbre](sec-timbre).
-A real violin sounds completely different than a [sawtooth wave](sec-square-wave) combined with an [envelope](sec-envelope).
+A real violin sounds completely different than a [sawtooth wave](sec-sawtooth-wave) combined with an [envelope](sec-envelope).
 Furthermore, the world is imperfect, and so is the violin -- there is always some distortion, also within the frequencies.
 Fortunately, our ears like this slight imperfection.
 By introducing imperfections, the sound becomes more gentle.
@@ -149,7 +149,7 @@ $$[f \cdot (1-\epsilon); f \cdot (1+\epsilon)].$$
 
 In the code below, I call $\epsilon$ ``detune``.
 The detune changes over time.
-The updated version of ``\sine_sum`` looks like the following:
+The updated version of ``\saw_approx`` looks like the following:
 
 ```isc
 (

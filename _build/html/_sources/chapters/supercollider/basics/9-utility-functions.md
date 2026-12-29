@@ -163,10 +163,10 @@ For example, the following code gives us [midi notes](sec-midi-notes) which belo
 We need the brackets to evaluate the function multiple times.
 The following build-in sampling functions can be used, where the receiver ``x`` is a number:
 
-+ ``coin(x)``: returns ``true`` with the probability of ``x`` and ``false`` with the probability ``x-1``.
++ ``coin(x)``: returns ``true`` with the probability of ``x`` and ``false`` with the probability ``1-x``.
 + ``rand(x)``: uniformly distributed number from ``0`` up to ``x`` (exclusive).
 + ``rand2(x)``: uniformly distributed number from ``-x`` up to ``x``.
-+ ``rrand(a, b)``: a random number in the interval ]``a``, ``b``[.
++ ``rrand(a, b)``: a random number between ``a`` and ``b`` (both inclusive if ``a`` and ``b`` are integers).
 + ``linrand(x)``: a linearly distributed random number from zero to ``x``.
 + ``bilinrand(x)``: a bilateral linearly distributed random number from ``-x`` to ``x``.
 + ``sum3rand(x)``: a random number from ``-x`` to ``x`` is the result of summing three uniform random generators to yield a bell-like distribution.

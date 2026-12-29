@@ -42,7 +42,7 @@ Before we start I highly recommend that you read section [Discrete Fourier Trans
 Let me first repeat the example from [Discrete Fourier Transform](sec-dft) using the same sample rate of 4 Hz.
 First, we define the function 
 
-$$y[n] = 5 + 2 \cos(\pi/3 n - \pi/2) + 3 \cos(\pi n)$$
+$$y[n] = 5 + 2 \cos(\pi/2 \cdot n - \pi/2) + 3 \cos(\pi n)$$
 
 ```isc
 y = { |t| 5 + (2 * cos(2*pi*t-(pi/2))) + (3 * cos(4 * pi * t))}
@@ -66,7 +66,7 @@ cosTable = Signal.fftCosTable(size);
 result = fft(real, imag, cosTable);
 
 ("signal: "++real).postln;
-("magintutes: "++(result.magnitude/size)).postln;
+("magnitudes: "++(result.magnitude/size)).postln;
 ("phases: "++result.phase).postln;
 nil
 )
@@ -79,11 +79,13 @@ The output should show the following:
 ```
 size: 8.0
 signal: Signal[ 8.0, 4.0, 8.0, 0.0, 8.0, 4.0, 8.0, 0.0 ]
-magintutes: [ 5.0, 0.0, 1.0, 0.0, 3.0, 0.0, 1.0, 0.0 ]
+magnitudes: [ 5.0, 0.0, 1.0, 0.0, 3.0, 0.0, 1.0, 0.0 ]
 phases: [ 0.0, 0.0, -1.5707963267949, 0.0, 0.0, 0.0, 1.5707963267949, 0.0 ]
 ```
 
-Note that we divide the magnitude by the size of the signal to get the actual amplitudes of the Fourier series ``y`` and that 
+Note that we divide the magnitude by the size of the signal to get the actual amplitudes of the (exponential) Fourier series of ``y``.
+The amplitude 2 of the 1 Hz sinusoid is split evenly over its positive and its negative frequency, i.e., over the 3rd and the 7th entry.
+Also note that 
 
 $$1.5707963267949 \approx \frac{\pi}{2}.$$
 
@@ -122,8 +124,8 @@ The following example has no effect on the input 'in' since we merely transform 
     chain = FFT(
         buffer: LocalBuf(2048), 
         in: in, 
-        hop: 0.5, // offset of te next FFT, rnages from > 0 to <= 1.
-        wintype: 0, // -1 triangle, 0 sine, 1 Hann
+        hop: 0.5, // offset of the next FFT, ranges from > 0 to <= 1.
+        wintype: 0, // -1 rectangular, 0 sine, 1 Hann
         active: 1, // 1 active, <= 0 inactive
         winsize: 0 // 0 => equal to the buffer
     ); 	
@@ -138,10 +140,10 @@ The following example has no effect on the input 'in' since we merely transform 
 
 To process sound SuperCollider has a selection of phase vocoder (PV) unit generators which are commonly used as in place operators on the [FFT](https://doc.sccode.org/Classes/FFT.html) data.
 SuperCollider [phase vocoder](https://doc.sccode.org/Guides/FFT-Overview.html#PV%20and%20FFT%20UGens%20in%20the%20Standard%20Library) is a technique used in computer music to manipulate blocks of spectral data before reconversion.
-The process of buffering, windowing, conversion, overlap-add, etc.
+The process of buffering, windowing, conversion, overlap-add, etc. is handled by the [FFT](https://doc.sccode.org/Classes/FFT.html) and [IFFT](https://doc.sccode.org/Classes/IFFT.html) unit generators.
 
 In the following example, we basically filter [WhiteNoise](https://doc.sccode.org/Classes/WhiteNoise.html) by randomly setting most coefficients thus frequencies to zero.
-Whenever the impulse triggers [PV_RandComb](https://doc.sccode.org/Classes/PV_RandComb.html) and the selection of non-zero frequencies changes.
+Whenever the impulse triggers [PV_RandComb](https://doc.sccode.org/Classes/PV_RandComb.html), the selection of non-zero frequencies changes.
 Since the ``windowsize`` determines the lowest frequency we can capture, increasing the buffer size will reduce the pitch of the result.
 
 ```isc
@@ -201,8 +203,8 @@ index.linexp(b.numFrames, 0, 0.3, 1.0);
 ``` 
 
 reduces the amplitude of high frequencies.
-To infuse movement, I deploy 2048 low-frequency [Pluse](https://doc.sccode.org/Classes/Pluse.html) unit generators.
-Since ``active`` is smaller than the number frames/windows, i.e. ``b.numFrames`` I utilize ``wrapAt`` to wrap around.
+To infuse movement, I deploy 2048 low-frequency [Pulse](https://doc.sccode.org/Classes/Pulse.html) unit generators.
+Since ``active`` is smaller than the number of frames, i.e. ``b.numFrames`` I utilize ``wrapAt`` to wrap around.
 Consequently, a pattern of active frequencies is repeated.
 
 ```isc
@@ -267,10 +269,10 @@ TODO
 
 ## Mel Frequency Cepstral Coefficients
 
-I introduced the [mel-spectogram](sec-mel-spectrogram) in the section [discrete Fourier transform](sec-dft) and I recommend reading it before you continue.
+I introduced the [mel-spectrogram](sec-mel-spectrogram) in the section [discrete Fourier transform](sec-dft) and I recommend reading it before you continue.
 
 In the following example, we use two synths.
-One creates the audio signal and the other applies a mel-analysis and sends 13 mel-coefficient to a control bus.
+One creates the audio signal and the other applies a mel-analysis and sends 13 mel-coefficients to a control bus.
 Every 0.1 second we read from the control bus and store the data in an $n \times 13$ array.
 
 ```isc
@@ -284,7 +286,7 @@ SynthDef(\signal, {
         harmonic = harmonic * ((i+1)**2).reciprocal * exprand(1.0, 0.1);
         sig = sig + harmonic;
     };
-    sig* 0.5;
+    sig = sig * 0.5;
     Out.ar(\out.kr(0), sig);
 }).add;
 
@@ -299,23 +301,21 @@ SynthDef(\mel, {
 )
 
 (
-var audio = Bus.control(s, numChannels: 2);
-var control = Bus.audio(s, numChannels: 2);
+var audio = Bus.audio(s, numChannels: 2);
+var control = Bus.control(s, numChannels: 13);
 var data = [];
 
 a = Synth(\mel, [in: audio, out: 0, cout: control]);
 b = Synth(\signal, [freq: 150, out: audio]);
-a.setn(1!13);
-	
 fork {
     100.do {
-        control.getn(13, { |val| { data.add(val); }.defer });
+        control.getn(13, { |val| data = data.add(val); });
         0.1.wait;
     };
     data.postln;
     a.free;
     b.free;
-}.play;
+};
 )
 ```
 
@@ -337,7 +337,7 @@ mystnb:
     width: 900px
   figure:
     name: mel-example-1
-    caption: Mel-spectrogram of the generated signal. 
+    caption: MFCCs of the generated signal. 
 ---
 import numpy as np
 import matplotlib.pyplot as plt

@@ -112,7 +112,7 @@ So $N$ does not change the maximum frequency you can see---only the resolution b
 :name: def-frequencies-of-dft
 :class: example
 
-If $f_s = 1000$ Hz then $N=100$ leads to $\Delta f = 10$ Hz (per bin) in the range $f_s/N$ to $f_s$.
+If $f_s = 1000$ Hz then $N=100$ leads to $\Delta f = 10$ Hz (per bin) in the range $[0, f_s)$.
 If $N=1000$, the resolution increases (not the range), that is, $\Delta f = 1$ Hz (per bin).
 
 ```
@@ -133,7 +133,7 @@ $$T = \frac{N}{f_s}.$$
 Therefore, increasing $N$ (with fixed $f_s$) means that we are analyzing a longer time window of the signal.
 A longer observation leads to better frequency resolution, but poorer time localization (this is the **time-frequency tradeoff**).
 
-The DFT also implicitly assumes that the $N$ samples form **one period** of a period signal and if the signal is not periodic with period $N$, *spectral leakage* occurs.
+The DFT also implicitly assumes that the $N$ samples form **one period** of a periodic signal and if the signal is not periodic with period $N$, *spectral leakage* occurs.
 So $N$ also determines the "artificial" period the DFT wraps the signal around.
 
 Therefore, we expect limitations when dealing with inharmonic content because any content within the signal which is not part of some harmonic will be approximated by those harmonics and since we only compute a finite number of coefficients, this approximation is imperfect.
@@ -146,7 +146,7 @@ Similar to the *[Fourier transform](def-fourier-transform-exp)* there is an inve
 
 The *inverse discrete Fourier transform IDFT* transforms a sequence of $N$ *complex numbers* $c[0], \ldots, c[N-1]$ into another sequence of complex numbers  $y[0], \ldots, y[N-1]$, such that 
 
-$$\mathcal{F}\{c\} = y[n] = \frac{1}{N} \sum\limits_{k=0}^{N-1} c[k] \cdot e^{i\frac{2\pi}{N}kn},$$
+$$\mathcal{F}^{-1}\{c\} = y[n] = \frac{1}{N} \sum\limits_{k=0}^{N-1} c[k] \cdot e^{i\frac{2\pi}{N}kn},$$
 
 where $c[k]$ for $k = 0, \ldots, N-1$ are the coefficients of the *[discrete Fourier transform](def-discrete-fourier-transform)*.
 ````
@@ -161,13 +161,13 @@ $$y(t) = \underbrace{5}_{\text{DC}} + \underbrace{2 \cos(2\pi t - \pi/2)}_{\text
 
 The frequency of the fundamental of the signal is 1 Hz and it consists of one additional harmonic.
 So let us choose a sample rate $f_s = 4$ Hz that is double the frequency of the highest frequency of the signal.
-If use $N=4$, that is, 4 samples $\Delta f = 1$ Hz and the DFT assumes that $f_s/N = 1$ is the fundamental.
-Furthermore, we capture one period we need to sample within $[0;1)$ and all frequencies occuring in the signal.
+If we use $N=4$, that is, 4 samples, then $\Delta f = 1$ Hz and the DFT assumes that $f_s/N = 1$ is the fundamental.
+Furthermore, to capture one period and all frequencies occurring in the signal, we need to sample within $[0;1)$.
 Everything works out.
 
 The values of the discrete samples are given by:
 
-$$y[n] = 5 + 2 \cos(\pi/3 n - \pi/2) + 3 \cos(\pi n)$$
+$$y[n] = 5 + 2 \cos(\pi/2 \cdot n - \pi/2) + 3 \cos(\pi n)$$
 
 We get $y[0] = 8$, $y[1] = 4$, $y[2] = 8$, $y[3] = 0$.
 
@@ -200,7 +200,7 @@ fig = ax.legend()
 ```
 
 Let us implement the *DFT* and *IDFT* using ``sclang``.
-The following code is inefficient but suffice for our purposes.
+The following code is inefficient but suffices for our purposes.
 
 ### DFT
 
@@ -297,15 +297,15 @@ $$\text{arctan2}(\text{Im}(c[n]), \text{Re}(c[n])).$$
 
 Furthermore, because of *[Nyquist–Shannon sampling theorem](theorem-sampling)*, we can not compute the amplitude (and phase) of frequencies greater than 2 Hz.
 In general, all $c[n]$ with $n > \frac{N}{2}$ are **invalid** because of *[aliasing](def-aliasing)*.
-Therefore, $c[3] = 4i$ is ''incorrect''.
-We can not distinguish the sinusoid of frequency $1$ from the sinusoid of frequency $3 = 1 + f_s$.
-Therefore, 
+Therefore, $c[3] = 4i$ does not tell us anything about a sinusoid of 3 Hz.
+We can not distinguish frequency $3$ from the (negative) frequency $-1 = 3 - f_s$.
+In fact, $c[3] = \overline{c[1]}$ and both coefficients together represent the sinusoid of 1 Hz:
 
-$$c[1] = 2 \cdot 4i = 8i.$$
+$$|c[1]| + |c[3]| = 2 \cdot |c[1]| = 8.$$
 
 In summary, we get
 
-$$A_0 = \frac{1}{N} |c[0]| = \frac{20}{4} = 5, \quad A_1 = \frac{2}{4} c[1] = \frac{8}{4} = 2, \quad A_2 = \frac{1}{4} c[2] = \frac{12}{4} = 3.$$
+$$A_0 = \frac{1}{N} |c[0]| = \frac{20}{4} = 5, \quad A_1 = \frac{2}{N} |c[1]| = \frac{8}{4} = 2, \quad A_2 = \frac{1}{N} |c[2]| = \frac{12}{4} = 3.$$
 
 Furthermore, **we can perfectly reconstruct the original continuous harmonic signal** $y(t)$!
 
@@ -463,15 +463,15 @@ ax[1].set_ylabel(r'$\theta$ (radian)');
 
 There are actually two problems here:
 
-+ *Picket fence effect*: We are trying to represent a frequency $(3/4 \cdot 1/16)$ that is not an integer multiple of the fundamental analysis frequency $f_N = 1/16$, so the results do not fit appropriately as harmonics of $f_N$. We cannot view the underlying continuous spectrum because the DFT limits us to integer multiples of the fundamental analysis frequency $f_N$. This is analogous to observing a row of evenly spaced trees through a picket fence.
++ *Picket fence effect*: We are trying to represent a frequency $(4/3 \cdot 1/16)$ that is not an integer multiple of the fundamental analysis frequency $f_N = 1/16$, so the results do not fit appropriately as harmonics of $f_N$. We cannot view the underlying continuous spectrum because the DFT limits us to integer multiples of the fundamental analysis frequency $f_N$. This is analogous to observing a row of evenly spaced trees through a picket fence.
 + *Leakage*: Discontinuities at the edge of the analysis window spray noise throughout the rest of the spectrum. This phenomenon is called *leakage* because the energy that should be in one spectral harmonic spreads away (leaks) into adjacent harmonics.
 
 To reduce the picket fence effect, we can increase the spectral frequency resolution by artificially increasing the number of samples, e.g., by padding them with zeros.
 The leakage problem is more serious.
 The best we can do is devise a workaround.
-We create a function exactly as long as the analysis window gradually fades in and fades out at the edges.
+We create a function exactly as long as the analysis window that gradually fades in and fades out at the edges.
 If we multiply the signal to be analyzed by this function (which is called *windowing*), we decrease the effect of any discontinuities at the edges of the analysis window because the discontinuities are heavily attenuated at the analysis window edges.
-This helps to reduce the impact, but there is no free lunch because any alternation of the input signal will have some effect on the resulting spectrum.
+This helps to reduce the impact, but there is no free lunch because any alteration of the input signal will have some effect on the resulting spectrum.
 
 The problem can be fixed if we choose $N=12$.
 The following plot shows that $y_{idft}(t)$ is a perfect reconstruction of $y(t)$.
@@ -677,7 +677,7 @@ In the field of *machine learning*, they offer a nice representation of a sound 
 
 As we know, when we speak or when any sound is produced, different frequencies of sound are created.
 These frequencies, when combined, form a complex sound wave. The human ear responds more to certain frequencies and less to others.
-Specifically, we are more sensitive to lower frequencies (like a bass guitar) than higher frequencies (like a flute), especially at low volumes.
+Specifically, we can distinguish lower frequencies much better than higher frequencies, i.e., a difference of 100 Hz is obvious for low notes but hardly noticeable at 10000 Hz.
 This is the concept behind the *Mel scale*, which is a *perceptual scale of pitches* that approximates the human ear's response to different frequencies.
 
 
@@ -703,7 +703,7 @@ Process to create MFCC features.
 The *Mel filter bank* is a collection of overlapping triangular filters that are applied to this spectrum. These filters are not linearly spaced, because they're designed to mimic the nonlinear frequency resolution of the human auditory system, which is more fine-grained at lower frequencies and coarser at higher frequencies.
 
 The *discrete cosine transform (DCT)* is used in the *MFCC* process as a kind of *compression* step to reduce the dimensionality of the output. 
-It is used to transform the *log Mel spectrum* (the output of the Mel filter bank) into the time domain.
+It is used to transform the *log Mel spectrum* (the output of the Mel filter bank) into the so-called *cepstral domain*.
 The outputs of each filter in the Mel filter bank are not completely independent of each other; there's often a lot of correlation because the filters overlap.
 The *DCT* is similar to the DFT, but whereas the DFT expresses a signal in terms of complex exponentials (i.e., sinusoids and cosines), the DCT uses only cosines.
 This is useful because the log Mel spectrum is a real-valued signal, and the symmetry of the cosine function allows for a more compact and efficient representation of such signals than complex exponentials.
@@ -721,7 +721,7 @@ mystnb:
     width: 900px
   figure:
     name: fig-mfcc
-    caption: MFCC of the Nutcracker suite using only 13 bins.
+    caption: Mel-spectrogram of the Nutcracker suite using only 13 Mel bands.
 ---
 M = librosa.feature.melspectrogram(y=x, n_fft=n_fft, hop_length=hop_length, sr=sr, n_mels=13, fmax=8000)
 

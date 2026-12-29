@@ -547,7 +547,7 @@ On a computer, audio is digitalized.
 That is, we are dealing with <strong>discrete signals</strong>.</p>
 <section id="definitions">
 <h2>Definitions<a class="headerlink" href="#definitions" title="Permalink to this headline">#</a></h2>
-<p>To deal with a <strong>periodic</strong> and <strong>discrete</strong> signal, we switch from the <em><a class="reference internal" href="z-transform.html#def-fourier-transform-exp"><span class="std std-ref">Fourier transform</span></a></em> to the <em><a class="reference internal" href="#def-discrete-fourier-transform"><span class="std std-ref">discrete Fourier transform</span></a></em>.
+<p>To deal with a <strong>periodic</strong> and <strong>discrete</strong> signal, we switch from the <em><a class="reference internal" href="fourier-transform.html#def-fourier-transform-exp"><span class="std std-ref">Fourier transform</span></a></em> to the <em><a class="reference internal" href="#def-discrete-fourier-transform"><span class="std std-ref">discrete Fourier transform</span></a></em>.
 If we want to handle a <strong>non-periodic</strong> and <strong>discrete</strong> signal, we apply the <em>discrete-time Fourier transform (DTFT)</em> instead.
 Because of their similarity, one can easily confuse DFT with the DTFT thus I include this section on <a class="reference internal" href="#sec-dft-vs-dtft"><span class="std std-ref">Difference between DFT and DTFT</span></a> at the bottom, but for audio signals, the DTFT is not that relevant.</p>
 <div class="definition admonition" id="def-fourier-series-exp-discrete">
@@ -581,7 +581,7 @@ So the coverage is independent of <span class="math notranslate nohighlight">\(N
 So <span class="math notranslate nohighlight">\(N\)</span> does not change the maximum frequency you can see—only the resolution between bins.</p>
 <div class="example admonition" id="def-frequencies-of-dft">
 <p class="admonition-title">Example</p>
-<p>If <span class="math notranslate nohighlight">\(f_s = 1000\)</span> Hz then <span class="math notranslate nohighlight">\(N=100\)</span> leads to <span class="math notranslate nohighlight">\(\Delta f = 10\)</span> Hz (per bin) in the range <span class="math notranslate nohighlight">\(f_s/N\)</span> to <span class="math notranslate nohighlight">\(f_s\)</span>.
+<p>If <span class="math notranslate nohighlight">\(f_s = 1000\)</span> Hz then <span class="math notranslate nohighlight">\(N=100\)</span> leads to <span class="math notranslate nohighlight">\(\Delta f = 10\)</span> Hz (per bin) in the range <span class="math notranslate nohighlight">\([0, f_s)\)</span>.
 If <span class="math notranslate nohighlight">\(N=1000\)</span>, the resolution increases (not the range), that is, <span class="math notranslate nohighlight">\(\Delta f = 1\)</span> Hz (per bin).</p>
 </div>
 <p>However, due to the <a class="reference internal" href="sampling.html#theorem-sampling"><span class="std std-ref">Nyquist–Shannon sampling theorem</span></a> we can only rely on the first half of coefficients, i.e.,</p>
@@ -596,15 +596,15 @@ If <span class="math notranslate nohighlight">\(N=1000\)</span>, the resolution 
 \[T = \frac{N}{f_s}.\]</div>
 <p>Therefore, increasing <span class="math notranslate nohighlight">\(N\)</span> (with fixed <span class="math notranslate nohighlight">\(f_s\)</span>) means that we are analyzing a longer time window of the signal.
 A longer observation leads to better frequency resolution, but poorer time localization (this is the <strong>time-frequency tradeoff</strong>).</p>
-<p>The DFT also implicitly assumes that the <span class="math notranslate nohighlight">\(N\)</span> samples form <strong>one period</strong> of a period signal and if the signal is not periodic with period <span class="math notranslate nohighlight">\(N\)</span>, <em>spectral leakage</em> occurs.
+<p>The DFT also implicitly assumes that the <span class="math notranslate nohighlight">\(N\)</span> samples form <strong>one period</strong> of a periodic signal and if the signal is not periodic with period <span class="math notranslate nohighlight">\(N\)</span>, <em>spectral leakage</em> occurs.
 So <span class="math notranslate nohighlight">\(N\)</span> also determines the “artificial” period the DFT wraps the signal around.</p>
 <p>Therefore, we expect limitations when dealing with inharmonic content because any content within the signal which is not part of some harmonic will be approximated by those harmonics and since we only compute a finite number of coefficients, this approximation is imperfect.</p>
-<p>Similar to the <em><a class="reference internal" href="z-transform.html#def-fourier-transform-exp"><span class="std std-ref">Fourier transform</span></a></em> there is an inverse transformation.</p>
+<p>Similar to the <em><a class="reference internal" href="fourier-transform.html#def-fourier-transform-exp"><span class="std std-ref">Fourier transform</span></a></em> there is an inverse transformation.</p>
 <div class="definition admonition" id="def-inverse-discrete-fourier-transform">
 <p class="admonition-title">Inverse Discrete Fourier Transform (IDFT)</p>
 <p>The <em>inverse discrete Fourier transform IDFT</em> transforms a sequence of <span class="math notranslate nohighlight">\(N\)</span> <em>complex numbers</em> <span class="math notranslate nohighlight">\(c[0], \ldots, c[N-1]\)</span> into another sequence of complex numbers  <span class="math notranslate nohighlight">\(y[0], \ldots, y[N-1]\)</span>, such that</p>
 <div class="math notranslate nohighlight">
-\[\mathcal{F}\{c\} = y[n] = \frac{1}{N} \sum\limits_{k=0}^{N-1} c[k] \cdot e^{i\frac{2\pi}{N}kn},\]</div>
+\[\mathcal{F}^{-1}\{c\} = y[n] = \frac{1}{N} \sum\limits_{k=0}^{N-1} c[k] \cdot e^{i\frac{2\pi}{N}kn},\]</div>
 <p>where <span class="math notranslate nohighlight">\(c[k]\)</span> for <span class="math notranslate nohighlight">\(k = 0, \ldots, N-1\)</span> are the coefficients of the <em><a class="reference internal" href="#def-discrete-fourier-transform"><span class="std std-ref">discrete Fourier transform</span></a></em>.</p>
 </div>
 <p>Note that the <em><a class="reference internal" href="#def-inverse-discrete-fourier-transform"><span class="std std-ref">inverse discrete Fourier transform IDFT</span></a></em> is a specific example of a <em><a class="reference internal" href="#def-fourier-series-exp-discrete"><span class="std std-ref">discrete Fourier series</span></a></em>.</p>
@@ -616,12 +616,12 @@ So <span class="math notranslate nohighlight">\(N\)</span> also determines the �
 \[y(t) = \underbrace{5}_{\text{DC}} + \underbrace{2 \cos(2\pi t - \pi/2)}_{\text{1 Hz}} + \underbrace{3 \cdot \cos(4\pi t)}_{\text{2 Hz}}.\]</div>
 <p>The frequency of the fundamental of the signal is 1 Hz and it consists of one additional harmonic.
 So let us choose a sample rate <span class="math notranslate nohighlight">\(f_s = 4\)</span> Hz that is double the frequency of the highest frequency of the signal.
-If use <span class="math notranslate nohighlight">\(N=4\)</span>, that is, 4 samples <span class="math notranslate nohighlight">\(\Delta f = 1\)</span> Hz and the DFT assumes that <span class="math notranslate nohighlight">\(f_s/N = 1\)</span> is the fundamental.
-Furthermore, we capture one period we need to sample within <span class="math notranslate nohighlight">\([0;1)\)</span> and all frequencies occuring in the signal.
+If we use <span class="math notranslate nohighlight">\(N=4\)</span>, that is, 4 samples, then <span class="math notranslate nohighlight">\(\Delta f = 1\)</span> Hz and the DFT assumes that <span class="math notranslate nohighlight">\(f_s/N = 1\)</span> is the fundamental.
+Furthermore, to capture one period and all frequencies occurring in the signal, we need to sample within <span class="math notranslate nohighlight">\([0;1)\)</span>.
 Everything works out.</p>
 <p>The values of the discrete samples are given by:</p>
 <div class="math notranslate nohighlight">
-\[y[n] = 5 + 2 \cos(\pi/3 n - \pi/2) + 3 \cos(\pi n)\]</div>
+\[y[n] = 5 + 2 \cos(\pi/2 \cdot n - \pi/2) + 3 \cos(\pi n)\]</div>
 <p>We get <span class="math notranslate nohighlight">\(y[0] = 8\)</span>, <span class="math notranslate nohighlight">\(y[1] = 4\)</span>, <span class="math notranslate nohighlight">\(y[2] = 8\)</span>, <span class="math notranslate nohighlight">\(y[3] = 0\)</span>.</p>
 <div class="cell tag_remove-input docutils container">
 <div class="cell_output docutils container">
@@ -631,7 +631,7 @@ Everything works out.</p>
 </div>
 </div>
 <p>Let us implement the <em>DFT</em> and <em>IDFT</em> using <code class="docutils literal notranslate"><span class="pre">sclang</span></code>.
-The following code is inefficient but suffice for our purposes.</p>
+The following code is inefficient but suffices for our purposes.</p>
 <section id="dft">
 <h3>DFT<a class="headerlink" href="#dft" title="Permalink to this headline">#</a></h3>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
@@ -684,14 +684,14 @@ Since <span class="math notranslate nohighlight">\(y(t)\)</span> is a real-value
 \[\text{arctan2}(\text{Im}(c[n]), \text{Re}(c[n])).\]</div>
 <p>Furthermore, because of <em><a class="reference internal" href="sampling.html#theorem-sampling"><span class="std std-ref">Nyquist–Shannon sampling theorem</span></a></em>, we can not compute the amplitude (and phase) of frequencies greater than 2 Hz.
 In general, all <span class="math notranslate nohighlight">\(c[n]\)</span> with <span class="math notranslate nohighlight">\(n &gt; \frac{N}{2}\)</span> are <strong>invalid</strong> because of <em><a class="reference internal" href="sampling.html#def-aliasing"><span class="std std-ref">aliasing</span></a></em>.
-Therefore, <span class="math notranslate nohighlight">\(c[3] = 4i\)</span> is ‘’incorrect’’.
-We can not distinguish the sinusoid of frequency <span class="math notranslate nohighlight">\(1\)</span> from the sinusoid of frequency <span class="math notranslate nohighlight">\(3 = 1 + f_s\)</span>.
-Therefore,</p>
+Therefore, <span class="math notranslate nohighlight">\(c[3] = 4i\)</span> does not tell us anything about a sinusoid of 3 Hz.
+We can not distinguish frequency <span class="math notranslate nohighlight">\(3\)</span> from the (negative) frequency <span class="math notranslate nohighlight">\(-1 = 3 - f_s\)</span>.
+In fact, <span class="math notranslate nohighlight">\(c[3] = \overline{c[1]}\)</span> and both coefficients together represent the sinusoid of 1 Hz:</p>
 <div class="math notranslate nohighlight">
-\[c[1] = 2 \cdot 4i = 8i.\]</div>
+\[|c[1]| + |c[3]| = 2 \cdot |c[1]| = 8.\]</div>
 <p>In summary, we get</p>
 <div class="math notranslate nohighlight">
-\[A_0 = \frac{1}{N} |c[0]| = \frac{20}{4} = 5, \quad A_1 = \frac{2}{4} c[1] = \frac{8}{4} = 2, \quad A_2 = \frac{1}{4} c[2] = \frac{12}{4} = 3.\]</div>
+\[A_0 = \frac{1}{N} |c[0]| = \frac{20}{4} = 5, \quad A_1 = \frac{2}{N} |c[1]| = \frac{8}{4} = 2, \quad A_2 = \frac{1}{N} |c[2]| = \frac{12}{4} = 3.\]</div>
 <p>Furthermore, <strong>we can perfectly reconstruct the original continuous harmonic signal</strong> <span class="math notranslate nohighlight">\(y(t)\)</span>!</p>
 <p>Now you might wonder what happened to the <a class="reference internal" href="complex.html#sec-complex-numbers"><span class="std std-ref">complex number</span></a> <span class="math notranslate nohighlight">\(c[1] = -4i\)</span>?
 Remember, multiplying by <span class="math notranslate nohighlight">\(i\)</span> equates to a counterclockwise rotation by 90 degrees.
@@ -763,15 +763,15 @@ Computing the IDFT gives us the correct sample points, i.e., <span class="math n
 </div>
 <p>There are actually two problems here:</p>
 <ul class="simple">
-<li><p><em>Picket fence effect</em>: We are trying to represent a frequency <span class="math notranslate nohighlight">\((3/4 \cdot 1/16)\)</span> that is not an integer multiple of the fundamental analysis frequency <span class="math notranslate nohighlight">\(f_N = 1/16\)</span>, so the results do not fit appropriately as harmonics of <span class="math notranslate nohighlight">\(f_N\)</span>. We cannot view the underlying continuous spectrum because the DFT limits us to integer multiples of the fundamental analysis frequency <span class="math notranslate nohighlight">\(f_N\)</span>. This is analogous to observing a row of evenly spaced trees through a picket fence.</p></li>
+<li><p><em>Picket fence effect</em>: We are trying to represent a frequency <span class="math notranslate nohighlight">\((4/3 \cdot 1/16)\)</span> that is not an integer multiple of the fundamental analysis frequency <span class="math notranslate nohighlight">\(f_N = 1/16\)</span>, so the results do not fit appropriately as harmonics of <span class="math notranslate nohighlight">\(f_N\)</span>. We cannot view the underlying continuous spectrum because the DFT limits us to integer multiples of the fundamental analysis frequency <span class="math notranslate nohighlight">\(f_N\)</span>. This is analogous to observing a row of evenly spaced trees through a picket fence.</p></li>
 <li><p><em>Leakage</em>: Discontinuities at the edge of the analysis window spray noise throughout the rest of the spectrum. This phenomenon is called <em>leakage</em> because the energy that should be in one spectral harmonic spreads away (leaks) into adjacent harmonics.</p></li>
 </ul>
 <p>To reduce the picket fence effect, we can increase the spectral frequency resolution by artificially increasing the number of samples, e.g., by padding them with zeros.
 The leakage problem is more serious.
 The best we can do is devise a workaround.
-We create a function exactly as long as the analysis window gradually fades in and fades out at the edges.
+We create a function exactly as long as the analysis window that gradually fades in and fades out at the edges.
 If we multiply the signal to be analyzed by this function (which is called <em>windowing</em>), we decrease the effect of any discontinuities at the edges of the analysis window because the discontinuities are heavily attenuated at the analysis window edges.
-This helps to reduce the impact, but there is no free lunch because any alternation of the input signal will have some effect on the resulting spectrum.</p>
+This helps to reduce the impact, but there is no free lunch because any alteration of the input signal will have some effect on the resulting spectrum.</p>
 <p>The problem can be fixed if we choose <span class="math notranslate nohighlight">\(N=12\)</span>.
 The following plot shows that <span class="math notranslate nohighlight">\(y_{idft}(t)\)</span> is a perfect reconstruction of <span class="math notranslate nohighlight">\(y(t)\)</span>.</p>
 <div class="cell tag_remove-input docutils container">
@@ -881,7 +881,7 @@ It reduces the full spectrum to the most important aspects.</p>
 In the field of <em>machine learning</em>, they offer a nice representation of a sound (especially since MFCCs as well as spectrograms are images thus a convolutional neural network can deal with these representations).</p>
 <p>As we know, when we speak or when any sound is produced, different frequencies of sound are created.
 These frequencies, when combined, form a complex sound wave. The human ear responds more to certain frequencies and less to others.
-Specifically, we are more sensitive to lower frequencies (like a bass guitar) than higher frequencies (like a flute), especially at low volumes.
+Specifically, we can distinguish lower frequencies much better than higher frequencies, i.e., a difference of 100 Hz is obvious for low notes but hardly noticeable at 10000 Hz.
 This is the concept behind the <em>Mel scale</em>, which is a <em>perceptual scale of pitches</em> that approximates the human ear’s response to different frequencies.</p>
 <p>The calculation of the <em>MFCC</em> is an elegant method to separate the <em>excitation signal</em> and the <em>impulse response</em> of the filter.
 After applying the STFT and throwing away the phase information, we take the logarithm of the amplitude spectrum.
@@ -901,7 +901,7 @@ Alternatively, one can use the <em>principal component analysis PCA</em> to achi
 </figure>
 <p>The <em>Mel filter bank</em> is a collection of overlapping triangular filters that are applied to this spectrum. These filters are not linearly spaced, because they’re designed to mimic the nonlinear frequency resolution of the human auditory system, which is more fine-grained at lower frequencies and coarser at higher frequencies.</p>
 <p>The <em>discrete cosine transform (DCT)</em> is used in the <em>MFCC</em> process as a kind of <em>compression</em> step to reduce the dimensionality of the output.
-It is used to transform the <em>log Mel spectrum</em> (the output of the Mel filter bank) into the time domain.
+It is used to transform the <em>log Mel spectrum</em> (the output of the Mel filter bank) into the so-called <em>cepstral domain</em>.
 The outputs of each filter in the Mel filter bank are not completely independent of each other; there’s often a lot of correlation because the filters overlap.
 The <em>DCT</em> is similar to the DFT, but whereas the DFT expresses a signal in terms of complex exponentials (i.e., sinusoids and cosines), the DCT uses only cosines.
 This is useful because the log Mel spectrum is a real-valued signal, and the symmetry of the cosine function allows for a more compact and efficient representation of such signals than complex exponentials.
@@ -913,7 +913,7 @@ These basis functions are much like the “standard patterns” that the filter 
 <figure class="align-default" id="fig-mfcc">
 <a class="reference internal image-reference" href="../../../_images/adb2a757054ffc510fbbb1327ed9030e77856d2e407f8c6214ca93873855fe69.png"><img alt="../../../_images/adb2a757054ffc510fbbb1327ed9030e77856d2e407f8c6214ca93873855fe69.png" src="../../../_images/adb2a757054ffc510fbbb1327ed9030e77856d2e407f8c6214ca93873855fe69.png" style="width: 900px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 24 </span><span class="caption-text">MFCC of the Nutcracker suite using only 13 bins.</span><a class="headerlink" href="#fig-mfcc" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 24 </span><span class="caption-text">Mel-spectrogram of the Nutcracker suite using only 13 Mel bands.</span><a class="headerlink" href="#fig-mfcc" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>

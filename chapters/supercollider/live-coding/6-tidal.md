@@ -46,7 +46,8 @@ For example,
 d1 $ s "hh"
 ```
 
-plays the sample "hh" (hi-hat) starting the sample at the beginning cycle for duration of one cycle which lasts for ``0.5625`` seconds by default.
+plays the sample "hh" (hi-hat) starting the sample at the beginning cycle for the duration of one cycle.
+By default, Tidal plays ``0.5625`` cycles per second, that is, one cycle lasts for approximately ``1.78`` seconds.
 In fact, ``d1 $ s "hh"`` is a *pattern* which is a connection to the [SuperDirt](https://github.com/musikinformatik/SuperDirt) synthesizer one can use to play audio samples, synthesizers, and so on.
 We can use ``d1, d2, ..., d9`` and even our own named patterns.
 
@@ -255,13 +256,13 @@ ipd.Audio(audio_path)
 
 The second one, ``d2``, plays samples from the ``clap`` directory in my samples folder. 
 The gain function takes the control pattern (cpattern) on the left and sets the amplitude to the number provided as the first argument, in this case, ``(slow 8 $ range 0.8 1.2 sine)``. 
-Although ``sine`` produces numbers ranging from -1 to 1, using range 0.8 1.2 modifies these values to 
+In Tidal, ``sine`` produces numbers ``x`` ranging from 0 to 1 (and not from -1 to 1). Using ``range 0.8 1.2`` modifies these values to 
 
 ```haskell
-(+-1) * (upper-lower) + lower
+x * (upper-lower) + lower
 ``` 
 
-resulting in a range of 0.4 to 1.2. The function ``speed 2`` raises the pitch of a sample by approximately one octave.
+resulting in a range of 0.8 to 1.2. The function ``speed 2`` raises the pitch of a sample by approximately one octave.
 
 The structure of the pattern is defined by ``n "3 ~ 0 [~ 3]"``. Here, ``~`` represents a rest. 
 Thus, sample ``3`` is triggered at the onset of the cycle with a duration of 1/4 cycle. 

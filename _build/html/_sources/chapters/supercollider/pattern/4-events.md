@@ -159,8 +159,8 @@ SuperCollider will always take the most substantial value, e.g., frequency over 
 
 ### Timing
 
-First of all, time is measured in beats per second (bps), and events are scheduled on a specific [TempoClock](https://doc.sccode.org/Tutorials/Getting-Started/14-Scheduling-Events.html) that runs at a particular bps.
-The default clock runs at 60 beats per second.
+First of all, time is measured in beats, and events are scheduled on a specific [TempoClock](https://doc.sccode.org/Tutorials/Getting-Started/14-Scheduling-Events.html) that runs at a particular number of beats per second (bps).
+The default clock runs at 60 beats per minute, i.e., 1 beat per second.
 We will discuss later how we can change this.
 
 Let us look at the parameters determining the timing of a stream of events $e_1, \ldots, e_n$.
@@ -292,7 +292,7 @@ In fact, there are many ways to define the pitch of the event, i.e., the played 
 
 One of the concepts are the so-called *midi notes*.
 It is baked into [MIDI](sec-midi).
-This system assigns ascending numbers to the keys of a piano, defining C3 to be the midi note 60.
+This system assigns ascending numbers to the keys of a piano, defining C4 to be the midi note 60.
 The argument works together with ``\ctranspose`` and ``\harmonics``.
 ``\ctranspose`` is added to ``\midinote``.
 The overall formula looks like the following:
@@ -342,7 +342,7 @@ Is equivalent to
 ```
 
 We can also use the [chromatic note index](sec-chromatic-scale) ``\note`` to compute the ``\midinote``, which is handy if we do not want to work with midi notation but with a more musical-related notation that gives us a more flexible way to change certain properties of a note, e.g., the root and the specific octave we are playing it in.
-By default ``\note: 0`` maps to ``\midinote: 60``, i.e., C3.
+By default ``\note: 0`` maps to ``\midinote: 60``, i.e., C4.
 The following formula shows the exact relationship:
 
 ```isc
@@ -424,10 +424,10 @@ Both of the following code lines generate a sound of equal amplitude.
 ```
 
 Note that ``\db`` is a logarithmic unit used to measure sound level.
-Doubling the amplitude is approximately equal to adding 3 dB.
+Doubling the amplitude is approximately equal to adding 6 dB.
 
 ```isc
--6.dpamp    // 0.50118723362727
+-6.dbamp    // 0.50118723362727
 0.dbamp     // 1.0
 6.dbamp     // 1.9952623149689
 12.dbamp    // 3.981071705535
@@ -504,9 +504,9 @@ audio_path = '../../../sounds/event-saw-1.mp3'
 ipd.Audio(audio_path)
 ```
 
-First, we add a very simple synth, then we play it for a duration of ``0.2`` beats per second (bps).
+First, we add a very simple synth, then we play it for a duration of ``0.2`` beats.
 
-If we look closely, we can observe that there is a ``sustain`` argument that is set to 80 percent of the duration, i.e. to ``0.16`` beats per seconds.
+If we look closely, we can observe that there is a ``sustain`` argument that is set to 80 percent of the duration, i.e. to ``0.16`` beats.
 This is because the default values of our arguments are defined as follows.
 
 ```isc

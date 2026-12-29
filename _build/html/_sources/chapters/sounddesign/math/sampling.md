@@ -99,8 +99,8 @@ Uniform sampling implies that we sample every $T_s$ seconds or $f_s$ times a sec
 
 ### Loss of Information
 
-Indeed, that's not quite precise enough because we represent all [complex number](sec-complex-numbers) or irrational numbers by floating point numbers.
-Therefore, for complex a number $z = a + ib$,
+Indeed, that's not quite precise enough because we represent all [complex numbers](sec-complex-numbers) or irrational numbers by floating point numbers.
+Therefore, for a complex number $z = a + ib$,
 
 $$a, b \in \mathbb{Q}$$
 
@@ -133,11 +133,11 @@ lineplot(x2, y2, ax= ax, fig=fig, marker = 'o', ms=7.0, linestyle = 'None')
 fig.suptitle(r'Discretized sine wave using a sample rate of 4 (green), 9 (orange), and 99 (blue).');
 ```
 
-For example, let us assume our *sample rate* (also called sample frequency) $f_s$ is 9 hertz (Hz), meaning we sample in an equidistant nine times a second.
-And let us assume we want to sample a sine wave $y(t) = \sin(2\pi \cdot f \cdot t)$ with a frequency of 6 Hz, i.e., $f = 1$.
+For example, let us assume our *sample rate* (also called sample frequency) $f_s$ is 9 hertz (Hz), meaning we sample nine times a second at equidistant points in time.
+And let us assume we want to sample a sine wave $y(t) = \sin(2\pi \cdot f \cdot t)$ with a frequency of 1 Hz, i.e., $f = 1$.
 Then 
 
-$$y_N[0] \approx y(0/9) = 0, \ y_N[1] \approx y(1/9) = 0.643, \ y_N[2] \approx y(2/12) = 0.985$$
+$$y_N[0] \approx y(0/9) = 0, \ y_N[1] \approx y(1/9) = 0.643, \ y_N[2] \approx y(2/9) = 0.985$$
 
 and in general
 
@@ -148,7 +148,7 @@ In the image above the orange points indicate our sample points of the continuou
 You can also see that if we only use a sample rate of 2 Hz all our sample values would be zero, indicating that the sample rate is surely too small in comparison to the frequency of the sine wave.
 
 The following code generates the samples for our example.
-You can play around with the ``sampeRate`` $f_s$ and the frequency $f$.
+You can play around with the ``sampleRate`` $f_s$ and the frequency $f$.
 Note however that the $x$-axis gives you the sample number (starting from 0) instead of the time $t$.
 
 ```isc
@@ -182,7 +182,7 @@ Therefore, an audio signal $y: \mathbb{N} \rightarrow \mathbb{Q}$ represents 1 s
 $$y[n], y[n+1], \ldots, y[n+44099].$$
 
 If we use single-precision floating point, then each sample requires 32-bit or 4 bytes.
-Therefore, the signal uses up approximately 1.67 MiB (often wrongly written as MB / MegaByte).
+Therefore, the signal uses up approximately 0.17 MiB per second and channel (often wrongly written as MB / MegaByte).
 Sound in its raw form is quite memory intensive!
 
 When the highest frequency of a signal is less than one-half of the sample rate, the resulting discrete-time sequence is said to be free of the distortion known as **aliasing** (different signals become indistinguishable to each other).
@@ -192,7 +192,7 @@ This follows from the so called *Nyquist–Shannon sampling theorem*.
 :name: theorem-sampling
 :class: theorem
 
-If a function $y(t)$ contains no frequencies higher than $f$ hertz, it is completely determined by giving its ordinates at a series of points spaced $1/(2f)$ seconds apart. In other words, when sampling an analog signal the sampling frequnecy must be greater than twice the highest frequency component of the analog signal to be able to reconstruct the original signal from the sampled version.
+If a function $y(t)$ contains no frequencies higher than $f$ hertz, it is completely determined by giving its ordinates at a series of points spaced $1/(2f)$ seconds apart. In other words, when sampling an analog signal the sampling frequency must be greater than twice the highest frequency component of the analog signal to be able to reconstruct the original signal from the sampled version.
 ````
 
 I will not prove this theorem here because it involves techniques like the [Fourier transform](sec-fourier-transform) that we have not yet covered, but from our example you get some of the intuition.
@@ -205,7 +205,7 @@ If the sample frequency is less than twice the highest frequency component, then
 ````
 
 The consequence of *aliasing* is that we cannot recover the original signal, so aliasing has to be avoided except if you want to use it intentionally.
-Sampling too slowly will produce a sequence $y(t)$ that could have originated from a number of signals.
+Sampling too slowly will produce a sequence $y[n]$ that could have originated from a number of signals.
 So there is **no** chance of recovering the original one.
 
 To avoid aliasing we have to sample fast enough.
@@ -220,7 +220,7 @@ This will give us an inexact reconstruction but can still be a good enough solut
 ````
 
 In the example above we can observe aliasing.
-We can see that a sample rate of 1 Hz is too low to capture $y(t) = \sin(2\pi \cdot f \cdot t)$ for $f = 2, 3, 6$ Hz.
+We can see that a sample rate of 2 Hz is too low to capture $y(t) = \sin(2\pi \cdot f \cdot t)$ for $f = 2, 3, 6$ Hz.
 All these sine waves could also appear as a sine wave of 1 Hz.
 They are indistinguishable if we use a *sample rate* that low.
 

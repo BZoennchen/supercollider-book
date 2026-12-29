@@ -24,7 +24,7 @@ Note that I simplified them a bit such that no ``SuperDirt`` specific classes ar
 ```isc
 /*
 Frequency scaler with speed like samples have it
-Switch on by settig speedFreq > 0
+Switch on by setting speedFreq > 0
 Intermediate values scale proportionally
 */
 
@@ -52,7 +52,7 @@ The higher the frequency of a partial, the shorter its duration and the faster i
 This is achieved by the `tscale`, an array of floating-point numbers.
 The implemented formula is:
 
-$$\frac{f}{100} \cdot h_i^{-2+\text{clip}(d, 0, 2)}$$
+$$\frac{100}{f} \cdot h_i^{-2+\text{clip}(d, 0, 2)}$$
 
 where $f$ is the fundamental frequency `\freq`, $d$ is the `\decay`, and $h_i$ is the $i$-th harmonic.
 Clipping serves as a safeguard to keep values within a reasonable range.
@@ -115,9 +115,9 @@ audio_path = '../../../sounds/supergong.mp3'
 ipd.Audio(audio_path)
 ```
 
-## super888
+## super808
 
-``\super888`` is a vaguely 808-ish kick drum based on a [SinOscFB](https://doc.sccode.org/Classes/SinOscFB.html), that is, a sine oscillator that has phase modulation feedback; its output plugs back into the phase input where the ``feedback`` argument controls the amplitude of phase feedback in radians.
+``\super808`` is a vaguely 808-ish kick drum based on a [SinOscFB](https://doc.sccode.org/Classes/SinOscFB.html), that is, a sine oscillator that has phase modulation feedback; its output plugs back into the phase input where the ``feedback`` argument controls the amplitude of phase feedback in radians.
 As usual, ``\sustain`` controls the overall duration.
 [LPF](https://doc.sccode.org/Classes/LPF.html) filters very high frequencies to reduce the glitchiness of the sound.
 The frequency is modulated using [XLine](https://doc.sccode.org/Classes/XLine.html) which generates an exponential curve from the start value to the end value.
@@ -185,7 +185,7 @@ SynthDef(\supersiren, {
         timeScale: \sustain.kr(1), 
         doneAction:2
     );
-    env = env * \amp.kr(0);
+    env = env * \amp.kr(1);
 
     freqmod = EnvGen.kr(
         Env.linen(0.25, 0.5, 0.25, 3, 0),
@@ -277,10 +277,10 @@ ipd.Audio(audio_path)
 
 ## superclap
 
-The ``superclap`` represents a clap sound which is created by layering multiple instances of the filtered noise with slight delays to simulate the sound of multiple fingers clapping.
+The ``superclap`` represents a clap sound which is created by layering multiple instances of the filtered noise with slight delays to simulate the sound of multiple hands clapping.
 We mix 4 copies of the enclosed sound within ``Mix``.
 Each envelope within the sum has an initial delay ``spr*(i**(\n.kr(0).clip(0,5)+1))``, instantaneous attack, brief sustain, and quick release for each copy.
-``sqr`` determines the base delay time, calculated as ``0.005 * \delay.kr(1)``.
+``spr`` determines the base delay time, calculated as ``0.005 * \delay.kr(1)``.
 ``i**(\n.kr(0).clip(0,5)+1)`` scales the delay for each instance using the ``\n`` argument, which is clipped between 0 and 5 to ensure a reasonable range.
 
 ```isc
@@ -384,10 +384,10 @@ ipd.Audio(audio_path)
 ## supersnare
 
 The ``\supersnare`` is quite similar to the ``\superhat`` but also quite different.
-The sound is the sum of two parts: One filtered [Pulse](https://doc.sccode.org/Classes/Pulse.html) where the cutoff frequency of the [LPF](https://doc.sccode.org/Classes/LPF.html) and a filtered [WhiteNoise](https://doc.sccode.org/Classes/LPF.html) with a center frequency of 1500 Hz and a cutoff >500 Hz.
+The sound is the sum of two parts: a [Pulse](https://doc.sccode.org/Classes/Pulse.html) filtered by an [LPF](https://doc.sccode.org/Classes/LPF.html) where the cutoff frequency decreases over time, and a [WhiteNoise](https://doc.sccode.org/Classes/WhiteNoise.html) filtered by an [HPF](https://doc.sccode.org/Classes/HPF.html) with a cutoff frequency of 500 Hz and a [BPF](https://doc.sccode.org/Classes/BPF.html) with a center frequency of 1500 Hz.
 
-In addition, the amplitude of the second part, i.e. the noise, drops depending on ``\decay`` where the filter cutoff of the first part decreases from 1030 to 30 Hz in ``0.2* \sustain`` seconds.
-Thus, the pulse frequency decreases over time.
+In addition, the amplitude of the second part, i.e. the noise, drops depending on ``\decay`` while the filter cutoff of the first part decreases from 1030 to 30 Hz in ``0.2* \sustain`` seconds.
+Thus, the pulse loses its high frequencies over time.
 Again, ``\n`` brings in some variations and is bound to [0.5;2].
 The ``releaseTime`` is doubled compared to ``\superhat``.
 
@@ -414,7 +414,7 @@ SynthDef(\supersnare, {
     Out.ar(\out.kr(0), Pan2.ar(sound, \pan.kr(0), env));
 }).add
 );
-````
+```
 
 ```isc
 (

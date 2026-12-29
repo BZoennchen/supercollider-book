@@ -135,7 +135,7 @@ Alternatively, you can use the ``@|@``-operator.
 (
 a = [1,2,3,4,5,6,7];
 
-// [ 0, 2, 3, 4, 5, 6, 7, 6, 5, 4 ]
+// [ 1, 2, 3, 4, 5, 6, 7, 6, 5, 4 ]
 10.collect { |index|
     a.foldAt(index) // alternative: a @|@ index
 };

@@ -176,7 +176,7 @@ name: fig-am-avoided-dc-effect
 We can avoid DC (direct current) by using [LeakDC](https://doc.sccode.org/Classes/LeakDC.html).
 ```
 
-### Clangoros Sound
+### Clangorous Sound
 
 When we play different notes by adjusting the carrier frequency without altering the modulation frequency, we achieve a non-harmonic, clangorous sound.
 The relationship between the frequencies maintains a fixed offset, meaning that for a high carrier or central frequency, the sum and difference frequencies are closer to the center frequency compared to those at lower center frequencies.
@@ -200,7 +200,7 @@ which results in frequencies $f_\text{car}$ and
 f_\text{car} \pm f_\text{mod} = f_\text{car} \pm r \cdot f_\text{car} = (1 \pm r) \cdot f_\text{car}.
 \end{equation}
 
-$r$ should be smaller or equals than $1$.
+For $r > 1$ the lower sideband becomes negative and is reflected, i.e., we hear the frequency $|1 - r| \cdot f_\text{car}$.
 
 ```isc
 (
@@ -211,7 +211,7 @@ Spec.add(\ampmod, [0, 1]);
 
 Ndef(\am, {
     var sig, amp, freqmod;
-    freqmod = \radio.kr(1) * \freq.kr(200);
+    freqmod = \ratio.kr(1) * \freq.kr(200);
     amp = \ampcar.kr(1) + (\ampmod.kr(1) * SinOsc.ar(freqmod, 0.5*pi));
 
     sig = SinOsc.ar(\freq.kr(200), 0.5*pi);
@@ -272,8 +272,8 @@ If the carrier signal consists of frequencies equal to $f_{\text{car},1}, \ldots
 f_{\text{car},1}, \ldots , f_{\text{car},n}, f_{\text{car},1} \pm f_{\text{mod},1}, f_{\text{car},2} \pm f_{\text{mod},1}, \ldots f_{\text{car},n} \pm f_{\text{mod},m}
 \end{equation}
 
-thus it consists of $(n+1) \cdot m$ frequencies (if nothing cancels out).
-Consequently, AM can generate complex signals with a rich frequency spectrum in a computational inexpensive way.
+thus it consists of $n + 2 \cdot n \cdot m$ frequencies (if nothing cancels out).
+Consequently, AM can generate complex signals with a rich frequency spectrum in a computationally inexpensive way.
 
 ```isc
 ({
@@ -292,7 +292,7 @@ ipd.Audio(audio_path)
 ```
 
 ``car`` consists of frequencies of all harmonics of the carrier $200, 400, \ldots$ combined with all harmonics of the modulator $110, 220, 330, \ldots$.
-If we would use $100$ Hz for the fundamental of the modulator, the result would be a signal that does only contain odd harmonics.
+If we would use $100$ Hz for the fundamental of the modulator, the result would be a signal that does only contain integer multiples of $100$ Hz, i.e., a purely harmonic signal.
 
 ```isc
 ({

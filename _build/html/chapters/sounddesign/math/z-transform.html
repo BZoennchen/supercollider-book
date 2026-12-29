@@ -554,22 +554,22 @@ document.write(`
 <p>One important mathematical concept for understanding and designing filters is the <span class="math notranslate nohighlight">\(z\)</span><em>-transform</em>.
 It is a mathematical tool used in <a class="reference internal" href="intro.html#sec-dsp"><span class="std std-ref">digital signal processing</span></a> (DSP) to convert a discrete-time signal, which is a sequence of real or complex numbers, into a complex frequency-domain (<span class="math notranslate nohighlight">\(z\)</span>-domain or <span class="math notranslate nohighlight">\(z\)</span>-plane) representation.</p>
 <p>It generalizes the <a class="reference internal" href="fourier-transform.html#sec-fourier-transform"><span class="std std-ref">Fourier transform</span></a> and the <em>Laplace transform</em> for discrete-time signals. In fact, it can be considered as a discrete-time equivalent of the <em>Laplace transform</em> and is a generalization of the <em>discrete-time Fourier transform (DTFT)</em> (not to be confused with the discrete Fourier transform), see <a class="reference internal" href="dft.html#sec-dft-vs-dtft"><span class="std std-ref">Difference between DFT and DTFT</span></a>.</p>
-<div class="definition admonition" id="def-fourier-transform-exp">
+<div class="definition admonition" id="def-unilateral-z-transform">
 <p class="admonition-title">(Unilateral) <span class="math notranslate nohighlight">\(z\)</span>-Transform</p>
 <p>For a discrete-time signal <span class="math notranslate nohighlight">\(x[n]\)</span> the (unilateral) <span class="math notranslate nohighlight">\(z\)</span><em>-transform</em> of <span class="math notranslate nohighlight">\(x[n]\)</span> is the formal power series</p>
 <div class="math notranslate nohighlight">
 \[\mathcal{Z}\{x\} = X(z) = \sum\limits_{n=0}^\infty x[n] z^{-n},\]</div>
-<p>where <span class="math notranslate nohighlight">\(n \in \mathbb{Z}\)</span> and <span class="math notranslate nohighlight">\(z \in \mathbb{C}\)</span> is a <a class="reference internal" href="complex.html#sec-complex-numbers"><span class="std std-ref">complex number</span></a>.
+<p>where <span class="math notranslate nohighlight">\(n \in \mathbb{N}_0\)</span> and <span class="math notranslate nohighlight">\(z \in \mathbb{C}\)</span> is a <a class="reference internal" href="complex.html#sec-complex-numbers"><span class="std std-ref">complex number</span></a>.
 <span class="math notranslate nohighlight">\(z\)</span> is often written as <span class="math notranslate nohighlight">\(z = re^{i\omega}\)</span> (magnitude <span class="math notranslate nohighlight">\(r\)</span> and angle <span class="math notranslate nohighlight">\(\omega\)</span>).
 This version is used in cases where <span class="math notranslate nohighlight">\(x[n]\)</span> is defined only for <span class="math notranslate nohighlight">\(n \geq 0\)</span>.</p>
 </div>
 <p>In signal processing, this definition can be used to evaluate the unilateral <span class="math notranslate nohighlight">\(z\)</span>-transform of the unit impulse response of a discrete-time causal system.</p>
-<div class="definition admonition" id="def-fourier-transform-exp-biliteral">
+<div class="definition admonition" id="def-bilateral-z-transform">
 <p class="admonition-title">(Bilateral) <span class="math notranslate nohighlight">\(z\)</span>-Transform</p>
 <p>For a discrete-time signal <span class="math notranslate nohighlight">\(x[n]\)</span> the (bilateral) <span class="math notranslate nohighlight">\(z\)</span><em>-transform</em> of <span class="math notranslate nohighlight">\(x[n]\)</span> is the formal power series</p>
 <div class="math notranslate nohighlight">
 \[\mathcal{Z}\{x\} = X(z) = \sum\limits_{n=-\infty}^\infty x[n] z^{-n},\]</div>
-<p>where <span class="math notranslate nohighlight">\(n \in \mathbb{N}_0\)</span> and <span class="math notranslate nohighlight">\(z \in \mathbb{C}\)</span> is a <a class="reference internal" href="complex.html#sec-complex-numbers"><span class="std std-ref">complex number</span></a>.
+<p>where <span class="math notranslate nohighlight">\(n \in \mathbb{Z}\)</span> and <span class="math notranslate nohighlight">\(z \in \mathbb{C}\)</span> is a <a class="reference internal" href="complex.html#sec-complex-numbers"><span class="std std-ref">complex number</span></a>.
 <span class="math notranslate nohighlight">\(z\)</span> is often written as <span class="math notranslate nohighlight">\(z = re^{i\omega}\)</span> (magnitude <span class="math notranslate nohighlight">\(r\)</span> and angle <span class="math notranslate nohighlight">\(\omega\)</span>).</p>
 </div>
 <p>The <span class="math notranslate nohighlight">\(z\)</span>-transform is central to understanding how <em>filters</em> and <em>systems</em> behave with these signals:</p>
@@ -607,7 +607,7 @@ Y(z) &amp;= X(z) + 0.7 \cdot z^{-1} Y(z).\end{split}\]</div>
 &amp;= \sum_{m=0}^\infty y[m] z^{-m}z^{-k} = z^{-k} \sum_{m=0}^\infty y[m]z^{-m} = z^{-k}\mathcal{Z}\{y[n]\}
 \end{split}\]</div>
 <div class="theorem admonition" id="theorem-ztransfer-decay">
-<p class="admonition-title"><span class="math notranslate nohighlight">\(z\)</span>-tranform of Delayed Signal</p>
+<p class="admonition-title"><span class="math notranslate nohighlight">\(z\)</span>-transform of Delayed Signal</p>
 <p>Let <span class="math notranslate nohighlight">\(y\)</span> be a discrete-time signal then</p>
 <div class="math notranslate nohighlight" id="equation-eq-ztransfer-decay">
 <span class="eqno">(39)<a class="headerlink" href="#equation-eq-ztransfer-decay" title="Permalink to this equation">#</a></span>\[\begin{equation}
@@ -626,7 +626,7 @@ Y(z) &amp;= X(z) + 0.7 \cdot z^{-1} Y(z).\end{split}\]</div>
 <p>Remember that <span class="math notranslate nohighlight">\(z = a + bi\)</span> with <span class="math notranslate nohighlight">\(a,b \in \mathbb{R}\)</span> represents a sinusoid <span class="math notranslate nohighlight">\(r \cdot (\cos(\phi) + i\sin(\phi))\)</span> with <span class="math notranslate nohighlight">\(r^2 = a^2 + b^2\)</span> and <span class="math notranslate nohighlight">\(\phi = \cos^{-1}(a/r)\)</span> and that the product of two complex numbers is the product of their magnitudes and the sum of their angles (see section <a class="reference internal" href="complex.html#sec-complex-numbers"><span class="std std-ref">Complex Numbers</span></a>).
 Therefore, multiplying a sinusoid by</p>
 <div class="math notranslate nohighlight">
-\[e^{-i\omega} = \cos(\omega) + i\sin(\omega) = a + bi\]</div>
+\[e^{-i\omega} = \cos(\omega) - i\sin(\omega) = a + bi\]</div>
 <p>is equivalent to shifting the sinusoid by <span class="math notranslate nohighlight">\(\omega\)</span>.</p>
 <p>This analysis is exactly how digital reverbs, delays, and EQs are studied in practice.
 If we delay the signal <span class="math notranslate nohighlight">\(y[n]\)</span> by 1 sample, <span class="math notranslate nohighlight">\(y[n-1]\)</span> is literally the shifted waveform (shifted to the right).
@@ -660,11 +660,11 @@ The <span class="math notranslate nohighlight">\(z\)</span>-transform is like a 
 </ul>
 <p>This is why filter transfer functions look like:</p>
 <div class="math notranslate nohighlight">
-\[H(z) = \frac{b_0 + b_1 z^{-1} + b_2 z^{-2} + \ldots }{1 + a_1 + z^{-1} + a_2 z^{-2} + \ldots }\]</div>
+\[H(z) = \frac{b_0 + b_1 z^{-1} + b_2 z^{-2} + \ldots }{1 + a_1 z^{-1} + a_2 z^{-2} + \ldots }\]</div>
 <p>(top = feedforward delays, bottom = feedback delays).</p>
 <p>By analyzing <span class="math notranslate nohighlight">\(H(z)\)</span> we get the most important information:
-<a class="reference internal" href="#sec-z-transform-poles"><span class="std std-ref">Zeros</span></a> i.e (<strong>roots of numerator</strong>) kill/cancel frequencies near their angle on the unit circle.
-<a class="reference internal" href="#sec-z-transform-poles"><span class="std std-ref">Poles</span></a>, i.e. (<strong>roots of denominator</strong>) boost frequencies near their angle (resonances).
+<a class="reference internal" href="#sec-z-transform-poles"><span class="std std-ref">Zeros</span></a>, i.e. (<strong>roots of numerator</strong>), kill/cancel frequencies near their angle on the unit circle.
+<a class="reference internal" href="#sec-z-transform-poles"><span class="std std-ref">Poles</span></a>, i.e. (<strong>roots of denominator</strong>), boost frequencies near their angle (resonances).
 And the closer a pole/zero is to the unit circle, the stronger its effect.</p>
 <p>The unit circle acts as the frequency axis.
 Therefore, <span class="math notranslate nohighlight">\(H(z)\)</span> evaluated on the unit circle, i.e. <span class="math notranslate nohighlight">\(z = e^{i\omega}\)</span> and sweeping <span class="math notranslate nohighlight">\(\omega\)</span> from <span class="math notranslate nohighlight">\(0\)</span> to <span class="math notranslate nohighlight">\(\pi\)</span> literally sweeps from <span class="math notranslate nohighlight">\(0\)</span> to Nyquist and the magnitude <span class="math notranslate nohighlight">\(|H(e^{i\omega})|\)</span> tells us gain at that frequency.
@@ -695,7 +695,7 @@ The ROC is the set of <span class="math notranslate nohighlight">\(z\)</span> va
 If it does not converge, the <span class="math notranslate nohighlight">\(z\)</span>-transform of the signal does not exist (for that <span class="math notranslate nohighlight">\(z\)</span>).</p>
 <section id="example-1">
 <h3>Example 1<a class="headerlink" href="#example-1" title="Permalink to this headline">#</a></h3>
-<p>For example, let us look at a delayed impulse <span class="math notranslate nohighlight">\(x[n] = \delta[n-n_0]\)</span> with <span class="math notranslate nohighlight">\(n \geq n_0\)</span>.
+<p>For example, let us look at a delayed impulse <span class="math notranslate nohighlight">\(x[n] = \delta[n-n_0]\)</span> with <span class="math notranslate nohighlight">\(n_0 &gt; 0\)</span>.
 Here <span class="math notranslate nohighlight">\(\delta\)</span> is the <a class="reference internal" href="lti-filters.html#def-kronecker-delta"><span class="std std-ref">Kronecker <span class="math notranslate nohighlight">\(\delta\)</span>-function</span></a>.
 We get</p>
 <div class="math notranslate nohighlight">
@@ -708,8 +708,8 @@ We get</p>
 <div class="math notranslate nohighlight">
 \[x[n] = \alpha^n \cdot u[n] = \alpha^n \cdot 1 = \alpha^n.\]</div>
 <p>In this case, we get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-1e9c1145-4973-4142-b1d5-ec8fddb58f81">
-<span class="eqno">(40)<a class="headerlink" href="#equation-1e9c1145-4973-4142-b1d5-ec8fddb58f81" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-5ed02a1f-63a6-4af0-b680-6a404173d31b">
+<span class="eqno">(40)<a class="headerlink" href="#equation-5ed02a1f-63a6-4af0-b680-6a404173d31b" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \begin{split}
 X(z) &amp;= \sum\limits_{n = 0}^\infty x[n] z^{-n}
 = \sum\limits_{n = 0}^\infty \alpha^n z^{-n}\\
@@ -725,7 +725,7 @@ Note that we need either the series expansions or the ROC plus the closed-expres
 \[\frac{1}{1-r} = +\sum_{n=0}^\infty r^{+n}, \quad |r| &lt; 1\]</div>
 <p>and</p>
 <div class="math notranslate nohighlight">
-\[\frac{1}{1-r} = -\sum_{n=0}^\infty r^{-n}, \quad |r| &gt; 1\]</div>
+\[\frac{1}{1-r} = -\sum_{n=1}^\infty r^{-n}, \quad |r| &gt; 1\]</div>
 <p>is true.</p>
 </section>
 <section id="general-properties">
@@ -790,7 +790,7 @@ It extends outwards from the outermost pole thus the system is <em>causal</em>.<
 <h3>Example 2<a class="headerlink" href="#id2" title="Permalink to this headline">#</a></h3>
 <p>Let us look at another example:</p>
 <div class="math notranslate nohighlight">
-\[\mathcal{Z}\left\{ \left( \frac{1}{4} \right) u[n] + \left( \frac{-1}{2}\right)^n u[n]\right\} = X(z) = \frac{z}{z-1/4} + \frac{z}{z + 1/2}, \quad |z| &gt; 1/2\]</div>
+\[\mathcal{Z}\left\{ \left( \frac{1}{4} \right)^n u[n] + \left( \frac{-1}{2}\right)^n u[n]\right\} = X(z) = \frac{z}{z-1/4} + \frac{z}{z + 1/2}, \quad |z| &gt; 1/2\]</div>
 <p>Using some algebra, we get</p>
 <div class="math notranslate nohighlight">
 \[X(z) = \frac{z^2 + 1/2 z + z^2 - 1/4 z}{(z-1/4)(z+1/2)} = \frac{2z(z+1/8)}{(z-1/4)(z+1/2)}, \quad |z| &gt; 1/2\]</div>
@@ -806,7 +806,7 @@ Again the ROC extends outwards from the outermost pole thus the system is <em>ca
 </section>
 <section id="example-3">
 <h3>Example 3<a class="headerlink" href="#example-3" title="Permalink to this headline">#</a></h3>
-<p>Let us look at another example were</p>
+<p>Let us look at another example where</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 x[n] = \begin{cases}
@@ -827,12 +827,12 @@ Remember that when we multiply a <a class="reference internal" href="complex.htm
 The equation <span class="math notranslate nohighlight">\(z^N = \alpha^N\)</span> should have <span class="math notranslate nohighlight">\(N\)</span> solutions.
 <a class="reference internal" href="complex.html#theorem-de-moivre"><span class="std std-ref">De Moivre’s theorem</span></a> states that for <span class="math notranslate nohighlight">\(z = r \cdot e^{i \phi}\)</span></p>
 <div class="math notranslate nohighlight">
-\[z^N = r^N \cdot \underbrace{e^{i \cdot n \cdot \phi}}_{\text{rotation}}.\]</div>
+\[z^N = r^N \cdot \underbrace{e^{i \cdot N \cdot \phi}}_{\text{rotation}}.\]</div>
 <p>If we set <span class="math notranslate nohighlight">\(r = \alpha\)</span> we get</p>
 <div class="math notranslate nohighlight">
 \[z^N = r^N \cdot e^{i \cdot N \cdot \phi} = \alpha^N \cdot e^{i \cdot N \cdot \phi} = \alpha^N.\]</div>
 <p>Note that <span class="math notranslate nohighlight">\(|e^{i \cdot N \cdot \phi}| = 1\)</span>.
-So we search angles <span class="math notranslate nohighlight">\(\phi_k\)</span> such that rotating <span class="math notranslate nohighlight">\(\alpha^N\)</span> <span class="math notranslate nohighlight">\(n\)</span>-times with angle <span class="math notranslate nohighlight">\(\phi_k\)</span> gives us <span class="math notranslate nohighlight">\(\alpha^N\)</span>.
+So we search angles <span class="math notranslate nohighlight">\(\phi_k\)</span> such that rotating <span class="math notranslate nohighlight">\(\alpha^N\)</span> <span class="math notranslate nohighlight">\(N\)</span> times by the angle <span class="math notranslate nohighlight">\(\phi_k\)</span> gives us <span class="math notranslate nohighlight">\(\alpha^N\)</span>.
 If we rotate by 360 degrees, i.e. <span class="math notranslate nohighlight">\(2\pi\)</span> we clearly land on <span class="math notranslate nohighlight">\(\alpha^N\)</span>!
 Therefore,</p>
 <div class="math notranslate nohighlight">
@@ -867,7 +867,7 @@ For example, given</p>
 \[X(z) = 1 + 3z^{-1} - 4z^{-4}\]</div>
 <p>we can write this like</p>
 <div class="math notranslate nohighlight">
-\[X(z) = x[0] z^0 + x[1] z^{-1} - x[4] z^{-4},\]</div>
+\[X(z) = x[0] z^0 + x[1] z^{-1} + x[4] z^{-4}, \quad x[0] = 1, \ x[1] = 3, \ x[4] = -4,\]</div>
 <p>thus</p>
 <div class="math notranslate nohighlight">
 \[x[n] = \delta[n] + 3 \delta[n-1] - 4 \delta[n-4]\]</div>
@@ -883,7 +883,7 @@ For the ROC <span class="math notranslate nohighlight">\(|z| &gt; 1/2\)</span> h
 \[1 - 1/2 z^{-1} - 1/4 z^{-2} - 1/8 z^{-3} - 1/16 z ^{-4} - \ldots\]</div>
 <p>thus</p>
 <div class="math notranslate nohighlight">
-\[x[n] = 2\delta[0] -\left( \frac{1}{2} \right)^n u[n].\]</div>
+\[x[n] = 2\delta[n] -\left( \frac{1}{2} \right)^n u[n].\]</div>
 </section>
 <section id="partial-fraction-expansion">
 <h2>Partial Fraction Expansion<a class="headerlink" href="#partial-fraction-expansion" title="Permalink to this headline">#</a></h2>
@@ -903,7 +903,7 @@ For the ROC <span class="math notranslate nohighlight">\(|z| &gt; 1/2\)</span> h
 </ol>
 <p>The case of first-order terms is the simplest and most fundamental, that is, we have</p>
 <div class="math notranslate nohighlight">
-\[H(z) = \frac{B(z)}{A(z)} = \frac{b_0 + b_1 z^{-1} + b_2z^{-2} + \ldots + b_m z^{-M}}{1 + a_1 z^{-1} + a_2 z^{-2} + \ldots + a_N z^{-N}},\]</div>
+\[H(z) = \frac{B(z)}{A(z)} = \frac{b_0 + b_1 z^{-1} + b_2z^{-2} + \ldots + b_M z^{-M}}{1 + a_1 z^{-1} + a_2 z^{-2} + \ldots + a_N z^{-N}},\]</div>
 <p>where <span class="math notranslate nohighlight">\(M &lt; N\)</span> and we want to compute</p>
 <div class="math notranslate nohighlight">
 \[H(z) = \sum\limits_{k=1}^N \frac{r_k}{1- p_k z^{-1}}.\]</div>
@@ -928,14 +928,14 @@ In a partial fraction expansion, the <span class="math notranslate nohighlight">
 \[r_2 = (1-0.5z^{-1}) H(z)|_{z=0.5} = \frac{1-0.5z^{-1}}{(1-z^{-1}) (1-0.5 z^{-1})}\bigg|_{z=0.5} = \frac{1}{1-z^{-1}}\bigg|_{z=0.5} = -1.\]</div>
 <p>Therefore, we can conclude that</p>
 <div class="math notranslate nohighlight">
-\[H(z) = \frac{2}{^-z^{-1}} - \frac{1}{1-0.5z^{}-1}.\]</div>
+\[H(z) = \frac{2}{1-z^{-1}} - \frac{1}{1-0.5z^{-1}}.\]</div>
 </section>
 <section id="complex-example">
 <h3>Complex Example<a class="headerlink" href="#complex-example" title="Permalink to this headline">#</a></h3>
 <p>Consider the filter defined by</p>
 <div class="math notranslate nohighlight">
 \[H(z) = \frac{a}{1+z^{-2}}, \quad a \in \mathbb{C}.\]</div>
-<p>The poles are <span class="math notranslate nohighlight">\(p_1 = i\)</span> and <span class="math notranslate nohighlight">\(p_2 = -i\)</span> since <span class="math notranslate nohighlight">\(i^{-2} = (-i)^{-2} = i^{2} = 1\)</span>.
+<p>The poles are <span class="math notranslate nohighlight">\(p_1 = i\)</span> and <span class="math notranslate nohighlight">\(p_2 = -i\)</span> since <span class="math notranslate nohighlight">\(i^{-2} = (-i)^{-2} = -1\)</span>.
 Thus we can rewrite <span class="math notranslate nohighlight">\(H(z)\)</span> in factored form</p>
 <div class="math notranslate nohighlight">
 \[H(z) = \frac{a}{(1-i z^{-1}) (1+i z^{-1})}.\]</div>
@@ -955,8 +955,8 @@ Thus we can rewrite <span class="math notranslate nohighlight">\(H(z)\)</span> i
 <p>Until now we worked with examples of a <a class="reference internal" href="lti-filters.html#sec-lti-filters"><span class="std std-ref">LTI filter</span></a>.
 It is now time to generalize to any LTI filter.</p>
 <p>The general form for a difference equation is given by (and representing a linear time-invariant filter)</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ee2a15b9-8a91-494f-8879-4f4be6d2c533">
-<span class="eqno">(41)<a class="headerlink" href="#equation-ee2a15b9-8a91-494f-8879-4f4be6d2c533" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-c618b708-7d77-4382-aaba-af344e73e44f">
+<span class="eqno">(41)<a class="headerlink" href="#equation-c618b708-7d77-4382-aaba-af344e73e44f" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \sum\limits_{k=0}^N a_k y[n-k] = \sum\limits_{k=0}^M b_k x[n-k], \quad a_0 \neq 0
 \end{equation}\]</div>
 <p>Usually <span class="math notranslate nohighlight">\(a_0 = 1\)</span>.</p>
@@ -976,13 +976,13 @@ Y(z) = \underbrace{\frac{\sum\limits_{k=0}^M b_k z^{-k}}{\sum\limits_{k=0}^N a_k
 <div class="theorem admonition" id="theorem-transfer-function">
 <p class="admonition-title">Transfer Function of LTI Filters</p>
 <p>The <em>transfer function</em> <span class="math notranslate nohighlight">\(H : \mathbb{C} \rightarrow \mathbb{C}\)</span> of a <em>linear filter</em></p>
-<div class="amsmath math notranslate nohighlight" id="equation-7d399e77-16c1-4fdc-ae82-46b63702a83b">
-<span class="eqno">(42)<a class="headerlink" href="#equation-7d399e77-16c1-4fdc-ae82-46b63702a83b" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-df7aa628-10b0-4401-863b-15565e939033">
+<span class="eqno">(42)<a class="headerlink" href="#equation-df7aa628-10b0-4401-863b-15565e939033" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \sum\limits_{k=0}^N a_k y[n-k] = \sum\limits_{k=0}^M b_k x[n-k], \quad a_0 \neq 0
 \end{equation}\]</div>
 <p>is defined by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-4049f13e-7324-4116-9c26-b059cdcfd37b">
-<span class="eqno">(43)<a class="headerlink" href="#equation-4049f13e-7324-4116-9c26-b059cdcfd37b" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-d6384a0f-636d-483e-98c2-0c6c552a14ac">
+<span class="eqno">(43)<a class="headerlink" href="#equation-d6384a0f-636d-483e-98c2-0c6c552a14ac" title="Permalink to this equation">#</a></span>\[\begin{equation}
 H(z) = \frac{\sum\limits_{k=0}^M b_k z^{-k}}{\sum\limits_{k=0}^N a_k z^{-k}}.
 \end{equation}\]</div>
 </div>
@@ -995,8 +995,8 @@ H(z) = \frac{b_0}{a_0} \frac{\prod\limits_{k=1}^M (1 - c_k z^{-1})}{\prod\limits
 <div class="theorem admonition" id="theorem-transfer-function-impulse-response">
 <p class="admonition-title">Transfer Function and Impulse Response</p>
 <p>The <em>transfer function</em> <span class="math notranslate nohighlight">\(H : \mathbb{C} \rightarrow \mathbb{C}\)</span> of a <em>linear filter</em> is the <span class="math notranslate nohighlight">\(z\)</span>-transform of the impulse response of the filter, i.e.,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f10d637d-4de4-41a9-bff7-2865d05a717e">
-<span class="eqno">(44)<a class="headerlink" href="#equation-f10d637d-4de4-41a9-bff7-2865d05a717e" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-8e12984a-c75c-478e-b218-9d82f9754c67">
+<span class="eqno">(44)<a class="headerlink" href="#equation-8e12984a-c75c-478e-b218-9d82f9754c67" title="Permalink to this equation">#</a></span>\[\begin{equation}
 H(z) = \mathcal{Z}\{h[n]\}
 \end{equation}\]</div>
 </div>
@@ -1041,7 +1041,7 @@ Imagine the grey point connected to the cross going around on the unit circle.</
 \[y[n] - 1/4 \cdot y[n-1] - 1/8 \cdot y[n-2] = x[n] + 2 \cdot x[n-1] + x[n-2]\]</div>
 <p>Thus the <em>filter</em> is defined by</p>
 <div class="math notranslate nohighlight">
-\[y[n] = x[n] + 2 \cdot x[n-1] + x[n-2] - 1/4 \cdot y[n-1] - 1/8 \cdot y[n-2].\]</div>
+\[y[n] = x[n] + 2 \cdot x[n-1] + x[n-2] + 1/4 \cdot y[n-1] + 1/8 \cdot y[n-2].\]</div>
 <!--
 ### Inverse System
 

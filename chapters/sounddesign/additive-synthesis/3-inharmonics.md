@@ -34,7 +34,6 @@ audio_path = '../../../sounds/original-glockenspiel.mp3'
 ipd.Audio(audio_path)
 ```
 
-If you're creating experimental or atonal music, inharmonics could be used to create novel, unusual, or dissonant sounds.
 Finally, if we are creating experimental or *atonal* music, inharmonics could be used to create novel, unusual, or dissonant sounds.
 
 Let us now synthesize a sound consisting of many inharmonics.
@@ -75,7 +74,7 @@ SynthDef(\inharm, {
   var freqs, sig, env, amps, envs;
   freqs = [0.88, 0.92, 1.2, 1.8, 2.23] *.x [1.0, 1.2, 0.91];
   freqs = freqs.sort * \freq.kr(100);
-  amps = {rand(0.3, 1.0)}!freqs.size;
+  amps = {rrand(0.3, 1.0)}!freqs.size;
   amps = amps.normalizeSum;
   amps = amps.sort;
 
@@ -86,7 +85,7 @@ SynthDef(\inharm, {
     var env = EnvGen.ar(Env(
       [0, 1.0, 0.3, 0],
       [ExpRand(0.01, 0.03), Rand(0.3, 1.15), ExpRand(0.2, 0.34)],
-      [Rand(3, 0.4), Rand(-1, 1), Rand(-3, -0.4)]
+      [Rand(0.4, 3), Rand(-1, 1), Rand(-3, -0.4)]
     ));
     env**(index*\envp.kr(1.3)+1);
   };

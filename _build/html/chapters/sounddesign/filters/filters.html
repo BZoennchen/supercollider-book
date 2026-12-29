@@ -533,13 +533,13 @@ With respect to the frequency domain, filters have a</p>
 <li><p><strong>phase response</strong>.</p></li>
 </ol>
 <p>A filter that drastically reduces a specific range of frequencies to zero, leaving the rest unaffected, is termed a <em>brick wall</em>.
-For instance, we could calculate the <a class="reference internal" href="../math/z-transform.html#def-fourier-transform-exp"><span class="std std-ref">Fourier transform</span></a> of a signal and then multiply the frequencies within that range by zero.
+For instance, we could calculate the <a class="reference internal" href="../math/fourier-transform.html#def-fourier-transform-exp"><span class="std std-ref">Fourier transform</span></a> of a signal and then multiply the frequencies within that range by zero.
 However, due to computational complexity and buffering constraints, such ideal filters prove to be rather impractical for real-time use. Consequently, most filters operate differently, working to either reduce or amplify the intensity of specific frequencies.</p>
 <div class="remark admonition" id="remark-filtering-and-convolution">
 <p class="admonition-title">Filtering and the Fourier transform</p>
 <p>Filtering can be achieved by multiplication in the spectral domain and by convolution in the time domain.</p>
 </div>
-<p>For instance, if we aim to entirely filter out all high frequencies up to a cutoff frequency <span class="math notranslate nohighlight">\(f_c\)</span>, without affecting the low frequencies <span class="math notranslate nohighlight">\((f \leq f_c)\)</span>, our ideal brick wall filter would exhibit an amplitude frequency response resembling the plot shown below.</p>
+<p>For instance, if we aim to entirely filter out all high frequencies above a cutoff frequency <span class="math notranslate nohighlight">\(f_c\)</span>, without affecting the low frequencies <span class="math notranslate nohighlight">\((f \leq f_c)\)</span>, our ideal brick wall filter would exhibit an amplitude frequency response resembling the plot shown below.</p>
 <div class="cell tag_remove-input docutils container">
 <div class="cell_output docutils container">
 <figure class="align-default" id="fig-brick-wall-sub">
@@ -547,12 +547,12 @@ However, due to computational complexity and buffering constraints, such ideal f
 </figure>
 </div>
 </div>
-<p>Such <em>ideal filter</em> is the simplest lowpass filter.
-The gain is 1 in the <em>passband</em>, which pans frequencies from 0 Hz to the <em>cutoff frequency</em> <span class="math notranslate nohighlight">\(f_c\)</span> Hz, and its gain is 0 in the <em>stopband</em> (all frequencies above <span class="math notranslate nohighlight">\(f_c\)</span>).
+<p>Such an <em>ideal filter</em> is the simplest lowpass filter.
+The gain is 1 in the <em>passband</em>, which spans frequencies from 0 Hz to the <em>cutoff frequency</em> <span class="math notranslate nohighlight">\(f_c\)</span> Hz, and its gain is 0 in the <em>stopband</em> (all frequencies above <span class="math notranslate nohighlight">\(f_c\)</span>).
 The output spectrum is obtained by multiplying the input spectrum by the amplitude response of the filter.</p>
 <p>Apart from changing the level of specific frequencies, filters often change the phase of the signal, e.g., <span class="math notranslate nohighlight">\(\sin(2\pi t)\)</span> is transformed to <span class="math notranslate nohighlight">\(\sin(2\pi t + 0.5\pi)\)</span>.
 Some filters primarily apply such phase shifts and we might not think of them as filters.
-For example, the <em>allpass filter</em> passes all frequencies untouched but attunes phases.</p>
+For example, the <em>allpass filter</em> passes all frequencies untouched but alters phases.</p>
 <p><em>Lowpass filters</em> are used everywhere because they can smoothen the harshness of a sound.</p>
 <p>A lot of filters support <em>feedback</em>, i.e., the output signal of the filter goes back into it.
 Each time the signal is fed back, its level gets reduced such that the feedback eventually comes to an end.

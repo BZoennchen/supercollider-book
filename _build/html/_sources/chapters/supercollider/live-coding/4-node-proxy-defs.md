@@ -24,7 +24,7 @@ We can even specify the range of the argument using a [Spec](https://doc.sccode.
 ```isc
 (
 Spec.add(\freq, [40, 4000]); // specify the range of the frequency argument
-Spec.add(\amp, [0.0, 1.0]);  // specify the range of the apmlitude argument
+Spec.add(\amp, [0.0, 1.0]);  // specify the range of the amplitude argument
 Ndef(\sine, {SinOsc.ar(\freq.kr(300)) * \amp.kr(0.7) }).gui;
 )
 ```
@@ -83,29 +83,29 @@ n = 16; // 1/16 beat
 b = 60.0; // bpm
 
 Ndef(\clock, {Impulse.kr(n * b / 60.0)});
-Ndef(\trigger1, {PulseDivider.kr(~clock, 4.0)});
-Ndef(\trigger2, {PulseDivider.kr(~clock, 8.0)});
+Ndef(\trigger1, {PulseDivider.kr(Ndef(\clock).kr, 4.0)});
+Ndef(\trigger2, {PulseDivider.kr(Ndef(\clock).kr, 8.0)});
 
 (
 Ndef(\env1, {
     Linen.kr(
-        gate: ~trigger1, 
+        gate: Ndef(\trigger1).kr, 
         doneAction: Done.none, 
         releaseTime: 0.05);
 });
 
 Ndef(\env2, {
     Linen.kr(
-        gate: ~trigger2, 
+        gate: Ndef(\trigger2).kr, 
         doneAction: Done.none, 
         releaseTime: 0.05);
 });
 )
 
-Ndef(\beep, {SinOsc.ar(TChoose.kr(~trigger1, [300, 600, 666, 900]))!2 * 0.5 * ~env1});
+Ndef(\beep, {SinOsc.ar(TChoose.kr(Ndef(\trigger1).kr, [300, 600, 666, 900]))!2 * 0.5 * Ndef(\env1).kr});
 Ndef(\beep).play;
 
-Ndef(\bass, {SinOsc.ar(TChoose.kr(~trigger2, [70, 65, 67]))!2 * 0.5 * ~env2});
+Ndef(\bass, {SinOsc.ar(TChoose.kr(Ndef(\trigger2).kr, [70, 65, 67]))!2 * 0.5 * Ndef(\env2).kr});
 Ndef(\bass).play;
 ```
 

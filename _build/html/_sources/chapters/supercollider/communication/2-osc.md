@@ -72,7 +72,7 @@ SynthDef(\fireworks,{
 }).add;
 )
 
-~fireworks = Synth(\test);
+~fireworks = Synth(\fireworks);
 
 (
 OSCdef(

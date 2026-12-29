@@ -34,7 +34,7 @@ A discrete-time Markov chain is a sequence of random variables $X_1, X_2, \ldots
 
 $$P(X_{k+1} = x \ | \ X_1 = x_1, X_2 = x_2, \ldots, X_k = x_k) = P(X_{k+1} = x \ | \ X_k = x_k),$$
 
-if both conditional probabilites are well defined, that is, if 
+if both conditional probabilities are well defined, that is, if 
 
 $$P(X_1 = x_1, \ldots, X_k = x_k) > 0.$$
 
@@ -44,9 +44,9 @@ The possible values of $X_i$ form a *countable set* $S$ (it is finite or there e
 
 It is intuitively clear why Markov chains are useful for algorithmic composition: they are rather easy to implement, assuming we have a good generator of pseudo random numbers.
 If $S$ is finite and contains $m$ symbols/events, it forms an *alphabet* of events.
-Let's assume we want to generate a sequence of length $n$ then we have to define a probability for each pair of letters within the alphabet for each of the $n$ transition and for the first event, i.e., at most
+Let's assume we want to generate a sequence of length $n$ then we have to define a probability for each pair of letters within the alphabet for each of the $n-1$ transitions and for the first event, i.e., at most
 
-$$|S|^2 \cdot n = m^2 \cdot n$$
+$$|S|^2 \cdot (n-1) + |S| = m^2 \cdot (n-1) + m$$
 
 probability values.
 
@@ -63,13 +63,13 @@ $$p_{ij} = P(X_{k+1} = x_j \ | \ X_k = x_i)$$
 
 then we can form a probability transition matrix $\mathbf{P}$, such that,
 
-$$\mathbf{P} = \begin{pmatrix} p_{11} & p_{12} & \ldots & p_{1n} \\ p_{21} & p_{22} & \ldots & p_{2n} \\ \vdots & \vdots & \ddots & \vdots \\ p_{n1} & p_{n2} & \ldots & p_{nn} \end{pmatrix}$$
+$$\mathbf{P} = \begin{pmatrix} p_{11} & p_{12} & \ldots & p_{1m} \\ p_{21} & p_{22} & \ldots & p_{2m} \\ \vdots & \vdots & \ddots & \vdots \\ p_{m1} & p_{m2} & \ldots & p_{mm} \end{pmatrix}$$
 
 where $0 \leq p_{ij} \leq 1$ and 
 
-$$\sum\limits_{j=1}^n p_{ij} = 1$$
+$$\sum\limits_{j=1}^m p_{ij} = 1$$
 
-for all $i = 1, \ldots, n$.
+for all $i = 1, \ldots, m$.
 In other words each row sums up to one.
 What we need in addition is the probability of the first event within the sequence, that is, $P(X_1 = x)$ for all $x \in S$.
 
@@ -90,25 +90,28 @@ p = [
 ```
 
 One possible way to construct a Markov chain is to use the ``\degree`` of the scale as an event.
-Given degree $x_i$ we use ``1.0.rand`` to generate a random number between 0.0 and 1.0.
+Given degree $x_i$ we use ``1.0.rand`` **once** to generate a random number between 0.0 and 1.0.
 Then we pick the $i^{\text{th}}$ row of our matrix ``p``.
-We accumulate the columns and increase an index, starting from 0, until the sum is greater than or equal to the rolled probability.
+We accumulate the columns and increase an index, starting from 0, until the sum is greater than the rolled probability.
 
 ```isc
 ~funcNext = { |prevIndex|
     var index = 0;
-    var sum = 0;
+    var sum, row;
+    var prob = 1.0.rand; // roll only once!
     var mmatrix = [
         [0.1, 0.3, 0.6],
         [0.3, 0.4, 0.3],
         [0.0, 0.54, 0.46]
     ];
         
-    while({(index < mmatrix.size) && (sum < { 1.0.rand } )}, {
-        sum = sum + mmatrix[prevIndex][index];
+    row = mmatrix[prevIndex];
+    sum = row[0];
+    while({(index < (row.size-1)) && (sum <= prob)}, {
         index = index + 1;
+        sum = sum + row[index];
     });
-    index-1;
+    index;
 };
 ```
 
@@ -178,7 +181,7 @@ The node number is equal to the index of the entry.
 It should contain the event and the information about the transitions starting at this node.
 We model the list by an [array](sec-array) which contains an [environment](sec-environments).
 Here I use the combination of ``\midinote`` and ``\dur`` as an event.
-``\nodes`` is the list of reachable nodes (numbers) and ``\prob``  the respective probabilities.
+``\nodes`` is the list of reachable nodes (numbers) and ``\probs`` the respective probabilities.
 Since I am lazy to compute probabilities, I use normalized weights.
 
 ```isc
@@ -253,12 +256,12 @@ var t = TempoClock(2.0);
 
         node_index = block { |break|
             node[\probs].size.do {|i|
+                acc = acc + node[\probs][i];
                 if((prob < acc), {
                     break.(node[\nodes][i]);
-                }, {
-                    acc = acc + node[\probs][i];
                 });
-            }
+            };
+            node[\nodes].last; // fallback in case of rounding errors
         };
 
         Synth(\saw_approx, [
@@ -295,7 +298,7 @@ Crafting an $n^{th}$-order chain manually becomes exceedingly intricate when $n$
 ## Learning the Chain
 
 Instead of defining the chain by hand, one can use a corpus of pieces and extract the transition and its probability from it.
-Let say we have the following piece defined by pairs of midi note and duration.
+Let's say we have the following piece defined by pairs of midi note and duration.
 
 ```isc
 (

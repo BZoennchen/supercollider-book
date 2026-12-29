@@ -511,7 +511,7 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supergong">supergong</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#super888">super888</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#super808">super808</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supersiren">supersiren</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superkick">superkick</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superclap">superclap</a></li>
@@ -537,7 +537,7 @@ They cover a lot of what I would call basic sounds thus it is a good idea to stu
 Note that I simplified them a bit such that no <code class="docutils literal notranslate"><span class="pre">SuperDirt</span></code> specific classes are required, e.g. I removed the <code class="docutils literal notranslate"><span class="pre">DirtFreqScale</span></code> unit generator which manipulates the fundamental frequency based on <code class="docutils literal notranslate"><span class="pre">\speed</span></code>, <code class="docutils literal notranslate"><span class="pre">\accelerate</span></code>, and <code class="docutils literal notranslate"><span class="pre">\sustain</span></code>.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="cm">/*</span>
 <span class="cm">Frequency scaler with speed like samples have it</span>
-<span class="cm">Switch on by settig speedFreq &gt; 0</span>
+<span class="cm">Switch on by setting speedFreq &gt; 0</span>
 <span class="cm">Intermediate values scale proportionally</span>
 <span class="cm">*/</span>
 
@@ -564,7 +564,7 @@ The higher the frequency of a partial, the shorter its duration and the faster i
 This is achieved by the <code class="docutils literal notranslate"><span class="pre">tscale</span></code>, an array of floating-point numbers.
 The implemented formula is:</p>
 <div class="math notranslate nohighlight">
-\[\frac{f}{100} \cdot h_i^{-2+\text{clip}(d, 0, 2)}\]</div>
+\[\frac{100}{f} \cdot h_i^{-2+\text{clip}(d, 0, 2)}\]</div>
 <p>where <span class="math notranslate nohighlight">\(f\)</span> is the fundamental frequency <code class="docutils literal notranslate"><span class="pre">\freq</span></code>, <span class="math notranslate nohighlight">\(d\)</span> is the <code class="docutils literal notranslate"><span class="pre">\decay</span></code>, and <span class="math notranslate nohighlight">\(h_i\)</span> is the <span class="math notranslate nohighlight">\(i\)</span>-th harmonic.
 Clipping serves as a safeguard to keep values within a reasonable range.
 The value decreases quadratically with <span class="math notranslate nohighlight">\(h_i\)</span>, meaning that for higher frequencies, the duration defined by <code class="docutils literal notranslate"><span class="pre">tscale</span></code> is shorter.
@@ -625,9 +625,9 @@ Both relationships are exponential because the human ear perceives loudness and 
               </div></div>
 </div>
 </section>
-<section id="super888">
-<h2>super888<a class="headerlink" href="#super888" title="Permalink to this headline">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">\super888</span></code> is a vaguely 808-ish kick drum based on a <a class="reference external" href="https://doc.sccode.org/Classes/SinOscFB.html">SinOscFB</a>, that is, a sine oscillator that has phase modulation feedback; its output plugs back into the phase input where the <code class="docutils literal notranslate"><span class="pre">feedback</span></code> argument controls the amplitude of phase feedback in radians.
+<section id="super808">
+<h2>super808<a class="headerlink" href="#super808" title="Permalink to this headline">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">\super808</span></code> is a vaguely 808-ish kick drum based on a <a class="reference external" href="https://doc.sccode.org/Classes/SinOscFB.html">SinOscFB</a>, that is, a sine oscillator that has phase modulation feedback; its output plugs back into the phase input where the <code class="docutils literal notranslate"><span class="pre">feedback</span></code> argument controls the amplitude of phase feedback in radians.
 As usual, <code class="docutils literal notranslate"><span class="pre">\sustain</span></code> controls the overall duration.
 <a class="reference external" href="https://doc.sccode.org/Classes/LPF.html">LPF</a> filters very high frequencies to reduce the glitchiness of the sound.
 The frequency is modulated using <a class="reference external" href="https://doc.sccode.org/Classes/XLine.html">XLine</a> which generates an exponential curve from the start value to the end value.
@@ -694,7 +694,7 @@ The start frequency is exponentially mapped from [10;2000] to [1000;8000] but it
         <span class="na">timeScale:</span> <span class="ss">\sustain</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> 
         <span class="na">doneAction:</span><span class="mi">2</span>
     <span class="p">);</span>
-    <span class="nx">env</span> <span class="o">=</span> <span class="nx">env</span> <span class="o">*</span> <span class="ss">\amp</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+    <span class="nx">env</span> <span class="o">=</span> <span class="nx">env</span> <span class="o">*</span> <span class="ss">\amp</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
 
     <span class="nx">freqmod</span> <span class="o">=</span> <span class="nc">EnvGen</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span>
         <span class="nc">Env</span><span class="p">.</span><span class="nx">linen</span><span class="p">(</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
@@ -789,10 +789,10 @@ Note that in Tidal, <code class="docutils literal notranslate"><span class="pre"
 </section>
 <section id="superclap">
 <h2>superclap<a class="headerlink" href="#superclap" title="Permalink to this headline">#</a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">superclap</span></code> represents a clap sound which is created by layering multiple instances of the filtered noise with slight delays to simulate the sound of multiple fingers clapping.
+<p>The <code class="docutils literal notranslate"><span class="pre">superclap</span></code> represents a clap sound which is created by layering multiple instances of the filtered noise with slight delays to simulate the sound of multiple hands clapping.
 We mix 4 copies of the enclosed sound within <code class="docutils literal notranslate"><span class="pre">Mix</span></code>.
 Each envelope within the sum has an initial delay <code class="docutils literal notranslate"><span class="pre">spr*(i**(\n.kr(0).clip(0,5)+1))</span></code>, instantaneous attack, brief sustain, and quick release for each copy.
-<code class="docutils literal notranslate"><span class="pre">sqr</span></code> determines the base delay time, calculated as <code class="docutils literal notranslate"><span class="pre">0.005</span> <span class="pre">*</span> <span class="pre">\delay.kr(1)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">spr</span></code> determines the base delay time, calculated as <code class="docutils literal notranslate"><span class="pre">0.005</span> <span class="pre">*</span> <span class="pre">\delay.kr(1)</span></code>.
 <code class="docutils literal notranslate"><span class="pre">i**(\n.kr(0).clip(0,5)+1)</span></code> scales the delay for each instance using the <code class="docutils literal notranslate"><span class="pre">\n</span></code> argument, which is clipped between 0 and 5 to ensure a reasonable range.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\superclap</span><span class="p">,</span> <span class="p">{</span>
@@ -897,9 +897,9 @@ It is basically a percussive envelope and equal to <code class="docutils literal
 <section id="supersnare">
 <h2>supersnare<a class="headerlink" href="#supersnare" title="Permalink to this headline">#</a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">\supersnare</span></code> is quite similar to the <code class="docutils literal notranslate"><span class="pre">\superhat</span></code> but also quite different.
-The sound is the sum of two parts: One filtered <a class="reference external" href="https://doc.sccode.org/Classes/Pulse.html">Pulse</a> where the cutoff frequency of the <a class="reference external" href="https://doc.sccode.org/Classes/LPF.html">LPF</a> and a filtered <a class="reference external" href="https://doc.sccode.org/Classes/LPF.html">WhiteNoise</a> with a center frequency of 1500 Hz and a cutoff &gt;500 Hz.</p>
-<p>In addition, the amplitude of the second part, i.e. the noise, drops depending on <code class="docutils literal notranslate"><span class="pre">\decay</span></code> where the filter cutoff of the first part decreases from 1030 to 30 Hz in <code class="docutils literal notranslate"><span class="pre">0.2*</span> <span class="pre">\sustain</span></code> seconds.
-Thus, the pulse frequency decreases over time.
+The sound is the sum of two parts: a <a class="reference external" href="https://doc.sccode.org/Classes/Pulse.html">Pulse</a> filtered by an <a class="reference external" href="https://doc.sccode.org/Classes/LPF.html">LPF</a> where the cutoff frequency decreases over time, and a <a class="reference external" href="https://doc.sccode.org/Classes/WhiteNoise.html">WhiteNoise</a> filtered by an <a class="reference external" href="https://doc.sccode.org/Classes/HPF.html">HPF</a> with a cutoff frequency of 500 Hz and a <a class="reference external" href="https://doc.sccode.org/Classes/BPF.html">BPF</a> with a center frequency of 1500 Hz.</p>
+<p>In addition, the amplitude of the second part, i.e. the noise, drops depending on <code class="docutils literal notranslate"><span class="pre">\decay</span></code> while the filter cutoff of the first part decreases from 1030 to 30 Hz in <code class="docutils literal notranslate"><span class="pre">0.2*</span> <span class="pre">\sustain</span></code> seconds.
+Thus, the pulse loses its high frequencies over time.
 Again, <code class="docutils literal notranslate"><span class="pre">\n</span></code> brings in some variations and is bound to [0.5;2].
 The <code class="docutils literal notranslate"><span class="pre">releaseTime</span></code> is doubled compared to <code class="docutils literal notranslate"><span class="pre">\superhat</span></code>.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
@@ -1019,7 +1019,7 @@ The <code class="docutils literal notranslate"><span class="pre">releaseTime</sp
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supergong">supergong</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#super888">super888</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#super808">super808</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supersiren">supersiren</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superkick">superkick</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superclap">superclap</a></li>

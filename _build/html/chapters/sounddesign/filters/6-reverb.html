@@ -537,7 +537,7 @@ Our sense of time relates to the rhythms of the body, e.g., our heart beating, o
 <p>There are different time constants known from perceptual psychology which determine the perception of the human hearing:</p>
 <ul class="simple">
 <li><p>Two arbitrary acoustic signals within <strong>2 ms</strong> or less are perceived as simultaneous.</p></li>
-<li><p>Multiple <strong>similar</strong> acoustic signals within about <strong>40 ms</strong> can blend to one perception. If the signals are different a occultation might occur.</p></li>
+<li><p>Multiple <strong>similar</strong> acoustic signals within about <strong>40 ms</strong> can blend to one perception. If the signals are different masking might occur.</p></li>
 <li><p>Two similar acoustic signals within about <strong>100 ms</strong> or more are perceived as an echo.</p></li>
 <li><p>The <em>integration time</em> of our hearing, that is, the time interval over that we sum up acoustic signals to control the sensation of loudness, amounts to about <strong>300 ms</strong>.</p></li>
 </ul>
@@ -652,13 +652,13 @@ Early reflections can be used to alter the timbre of a sound; to make it louder,
 <figure class="align-default" id="fig-reverberation">
 <a class="reference internal image-reference" href="../../../_images/reverberation.png"><img alt="../../../_images/reverberation.png" src="../../../_images/reverberation.png" style="width: 800px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 60 </span><span class="caption-text">Ideal reverberation profile (according to D. Griesinger).
+<p><span class="caption-number">Fig. 61 </span><span class="caption-text">Ideal reverberation profile (according to D. Griesinger).
 Time <span class="math notranslate nohighlight">\(t\)</span> is measured in milliseconds.</span><a class="headerlink" href="#fig-reverberation" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>In <em>The Theory and Practice of Perceptual Modeling – How to use Electronic Reverberation to Add Depth and Envelopment Without Reducing Clarity</em> (<a class="reference external" href="http://www.davidgriesinger.com/threedpm.pdf">pdf</a>) presented at the <em>Tonmeister conference (2000)</em> in Hannover, David Griesinger gives an excellent description of an <em>ideal reverberation profile for recording</em>.
 We need a strong early lateral field for producing a sense of distance, a minimum of energy in the <span class="math notranslate nohighlight">\(50-150\,\text{ms}\)</span> region, and adequate reverberant energy after <span class="math notranslate nohighlight">\(150\,\text{ms}\)</span>.
-Recordings with too much energy in the <span class="math notranslate nohighlight">\(50\)</span> to <span class="math notranslate nohighlight">\(150,\text{ms}\)</span> region sound muddy.
+Recordings with too much energy in the <span class="math notranslate nohighlight">\(50\)</span> to <span class="math notranslate nohighlight">\(150\,\text{ms}\)</span> region sound muddy.
 This time range must be carefully minimized.</p>
 <p>Reverberation can be simulated/approximated by adding <a class="reference internal" href="1-phase-shifting.html#sec-filter-by-delay"><span class="std std-ref">delayed signals</span></a> that decay over a certain amount of time to the overall output.</p>
 <section id="single-reflection">
@@ -667,20 +667,20 @@ This time range must be carefully minimized.</p>
 Therefore, it can be useful to introduce a reverb effect.</p>
 <p>In the following example we use a <em>decaying impulse</em> to generate a repeating exponential envelope.
 The <a class="reference external" href="https://doc.sccode.org/Classes/Impulse.html">Impulse</a> decays over a period of <code class="docutils literal notranslate"><span class="pre">0.2</span></code> seconds.
-<a class="reference external" href="https://doc.sccode.org/Classes/Decay.html">Decay</a> works similar to <a class="reference external" href="https://doc.sccode.org/Classes/Integrator.html">Integrator</a> which basically integrate an incoming signal, which is another way of saying that it sums up all past values of the signal.
+<a class="reference external" href="https://doc.sccode.org/Classes/Decay.html">Decay</a> works similar to <a class="reference external" href="https://doc.sccode.org/Classes/Integrator.html">Integrator</a> which basically integrates an incoming signal with a <em>leak</em>, that is, it sums up all past values of the signal where older values are weighted less and less.
 It realizes the following formula:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-b5086f50-9885-4fce-8cbf-dcd2d0661e22">
-<span class="eqno">(79)<a class="headerlink" href="#equation-b5086f50-9885-4fce-8cbf-dcd2d0661e22" title="Permalink to this equation">#</a></span>\[\begin{equation}
-y[n] = \sum\limits_{i=0}^n \alpha x[i]
+<div class="amsmath math notranslate nohighlight" id="equation-1f45748d-a8fc-4eb8-baa4-8cc26bec3456">
+<span class="eqno">(79)<a class="headerlink" href="#equation-1f45748d-a8fc-4eb8-baa4-8cc26bec3456" title="Permalink to this equation">#</a></span>\[\begin{equation}
+y[n] = \sum\limits_{i=0}^n \alpha^{n-i} x[i], \quad 0 \leq \alpha &lt; 1,
 \end{equation}\]</div>
 <p>which is realized inductively by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-06e82755-390a-4f68-b100-bdf786cd0d89">
-<span class="eqno">(80)<a class="headerlink" href="#equation-06e82755-390a-4f68-b100-bdf786cd0d89" title="Permalink to this equation">#</a></span>\[\begin{equation}
-y[n] = y[n-1] + \alpha x[n].
+<div class="amsmath math notranslate nohighlight" id="equation-b0a41d0f-9275-4f68-92f0-24c3ce98f0cb">
+<span class="eqno">(80)<a class="headerlink" href="#equation-b0a41d0f-9275-4f68-92f0-24c3ce98f0cb" title="Permalink to this equation">#</a></span>\[\begin{equation}
+y[n] = x[n] + \alpha y[n-1].
 \end{equation}\]</div>
 <p><a class="reference external" href="https://doc.sccode.org/Classes/Decay.html">Decay</a> operates on the basis of more meaningful parameters which are independent from the <em>sample rate</em>.
 We multiply this repeating envelope with a <a class="reference internal" href="noise.html#sec-pink-noise"><span class="std std-ref">PinkNoise</span></a> to get a simple beat.
-The <em>decaying impulse</em> is just a line going to zero.</p>
+The <em>decaying impulse</em> is just an exponential curve going to zero.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nc">Decay</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">Impulse</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span> <span class="mf">0.2</span><span class="p">)</span> <span class="o">*</span> <span class="nc">PinkNoise</span><span class="p">.</span><span class="k">ar</span><span class="p">}.</span><span class="nx">play</span>
 </pre></div>
 </div>
@@ -785,7 +785,7 @@ The generator consists of a <a class="reference internal" href="2-simpler-filter
 I use two synth definitions, one for the <em>pluck</em> and the other for the <em>impulse</em> generation.
 The <em>impulse signal</em> is fed into the <em>pluck</em> by using SuperCollider’s bus system.
 Evaluate each block one at a time from top to bottom.</p>
-<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="c1">// reconstrucktion of Pluck</span>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="c1">// reconstruction of Pluck</span>
 <span class="p">(</span>
 <span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\pluck</span><span class="p">,{</span>
     <span class="kd">arg</span> <span class="nx">in</span><span class="p">,</span> <span class="nx">out</span><span class="p">;</span>
@@ -836,12 +836,12 @@ Evaluate each block one at a time from top to bottom.</p>
 <a class="reference external" href="https://doc.sccode.org/Classes/Group.html">Groups</a> help me to bring the synths in the right order on the audio server.
 <code class="docutils literal notranslate"><span class="pre">\impulse</span></code> is a synth that outputs impulses of <em>white noise</em>.
 This impulse is read by <code class="docutils literal notranslate"><span class="pre">\pluck</span></code>, therefore, <code class="docutils literal notranslate"><span class="pre">\pluck</span></code> has to operate after <code class="docutils literal notranslate"><span class="pre">\impulse</span></code>.
-Since I add the <code class="docutils literal notranslate"><span class="pre">~impulse</span></code> group to the head and the <code class="docutils literal notranslate"><span class="pre">~synths</span></code> group to the tail, all synth in the <code class="docutils literal notranslate"><span class="pre">~impulse</span></code> group operate before synths in the <code class="docutils literal notranslate"><span class="pre">~synths</span></code> group.</p>
+Since I add the <code class="docutils literal notranslate"><span class="pre">~impulses</span></code> group to the head and the <code class="docutils literal notranslate"><span class="pre">~synths</span></code> group to the tail, all synths in the <code class="docutils literal notranslate"><span class="pre">~impulses</span></code> group operate before synths in the <code class="docutils literal notranslate"><span class="pre">~synths</span></code> group.</p>
 <p>The following signal flow graph shows how the output is computed.</p>
 <figure class="align-default" id="fig-pluck">
 <a class="reference internal image-reference" href="../../../_images/sfg-pluck-dark.png"><img alt="../../../_images/sfg-pluck-dark.png" src="../../../_images/sfg-pluck-dark.png" style="width: 800px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 61 </span><span class="caption-text">Signal-flow graph of the construction above.</span><a class="headerlink" href="#fig-pluck" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 62 </span><span class="caption-text">Signal-flow graph of the construction above.</span><a class="headerlink" href="#fig-pluck" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Using <a class="reference external" href="https://doc.sccode.org/Classes/Pluck.html">Pluck</a> instead generates a slightly different sound:</p>

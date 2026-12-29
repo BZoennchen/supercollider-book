@@ -75,7 +75,7 @@ Often, the need arises for a simple yet unique filter, different from the conven
 
 ## An Impossible Filter
 
-If we aim to entirely filter out all high frequencies up to a cutoff frequency $f_c$, without affecting the low frequencies $(f \leq f_c)$, our ideal *brick wall filter* would exhibit an *amplitude (frequency) response* resembling the plot shown below.
+If we aim to entirely filter out all high frequencies above a cutoff frequency $f_c$, without affecting the low frequencies $(f \leq f_c)$, our ideal *brick wall filter* would exhibit an *amplitude (frequency) response* resembling the plot shown below.
 
 ```{code-cell} python3
 ---
@@ -86,7 +86,7 @@ mystnb:
     width: 600px
   figure:
     name: fig-brick-wall-filter
-    captuion: Amplitude response (gain versus frequency) specification for the ideal lowpass filter.
+    caption: Amplitude response (gain versus frequency) specification for the ideal lowpass filter.
 ---
 
 f_s = 3
@@ -104,19 +104,19 @@ ax.set_xlabel('Frequency $f$');
 ax.set_ylabel(r'Gain $G(f)$');
 ```
 
-Such *ideal filter* is the simplest theoretical *lowpass filter*.
-The gain is 1 in the *passband*, which pans frequencies from 0 Hz to the *cutoff frequency* $f_c$ Hz, and its gain is 0 in the *stopband* (all frequencies above $f_c$).
-Such a perfect lowpass filter has magnitude responses
+Such an *ideal filter* is the simplest theoretical *lowpass filter*.
+The gain is 1 in the *passband*, which spans frequencies from 0 Hz to the *cutoff frequency* $f_c$ Hz, and its gain is 0 in the *stopband* (all frequencies above $f_c$).
+Such a perfect lowpass filter has the magnitude response
 
 $$H(e^{i\omega}) = \begin{cases} 1, & |\omega| \leq \omega_c \\ 0, & |\omega| > \omega_c \end{cases}$$
 
 such that it passes all frequencies below cutoff $\omega_c$ and completely blocks all frequencies above the cutoff.
 The transition is **infinitely sharp**!
-In practice this is impossible because we would need an infinite-length impulse responses and negative-time samples (but we cannot look into the future).
+In practice this is impossible because we would need an infinite-length impulse response and negative-time samples (but we cannot look into the future).
 
 ## A Very Simple Filter
 
-Another simple (and by no means ideal) lowpass filter that we can define by a simple formula is given by the differential equation:
+Another simple (and by no means ideal) lowpass filter that we can define by a simple formula is given by the difference equation:
 
 ```{math}
 :label: eq:simple:filter
@@ -131,7 +131,7 @@ We can also draw a *signal flow graph* for this little filter:
 width: 400px
 name: fig-sfg-simple-filter
 ---
-Signal flow graph of the differential equation filter.
+Signal flow graph of the difference equation filter.
 ```
 
 The $z^{-1}$ symbol means a *delay* of one sample, i.e., $z^{-1} x[n] = x[n-1]$.
@@ -149,7 +149,7 @@ We can easily define such a filter in ``sclang``:
 ```isc
 (
 var simpleFilter = { |in, xm1=0|
-  var out = Array.newClear(x.size);
+  var out = Array.newClear(in.size);
   out[0] = in[0] + xm1;
   for(1, in.size-1, { |n|
     out[n] = in[n] + in[n-1];
@@ -182,7 +182,7 @@ $$x[n] = A_1 \sin(2 \pi f n T + \phi_1).$$
 
 If we apply Eq. {eq}`eq:simple:filter`, we get
 
-$$y[n] = A_1 \sin(2 \pi f n T + \phi_1) + A_1 \sin(2 \pi f (n+1) T + \phi_1).$$
+$$y[n] = A_1 \sin(2 \pi f n T + \phi_1) + A_1 \sin(2 \pi f (n-1) T + \phi_1).$$
 
 Let us use $A_1 = 1$ and $f = f_s/4 = 1/(4T)$ and $\phi_1 = 0$.
 Then the output sinusoid is given by
@@ -275,7 +275,7 @@ We have to keep in mind that by defining the frequency response as a function of
 
 As a result, adding multiples of the sampling frequency to $\omega$ corresponds to traversing the whole cycles around the unit circle, since
 
-$$e^{i (\omega + k 2\pi f)T} = e^{i (\omega T + k 2 \pi)} = e^{i \omega T},$$
+$$e^{i (\omega + k 2\pi f_s)T} = e^{i (\omega T + k 2 \pi)} = e^{i \omega T},$$
 
 whenever $k$ is an integer.
 Since every discrete-time spectrum repeats in frequency with a 'period' equal to the sampling rate, we may restrict $\omega T$ to one traversal of the unit circle.
@@ -357,9 +357,9 @@ Therefore, $y[n]$ is defined by
 \begin{equation*}
 \begin{split}
 y[n] &= e^{i \omega n T} + e^{i \omega (n-1) T}\\
-&= e^{i \omega n T} + e^{i \omega n T} \cdot e^{-i \omega n T}\\
+&= e^{i \omega n T} + e^{i \omega n T} \cdot e^{-i \omega T}\\
 &= (1 + e^{-i \omega T}) \cdot e^{i \omega n T}\\
-&= (1 + e^{-i \omega T}) \cdot x[n] = H(e^{i \omega} T) \cdot x[n].
+&= (1 + e^{-i \omega T}) \cdot x[n] = H(e^{i \omega T}) \cdot x[n].
 \end{split}
 \end{equation*}
 
@@ -370,7 +370,7 @@ $$G(\omega T) = |(1 + e^{-i \omega T})|$$
 
 and the phase response is
 
-$$\mathcal{\Theta}(\omega T) = \angle 1 + e^{-i \omega T}.$$
+$$\mathcal{\Theta}(\omega T) = \angle \left( 1 + e^{-i \omega T} \right).$$
 
 We can further manipulate the formula for the *gain* by the following:
 
@@ -383,7 +383,7 @@ We can further manipulate the formula for the *gain* by the following:
 
 using 
 
-$$\cos(\phi) = \frac{e^{i\phi} - e^{-i \phi} }{2}$$
+$$\cos(\phi) = \frac{e^{i\phi} + e^{-i \phi} }{2}$$
 
 we get
 
@@ -496,8 +496,8 @@ An LTI filter may be expressed in general as follows:
 \begin{equation}
 \begin{split}
 y[n] &= \text{Transfer function} \cdot \text{Circular motion}\\
-&= G(\omega T) \cdot e^{i \mathcal{\Theta}(\omega T)} \cdot A \cdot e^{i \omega n T + \phi}\\
-&= G(\omega T) A \cdot e^{i(\omega n T + \Theta(\omega) + \phi)}
+&= G(\omega T) \cdot e^{i \mathcal{\Theta}(\omega T)} \cdot A \cdot e^{i (\omega n T + \phi)}\\
+&= G(\omega T) A \cdot e^{i(\omega n T + \Theta(\omega T) + \phi)}
 \end{split}
 \end{equation}
 
@@ -517,9 +517,9 @@ we have $N = 0$ and $M = 1, a_0 = 1, b_0 = (1 - |\alpha|), b_1 = \alpha$.
 We can use the [transfer function](sec-trensfer-function) of [LTI filters](def-form-lti-filter) to analyse the effects of the filter.
 Using the Z-transform, we get
 
-$$\mathcal{Z}\{ y[n] \} = \frac{(1 - |\alpha|) + \alpha \cdot z^{-1}}{1} = 1 - |\alpha| + \alpha \cdot z^{-1} = H(z).$$
+$$H(z) = \frac{\mathcal{Z}\{ y[n] \}}{\mathcal{Z}\{ x[n] \}} = \frac{(1 - |\alpha|) + \alpha \cdot z^{-1}}{1} = 1 - |\alpha| + \alpha \cdot z^{-1}.$$
 
-There is a *pole* at $z = \infty$ and a *zero* at $z = \frac{\alpha}{|\alpha|-1}$.
+There is a *pole* at $z = 0$ and a *zero* at $z = \frac{\alpha}{|\alpha|-1}$.
 Therefore,
 
 $$H(z) = (1 - |\alpha|) \cdot \left(1 - \frac{\alpha}{|\alpha|-1} z^{-1}\right)$$
@@ -528,7 +528,7 @@ If we evaluate the [transfer function](theorem-transfer-function) $H(z)$ for $\a
 
 $$H(e^{i \omega T}) = 0.5 \cdot (1 + e^{-i\omega T})$$
 
-which is similar result we got in the last section!
+which is, up to the factor $0.5$, the result we got in the last section!
 
 Let us plot the *gain* in frequency for $T = 1$ and different $\alpha$:
 
@@ -541,7 +541,7 @@ mystnb:
     width: 600px
   figure:
     name: fig-one-zero
-    caption: Gain of zero one filters with respect to the parameter $\alpha$. There is no parameter for the cutoff frequency.
+    caption: Gain of one zero filters with respect to the parameter $\alpha$. There is no parameter for the cutoff frequency.
 ---
 t = np.linspace(-np.pi, np.pi, 1000)
 gain = lambda x, alpha: (1-np.abs(alpha)) * (1-(alpha/(np.abs(alpha) -1))*np.exp(-1j*x))
@@ -560,9 +560,9 @@ ax.set_xlabel(r'$\omega T$ $(2\pi f T)$')
 ax.legend();
 ```
 
-The unit generator [OneZero](http://doc.sccode.org/Classes/OneZero.html) got his name by the fact that it has **one zero**.
+The unit generator [OneZero](http://doc.sccode.org/Classes/OneZero.html) got its name by the fact that it has **one zero**.
 
-Remember that the filter completely filters $f_s/2$.
+Remember that, for $\alpha = 0.5$, the filter completely filters $f_s/2$.
 But since $f_s = 44100$ the overall effect of the filter is hardly audible.
 Without a *pole* the filtering effect is weak.
 This can be illustrated by using $T = 1/f_s$ with $f_s = 44 100$ for the plot combined with a log-scale:
@@ -576,7 +576,7 @@ mystnb:
     width: 600px
   figure:
     name: fig-one-zero-log-scale
-    caption: Gain of zero one (lowpass) filters in dB with respect to the parameter $\alpha$ on a log-scale using $T = 1 / 44100$. There is no parameter for the cutoff frequency.
+    caption: Gain of one zero (lowpass) filters in dB with respect to the parameter $\alpha$ on a log-scale using $T = 1 / 44100$. There is no parameter for the cutoff frequency.
 ---
 t = np.logspace(start=-2, stop=4, base=10, num=1000)
 f_s = 44_100
@@ -587,8 +587,8 @@ db = lambda x, alpha: 20 * np.log10(gain(x, alpha))
 
 fig, ax = plt.subplots(figsize=(10,5))
 ax.plot(t, db(t, 0.5), label=r'$\alpha = 0.5$')
-ax.plot(t, db(t, 0.1), label=r'$\alpha = 0.6$')
-ax.plot(t, db(t, 0.99), label=r'$\alpha = 0.4$')
+ax.plot(t, db(t, 0.1), label=r'$\alpha = 0.1$')
+ax.plot(t, db(t, 0.99), label=r'$\alpha = 0.99$')
 #ax.plot(t, db(t, 0.8), label=r'$\alpha = 0.8$')
 #ax.plot(t, db(t, -0.5), label=r'$\alpha = -0.5$')
 #ax.plot(t, db(t, -0.8), label=r'$\alpha = -0.8$')
@@ -640,12 +640,9 @@ $$y[n] - \alpha \cdot y[n-1] = (1 - |\alpha|) \cdot x[n], \quad -1 \leq \alpha \
 we have $N = 1$ and $M = 0, a_0 = 1, a_1 = -\alpha, b_0 = (1 - |\alpha|)$
 Therefore,
 
-$$\mathcal{Z}\{ y[n] \} = \frac{(1 - |\alpha|)}{1 - \alpha z^{-1}} = H(z).$$
+$$H(z) = \frac{\mathcal{Z}\{ y[n] \}}{\mathcal{Z}\{ x[n] \}} = \frac{(1 - |\alpha|)}{1 - \alpha z^{-1}}.$$
 
-There is a *pole* at $z = \alpha$ and a *zero* at $z = \infty$.
-Therefore,
-
-$$H(z) = \frac{(1 - |\alpha|)}{1 - \alpha z^{-1}}.$$
+There is a *pole* at $z = \alpha$ and a *zero* at $z = 0$.
 
 If we evaluate $H(z)$ for $\alpha = 0.5$ at the frequencies of interest we can see the *frequency response*:
 
@@ -681,11 +678,11 @@ ax.set_xlabel(r'$\omega T$ $(2\pi f T)$')
 ax.legend();
 ```
 
-This explains the name of the unit generator [OnePole](http://doc.sccode.org/Classes/OneZero.html).
-It got his name by the fact that it has **one pole**.
+This explains the name of the unit generator [OnePole](http://doc.sccode.org/Classes/OnePole.html).
+It got its name by the fact that it has **one pole**.
 Compared to the *one zero filter* it is able to have a much steeper drop / increase in *gain*.
 Similar to the *one zero filter* it is a low pass filter for positive $\alpha$ and high pass filter for negative $\alpha$.
-For both these filters, the cutoff frequency $f_c$ is equal to 0 Hz, i.e., all frequencies are effected.
+For both these filters, the cutoff frequency $f_c$ is equal to 0 Hz, i.e., all frequencies are affected.
 
 If we use a sample frequency $f_s = 44 100$ Hz, then we get the following realistic result below.
 As you can see, we have to choose $\alpha$ close to $1.0$ to achieve a drop in gain across audible frequencies.
@@ -760,25 +757,26 @@ They are *2nd order Butterworth low-/highpass filter*.
 ### Analog Butterworth Filter
 
 A Butterworth filter is defined in the analog domain (Laplace transform, $H(s)$), not natively in the $z$-domain.
-The gain $G(\Omega)$ of the a $n$-order **analog** Butterworth low-/highpass filter is defined by:
+The gain $G(\Omega)$ of an $n$-order **analog** Butterworth lowpass filter is defined by:
 
 $$G(\Omega) = |H(i \Omega)| = \frac{1}{\sqrt{1+ (\frac{\Omega}{\Omega_c})^{2n}}},$$
 
 where $\Omega_c$ is the cutoff frequency (radian/seconds).
-Note that we are currently looking at an anlalog signal thus we do not use $H(e^{i \omega T})$ but $H(i \Omega)$.
+For the highpass filter, the fraction is inverted, i.e., it becomes $\Omega_c / \Omega$.
+Note that we are currently looking at an analog signal thus we do not use $H(e^{i \omega T})$ but $H(i \Omega)$.
 
 The poles of $H(s)$ are placed evenly on a semicircle in the left-half $s$-plane.
 So in the Laplace domain:
 
-$$H(s) = \frac{1}{\prod_{k=1}^n (s-s_k)},$$
+$$H(s) = \frac{\Omega_c^n}{\prod_{k=1}^n (s-s_k)},$$
 
 where $s_k$ are the Butterworth poles.
 
 The *[frequency response](def-frequency-response)* of a *2nd order **analog** Butterworth lowpass filter* is illustrated below.
 $n$ is the order as well as the number of *poles* of the filter.
 The filter reduces the gain (amplitude) for frequencies above the cutoff frequency and shifts their phases.
-Well, that is not entirely true because the cutoff frequency is also reduced by 6 [decibel (dB)](sec-intensity), so the reduction starts a little bit below the cutoff frequency.
-Reducing the loudness by 6 dB means that the perceived level is reduced by a factor of 4.
+Well, that is not entirely true because the gain at the cutoff frequency is already reduced by approximately 3 [decibel (dB)](sec-intensity), so the reduction starts a little bit below the cutoff frequency.
+A reduction by 3 dB means that the amplitude is multiplied by $1/\sqrt{2} \approx 0.707$, i.e., the intensity is halved.
 
 ```{code-cell} python3
 ---
@@ -848,7 +846,7 @@ When the *Laplace transform* is performed on a discrete-time signal (with each e
 
 $$z = e^{sT} = e^{i \omega T} = \frac{e^{i \omega T / 2}}{e^{- i \omega T / 2}} \approx \frac{1 + i \omega T / 2}{1 - i \omega T / 2}.$$
 
-The inverse of this mapping (and its first-order bilinear appoximation) is 
+The inverse of this mapping (and its first-order bilinear approximation) is 
 
 $$s = \frac{1}{T} \ln(z) \approx \frac{2}{T} \frac{z-1}{z+1} = \frac{2}{T} \frac{1-z^{-1}}{1+z^{-1}},$$
 
@@ -863,12 +861,17 @@ $$H(z) = \frac{B(z^{-1})}{A(z^{-1})},$$
 
 where $B$ and $A$ are polynomials determined by filter order and cutoff.
 
-The **approximated** gain $G(\omega T)$ of the a $n$-order **digital** Butterworth low-/highpass filter is defined by:
+On the unit circle, i.e., for $z = e^{i \omega T}$, we get
 
-$$G(\omega T) \approx \frac{1}{\sqrt{1+ (\frac{2}{T} \frac{e^{i \omega T}-1}{e^{i \omega T}+1})^{2n}}}$$
+$$s = \frac{2}{T} \frac{e^{i \omega T}-1}{e^{i \omega T}+1} = i \frac{2}{T} \tan\left( \frac{\omega T}{2} \right).$$
 
-Plotting this function gives not the same result compared to the analog version.
-There is a clear difference.
+In other words, the digital frequency $\omega$ corresponds to the analog frequency $\Omega = \frac{2}{T} \tan(\omega T / 2)$.
+Therefore, the gain $G(\omega T)$ of an $n$-order **digital** Butterworth lowpass filter is defined by:
+
+$$G(\omega T) = \frac{1}{\sqrt{1+ \left(\frac{2}{T \Omega_c} \tan\left( \frac{\omega T}{2} \right) \right)^{2n}}}$$
+
+Plotting this function does not give the same result compared to the analog version.
+There is a clear difference: the frequency axis is warped such that the gain drops to zero at the Nyquist frequency.
 
 ```{code-cell} python3
 ---
@@ -879,10 +882,10 @@ mystnb:
     width: 600px
   figure:
     name: fig-gain-butterworth-digital
-    caption: Gain of the approximation of the digital Butterworth filters of order $n$ where the cutoff frequency is equal to 1.0.
+    caption: Gain of the digital Butterworth filters of order $n$ for $T = 1$ where the analog cutoff frequency is equal to 1.0.
 ---
 omega = np.linspace(-np.pi, np.pi, 1000)
-gain = lambda x, n: 1 / (np.sqrt(1+np.power(2 * (1-np.exp(-x * 1)) / (1+np.exp(-x * 1)), 2*n)))
+gain = lambda x, n: 1 / (np.sqrt(1+np.power(2 * np.tan(x / 2), 2*n)))
 
 fig, ax = plt.subplots(figsize=(10,5))
 ax.plot(omega, np.abs(gain(omega, 1)), label=r'$n = 1$')
@@ -938,7 +941,7 @@ $$\phi_k = \frac{\pi}{2} + \frac{(2k+1)\pi}{2n}, \quad k=0,1.$$
 
 For $n=2$, the poles are at 135 and 225 degrees:
 
-$$s_{1,2} = \Omega_c e^{\pm 3\pi /4}.$$
+$$s_{1,2} = \Omega_c e^{\pm i 3\pi /4}.$$
 
 The denominator polynomial (monic) formed from these poles is
 
@@ -997,18 +1000,18 @@ $$y[n] = (x * h)[n].$$
 :class: definition
 
 The *impulse response*, or *impulse response function (IRF)*, of a filter is its output when presented with a brief input signal, called an *impulse* $\delta(t)$.
-In the discrete case this the impulse is defined by the [Kronecker $\delta$-function](def-kronecker-delta) $\delta[n]$.
+In the discrete case, the impulse is defined by the [Kronecker $\delta$-function](def-kronecker-delta) $\delta[n]$.
 
 ```
 
-The *Dirac delta distribution* ($\delta$ distribution), also known as *unit impulse*, is a generalized function or distribution over the real numbers, whose value is zero everywhere expect at zero, and whose integral over the entire real line is equal to one:
+The *Dirac delta distribution* ($\delta$ distribution), also known as *unit impulse*, is a generalized function or distribution over the real numbers, whose value is zero everywhere except at zero, and whose integral over the entire real line is equal to one:
 
-$$\delta(t) = 0 \Rightarrow t \neq 0 \quad \land \quad \int_{-\infty}^\infty \delta(t) dt = 1.$$
+$$t \neq 0 \Rightarrow \delta(t) = 0 \quad \land \quad \int_{-\infty}^\infty \delta(t) dt = 1.$$
 
-Strictly speaking $\delta(t)$ not a function because it is not defined for $\delta(0)$.
+Strictly speaking $\delta(t)$ is not a function because $\delta(0)$ is not defined.
 One can define
 
-$$\delta(t) = \lim\limits_{b \rightarrow 0} \frac{1}{|b| \sqrt{\pi}} e^{-(x/b)^2}.$$
+$$\delta(t) = \lim\limits_{b \rightarrow 0} \frac{1}{|b| \sqrt{\pi}} e^{-(t/b)^2}.$$
 
 Interestingly, the Dirac delta function is the neutral element of the [convolution](sec-convolution), that is,
 
@@ -1039,7 +1042,7 @@ $$h[n] = \delta[n] + \delta[n-1], \quad  n = 0, 1, 2, \ldots$$
 which gives us $h[0] = h[1] = 1$ and $h[n] = 0$ for all $n \geq 2$.
 Note that any signal $x[\cdot]$ can be expressed as a combination of weighted delta functions, i.e.,
 
-$$x[n] = \delta_n[n] \cdot x[n] \text{ with } \delta_n[k] = \delta[k-n].$$
+$$x[n] = \sum\limits_{k=-\infty}^{\infty} x[k] \cdot \delta[n-k].$$
 
 ```{admonition} FIR Filter
 :name: def-fir-filter
@@ -1057,7 +1060,7 @@ are *FIR filters*.
 ```
 
 A [one zero filter](sec-one-zero-analysis) is a FIR filter.
-A [one pole filter](sec-one-pole-analysis) is a *infinite impulse response (IIR)* filter since the feedback process will create an endless number of decaying impulses.
+A [one pole filter](sec-one-pole-analysis) is an *infinite impulse response (IIR)* filter since the feedback process will create an endless number of decaying impulses.
 
 ```{admonition} IIR Filter
 :name: def-iir-filter
@@ -1069,17 +1072,17 @@ A filter with an infinite impulse response, e.g. echo with feedback, is called a
 Let's look at the *one pole filter* with $\alpha = 0.5$ for simplification.
 We get
 
-$$h[n] = 0.5 \delta[n] + 0.5 h[n-1] = 0.5 \delta[n] + 0.5 h[n-1]$$
+$$h[n] = 0.5 \delta[n] + 0.5 h[n-1]$$
 
-with $h[0] = \delta[0] = 0.5$.
+with $h[0] = 0.5 \delta[0] = 0.5$.
 It follows that $h[1] = 0.25$, $h[2] = 0.125$ and in general
 
 $$h[n] = 0.5^{n+1}, \quad n = 0, 1, 2, \ldots$$
 
-In other words the impulse response $h$ converges to zero $\lim_{n \leftarrow \infty} h[n] = 0$ but never reaches it.
+In other words the impulse response $h$ converges to zero $\lim_{n \rightarrow \infty} h[n] = 0$ but never reaches it.
 If we compute the *discrete-time Fourier transform* of $h[\cdot]$ we should get the frequency response $H(e^{i \omega T})$:
 
-$$\sum\limits_{n-=\infty}^\infty h[n] e^{-i \omega n T} = \sum\limits_{n = 0}^\infty 0.5^{n+1} e^{-i \omega n T} = \frac{1}{2-e^{i \omega T}}$$
+$$\sum\limits_{n=-\infty}^\infty h[n] e^{-i \omega n T} = \sum\limits_{n = 0}^\infty 0.5^{n+1} e^{-i \omega n T} = \frac{1}{2-e^{-i \omega T}}$$
 
 Note that the last step is non-trivial!
 

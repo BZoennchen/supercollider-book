@@ -134,7 +134,7 @@ You have to tell the server explicitly---there is no automatic garbage collectio
 ```
 
 We can also **store** the [SynthDef](https://doc.sccode.org/Classes/SynthDef.html) permanently on our hard drive by calling ``store()`` instead of ``add()``.
-This call will create the file ``sineWave.scsyndef`` in the ``synthdefs`` directory which can be found in your [SuperCollider](https://supercollider.github.io/) application directory.
+This call will create the file ``sine_beep.scsyndef`` in the ``synthdefs`` directory which can be found in your [SuperCollider](https://supercollider.github.io/) application directory.
 If you restart [SuperCollider](https://supercollider.github.io/) all [SynthDefs](https://doc.sccode.org/Classes/SynthDef.html) in the ``synthdefs`` directory are added to the server automatically.
 
 ## Server vs Client

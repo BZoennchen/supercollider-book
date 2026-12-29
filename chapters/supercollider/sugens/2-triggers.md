@@ -30,7 +30,7 @@ Many may find this method of programming less than desirable, and as far as I kn
 However, this largely boils down to personal aesthetic preference.
 Moreover, if you stumble across code that utilizes *demand unit generators*, you might want to understand what is going on.
 
-In principle, we can actually employ "server-side pattern" such as [Dseq](https://doc.sccode.org/Classes/Dxrand.html), [Dxrand](https://doc.sccode.org/Classes/Dxrand.html), and so on.
+In principle, we can actually employ "server-side pattern" such as [Dseq](https://doc.sccode.org/Classes/Dseq.html), [Dxrand](https://doc.sccode.org/Classes/Dxrand.html), and so on.
 For many pattern ``Pname``, there is a server-side version called ``Dname``.
 
 Let's consider an example:
@@ -76,7 +76,7 @@ The following code leads to the same result.
 )
 ```
 
-[TDuty](https://doc.sccode.org/Classes/Duty.html) lets you introduce a delay before the first ``level`` value gets polled.
+[TDuty](https://doc.sccode.org/Classes/TDuty.html) works similarly but outputs each ``level`` value as a single trigger instead of holding it. Setting its argument ``gapFirst`` to 1 introduces a delay before the first ``level`` value gets polled.
 You can use ``Duty(...).poll`` to see the values that are generated.
 
 The following code achieves almost the same except that consecutive frequencies might be equal.

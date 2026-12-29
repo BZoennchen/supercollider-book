@@ -57,7 +57,7 @@ Consequently, an interval is defined as the ratio of two frequencies.
 We can extend this concept to multiple frequencies $f_1, f_2, f_3$ for which we receive three intervals:
 
 \begin{equation*}
-    \frac{f_1}{f_2}, \frac{f_2}{f_3}, \frac{f_3}{f_1}.
+    \frac{f_1}{f_2}, \frac{f_2}{f_3}, \frac{f_1}{f_3}.
 \end{equation*}
 
 However, if we consider piano keys things get more complicated since the vibration of a single piano string causes air pressure fluctuations that cannot be represented by a signal built from one fundamental frequency.
@@ -153,7 +153,7 @@ In [12-TET](sec-tet-tuning), a [tuning system](sec-tuning) in which all semitone
 Hence, in 12-TET the cent can be also defined as one hundredth of a semitone.
 Mathematically, the distance in cents of the interval from frequency $f_1$ to frequency $f_2$ is
 
-$$1200 \cdot \log_2\left( \frac{f_1}{f_2} \right).$$
+$$1200 \cdot \log_2\left( \frac{f_2}{f_1} \right).$$
 
 Notably, pitch can be perceived in a (logarithmic) range which is approximately the same for each person.
 In a range from 10 to 25 **cents**, depending on the listener’s hearing and musical education or exposure, pitch differences can be perceived.
@@ -163,11 +163,13 @@ In terms of a center frequency $f$, this gives us an interval defined by
     f \cdot \lambda,
 \end{equation*}
 
-with $\lambda \in [-\epsilon;\epsilon]$ and
+with $\lambda \in [2^{-\epsilon};2^{\epsilon}]$ and
 
 \begin{equation*}
-   \epsilon \in \left[\frac{10}{1200}; \frac{25}{1200} \right] = \left[\frac{1}{120}; \frac{1}{48} \right] \approx \left[0.0083; 0.208 \right].
+   \epsilon \in \left[\frac{10}{1200}; \frac{25}{1200} \right] = \left[\frac{1}{120}; \frac{1}{48} \right] \approx \left[0.0083; 0.0208 \right].
 \end{equation*}
+
+That is, two frequencies have to differ by a factor of $2^{10/1200} \approx 1.0058$ to $2^{25/1200} \approx 1.0145$ such that we perceive a difference in pitch.
 
 Therefore, our perception ability widely outperforms the variants a musician can perform on a piano but it covers most of the consonant options.
 
@@ -200,7 +202,7 @@ This is true regardless of the [scale](sec-scales) we are using!
 If we are in the key of C major (all white keys on the piano), F4 to C5 are 7 semitones (**perfect fifth**) apart, while G4 to D5 are also 7 semitones apart.
 Lowering the note C5 to C5b results in an interval F4-C5b of 6 semitones, i.e. a **diminished fifth**.
 The distance on the staff stays the same but we add a little $b$ symbol to indicate the modification.
-Raising the note C5 to C5# results in an interval F4-C5# of 8 semitones, i.e. a **augmented fifth**.
+Raising the note C5 to C5# results in an interval F4-C5# of 8 semitones, i.e. an **augmented fifth**.
 The distance on the staff stays the same but we add a little $\#$ symbol to indicate the modification.
 The staff below shows all four (vertical) intervals:
 
@@ -251,11 +253,11 @@ Also remember that if we compute the **distance**, we start counting from one.
 Therefore, C4-C4 is counted as one (*unison*), even though there is no difference between the endpoints!
 
 Adding accidentals (flats $b$ and sharps $\#$) to the notes that form an interval does not change its distance.
-For instance, the interval C-G# (spanning 8 semitones, i.e., a augmented fifth) and C-Gb (spanning 6 semitones, i.e., a diminished fifth) can be regarded as fifths like the corresponding natural interval C-G (7 semitones).
+For instance, the interval C-G# (spanning 8 semitones, i.e., an augmented fifth) and C-Gb (spanning 6 semitones, i.e., a diminished fifth) can be regarded as fifths like the corresponding natural interval C-G (7 semitones).
 
 However, if we change the letters, we also speak of different distances!
 For instance, instead of C-Gb we could describe the interval as C-F# since F# and Gb are enharmonic.
-In this case we speak of an **augmented fourth** since the natural, i.e. **perfect fourth** spans C-G.
+In this case we speak of an **augmented fourth** since the natural, i.e. **perfect fourth** spans C-F.
 
 ### Quality
 
@@ -268,23 +270,26 @@ The *second* stays a **major**.
 
 A **minor** interval is one half step / 1 semitone / 100 cents smaller than a **major** interval.
 And if we make a minor interval even one half step smaller, it becomes **diminished**.
-In the contrary, by making a major one half step larger it becomes **augmented**.
+On the contrary, by making a major one half step larger it becomes **augmented**.
 There is however no minor interval version of a perfect interval.
 Lowering a **perfect** by one half step makes it **diminished**.
 When making it one half step larger, it becomes **augmented**.
 
 Perfect intervals are consonant.
-By definition, the inversion of a perfect interval is also perfect since 
+The inversion of a perfect interval is also perfect.
+For example, a perfect fifth (7 semitones) becomes
 
-$$12 - 7 + 2 = 7.$$
+$$12 - 7 = 5$$
+
+a perfect fourth (5 semitones).
 
 All other intervals are less consonant.
 The inversion of a minor interval is major and vice versa and the inversion of an augmented interval is a diminished interval.
 For example, a major third (4 semitones) becomes
 
-$$12-4 + 2 = 10$$
+$$12 - 4 = 8$$
 
-a minor seventh (10 semitones).
+a minor sixth (8 semitones).
 
 ### Overview
 
@@ -300,21 +305,21 @@ Furthermore, there are two different tunings listed in the table:
 2. *[Just intonation](sec-p-tuning)* or *Pythagorean pure intonation*
 
 For the *equal temperament* the ratios slightly differ; they are irrational.
-For example, $6/5 = 1.2$ becomes $\sqrt[3]{2} \approx 1.1892$.
+For example, $6/5 = 1.2$ becomes $\sqrt[4]{2} \approx 1.1892$.
 
 | Natural Interval Name              | Symbol    | 12-TET                        | Just                  | Semitones |
 | ---------------------------------- | --------- | ----------------------------- | --------------------- | --------- |
 | Unison (P1)                        | I         | 1                             | 1:1                   | 0         |
-| Minor second (m2)                  | ii        | 1.058                         | 16:15                 | 1         |
+| Minor second (m2)                  | ii        | 1.059                         | 16:15                 | 1         |
 | Major second (M2)                  | II        | 1.122                         | 9:8                   | 2         |
 | Minor third (m3)                   | iii       | 1.189                         | 6:5                   | 3         |
 | Major third (M3)                   | III       | 1.26                          | 5:4                   | 4         |
-| Perfect fourth (P4)                | IV        | 1.334                         | 4:3                   | 5         |
+| Perfect fourth (P4)                | IV        | 1.335                         | 4:3                   | 5         |
 | Tritone (TT)                       | v$^\circ$ | 1.414                         | 64:45                 | 6         |
 | Perfect fifth (P5)                 | V         | 1.498                         | 3:2                   | 7         |
 | Minor sixth (m6)                   | vi        | 1.587                         | 8:5                   | 8         |
 | Major sixth (M6)                   | VI        | 1.682                         | 5:3                   | 9         |
-| Minor seventh (m7)                 | vii       | 1.781                         | 16:9	                 | 10        |
+| Minor seventh (m7)                 | vii       | 1.782                         | 16:9	                 | 10        |
 | Major seventh (M7)                 | VII       | 1.888                         | 15:8                  | 11        |
 | Octave (P8)                        | VIII      | 2                             | 2:1                   | 12        |
 

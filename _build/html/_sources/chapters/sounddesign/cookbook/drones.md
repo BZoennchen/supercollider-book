@@ -209,16 +209,17 @@ fork {
     ~buffers = Buffer.allocConsecutive(n, s, 1024);
     ~buffers.do({
         arg buf, i;
-        buf.loadCollection(~funcRandSignal.());
+        // 512 samples in wavetable format require 1024 frames
+        buf.loadCollection(~funcRandSignal.().asSignal(512).asWavetable);
     });
-}.play;
+};
 )
 ```
 
-Using [VOsc]() we can interpolate between multiple wavetable buffers if they are aligned consecutive and are all of the same size.
+Using [VOsc](https://doc.sccode.org/Classes/VOsc.html) we can interpolate between multiple wavetable buffers if they are aligned consecutively and are all of the same size.
 Here I use a simple synth definition with a fade-in and fade-out envelope, multiple detuned frequencies and multiple buffer positions randomly moving within ``[0;numBufs-1]``.
-Note that if, for example, [LFNoise1](https://doc.sccode.org/Classes/LFNoise1.html) goes from ``0`` to ``3`` we sweep across 4 different wavetables in the same period another [LFNoise1](https://doc.sccode.org/Classes/LFNoise1.html) might goes from ``1`` to ``2``.
-The more wavetables we use, the faster will sweep over them.
+Note that if, for example, [LFNoise1](https://doc.sccode.org/Classes/LFNoise1.html) goes from ``0`` to ``3`` we sweep across 4 different wavetables in the same period another [LFNoise1](https://doc.sccode.org/Classes/LFNoise1.html) might go from ``1`` to ``2``.
+The more wavetables we use, the faster we sweep over them.
 
 ```isc
 (

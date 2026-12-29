@@ -25,7 +25,7 @@ Our sense of time relates to the rhythms of the body, e.g., our heart beating, o
 There are different time constants known from perceptual psychology which determine the perception of the human hearing:
 
 + Two arbitrary acoustic signals within **2 ms** or less are perceived as simultaneous.
-+ Multiple **similar** acoustic signals within about **40 ms** can blend to one perception. If the signals are different a occultation might occur.
++ Multiple **similar** acoustic signals within about **40 ms** can blend to one perception. If the signals are different masking might occur.
 + Two similar acoustic signals within about **100 ms** or more are perceived as an echo.
 + The *integration time* of our hearing, that is, the time interval over that we sum up acoustic signals to control the sensation of loudness, amounts to about **300 ms**.
 
@@ -153,7 +153,7 @@ Time $t$ is measured in milliseconds.
 
 In *The Theory and Practice of Perceptual Modeling -- How to use Electronic Reverberation to Add Depth and Envelopment Without Reducing Clarity* ([pdf](http://www.davidgriesinger.com/threedpm.pdf)) presented at the *Tonmeister conference (2000)* in Hannover, David Griesinger gives an excellent description of an *ideal reverberation profile for recording*.
 We need a strong early lateral field for producing a sense of distance, a minimum of energy in the $50-150\,\text{ms}$ region, and adequate reverberant energy after $150\,\text{ms}$.
-Recordings with too much energy in the $50$ to $150,\text{ms}$ region sound muddy.
+Recordings with too much energy in the $50$ to $150\,\text{ms}$ region sound muddy.
 This time range must be carefully minimized.
 
 Reverberation can be simulated/approximated by adding [delayed signals](sec-filter-by-delay) that decay over a certain amount of time to the overall output.
@@ -165,22 +165,22 @@ Therefore, it can be useful to introduce a reverb effect.
 
 In the following example we use a *decaying impulse* to generate a repeating exponential envelope.
 The [Impulse](https://doc.sccode.org/Classes/Impulse.html) decays over a period of ``0.2`` seconds.
-[Decay](https://doc.sccode.org/Classes/Decay.html) works similar to [Integrator](https://doc.sccode.org/Classes/Integrator.html) which basically integrate an incoming signal, which is another way of saying that it sums up all past values of the signal. 
+[Decay](https://doc.sccode.org/Classes/Decay.html) works similar to [Integrator](https://doc.sccode.org/Classes/Integrator.html) which basically integrates an incoming signal with a *leak*, that is, it sums up all past values of the signal where older values are weighted less and less. 
 It realizes the following formula:
 
 \begin{equation}
-y[n] = \sum\limits_{i=0}^n \alpha x[i]
+y[n] = \sum\limits_{i=0}^n \alpha^{n-i} x[i], \quad 0 \leq \alpha < 1,
 \end{equation}
 
 which is realized inductively by
 
 \begin{equation}
-y[n] = y[n-1] + \alpha x[n].
+y[n] = x[n] + \alpha y[n-1].
 \end{equation}
 
 [Decay](https://doc.sccode.org/Classes/Decay.html) operates on the basis of more meaningful parameters which are independent from the *sample rate*.
 We multiply this repeating envelope with a [PinkNoise](sec-pink-noise) to get a simple beat.
-The *decaying impulse* is just a line going to zero.
+The *decaying impulse* is just an exponential curve going to zero.
 
 ```isc
 {Decay.ar(Impulse.ar(1.0), 0.2) * PinkNoise.ar}.play
@@ -284,7 +284,7 @@ The *impulse signal* is fed into the *pluck* by using SuperCollider's bus system
 Evaluate each block one at a time from top to bottom.
 
 ```isc
-// reconstrucktion of Pluck
+// reconstruction of Pluck
 (
 SynthDef(\pluck,{
     arg in, out;
@@ -332,7 +332,7 @@ I also make use of [Groups](https://doc.sccode.org/Classes/Group.html), a concep
 [Groups](https://doc.sccode.org/Classes/Group.html) help me to bring the synths in the right order on the audio server.
 ``\impulse`` is a synth that outputs impulses of *white noise*.
 This impulse is read by ``\pluck``, therefore, ``\pluck`` has to operate after ``\impulse``.
-Since I add the ``~impulse`` group to the head and the ``~synths`` group to the tail, all synth in the ``~impulse`` group operate before synths in the ``~synths`` group.
+Since I add the ``~impulses`` group to the head and the ``~synths`` group to the tail, all synths in the ``~impulses`` group operate before synths in the ``~synths`` group.
 
 The following signal flow graph shows how the output is computed.
 

@@ -514,7 +514,7 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="amplitude">
 <h1>Amplitude<a class="headerlink" href="#amplitude" title="Permalink to this headline">#</a></h1>
-<p>In the description of the <a class="reference external" href="https://doc.sccode.org/Classes/Amplitude.html">UGen</a> called <a class="reference external" href="https://doc.sccode.org/Classes/Amplitude.html">Amplitude</a> we find the following statement:</p>
+<p>In the description of the <a class="reference external" href="https://doc.sccode.org/Classes/UGen.html">UGen</a> called <a class="reference external" href="https://doc.sccode.org/Classes/Amplitude.html">Amplitude</a> we find the following statement:</p>
 <blockquote>
 <div><p>Tracks the peak amplitude of a signal.</p>
 </div></blockquote>
@@ -525,11 +525,11 @@ Isn’t the amplitude of a signal <span class="math notranslate nohighlight">\(y
 Instead we are dealing with different kinds of amplitudes.
 For example, we say that the following signal</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">({</span>
-    <span class="kd">var</span> <span class="nx">freg</span> <span class="o">=</span> <span class="mi">400</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">freq</span> <span class="o">=</span> <span class="mi">400</span><span class="p">;</span>
     <span class="kd">var</span> <span class="nx">attackTime</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">;</span>
     <span class="kd">var</span> <span class="nx">releaseTime</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">;</span>
     <span class="kd">var</span> <span class="nx">env</span> <span class="o">=</span> <span class="nc">EnvGen</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">Env</span><span class="p">.</span><span class="nx">perc</span><span class="p">(</span><span class="na">attackTime:</span> <span class="nx">attackTime</span><span class="p">,</span> <span class="na">releaseTime:</span> <span class="nx">releaseTime</span><span class="p">));</span>
-    <span class="kd">var</span> <span class="nx">sig</span> <span class="o">=</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">freg</span><span class="p">)</span> <span class="o">*</span> <span class="nx">env</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">sig</span> <span class="o">=</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">freq</span><span class="p">)</span> <span class="o">*</span> <span class="nx">env</span><span class="p">;</span>
     <span class="nx">sig</span>
 <span class="p">}.</span><span class="nx">plot</span><span class="p">(</span><span class="mf">0.4</span><span class="p">);</span>
 <span class="p">)</span>
@@ -543,8 +543,8 @@ For example, we say that the following signal</p>
 </figcaption>
 </figure>
 <p>What we actually mean is the <strong>maximum amplitude of the signal</strong>:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-20e93a2e-e40c-4dea-83d8-bf53a89b633e">
-<span class="eqno">(1)<a class="headerlink" href="#equation-20e93a2e-e40c-4dea-83d8-bf53a89b633e" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-66ce5995-0a8f-437b-9374-ceb831bbaa08">
+<span class="eqno">(1)<a class="headerlink" href="#equation-66ce5995-0a8f-437b-9374-ceb831bbaa08" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \max\limits_{t \in ]-\infty; +\infty[ } |y(t)|.
 \end{equation}\]</div>
 <p>Ok, but there is more.
@@ -555,12 +555,12 @@ That is basically what <a class="reference external" href="https://doc.sccode.or
 It computes the perceived loudness, i.e., local amplitude of a signal!</p>
 <p>The following code generates another plot, that shows the difference.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">({</span>
-    <span class="kd">var</span> <span class="nx">freg</span> <span class="o">=</span> <span class="mi">400</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">freq</span> <span class="o">=</span> <span class="mi">400</span><span class="p">;</span>
     <span class="kd">var</span> <span class="nx">attackTime</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">;</span>
     <span class="kd">var</span> <span class="nx">releaseTime</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">;</span>
     <span class="kd">var</span> <span class="nx">env</span> <span class="o">=</span> <span class="nc">EnvGen</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">Env</span><span class="p">.</span><span class="nx">perc</span><span class="p">(</span><span class="na">attackTime:</span> <span class="nx">attackTime</span><span class="p">,</span> <span class="na">releaseTime:</span> <span class="nx">releaseTime</span><span class="p">));</span>
-    <span class="kd">var</span> <span class="nx">sig</span> <span class="o">=</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">freg</span><span class="p">)</span> <span class="o">*</span> <span class="nx">env</span><span class="p">;</span>
-    <span class="p">[</span><span class="nc">Amplitude</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">sig</span><span class="p">,</span> <span class="na">attackTime:</span> <span class="nx">attackTime</span><span class="p">,</span> <span class="na">releaseTime:</span> <span class="nx">attackTime</span><span class="p">),</span> <span class="nx">sig</span><span class="p">,</span> <span class="nx">abs</span><span class="p">(</span><span class="nx">sig</span><span class="p">)]</span>
+    <span class="kd">var</span> <span class="nx">sig</span> <span class="o">=</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">freq</span><span class="p">)</span> <span class="o">*</span> <span class="nx">env</span><span class="p">;</span>
+    <span class="p">[</span><span class="nc">Amplitude</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">sig</span><span class="p">,</span> <span class="na">attackTime:</span> <span class="nx">attackTime</span><span class="p">,</span> <span class="na">releaseTime:</span> <span class="nx">releaseTime</span><span class="p">),</span> <span class="nx">sig</span><span class="p">,</span> <span class="nx">abs</span><span class="p">(</span><span class="nx">sig</span><span class="p">)]</span>
 <span class="p">}.</span><span class="nx">plot</span><span class="p">(</span><span class="mf">0.4</span><span class="p">);</span>
 <span class="p">)</span>
 </pre></div>

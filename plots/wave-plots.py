@@ -53,7 +53,7 @@ def sawtooth_ap(f, n=20, filename=None):
     for k in range(1, n+1, 1):
         sign = -1 if k % 2 == 1 else 1
         result += sign * np.sin(TWO_PI * k * f * t) / k
-    amp = 1/2 - 1/PI * result
+    amp = - 2/PI * result
     lineplot(t, amp, filename)
 
 

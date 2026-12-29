@@ -112,7 +112,7 @@ var degrees = Pseq([
 ```
 
 Note that we need the curly brackets to ensure different values for ``repeats`` each time the pattern gets used, i.e. evaluated.
-Compare the following example where repeat is the same for each of the ``Pn``-repeats
+Compare the following example where ``repeats`` is chosen anew for each of the ``Pn``-repeats
 
 ```isc
 (
@@ -132,13 +132,13 @@ audio_path = '../../../sounds/minimalism-rrand-func.mp3'
 ipd.Audio(audio_path)
 ```
 
-and 
+with the next one where ``repeats`` is chosen once and is therefore the same for each of the ``Pn``-repeats:
 
 ```isc
 (
 Pbind(
     \instrument, \glockenspiel,
-    \degree, Pn(Pser([1,2,3,4], repeats: {rrand(1, 4)}), 4),
+    \degree, Pn(Pser([1,2,3,4], repeats: rrand(1, 4)), 4),
     \dur, 0.25,
     \amp, 1.0,
 ).play;
@@ -234,11 +234,11 @@ Instead of using the sequence pattern for the pitches (in degree) and durations,
 
 I ``fork`` ``n=5`` threads scheduled on the same clock.
 Each thread represents one musician.
-I ``loop`` indefinitely and increase the index of the melodic fragment by one with a certain probability which is independent for each musician/thread.
+Each thread plays 120 notes and I increase the index of the melodic fragment by one with a certain probability which is independent for each musician/thread.
 I make use of ``wrapAt`` such that arrays work like ring buffer (when the index becomes too large, we start all over again).
 
 Instead of playing the ``Synth``, I use events such that I can still use scales, degrees, and so on.
-In this example, I only use 4 instead of 53 fragments, and I have no constraints to limit the distance between parallel played fragments.
+In this example, I only use 6 instead of 53 fragments, and I have no constraints to limit the distance between parallel played fragments.
 However, with this design, it is easy to add more fragments and to introduce a more sophisticated index control for selecting fragments.
 
 Patterns are great, but they force you into a certain mindset where some things are more straightforward, and others are harder.

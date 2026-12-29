@@ -634,16 +634,12 @@ In the following example we control the amplitude <code class="docutils literal 
                 </audio>
               </div></div>
 </div>
-<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="c1">// e.g. [ 3, 1, 3, 0, 0 ]</span>
-<span class="nc">Pfunc</span><span class="p">(</span><span class="na">nextFunc:</span> <span class="p">{</span><span class="mi">4</span><span class="p">.</span><span class="nx">rand</span><span class="p">},</span> <span class="na">resetFunc:</span> <span class="p">{}).</span><span class="nb">asStream</span><span class="p">.</span><span class="nx">nextN</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
-</pre></div>
-</div>
 <p><a class="reference external" href="https://doc.sccode.org/Classes/Pfunc.html">Pfunc</a> gets the stream values from a user-supplied function.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="c1">// e.g. [ 3, 1, 3, 0, 0 ]</span>
 <span class="nc">Pfunc</span><span class="p">(</span><span class="na">nextFunc:</span> <span class="p">{</span><span class="mi">4</span><span class="p">.</span><span class="nx">rand</span><span class="p">},</span> <span class="na">resetFunc:</span> <span class="p">{}).</span><span class="nb">asStream</span><span class="p">.</span><span class="nx">nextN</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
 </pre></div>
 </div>
-<p><a class="reference external" href="https://doc.sccode.org/Classes/Pfunc.html">Pfuncn</a> gets values from the function, but stop after <code class="docutils literal notranslate"><span class="pre">repeats</span></code> items.</p>
+<p><a class="reference external" href="https://doc.sccode.org/Classes/Pfuncn.html">Pfuncn</a> gets values from the function, but stops after <code class="docutils literal notranslate"><span class="pre">repeats</span></code> items.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="c1">// e.g. [ 3, 3, 2, 1, 0, 0, 0 ]</span>
 <span class="nc">Pfuncn</span><span class="p">(</span><span class="na">func:</span> <span class="p">{</span><span class="mi">4</span><span class="p">.</span><span class="nx">rand</span><span class="p">},</span> <span class="na">repeats:</span> <span class="mi">7</span><span class="p">).</span><span class="nb">asStream</span><span class="p">.</span><span class="nx">all</span><span class="p">;</span>
 </pre></div>
@@ -671,7 +667,7 @@ The following code constructs a pattern that spits out the first 10 Fibonacci nu
 <h2>Secondary Pattern<a class="headerlink" href="#secondary-pattern" title="Permalink to this headline">#</a></h2>
 <section id="id1">
 <h3>Lists<a class="headerlink" href="#id1" title="Permalink to this headline">#</a></h3>
-<p><a class="reference external" href="https://doc.sccode.org/Classes/Pser.html">Pser</a> similar to <a class="reference external" href="https://doc.sccode.org/Classes/Pser.html">Pseq</a> it plays through a list but the number of resulting times is defined by the second argument <code class="docutils literal notranslate"><span class="pre">repeats</span></code>.</p>
+<p><a class="reference external" href="https://doc.sccode.org/Classes/Pser.html">Pser</a> similar to <a class="reference external" href="https://doc.sccode.org/Classes/Pseq.html">Pseq</a> it plays through a list but the number of resulting times is defined by the second argument <code class="docutils literal notranslate"><span class="pre">repeats</span></code>.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="c1">// [ 1, 2, 3 ]</span>
 <span class="nc">Pser</span><span class="p">(</span><span class="na">list:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">],</span> <span class="na">repeats:</span> <span class="mi">3</span><span class="p">,</span> <span class="na">offset:</span> <span class="mi">0</span><span class="p">).</span><span class="nb">asStream</span><span class="p">.</span><span class="nx">all</span><span class="p">;</span>
 </pre></div>
@@ -710,7 +706,7 @@ This can be very useful when we build melodies.</p>
 <span class="nc">Place</span><span class="p">(</span><span class="na">list:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">],[</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]],</span> <span class="na">repeats:</span> <span class="mi">2</span><span class="p">,</span> <span class="na">offset:</span> <span class="mi">0</span><span class="p">).</span><span class="nb">asStream</span><span class="p">.</span><span class="nx">all</span><span class="p">;</span>
 </pre></div>
 </div>
-<p><a class="reference external" href="https://doc.sccode.org/Classes/Ppatlace.html">Ppatlace</a> similar to <a class="reference external" href="https://doc.sccode.org/Classes/Pser.html">Place</a> but for patterns.
+<p><a class="reference external" href="https://doc.sccode.org/Classes/Ppatlace.html">Ppatlace</a> similar to <a class="reference external" href="https://doc.sccode.org/Classes/Place.html">Place</a> but for patterns.
 Compare the following differences:</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="c1">// [ 1, 2, 5, 6, 1, 3, 5, 6 ]</span>
 <span class="nc">Place</span><span class="p">(</span><span class="na">list:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">],</span><span class="nc">Pseq</span><span class="p">([</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">])],</span> <span class="na">repeats:</span> <span class="mi">2</span><span class="p">,</span> <span class="na">offset:</span> <span class="mi">0</span><span class="p">).</span><span class="nb">asStream</span><span class="p">.</span><span class="nx">all</span><span class="p">;</span>
@@ -722,7 +718,7 @@ Compare the following differences:</p>
 <span class="nc">Ppatlace</span><span class="p">(</span><span class="na">list:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="nc">Pseq</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">]),</span><span class="nc">Pseq</span><span class="p">([</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">])],</span> <span class="na">repeats:</span> <span class="mi">2</span><span class="p">,</span> <span class="na">offset:</span> <span class="mi">0</span><span class="p">).</span><span class="nb">asStream</span><span class="p">.</span><span class="nx">all</span><span class="p">;</span>
 </pre></div>
 </div>
-<p><a class="reference external" href="https://doc.sccode.org/Classes/Pwalk.html">Ptuple</a> collects the list items into an array as the return value.
+<p><a class="reference external" href="https://doc.sccode.org/Classes/Ptuple.html">Ptuple</a> collects the list items into an array as the return value.
 The <code class="docutils literal notranslate"><span class="pre">list</span></code> argument has to be an array of pattern.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="c1">// [ [ 1, 10, 4 ], [ 2, 11, 5 ], [ 1, 10, 4 ], [ 2, 11, 5 ] ]</span>
 <span class="p">(</span>

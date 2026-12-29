@@ -128,11 +128,6 @@ audio_path = '../../../sounds/pattern-ref-pkey.mp3'
 ipd.Audio(audio_path)
 ```
 
-```isc
-// e.g. [ 3, 1, 3, 0, 0 ]
-Pfunc(nextFunc: {4.rand}, resetFunc: {}).asStream.nextN(5)
-```
-
 [Pfunc](https://doc.sccode.org/Classes/Pfunc.html) gets the stream values from a user-supplied function.
 
 ```isc
@@ -140,7 +135,7 @@ Pfunc(nextFunc: {4.rand}, resetFunc: {}).asStream.nextN(5)
 Pfunc(nextFunc: {4.rand}, resetFunc: {}).asStream.nextN(5)
 ```
 
-[Pfuncn](https://doc.sccode.org/Classes/Pfunc.html) gets values from the function, but stop after ``repeats`` items.
+[Pfuncn](https://doc.sccode.org/Classes/Pfuncn.html) gets values from the function, but stops after ``repeats`` items.
 
 ```isc
 // e.g. [ 3, 3, 2, 1, 0, 0, 0 ]
@@ -170,7 +165,7 @@ Prout(routineFunc: {
 
 ### Lists
 
-[Pser](https://doc.sccode.org/Classes/Pser.html) similar to [Pseq](https://doc.sccode.org/Classes/Pser.html) it plays through a list but the number of resulting times is defined by the second argument ``repeats``.
+[Pser](https://doc.sccode.org/Classes/Pser.html) similar to [Pseq](https://doc.sccode.org/Classes/Pseq.html) it plays through a list but the number of resulting times is defined by the second argument ``repeats``.
 
 ```isc
 // [ 1, 2, 3 ]
@@ -217,7 +212,7 @@ This can be very useful when we build melodies.
 Place(list: [1,[2,3,4],[5,6]], repeats: 2, offset: 0).asStream.all;
 ```
 
-[Ppatlace](https://doc.sccode.org/Classes/Ppatlace.html) similar to [Place](https://doc.sccode.org/Classes/Pser.html) but for patterns.
+[Ppatlace](https://doc.sccode.org/Classes/Ppatlace.html) similar to [Place](https://doc.sccode.org/Classes/Place.html) but for patterns.
 Compare the following differences:
 
 ```isc
@@ -231,7 +226,7 @@ Ppatlace(list: [1,[2,3,4],Pseq([5,6])], repeats: 2, offset: 0).asStream.all;
 Ppatlace(list: [1,Pseq([2,3,4]),Pseq([5,6])], repeats: 2, offset: 0).asStream.all;
 ```
 
-[Ptuple](https://doc.sccode.org/Classes/Pwalk.html) collects the list items into an array as the return value.
+[Ptuple](https://doc.sccode.org/Classes/Ptuple.html) collects the list items into an array as the return value.
 The ``list`` argument has to be an array of pattern.
 
 ```isc

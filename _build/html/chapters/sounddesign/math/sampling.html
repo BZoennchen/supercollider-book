@@ -571,8 +571,8 @@ So we start off with an analog signal which is then sampled <strong>uniformly</s
 Uniform sampling implies that we sample every <span class="math notranslate nohighlight">\(T_s\)</span> seconds or <span class="math notranslate nohighlight">\(f_s\)</span> times a second.</p>
 <section id="loss-of-information">
 <h3>Loss of Information<a class="headerlink" href="#loss-of-information" title="Permalink to this headline">#</a></h3>
-<p>Indeed, that’s not quite precise enough because we represent all <a class="reference internal" href="complex.html#sec-complex-numbers"><span class="std std-ref">complex number</span></a> or irrational numbers by floating point numbers.
-Therefore, for complex a number <span class="math notranslate nohighlight">\(z = a + ib\)</span>,</p>
+<p>Indeed, that’s not quite precise enough because we represent all <a class="reference internal" href="complex.html#sec-complex-numbers"><span class="std std-ref">complex numbers</span></a> or irrational numbers by floating point numbers.
+Therefore, for a complex number <span class="math notranslate nohighlight">\(z = a + ib\)</span>,</p>
 <div class="math notranslate nohighlight">
 \[a, b \in \mathbb{Q}\]</div>
 <p>holds (most of the time).
@@ -585,11 +585,11 @@ Sampling in the context of audio means that we use equidistant sample points.</p
 </figure>
 </div>
 </div>
-<p>For example, let us assume our <em>sample rate</em> (also called sample frequency) <span class="math notranslate nohighlight">\(f_s\)</span> is 9 hertz (Hz), meaning we sample in an equidistant nine times a second.
-And let us assume we want to sample a sine wave <span class="math notranslate nohighlight">\(y(t) = \sin(2\pi \cdot f \cdot t)\)</span> with a frequency of 6 Hz, i.e., <span class="math notranslate nohighlight">\(f = 1\)</span>.
+<p>For example, let us assume our <em>sample rate</em> (also called sample frequency) <span class="math notranslate nohighlight">\(f_s\)</span> is 9 hertz (Hz), meaning we sample nine times a second at equidistant points in time.
+And let us assume we want to sample a sine wave <span class="math notranslate nohighlight">\(y(t) = \sin(2\pi \cdot f \cdot t)\)</span> with a frequency of 1 Hz, i.e., <span class="math notranslate nohighlight">\(f = 1\)</span>.
 Then</p>
 <div class="math notranslate nohighlight">
-\[y_N[0] \approx y(0/9) = 0, \ y_N[1] \approx y(1/9) = 0.643, \ y_N[2] \approx y(2/12) = 0.985\]</div>
+\[y_N[0] \approx y(0/9) = 0, \ y_N[1] \approx y(1/9) = 0.643, \ y_N[2] \approx y(2/9) = 0.985\]</div>
 <p>and in general</p>
 <div class="math notranslate nohighlight">
 \[y_N[n] \approx y\left(n \cdot \frac{1}{f_s} \right) = y(n \cdot T_s) = \sin(2\pi n \cdot 1/9)\]</div>
@@ -597,7 +597,7 @@ Then</p>
 In the image above the orange points indicate our sample points of the continuous function.
 You can also see that if we only use a sample rate of 2 Hz all our sample values would be zero, indicating that the sample rate is surely too small in comparison to the frequency of the sine wave.</p>
 <p>The following code generates the samples for our example.
-You can play around with the <code class="docutils literal notranslate"><span class="pre">sampeRate</span></code> <span class="math notranslate nohighlight">\(f_s\)</span> and the frequency <span class="math notranslate nohighlight">\(f\)</span>.
+You can play around with the <code class="docutils literal notranslate"><span class="pre">sampleRate</span></code> <span class="math notranslate nohighlight">\(f_s\)</span> and the frequency <span class="math notranslate nohighlight">\(f\)</span>.
 Note however that the <span class="math notranslate nohighlight">\(x\)</span>-axis gives you the sample number (starting from 0) instead of the time <span class="math notranslate nohighlight">\(t\)</span>.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="kd">var</span> <span class="nb">sampleRate</span> <span class="o">=</span> <span class="mi">4</span><span class="p">;</span>
@@ -625,13 +625,13 @@ Therefore, an audio signal <span class="math notranslate nohighlight">\(y: \math
 <div class="math notranslate nohighlight">
 \[y[n], y[n+1], \ldots, y[n+44099].\]</div>
 <p>If we use single-precision floating point, then each sample requires 32-bit or 4 bytes.
-Therefore, the signal uses up approximately 1.67 MiB (often wrongly written as MB / MegaByte).
+Therefore, the signal uses up approximately 0.17 MiB per second and channel (often wrongly written as MB / MegaByte).
 Sound in its raw form is quite memory intensive!</p>
 <p>When the highest frequency of a signal is less than one-half of the sample rate, the resulting discrete-time sequence is said to be free of the distortion known as <strong>aliasing</strong> (different signals become indistinguishable to each other).
 This follows from the so called <em>Nyquist–Shannon sampling theorem</em>.</p>
 <div class="theorem admonition" id="theorem-sampling">
 <p class="admonition-title">Nyquist–Shannon Sampling Theorem</p>
-<p>If a function <span class="math notranslate nohighlight">\(y(t)\)</span> contains no frequencies higher than <span class="math notranslate nohighlight">\(f\)</span> hertz, it is completely determined by giving its ordinates at a series of points spaced <span class="math notranslate nohighlight">\(1/(2f)\)</span> seconds apart. In other words, when sampling an analog signal the sampling frequnecy must be greater than twice the highest frequency component of the analog signal to be able to reconstruct the original signal from the sampled version.</p>
+<p>If a function <span class="math notranslate nohighlight">\(y(t)\)</span> contains no frequencies higher than <span class="math notranslate nohighlight">\(f\)</span> hertz, it is completely determined by giving its ordinates at a series of points spaced <span class="math notranslate nohighlight">\(1/(2f)\)</span> seconds apart. In other words, when sampling an analog signal the sampling frequency must be greater than twice the highest frequency component of the analog signal to be able to reconstruct the original signal from the sampled version.</p>
 </div>
 <p>I will not prove this theorem here because it involves techniques like the <a class="reference internal" href="fourier-transform.html#sec-fourier-transform"><span class="std std-ref">Fourier transform</span></a> that we have not yet covered, but from our example you get some of the intuition.</p>
 <div class="theorem admonition" id="theorem-aliasing">
@@ -639,7 +639,7 @@ This follows from the so called <em>Nyquist–Shannon sampling theorem</em>.</p>
 <p>If the sample frequency is less than twice the highest frequency component, then frequencies in the original signal that are above half the sampling rate will be “aliased” and will appear in the resulting signal as lower frequencies.</p>
 </div>
 <p>The consequence of <em>aliasing</em> is that we cannot recover the original signal, so aliasing has to be avoided except if you want to use it intentionally.
-Sampling too slowly will produce a sequence <span class="math notranslate nohighlight">\(y(t)\)</span> that could have originated from a number of signals.
+Sampling too slowly will produce a sequence <span class="math notranslate nohighlight">\(y[n]\)</span> that could have originated from a number of signals.
 So there is <strong>no</strong> chance of recovering the original one.</p>
 <p>To avoid aliasing we have to sample fast enough.
 But if we can’t sample fast enough (possibly due to costs) we can include an <em>anti-aliasing filter</em>—usually a <a class="reference internal" href="../filters/3-frequency-filters.html#sec-lowpass-filter"><span class="std std-ref">low-pass filter</span></a> that is applied before sampling to ensure that no more components with frequencies greater than half the sample frequency remain.
@@ -649,7 +649,7 @@ This will give us an inexact reconstruction but can still be a good enough solut
 <p><em>Aliasing</em> is the effect that results from a too-small <em>sample rate</em> by which different signals become indistinguishable from each other.</p>
 </div>
 <p>In the example above we can observe aliasing.
-We can see that a sample rate of 1 Hz is too low to capture <span class="math notranslate nohighlight">\(y(t) = \sin(2\pi \cdot f \cdot t)\)</span> for <span class="math notranslate nohighlight">\(f = 2, 3, 6\)</span> Hz.
+We can see that a sample rate of 2 Hz is too low to capture <span class="math notranslate nohighlight">\(y(t) = \sin(2\pi \cdot f \cdot t)\)</span> for <span class="math notranslate nohighlight">\(f = 2, 3, 6\)</span> Hz.
 All these sine waves could also appear as a sine wave of 1 Hz.
 They are indistinguishable if we use a <em>sample rate</em> that low.</p>
 <div class="cell tag_remove-input docutils container">

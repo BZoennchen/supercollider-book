@@ -564,7 +564,7 @@ The theoretical foundation for this view was laid in the 1930s by Alonzo Church�
 <blockquote>
 <div><p>any effectively calculable function can be computed by a Turing machine.</p>
 </div></blockquote>
-<p>Today, the concept of an algorithm underpins all areas of computer science, from artificial intelligence and machine learning to cryptography, computer graphics, and software engineering. Algorithms are commonly associated with terms like procedure, routine, recipe, or mechanism, but their importance goes far beyond metaphor. They are formal, analyzable objects that can be optimized for time and space complexity. For example, comparison-based sorting has a known lower bound of <span class="math notranslate nohighlight">\(\mathcal{O}(n\log(n))\)</span> time and <span class="math notranslate nohighlight">\(\mathcal{O}(n)\)</span> space in the worst case, and many efficient algorithms (e.g., merge sort, heapsort) meet this bound.</p>
+<p>Today, the concept of an algorithm underpins all areas of computer science, from artificial intelligence and machine learning to cryptography, computer graphics, and software engineering. Algorithms are commonly associated with terms like procedure, routine, recipe, or mechanism, but their importance goes far beyond metaphor. They are formal, analyzable objects that can be optimized for time and space complexity. For example, comparison-based sorting has a known lower bound of <span class="math notranslate nohighlight">\(\Omega(n\log(n))\)</span> time in the worst case, and many efficient algorithms (e.g., merge sort, heapsort) meet this bound.</p>
 <p>Moreover, algorithm design often involves not just logical correctness but also resource-aware structuring.
 For instance, choosing appropriate data representations or applying heuristic or probabilistic strategies to reduce computational overhead.</p>
 <p>In short, an algorithm is not merely a set of instructions—it is a formal, dynamic process that defines the logic and rhythm of computation.
@@ -600,8 +600,7 @@ Algorithmic music exposes both dimensions: the passage of sound in real time, an
 <p>At this point, the connection to Spencer-Brown’s <em>Laws of Form</em> <span id="id2">[<a class="reference internal" href="../misc/bibliography.html#id70" title="Georg Spencer-Brown. Laws of Form. London: Allen and Unwin, 1969.">SB69</a>]</span> becomes clear.
 In that work, time is not the stage on which forms appear; rather, it comes into being as soon as a form is drawn, erased, and drawn again.
 The rhythm of distinction itself generates what we later name “earlier” and “later”.
-As Spencer-Brown writes:</p>
-<p>The act of <strong>making a distinction</strong>—of marking one side from another—is not only the foundation of form but a generative operation that can produce time.
+The act of <strong>making a distinction</strong>—of marking one side from another—is not only the foundation of form but a generative operation that can produce time.
 Time, in this view, emerges from the operation that re-enters itself: recursion.
 This self-reference gives rise to a <em>trace of states,</em> and thus to <strong>memory</strong>.
 It is not pre-given but arises from the <em>oscillation</em> between <em>marked</em> and <em>unmarked</em> states.</p>
@@ -687,8 +686,8 @@ Given <span class="math notranslate nohighlight">\(n, m \in \mathbb{N}\)</span>,
 <div class="math notranslate nohighlight">
 \[\exists k_1, k_2 \in \mathbb{N} : n = k_1 \cdot d \quad \text{and} \quad m = k_2 \cdot d,\]</div>
 <p>and no larger number satisfies this condition.
-If one of the numbers is a multiple of the other, the solution is immediate. Otherwise, we assume without loss of generality that ( n &gt; m ).
-The key insight is that subtracting the smaller number from the larger does not change the GCD. In fact, ( \gcd(n, m) = \gcd(n - m, m) ), because:</p>
+If one of the numbers is a multiple of the other, the solution is immediate. Otherwise, we assume without loss of generality that <span class="math notranslate nohighlight">\(n &gt; m\)</span>.
+The key insight is that subtracting the smaller number from the larger does not change the GCD. In fact, <span class="math notranslate nohighlight">\(\gcd(n, m) = \gcd(n - m, m)\)</span>, because every common divisor of <span class="math notranslate nohighlight">\(n\)</span> and <span class="math notranslate nohighlight">\(m\)</span> also divides <span class="math notranslate nohighlight">\(n - m\)</span> (and vice versa, every common divisor of <span class="math notranslate nohighlight">\(n - m\)</span> and <span class="math notranslate nohighlight">\(m\)</span> also divides <span class="math notranslate nohighlight">\(n\)</span>).</p>
 <p>To visualize this, imagine two sticks of lengths  <span class="math notranslate nohighlight">\(n\)</span> and <span class="math notranslate nohighlight">\(m\)</span>.
 If a third stick <span class="math notranslate nohighlight">\(d\)</span> can evenly divide both, it must divide the shorter stick—and thus, also the <em>remainder</em> when the longer is reduced by the shorter.
 Repeating this logic recursively, we can subtract the smaller from the larger until both are equal: that number is the GCD.</p>
@@ -731,8 +730,8 @@ For example, with <span class="math notranslate nohighlight">\(n = 84\)</span> a
 </pre></div>
 </div>
 <p>A more mathematically elegant form is the recursive version:</p>
-<div class="proof algorithm admonition" id="alg-euclid-recusive">
-<p class="admonition-title"><span class="caption-number">Algorithm 3 </span> (Euclid’s Algorithm (recursivly))</p>
+<div class="proof algorithm admonition" id="alg-euclid-recursive">
+<p class="admonition-title"><span class="caption-number">Algorithm 3 </span> (Euclid’s Algorithm (recursively))</p>
 <section class="algorithm-content" id="proof-content">
 <p><strong>Inputs:</strong> Two numbers <span class="math notranslate nohighlight">\(n, m \in \mathbb{N}\)</span>.</p>
 <p><strong>Output:</strong> The greatest common divisor of <span class="math notranslate nohighlight">\(n\)</span> and <span class="math notranslate nohighlight">\(m\)</span>.</p>
@@ -758,11 +757,12 @@ For example, with <span class="math notranslate nohighlight">\(n = 84\)</span> a
 <span class="o">~</span><span class="nx">gcd</span> <span class="o">=</span> <span class="p">{</span>
   <span class="kd">arg</span> <span class="nx">n</span><span class="p">,</span> <span class="nx">m</span><span class="p">;</span>
   <span class="p">[</span><span class="nx">n</span><span class="p">,</span><span class="nx">m</span><span class="p">].</span><span class="nx">postln</span><span class="p">;</span>
-  <span class="k">if</span><span class="p">(</span><span class="nx">m</span> <span class="o">==</span> <span class="nx">n</span><span class="p">,</span> <span class="p">{</span><span class="o">^</span><span class="nx">n</span><span class="p">;});</span>
-  <span class="k">if</span><span class="p">(</span><span class="nx">m</span> <span class="o">&gt;</span> <span class="nx">n</span><span class="p">,</span> 
-    <span class="p">{</span><span class="o">^~</span><span class="nx">gcd</span><span class="p">.(</span><span class="nx">m</span><span class="p">,</span><span class="nx">n</span><span class="p">);},</span>
-    <span class="p">{</span><span class="o">^~</span><span class="nx">gcd</span><span class="p">.(</span><span class="nx">n</span><span class="o">-</span><span class="nx">m</span><span class="p">,</span><span class="nx">m</span><span class="p">);}</span>
-  <span class="p">);</span>
+  <span class="k">if</span><span class="p">(</span><span class="nx">m</span> <span class="o">==</span> <span class="nx">n</span><span class="p">,</span> <span class="p">{</span><span class="nx">n</span><span class="p">},</span> <span class="p">{</span>
+    <span class="k">if</span><span class="p">(</span><span class="nx">m</span> <span class="o">&gt;</span> <span class="nx">n</span><span class="p">,</span>
+      <span class="p">{</span><span class="o">~</span><span class="nx">gcd</span><span class="p">.(</span><span class="nx">m</span><span class="p">,</span><span class="nx">n</span><span class="p">)},</span>
+      <span class="p">{</span><span class="o">~</span><span class="nx">gcd</span><span class="p">.(</span><span class="nx">n</span><span class="o">-</span><span class="nx">m</span><span class="p">,</span><span class="nx">m</span><span class="p">)}</span>
+    <span class="p">)</span>
+  <span class="p">});</span>
 <span class="p">};</span>
 <span class="o">~</span><span class="nx">gcd</span><span class="p">.(</span><span class="mi">84</span><span class="p">,</span><span class="mi">378</span><span class="p">).</span><span class="nx">postln</span><span class="p">;</span>
 <span class="p">)</span>
@@ -853,7 +853,7 @@ At a conceptual level, the procedure resembles Euclid’s recursive divide-with 
 He proposes the <em>Euclidean matrix</em> consisting of three rows.
 The first row, called <em>index row</em>, is equal to <span class="math notranslate nohighlight">\((-1, 0, 1, 2, \ldots, n-1)^\top\)</span>.
 The second one, called <em>integer row</em>, is equal to the first one multiplied by <span class="math notranslate nohighlight">\(m\)</span>.
-The entries of row 3, called <em>residue row</em>, are each equal to the corresponding.</p>
+The entries of row 3, called <em>residue row</em>, are each equal to the corresponding entry of the <em>integer row</em> modulo <span class="math notranslate nohighlight">\(n\)</span>.</p>
 <p>After the computation of the <em>Euclidean matrix</em> we can write down a 1 at index <span class="math notranslate nohighlight">\(i\)</span> if the <span class="math notranslate nohighlight">\(i\)</span>-th entry of the <em>residue row</em> is larger than the <span class="math notranslate nohighlight">\(i+1\)</span>-th entry.
 Otherwise we write down a 0.
 For further details I refer to the paper.</p>
@@ -1006,7 +1006,7 @@ We do not experience a raw “real” but a linguistically filtered version of i
 Language is already a technology in a Heideggerian sense.
 Even what we think of as direct experience is shaped by linguistic categories—time, object, cause, identity, etc.</p>
 <blockquote>
-<div><p>Everything we take as given—including reality—is already interpreted through signs. If knowledge is only valid when it is perfectly grounded, then no knowledge is ever valid. But maybe knowledge never needed perfect ground to be meaningful, useful, or rich. We are not standing on a foundation but on a sailing ship with imperfect intruments and changes in wind but we still get somewhere; we still orient ourselves, even if there’s no final, fixed land; we probe, test, revise—forever.</p>
+<div><p>Everything we take as given—including reality—is already interpreted through signs. If knowledge is only valid when it is perfectly grounded, then no knowledge is ever valid. But maybe knowledge never needed perfect ground to be meaningful, useful, or rich. We are not standing on a foundation but on a sailing ship with imperfect instruments and changes in wind but we still get somewhere; we still orient ourselves, even if there’s no final, fixed land; we probe, test, revise—forever.</p>
 </div></blockquote>
 <p>What a wonderful world it is.
 An open world free from the tyranny of metaphysical absolutes and full of plurality, ambiguity, and revision.

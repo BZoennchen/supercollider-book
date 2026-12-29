@@ -113,7 +113,7 @@ MIDIdef.noteOff(\off, {
 ```
 
 This works as long as we only play one note at a time.
-If two ``noteOn`` messages arrive before any ``noteOff``message does, the reference of the first synth is lost, and we can no longer terminate it.
+If two ``noteOn`` messages arrive before any ``noteOff`` message does, the reference of the first synth is lost, and we can no longer terminate it.
 
 Since it is impossible to press the same key twice before releasing it, we can save each synth reference within an array where the index of the array slot corresponds to the key number ``num``.
 To be absolutely safe, we only play a new synth if the old one got removed.
@@ -121,10 +121,10 @@ The MIDI key numbers on my keyboard range from 0 to 120.
 
 ```isc
 (
-~synths = Array.fill(127, nil);
+~synths = Array.fill(128, nil);
 MIDIdef.noteOn(\on, {
     arg val, num, chan,src;
-    if(~synths[num] == nil, {  // To be absolutely save
+    if(~synths[num] == nil, {  // To be absolutely safe
         ~synths[num] = Synth(\tri, [
             \amp, 0.1, 
             \freq, num.midicps, 
@@ -134,7 +134,7 @@ MIDIdef.noteOn(\on, {
 
 MIDIdef.noteOff(\off, {
     arg val, num, chan,src;
-    if(~synths[num] != nil, {  // To be absolutely save
+    if(~synths[num] != nil, {  // To be absolutely safe
         ~synths[num].set(\gate, 0);
         ~synths[num] = nil;    // Remove the reference
     });
@@ -142,7 +142,7 @@ MIDIdef.noteOff(\off, {
 )
 ```
 
-I use 127 here since this will give us $2^7$ possibilities, guessing that ``num`` is expressed via 7 bit.
+I use 128 here since MIDI note numbers are expressed via 7 bits which gives us $2^7 = 128$ possibilities, i.e., 0 to 127.
 
 ## Beyond Playing Synths
 

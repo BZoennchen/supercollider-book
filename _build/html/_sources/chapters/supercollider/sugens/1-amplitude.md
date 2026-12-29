@@ -1,6 +1,6 @@
 # Amplitude
 
-In the description of the [UGen](https://doc.sccode.org/Classes/Amplitude.html) called [Amplitude](https://doc.sccode.org/Classes/Amplitude.html) we find the following statement:
+In the description of the [UGen](https://doc.sccode.org/Classes/UGen.html) called [Amplitude](https://doc.sccode.org/Classes/Amplitude.html) we find the following statement:
 
 >Tracks the peak amplitude of a signal.
 
@@ -14,11 +14,11 @@ For example, we say that the following signal
 
 ```isc
 ({
-    var freg = 400;
+    var freq = 400;
     var attackTime = 0.1;
     var releaseTime = 0.2;
     var env = EnvGen.ar(Env.perc(attackTime: attackTime, releaseTime: releaseTime));
-    var sig = SinOsc.ar(freg) * env;
+    var sig = SinOsc.ar(freq) * env;
     sig
 }.plot(0.4);
 )
@@ -52,12 +52,12 @@ The following code generates another plot, that shows the difference.
 
 ```isc
 ({
-    var freg = 400;
+    var freq = 400;
     var attackTime = 0.1;
     var releaseTime = 0.2;
     var env = EnvGen.ar(Env.perc(attackTime: attackTime, releaseTime: releaseTime));
-    var sig = SinOsc.ar(freg) * env;
-    [Amplitude.ar(sig, attackTime: attackTime, releaseTime: attackTime), sig, abs(sig)]
+    var sig = SinOsc.ar(freq) * env;
+    [Amplitude.ar(sig, attackTime: attackTime, releaseTime: releaseTime), sig, abs(sig)]
 }.plot(0.4);
 )
 ```

@@ -352,7 +352,7 @@ Let's say $r = (\sqrt{2} \pm \epsilon)$ then we get
 
 $$r \leftarrow \left((\sqrt{2} \pm \epsilon)+\frac{2}{\sqrt{2} \pm \epsilon}\right) \cdot \frac{1}{2}$$
 
-We know that for small $\epsilon$ the sum is close to $2\sqrt{2}$ and each of the summands is close to $0.5\sqrt{2}$.
+We know that for small $\epsilon$ the sum is close to $2\sqrt{2}$ and each of the summands is close to $\sqrt{2}$.
 From the formula we can see that the first summand is about $\epsilon$ larger or smaller than $\sqrt{2}$.
 So what about the second summand?
 Clearly it is the opposite, i.e., if $\epsilon > 0$ the second summand is smaller than $\sqrt{2}$.

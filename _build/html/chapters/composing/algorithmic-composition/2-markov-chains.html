@@ -542,16 +542,16 @@ Therefore, we use a <em>discrete-time Markov chain</em> (DTMC).</p>
 <p>A discrete-time Markov chain is a sequence of random variables <span class="math notranslate nohighlight">\(X_1, X_2, \ldots, \)</span> with the <em>Markov property</em>, namely that the probability of moving to the next state depends only on the present and not on the previous states:</p>
 <div class="math notranslate nohighlight">
 \[P(X_{k+1} = x \ | \ X_1 = x_1, X_2 = x_2, \ldots, X_k = x_k) = P(X_{k+1} = x \ | \ X_k = x_k),\]</div>
-<p>if both conditional probabilites are well defined, that is, if</p>
+<p>if both conditional probabilities are well defined, that is, if</p>
 <div class="math notranslate nohighlight">
 \[P(X_1 = x_1, \ldots, X_k = x_k) &gt; 0.\]</div>
 <p>The possible values of <span class="math notranslate nohighlight">\(X_i\)</span> form a <em>countable set</em> <span class="math notranslate nohighlight">\(S\)</span> (it is finite or there exists a bijection to the natural numbers) called the state space of the chain.</p>
 </div>
 <p>It is intuitively clear why Markov chains are useful for algorithmic composition: they are rather easy to implement, assuming we have a good generator of pseudo random numbers.
 If <span class="math notranslate nohighlight">\(S\)</span> is finite and contains <span class="math notranslate nohighlight">\(m\)</span> symbols/events, it forms an <em>alphabet</em> of events.
-Let’s assume we want to generate a sequence of length <span class="math notranslate nohighlight">\(n\)</span> then we have to define a probability for each pair of letters within the alphabet for each of the <span class="math notranslate nohighlight">\(n\)</span> transition and for the first event, i.e., at most</p>
+Let’s assume we want to generate a sequence of length <span class="math notranslate nohighlight">\(n\)</span> then we have to define a probability for each pair of letters within the alphabet for each of the <span class="math notranslate nohighlight">\(n-1\)</span> transitions and for the first event, i.e., at most</p>
 <div class="math notranslate nohighlight">
-\[|S|^2 \cdot n = m^2 \cdot n\]</div>
+\[|S|^2 \cdot (n-1) + |S| = m^2 \cdot (n-1) + m\]</div>
 <p>probability values.</p>
 <section id="time-homogeneous-discrete-markov-chains">
 <h2>Time-homogeneous Discrete Markov Chains<a class="headerlink" href="#time-homogeneous-discrete-markov-chains" title="Permalink to this headline">#</a></h2>
@@ -564,11 +564,11 @@ Furthermore, let <span class="math notranslate nohighlight">\(p_{ij}\)</span> be
 \[p_{ij} = P(X_{k+1} = x_j \ | \ X_k = x_i)\]</div>
 <p>then we can form a probability transition matrix <span class="math notranslate nohighlight">\(\mathbf{P}\)</span>, such that,</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\mathbf{P} = \begin{pmatrix} p_{11} &amp; p_{12} &amp; \ldots &amp; p_{1n} \\ p_{21} &amp; p_{22} &amp; \ldots &amp; p_{2n} \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ p_{n1} &amp; p_{n2} &amp; \ldots &amp; p_{nn} \end{pmatrix}\end{split}\]</div>
+\[\begin{split}\mathbf{P} = \begin{pmatrix} p_{11} &amp; p_{12} &amp; \ldots &amp; p_{1m} \\ p_{21} &amp; p_{22} &amp; \ldots &amp; p_{2m} \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ p_{m1} &amp; p_{m2} &amp; \ldots &amp; p_{mm} \end{pmatrix}\end{split}\]</div>
 <p>where <span class="math notranslate nohighlight">\(0 \leq p_{ij} \leq 1\)</span> and</p>
 <div class="math notranslate nohighlight">
-\[\sum\limits_{j=1}^n p_{ij} = 1\]</div>
-<p>for all <span class="math notranslate nohighlight">\(i = 1, \ldots, n\)</span>.
+\[\sum\limits_{j=1}^m p_{ij} = 1\]</div>
+<p>for all <span class="math notranslate nohighlight">\(i = 1, \ldots, m\)</span>.
 In other words each row sums up to one.
 What we need in addition is the probability of the first event within the sequence, that is, <span class="math notranslate nohighlight">\(P(X_1 = x)\)</span> for all <span class="math notranslate nohighlight">\(x \in S\)</span>.</p>
 </section>
@@ -587,23 +587,26 @@ Then the following two-dimensional array could represent <span class="math notra
 </pre></div>
 </div>
 <p>One possible way to construct a Markov chain is to use the <code class="docutils literal notranslate"><span class="pre">\degree</span></code> of the scale as an event.
-Given degree <span class="math notranslate nohighlight">\(x_i\)</span> we use <code class="docutils literal notranslate"><span class="pre">1.0.rand</span></code> to generate a random number between 0.0 and 1.0.
+Given degree <span class="math notranslate nohighlight">\(x_i\)</span> we use <code class="docutils literal notranslate"><span class="pre">1.0.rand</span></code> <strong>once</strong> to generate a random number between 0.0 and 1.0.
 Then we pick the <span class="math notranslate nohighlight">\(i^{\text{th}}\)</span> row of our matrix <code class="docutils literal notranslate"><span class="pre">p</span></code>.
-We accumulate the columns and increase an index, starting from 0, until the sum is greater than or equal to the rolled probability.</p>
+We accumulate the columns and increase an index, starting from 0, until the sum is greater than the rolled probability.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="o">~</span><span class="nx">funcNext</span> <span class="o">=</span> <span class="p">{</span> <span class="o">|</span><span class="nx">prevIndex</span><span class="o">|</span>
     <span class="kd">var</span> <span class="nx">index</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
-    <span class="kd">var</span> <span class="nx">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">sum</span><span class="p">,</span> <span class="nx">row</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">prob</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">.</span><span class="nx">rand</span><span class="p">;</span> <span class="c1">// roll only once!</span>
     <span class="kd">var</span> <span class="nx">mmatrix</span> <span class="o">=</span> <span class="p">[</span>
         <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">],</span>
         <span class="p">[</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">],</span>
         <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.54</span><span class="p">,</span> <span class="mf">0.46</span><span class="p">]</span>
     <span class="p">];</span>
         
-    <span class="k">while</span><span class="p">({(</span><span class="nx">index</span> <span class="o">&lt;</span> <span class="nx">mmatrix</span><span class="p">.</span><span class="nx">size</span><span class="p">)</span> <span class="o">&amp;&amp;</span> <span class="p">(</span><span class="nx">sum</span> <span class="o">&lt;</span> <span class="p">{</span> <span class="mf">1.0</span><span class="p">.</span><span class="nx">rand</span> <span class="p">}</span> <span class="p">)},</span> <span class="p">{</span>
-        <span class="nx">sum</span> <span class="o">=</span> <span class="nx">sum</span> <span class="o">+</span> <span class="nx">mmatrix</span><span class="p">[</span><span class="nx">prevIndex</span><span class="p">][</span><span class="nx">index</span><span class="p">];</span>
+    <span class="nx">row</span> <span class="o">=</span> <span class="nx">mmatrix</span><span class="p">[</span><span class="nx">prevIndex</span><span class="p">];</span>
+    <span class="nx">sum</span> <span class="o">=</span> <span class="nx">row</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
+    <span class="k">while</span><span class="p">({(</span><span class="nx">index</span> <span class="o">&lt;</span> <span class="p">(</span><span class="nx">row</span><span class="p">.</span><span class="nx">size</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span> <span class="o">&amp;&amp;</span> <span class="p">(</span><span class="nx">sum</span> <span class="o">&lt;=</span> <span class="nx">prob</span><span class="p">)},</span> <span class="p">{</span>
         <span class="nx">index</span> <span class="o">=</span> <span class="nx">index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="nx">sum</span> <span class="o">=</span> <span class="nx">sum</span> <span class="o">+</span> <span class="nx">row</span><span class="p">[</span><span class="nx">index</span><span class="p">];</span>
     <span class="p">});</span>
-    <span class="nx">index</span><span class="o">-</span><span class="mi">1</span><span class="p">;</span>
+    <span class="nx">index</span><span class="p">;</span>
 <span class="p">};</span>
 </pre></div>
 </div>
@@ -649,7 +652,7 @@ Anyone familiar with deterministic finite automata will recognize these graphs.<
 <figure class="align-default" id="fig-markov-chain-simple">
 <a class="reference internal image-reference" href="../../../_images/markov-chain-simple.png"><img alt="../../../_images/markov-chain-simple.png" src="../../../_images/markov-chain-simple.png" style="width: 300px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 78 </span><span class="caption-text">The Markov chain of this example. Each node represents a degree. Note that there is no transition from degree 2 to degree 0 since its probability is 0.</span><a class="headerlink" href="#fig-markov-chain-simple" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 79 </span><span class="caption-text">The Markov chain of this example. Each node represents a degree. Note that there is no transition from degree 2 to degree 0 since its probability is 0.</span><a class="headerlink" href="#fig-markov-chain-simple" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -664,7 +667,7 @@ The node number is equal to the index of the entry.
 It should contain the event and the information about the transitions starting at this node.
 We model the list by an <a class="reference internal" href="../../supercollider/basics/3-arrays.html#sec-array"><span class="std std-ref">array</span></a> which contains an <a class="reference internal" href="../../supercollider/basics/8-environments.html#sec-environments"><span class="std std-ref">environment</span></a>.
 Here I use the combination of <code class="docutils literal notranslate"><span class="pre">\midinote</span></code> and <code class="docutils literal notranslate"><span class="pre">\dur</span></code> as an event.
-<code class="docutils literal notranslate"><span class="pre">\nodes</span></code> is the list of reachable nodes (numbers) and <code class="docutils literal notranslate"><span class="pre">\prob</span></code>  the respective probabilities.
+<code class="docutils literal notranslate"><span class="pre">\nodes</span></code> is the list of reachable nodes (numbers) and <code class="docutils literal notranslate"><span class="pre">\probs</span></code> the respective probabilities.
 Since I am lazy to compute probabilities, I use normalized weights.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="o">~</span><span class="nx">nodes</span> <span class="o">=</span> <span class="p">[</span>
@@ -683,7 +686,7 @@ Since I am lazy to compute probabilities, I use normalized weights.</p>
 <figure class="align-default" id="fig-markov-chain-ex2">
 <a class="reference internal image-reference" href="../../../_images/markov-chain-ex2.png"><img alt="../../../_images/markov-chain-ex2.png" src="../../../_images/markov-chain-ex2.png" style="width: 600px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 79 </span><span class="caption-text">The Markov chain of this example. Each node represents a degree and duration. There is a low probability that the transition from the green box to the orange box happens.</span><a class="headerlink" href="#fig-markov-chain-ex2" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 80 </span><span class="caption-text">The Markov chain of this example. Each node represents a degree and duration. There is a low probability that the transition from the green box to the orange box happens.</span><a class="headerlink" href="#fig-markov-chain-ex2" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Let’s use some custom <a class="reference external" href="https://doc.sccode.org/Classes/SynthDef.html">SynthDef</a> that produces harmonic tones:</p>
@@ -731,12 +734,12 @@ One can pass a value to this function and that value will be returned from the b
 
         <span class="nx">node_index</span> <span class="o">=</span> <span class="nx">block</span> <span class="p">{</span> <span class="o">|</span><span class="k">break</span><span class="o">|</span>
             <span class="nx">node</span><span class="p">[</span><span class="ss">\probs</span><span class="p">].</span><span class="nx">size</span><span class="p">.</span><span class="k">do</span> <span class="p">{</span><span class="o">|</span><span class="nx">i</span><span class="o">|</span>
+                <span class="nx">acc</span> <span class="o">=</span> <span class="nx">acc</span> <span class="o">+</span> <span class="nx">node</span><span class="p">[</span><span class="ss">\probs</span><span class="p">][</span><span class="nx">i</span><span class="p">];</span>
                 <span class="k">if</span><span class="p">((</span><span class="nx">prob</span> <span class="o">&lt;</span> <span class="nx">acc</span><span class="p">),</span> <span class="p">{</span>
                     <span class="k">break</span><span class="p">.(</span><span class="nx">node</span><span class="p">[</span><span class="ss">\nodes</span><span class="p">][</span><span class="nx">i</span><span class="p">]);</span>
-                <span class="p">},</span> <span class="p">{</span>
-                    <span class="nx">acc</span> <span class="o">=</span> <span class="nx">acc</span> <span class="o">+</span> <span class="nx">node</span><span class="p">[</span><span class="ss">\probs</span><span class="p">][</span><span class="nx">i</span><span class="p">];</span>
                 <span class="p">});</span>
-            <span class="p">}</span>
+            <span class="p">};</span>
+            <span class="nx">node</span><span class="p">[</span><span class="ss">\nodes</span><span class="p">].</span><span class="nx">last</span><span class="p">;</span> <span class="c1">// fallback in case of rounding errors</span>
         <span class="p">};</span>
 
         <span class="nc">Synth</span><span class="p">(</span><span class="ss">\saw_approx</span><span class="p">,</span> <span class="p">[</span>
@@ -774,7 +777,7 @@ Such an enriched chain is termed a Markov chain with memory or an <span class="m
 <section id="learning-the-chain">
 <h2>Learning the Chain<a class="headerlink" href="#learning-the-chain" title="Permalink to this headline">#</a></h2>
 <p>Instead of defining the chain by hand, one can use a corpus of pieces and extract the transition and its probability from it.
-Let say we have the following piece defined by pairs of midi note and duration.</p>
+Let’s say we have the following piece defined by pairs of midi note and duration.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="o">~</span><span class="nx">notes</span> <span class="o">=</span> <span class="p">[</span>
     <span class="p">[</span><span class="mi">74</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span>

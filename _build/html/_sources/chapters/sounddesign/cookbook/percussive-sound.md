@@ -24,7 +24,7 @@ If we look at a perpendicular slice (we reduce the dimension to one) of the memb
 
 However, we cannot just place our finger one-third of the way from the center to the rim to create an overtone of exactly three times the frequency of the fundamental.
 It is not that simple!
-Instead, the so called *Bessel function* tells us that the first zero point is 42.6 percent of the distance from the center to the rim.
+Instead, the so called *Bessel function* tells us that the first zero point is 43.6 percent of the distance from the center to the rim.
 The next odd harmonic of the vibrating string has five equally spaced sections, and oscillates at exactly five times the fundamental frequency.
 The equivalence for the circular drum skin has zero points at 27.8 percent and 63.8 percent of distance from the center to the rim, and it oscillates at a frequency 3.6 times that of the fundamental.
 
@@ -146,7 +146,7 @@ Ndef(\bell_additive, {
 ```
 
 We can achieve the same by using a special *unit generator* that is built to generate the sum of sine waves.
-[Klang](http://doc.sccode.org/Classes/Klang.html) is a bank of sine oscillators that takes arrays of frequencies, amplitudes and phase as arguments.
+[Klank](http://doc.sccode.org/Classes/Klank.html) is a bank of resonators that takes arrays of frequencies, amplitudes and ring times as arguments.
 It allows us to specify a set of frequencies to be filtered and **resonated**, matching amplitudes, and decay rates.
 This is part of *physical modelling* where we try not to replicate the sound directly but indirectly by modelling the bodies that generate it.
 
@@ -158,7 +158,7 @@ Ndef(\bell_physical, {
     var envBurst, burstLength = 0.0001;
 
     envBurst = EnvGen.kr(Env.perc(attackTime: 0, releaseTime: burstLength), gate: Impulse.kr(1));
-    sigBurst = PinkNoise.ar() * envBurst; // scale factor multipied by all frequencies at init time
+    sigBurst = PinkNoise.ar() * envBurst; // scale factor multiplied by all frequencies at init time
 
     freqSpecs = `[
         {rrand(100, 1200)}.dup(totalHarm),                         // freqs

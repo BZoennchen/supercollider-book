@@ -72,14 +72,14 @@ The triads of the minor tend to sound more serious.
 ## Triads
 
 The most prominent chords called *triads* consist of three notes.
-Finding a harmonic sounding *triad* can be achieved by adding **ever other note in a scale** starting from some *root*, also called *base note* (if the chord is in root position) - all the chords played above are in root position.
+Finding a harmonic sounding *triad* can be achieved by adding **every other note in a scale** starting from some *root*, also called *base note* (if the chord is in root position) - all the chords played above are in root position.
 In other words, chords are fully defined by the used *key* and a combination of degrees (*scale note positions*).
 If $d$ is the degree of the first note then the degree sequence
 
 $$(d, d+2, d+4)$$
 
 constitute all natural *triads* within a scale.
-For example, for a major scale in the key of C (all white key on a piano),
+For example, for a major scale in the key of C (all white keys on a piano),
 
 $$(\text{E, G, B})$$
 
@@ -103,7 +103,7 @@ In the second table I use the minor scale in the key of A:
 
 | A Minor       | i     | ii$^\circ$ | III     | iv          | v        | VI         | VII           |
 | ------------- | ----- | ---------- | ------- | ----------- | -------- | ---------- | --------------|
-| **Name**      | Tonic | Supertonic | Mediant | Subdominant | Dominant | Submediant | Leading note  |
+| **Name**      | Tonic | Supertonic | Mediant | Subdominant | Dominant | Submediant | Subtonic      |
 | **Quality**   | Minor | Diminished | Major   | Minor       | Minor    | Major      | Major         |
 | **Intervals** | 3,4   | 3,3        | 4,3     | 3,4         | 3,4      | 4,3        | 4,3           |
 | **Root**      | A     | B          | C       | D           | E        | F          | G             |
@@ -112,11 +112,11 @@ Each *triad* of a scale has a more or less defined role.
 I/i act as the tonic, i.e, the home or the tonal center.
 Leading tones (vii/VII) lead into the tonic and (iv/IV/V/v) open up possibilities that wants to be resolved into the tonic.  
 
-Following the formula, we call (B, D, F#) the *B minor chord* and (D, F, A) the *D major chord*, regardless of the scale we are using because the [interval](sec-intervals) B-D is a minor third and from D-F it is a major third.
+Following the formula, we call (B, D, F#) the *B minor chord* and (D, F#, A) the *D major chord*, regardless of the scale we are using because the [interval](sec-intervals) B-D is a minor third and from D-F# it is a major third.
 However, we need the scale to determine the tonal role of each chord (and note) within a composition.
 
 Note that all *triads within a key* are unique and that all major and minor chords contain a **perfect fifth**.
-A major chord is defined an interval sequence (4,3) (in semitones) and a minor chord is defined by an interval sequence (3,4).
+A major chord is defined by an interval sequence (4,3) (in semitones) and a minor chord is defined by an interval sequence (3,4).
 The diminished is defined by (3,3), it contains a **[diminished fifth / tritone](sec-tritone)** instead of a **perfect fifth**.
 If the interval is (4,4) the chord is **augmented**.
 
@@ -133,7 +133,7 @@ In frequencies of an equally tempered octave this equates to
 
 All these ratios are relatively simple; thus, the tone is consonant.
 
-For the diminished chord, we get two intervals of 3 semitones (**minor third**) and an interval of 6 semitones (**minor seventh**) which is regarded as very dissonant.
+For the diminished chord, we get two intervals of 3 semitones (**minor third**) and an interval of 6 semitones (**tritone**) which is regarded as very dissonant.
 In frequencies of an equally tempered octave this equates to 
 
 \begin{equation*}
@@ -154,14 +154,15 @@ This can be confusing because scales and keys are denoted similarly.
 ## Inversion
 
 Changing the order of the notes within a chord by changing their octaves is called *inversion*.
-Since the lowest note within a chord is important with respect to the tonality of the chord, moving the second note down is called first inversion while making the third note the **bass note** is called second inversion.
+Since the lowest note within a chord is important with respect to the tonality of the chord, making the third of the chord (the second note) the **bass note** is called first inversion while making the fifth of the chord (the third note) the **bass note** is called second inversion.
 Of course, we can also move the *root* up instead.
 
-Because of the asymmetric properties of major and minor scales, inversion changes the **quality** of the chord!
+Inversion changes the intervals between neighbouring notes and thus the color of the chord.
+Its **quality** stays the same: an inverted minor chord is still a minor chord!
 For example, E-G-B is **Em**, i.e. a (3, 4) semitones interval which is a **minor third** and a **major third**.
-Its first inversion G-B-E results in a (4, 5) semitones interval which is a **major third** and a **minor sixth**.
+Its first inversion G-B-E results in a (4, 5) semitones interval which is a **major third** and a **perfect fourth**.
 
-Its second inversion B-E-G results in (5, 3) which is a **minor sixth** and a **minor third**.
+Its second inversion B-E-G results in (5, 3) which is a **perfect fourth** and a **minor third**.
 The following staff notation shows three chords from left to right: E-G-B in *root position*, *first inversion* and *second inversion*.
 
 ```{code-cell} python3

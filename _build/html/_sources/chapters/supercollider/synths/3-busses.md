@@ -24,7 +24,7 @@ The signal flows from the *head* of the tree to its *tail*.
 This wording seems confusing, since one would expect the terms *root* and *leafs*.
 Just remember that the order goes from *head* to *tail* because it is important if you create your synth on the audio server.
 
-```{admonition} Note Tree
+```{admonition} Node Tree
 :class: remark
 In SuperCollider the signal flows from the *head* of the *node tree* to its *tail*.
 ```
@@ -58,8 +58,8 @@ The reverb effect should process the signal in the last stage.
 Therefore we have to position it at the tail.
 The impulse should be at the head, and the saw wave should be in between.
 At this point it is not necessary that you fully understand these [SynthDefs](https://doc.sccode.org/Classes/SynthDef.html).
-When ever ``\impuse`` outputs an impulse, i.e., trigger, [TExpRand](https://doc.sccode.org/Classes/TExpRand.html) spits out a value between 40 and 100.
-It is a so called [demand unit generator](sec-demand-ugens).
+Whenever ``\impulse`` outputs an impulse, i.e., trigger, [TExpRand](https://doc.sccode.org/Classes/TExpRand.html) spits out a value between 40 and 100.
+It outputs a new random value each time it is triggered, similar to the [demand unit generators](sec-demand-ugens).
 I use [Dust](https://doc.sccode.org/Classes/Dust.html) as a random impulse.
 Its frequency determines the density of the randomly generated impulses.
 
@@ -89,7 +89,7 @@ SynthDef(\reverb,{
 )
 ```
 
-The [In](https://doc.sccode.org/Classes/In.html) unit generator read a signal from a bus and its counterpart [Out](https://doc.sccode.org/Classes/Out.html) writes the signal to a bus.
+The [In](https://doc.sccode.org/Classes/In.html) unit generator reads a signal from a bus and its counterpart [Out](https://doc.sccode.org/Classes/Out.html) writes the signal to a bus.
 Note that our default values would not work because each synth would write to bus 0.
 In the following, I use [Bus](https://doc.sccode.org/Classes/Bus.html) objects that are handy to organize busses client-side.
 However, these objects have no effect on the server, i.e., they do not actually create new busses but manage bus numbers.
@@ -97,11 +97,11 @@ If we execute the following, we do not hear any sound:
 
 ```isc
 (
-~b_impuse = Bus.audio(s, 1);
+~b_impulse = Bus.audio(s, 1);
 ~b_fx = Bus.audio(s, 2);
 
-Synth(\impulse, [\out: ~b_impuse]);
-Synth(\saw, [\in: ~b_impuse, \out: ~b_fx]);
+Synth(\impulse, [\out: ~b_impulse]);
+Synth(\saw, [\in: ~b_impulse, \out: ~b_fx]);
 Synth(\reverb, [\in: ~b_fx, \out: 0]);
 )
 ```
@@ -116,12 +116,12 @@ We can fix this by changing the order in which we create our synths.
 
 ```isc
 (
-~b_impuse = Bus.audio(s, 1);
+~b_impulse = Bus.audio(s, 1);
 ~b_fx = Bus.audio(s, 2);
 
 Synth(\reverb, [\in: ~b_fx, \out: 0]);
-Synth(\saw, [\in: ~b_impuse, \out: ~b_fx]);
-Synth(\impulse, [\out: ~b_impuse]);
+Synth(\saw, [\in: ~b_impulse, \out: ~b_fx]);
+Synth(\impulse, [\out: ~b_impulse]);
 )
 ```
 
@@ -138,11 +138,11 @@ The following approach will work as well:
 
 ```isc
 (
-~b_impuse = Bus.audio(s, 1);
+~b_impulse = Bus.audio(s, 1);
 ~b_fx = Bus.audio(s, 2);
 
-Synth(\impulse, [\out: ~b_impuse]);
-Synth(\saw, [\in: ~b_impuse, \out: ~b_fx], addAction: \addToTail);
+Synth(\impulse, [\out: ~b_impulse]);
+Synth(\saw, [\in: ~b_impulse, \out: ~b_fx], addAction: \addToTail);
 Synth(\reverb, [\in: ~b_fx, \out: 0], addAction: \addToTail);
 )
 ```
@@ -152,11 +152,11 @@ The following also works just fine:
 
 ```isc
 (
-~b_impuse = Bus.audio(s, 1);
+~b_impulse = Bus.audio(s, 1);
 ~b_fx = Bus.audio(s, 2);
 
-~impulse = Synth(\impulse, [\out: ~b_impuse]);
-Synth(\saw, [\in: ~b_impuse, \out: ~b_fx], target: ~impulse, addAction: \addAfter);
+~impulse = Synth(\impulse, [\out: ~b_impulse]);
+Synth(\saw, [\in: ~b_impulse, \out: ~b_fx], target: ~impulse, addAction: \addAfter);
 Synth(\reverb, [\in: ~b_fx, \out: 0], addAction: \addToTail);
 )
 ```
@@ -172,7 +172,7 @@ For example, if you only apply at most one effect to any signal, you could put a
 To reset the bus numbering, you can call ``s.newBusAllocators;``.
 ```
 
-[Out](https://doc.sccode.org/Classes/In.html) will add the signal to the bus.
+[Out](https://doc.sccode.org/Classes/Out.html) will add the signal to the bus.
 If we use [ReplaceOut](https://doc.sccode.org/Classes/ReplaceOut.html), it will override the current signal on the bus.
 Let me show you what happens if we read and write to the same bus, i.e. bus 0.
 
@@ -192,7 +192,7 @@ ipd.Audio(audio_path)
 
 It still works but we can hear all three synths.
 Especially the impulse, the short click, stands out here.
-If we replace all [Out](https://doc.sccode.org/Classes/In.html) by [ReplaceOut](https://doc.sccode.org/Classes/ReplaceOut.html) within our synth definitions, the above code creates the desired result.
+If we replace all [Out](https://doc.sccode.org/Classes/Out.html) by [ReplaceOut](https://doc.sccode.org/Classes/ReplaceOut.html) within our synth definitions, the above code creates the desired result.
 
 ```isc
 (

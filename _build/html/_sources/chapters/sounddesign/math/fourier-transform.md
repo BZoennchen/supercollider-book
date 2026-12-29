@@ -18,7 +18,7 @@ We switch from a *discrete superposition* to a *continuous superposition*.
 Of course, the *Fourier transform* can also deal with periodic functions.
 Therefore, one might say that it is more powerful.
 
-````{admonition} Fourier Transform (TF)
+````{admonition} Fourier Transform (FT)
 :name: def-fourier-transform-exp
 :class: definition
 
@@ -39,12 +39,12 @@ $$y(t) = \sum\limits_{n=-\infty}^{\infty} c_n e^{i 2 \pi n t / T}$$
 
 where the coefficients are 
 
-$$c_n = \frac{1}{T} \int_T y(t) e^{-i 2 \pi n t / T}$$
+$$c_n = \frac{1}{T} \int_T y(t) e^{-i 2 \pi n t / T} dt$$
 
 So:
 
-+ The spectrum consists of discrete frequencies at integer multiples of $2\pi / T$.
-+ The spacing between frequencies is $2\pi / T$.
++ The spectrum consists of discrete frequencies at integer multiples of $1 / T$.
++ The spacing between frequencies is $1 / T$.
 
 Consider now an infinite period, i.e., $T$ goes to infinity, that is, $T \rightarrow \infty$.
 Then the fundamental frequency $1 / T = f_0$ becomes very small---it approaches zero.
@@ -52,7 +52,7 @@ Therefore, the harmonic frequencies $f_n = n f_0 = n / T$ get closer and closer 
 
 Let us define 
 
-$$Y_T(f) := Tc_n = \int_T y(t) e^{-i 2 \pi n t / T}$$
+$$Y_T(f) := Tc_n = \int_T y(t) e^{-i 2 \pi n t / T} dt, \quad f = n / T$$
 
 making the corresponding Fourier series
 
@@ -68,8 +68,8 @@ Let's do it a little more slowly in multiple steps.
 ```{math}
 :label: eq:transform:step1
 y(t) =& \lim_{T \rightarrow \infty} \sum\limits_{n=-\infty}^{\infty} (Tc_n) e^{i 2 \pi n t / T} \frac{1}{T}\\
-=& \lim_{T \rightarrow \infty} \sum\limits_{n=-\infty}^{\infty} \int_T y(t) e^{-i 2 \pi n t / T} e^{i 2 \pi n t / T} \frac{1}{T}\\
-=& \int_{-\infty}^{\infty} y(t) e^{-i 2 \pi f t} e^{i 2 \pi f t} df\\
+=& \lim_{T \rightarrow \infty} \sum\limits_{n=-\infty}^{\infty} \left( \int_T y(\tau) e^{-i 2 \pi n \tau / T} d\tau \right) e^{i 2 \pi n t / T} \frac{1}{T}\\
+=& \int_{-\infty}^{\infty} \left( \int_{-\infty}^{\infty} y(\tau) e^{-i 2 \pi f \tau} d\tau \right) e^{i 2 \pi f t} df\\
 =& \int_{-\infty}^\infty Y(f) e^{i 2 \pi f t} df
 ```
 
@@ -92,7 +92,7 @@ So the component that was at $f$ ends up at zero hertz.
 The integral produces its amplitude because all the other components are orthogonal and consequently integrate to zero over an infinite interval.
 In section [Similarity of Periodic Functions](sec-similarity-of-functions), I tried to give an intuition for this phenomenon.
 
-````{admonition} Inverse Fourier Transform (ITF)
+````{admonition} Inverse Fourier Transform (IFT)
 :name: def-inverse-fourier-transform-exp
 :class: definition
 
@@ -100,7 +100,7 @@ Under suitable conditions $y: \mathbb{R} \rightarrow \mathbb{C}$ can be represen
 
 ```{math}
 :label: eq:inverse:fourier:transform:exp
-\mathcal{F}\{Y\} = y(t) = \int\limits_{-\infty}^\infty Y(f) e^{i2\pi f t} df, \quad \forall t \in \mathbb{R}.
+\mathcal{F}^{-1}\{Y\} = y(t) = \int\limits_{-\infty}^\infty Y(f) e^{i2\pi f t} df, \quad \forall t \in \mathbb{R}.
 ```
 
 The inverse transform of function $Y(f)$ at time $t$ is given by the complex number $y(t)$.
@@ -113,6 +113,6 @@ $$\mathcal{F}\{y\} = Y, \quad \mathcal{F}^{-1}\{Y\} = y.$$
 We are dealing with real-valued functions, but this is not a problem since $\mathbb{R} \subset \mathbb{C}$.
 Real-valued functions are just a special case where $y(t) = \overline{y(t)}$ which implies
 
-$$Y(f) = Y(-f),$$
+$$Y(-f) = \overline{Y(f)},$$
 
 i.e., we do not have to remember or compute anything for negative frequencies.

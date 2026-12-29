@@ -67,7 +67,7 @@ Take the example of the simplest analog signal of all, a sine wave of period $1$
 
 $$y(t) = \sin(2\pi \cdot t)$$
 
-A alternative representation would be
+An alternative representation would be
 
 $$
 Y(\Omega) = \begin{cases}
@@ -76,7 +76,7 @@ Y(\Omega) = \begin{cases}
 \end{cases}
 $$
 
-where $\Omega$ is the angular frequency, meaning that if $\Omega = 1$ we are asking for the intensity of of the frequency equal to one in $y(t)$.
+where $\Omega$ is the frequency in Hz, meaning that if $\Omega = 1$ we are asking for the intensity of the frequency equal to one in $y(t)$.
 
 Also in section [Additive Synthesis](sec-additive-synthesis) we use *Fourier synthesis* to construct complicated waveforms from a sum of simple sinusoids, i.e., a *Fourier series*.
 For example, the (periodic) [sawtooth wave](sec-sawtooth-wave)
@@ -88,12 +88,12 @@ For example, the (periodic) [sawtooth wave](sec-sawtooth-wave)
 can be constructed by an infinite sum
 
 ```{math}
-    y_\text{saw}(t) = A \left( \frac{1}{2} - \frac{1}{\pi} \sum_{k=1}^{\infty} (-1)^k \frac{\sin(2\pi k f t)}{k} \right).
+    y_\text{saw}(t) = -\frac{2A}{\pi} \sum_{k=1}^{\infty} (-1)^k \frac{\sin(2\pi k f t)}{k}.
 ```
 ````
 
 In mathematics, the meaning of *transform* and *transformation* is somewhat specific, but it still is relatively wide or loose.
-It is called a mathematical quantity obtained from a given quality by an algebraic, geometric, or functional operation.
+It is called a mathematical quantity obtained from a given quantity by an algebraic, geometric, or functional operation.
 And in *transform theory*, mathematicians talk about a suitable choice of a function called *kernel* (from the German *nucleus* or *core*), by which a problem may be simplified.
 
 In 1822 *Jean-Baptiste Joseph Fourier* discovered a truly remarkable *transformation* which gives us insights into our knowledge of waveforms in general and music in particular.
@@ -123,7 +123,7 @@ The *FFT* reduces the time complexity of the *[discrete Fourier transformation (
 
 Before we discuss the mathematical basis, let's have a look at the *frequency spectrum* of an audio recording so that we can picture what we want to compute.
 First let us use an audio recording of a physical piano.
-The note played is A0 = 440 Hz.
+The note played is A0 = 27.5 Hz.
 
 ```{code-cell} python3
 :tags: [remove-input]
@@ -178,8 +178,8 @@ plt.show()
 ```
 
 The spectrum is computed by the [discrete Fourier transform](sec-dft).
-As you can see, there are lower frequencies than the fundamental present and the signal consists of a lot *inharmonic* content.
-The piano might be out of tune.
+As you can see, the fundamental itself is hardly visible, most of the energy is spread over the partials above it, and the signal consists of a lot of slightly *inharmonic* content.
+The piano might also be out of tune.
 
 Let us look at a second synthetic example:
 
@@ -251,8 +251,8 @@ In the synthetic case, we get exactly what we expected, i.e., 5 peaks, four *har
 
 First we have to clarify that 
 
-1. Any periodic function $y(t)$ has to have a fundamental frequency with period $T$. It is the period after which it repeats, i.e. $f(t) = f(t + Tn)$, with $n \in \mathbb{N}$.
-2. From this it follows that $\int_0^{Tn} y(t) dt = n\int_0^{T}dt$ with $n \in \mathbb{N}$.
+1. Any periodic function $y(t)$ has to have a fundamental frequency with period $T$. It is the period after which it repeats, i.e. $y(t) = y(t + Tn)$, with $n \in \mathbb{N}$.
+2. From this it follows that $\int_0^{Tn} y(t) dt = n\int_0^{T} y(t) dt$ with $n \in \mathbb{N}$.
 
 Let us start from the assumption that the *[Fourier theorem](theorem-fourier-synthesis)* is correct (which it is).
 So we assume that we can build any periodic vibration/signal using a combination of sinusoids whose frequencies are integer multiples of a fundamental frequency.
@@ -408,13 +408,12 @@ holds **and**
 :label: eq:perp:sines
 \begin{split}
 \forall n, m \in \mathbb{N}, n \neq m: 
-\int_0^1 \sin(2\pi \cdot n \cdot t) \cdot \sin(2\pi \cdot m \cdot t) dt = ß\\
-&= \int_{-\infty}^\infty \sin(2\pi \cdot n \cdot t) \cdot \sin(2\pi \cdot m \cdot t) dt\\
+\int_0^1 \sin(2\pi \cdot n \cdot t) \cdot \sin(2\pi \cdot m \cdot t) dt = 0
 \end{split}
 ```
 
 holds.
-Finally, using ``{eq}`eq:fourier:series:alternative` and the rule of integration for addition, we can follow that
+Finally, using Eq. {eq}`eq:perp:sines` and the rule of integration for addition, we can follow that
 
 $$\int_0^1 g_n(t) dt = \frac{1}{n}\int_0^1 \sin(2\pi \cdot n \cdot t)^2 dt = \frac{1}{2n}$$
 
@@ -426,7 +425,7 @@ holds because all terms integrate to zero except where $n=m$.
 
 For all frequencies $n, m \in \mathbb{N}$ with $n \neq m$ 
 
-$$\int_0^1 \sin(2\pi n \cdot t) \cdot \sin(2\pi m \cdot t ) dt = \int_{-\infty}^\infty \sin(2\pi n \cdot t) \cdot \sin(2\pi m \cdot t ) dt= 0$$
+$$\int_0^1 \sin(2\pi n \cdot t) \cdot \sin(2\pi m \cdot t ) dt = 0$$
 
 holds. We say that $\sin(2\pi n \cdot t)$ is *perpendicular* to $\sin(2\pi m \cdot t)$.
 ```
@@ -472,7 +471,7 @@ for i in range(1,k+1):
         if i < k:
             ax[i-1,j-1].set_xticklabels([])
         ax[i-1,j-1].set_title(f'$n={{{i}}}, m={{{j}}}$')
-txt = fig.suptitle(r'$\sin(2\pi n \cdot t )$ in blue, $\sin(2\pi m \cdot t)$ in orange and their product in blue (filled). The integral of the filled area is zero except for $n=m$ wherer it is $1/2$.')
+txt = fig.suptitle(r'$\sin(2\pi n \cdot t )$ in blue, $\sin(2\pi m \cdot t)$ in orange and their product in blue (filled). The integral of the filled area is zero except for $n=m$ where it is $1/2$.')
 ```
 
 We say that these functions are **perpendicular** to each other because their scalar product (the integral of their product) is zero!
@@ -526,9 +525,9 @@ where $N$ is potentially equal to infinity.
 $T = \frac{1}{f_0}$ is the period of $y(t)$, $A_n$ is the $n$-th harmonic's *amplitude* and $\phi_n$ is its *phase (shift)*.
 $A_0/2$ is the direct current (DC) component/bias, with 
 
-$$A_0 = \int_0^1 y(t) dt$$
+$$A_0 = \frac{2}{T} \int_0^T y(t) dt,$$
 
-which is the mean of $y(t)$.
+that is, $A_0/2$ is the mean of $y(t)$.
 $f_0$ is the *fundamental frequency* of the signal.
 ````
 
@@ -536,9 +535,9 @@ Except for pathological functions, any periodic function can be represented by a
 Convergence of *Fourier series* means that as more and more harmonics from the series are summed, each successive partial *Fourier series sum* will better approximate the function, and will equal the function with a potentially infinite number of harmonics.
 
 Still, we did not prove completeness, that is, that we really can represent **all** periodic functions in this way.
-For that one has to prove that our orthogonal functions are in fact a *complete basis* for $L^2([0,T])$, meaning that if a function $h$ is orthogonal to all our basis, it follows that $f = 0$ (in $L^2$)!
+For that one has to prove that our orthogonal functions are in fact a *complete basis* for $L^2([0,T])$, meaning that if a function $h$ is orthogonal to all our basis, it follows that $h = 0$ (in $L^2$)!
 We will not prove this because it is not important for our application but it is true.
-If you want to have a look you can find a proof [here](https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_fourier_complete.pdf?utm_source=chatgpt.com).
+If you want to have a look you can find a proof [here](https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_fourier_complete.pdf).
 I hope I could provide you with a good intuition.
 
 ```{admonition} Fourier Theorem
@@ -557,7 +556,7 @@ Next we want to put things together and compute all frequency intensities and ph
 Until now, we assumed that all *phase shifts* are zero and that the period of the fundamental $T$ is $1$.
 Then we concluded that if we compute the integral of signal $y(t)$---a sawtooth wave---multiplied with a sinusoid of the same phase we get:
 
-1. either some $2A_n/T$ positive number (similarity) where $A_n$ was the frequency intensity of frequency $n \in \mathbb{N}$
+1. either some positive number $A_n \cdot T/2$ (similarity) where $A_n$ was the frequency intensity of frequency $n \in \mathbb{N}$
 2. or zero, in this case $y(t)$ is perpendicular to the sinusoid (non-similarity)
 
 We can easily adapt to an arbitrary period $T$ if we change the integrals accordingly.
@@ -576,13 +575,13 @@ $$Y_n(\phi) = \frac{2}{T}\int_T y(t) \cdot \cos\left(\frac{2\pi \cdot n}{T}t - \
 Following our discussion at the start of section [Similarity of Periodic Functions](sec-similarity-of-functions), at the maximum of $Y_n(\phi)$ the integral is equal to the **amplitude** $A_n \cdot T/2$.
 If the respective sinusoid is part of the *Fourier series* 
 
-$$A_n = \max\limits_{\phi \in [0;T]} Y_n(\phi)$$
+$$A_n = \max\limits_{\phi \in [0;2\pi]} Y_n(\phi)$$
 
-is non-zero, otherwise it is.
+is non-zero, otherwise it is zero.
 Therefore, we multiply the integral by $2/T$ to get $A_n$.
 Furthermore, we get the missing **phase shift** defined by
 
-$$\phi_n = \arg\max\limits_{\phi \in [0;T]} Y_n(\phi)$$
+$$\phi_n = \arg\max\limits_{\phi \in [0;2\pi]} Y_n(\phi)$$
 
 Using the equivalence of polar and Cartesian forms, that is,
 
@@ -592,7 +591,7 @@ We can simplify $Y_n(\phi)$:
 
 \begin{equation*}
 \begin{split}
-Y_n(\phi) &= \frac{2}{T}\int_T y(t) \cdot \cos\left(\frac{2\pi \cdot n}{T}t - \phi_n\right) dt\\
+Y_n(\phi) &= \frac{2}{T}\int_T y(t) \cdot \cos\left(\frac{2\pi \cdot n}{T}t - \phi\right) dt\\
 &= \cos(\phi) \cdot \underbrace{\frac{2}{T}\int_T y(t) \cdot \cos\left(\frac{2\pi \cdot n}{T}t \right)dt}_{a_n} + \sin(\phi) \cdot \underbrace{\frac{2}{T}\int_T y(t) \cdot \sin\left(\frac{2\pi \cdot n}{T}t \right)dt}_{b_n}\\
 &= \cos(\phi) \cdot a_n + \sin(\phi) \cdot b_n.
 \end{split}
@@ -601,7 +600,7 @@ Y_n(\phi) &= \frac{2}{T}\int_T y(t) \cdot \cos\left(\frac{2\pi \cdot n}{T}t - \p
 The derivative of $Y_n(\phi)$ is zero at the **phase** of maximum correlation.
 Therefore,
 
-$$Y'_n(\phi_n) = \sin(\phi_n) \cdot a_n - \cos(\phi_n) b_n = 0 \Rightarrow \tan(\phi_n) = \frac{b_n}{a_n}$$
+$$Y'_n(\phi_n) = -\sin(\phi_n) \cdot a_n + \cos(\phi_n) \cdot b_n = 0 \Rightarrow \tan(\phi_n) = \frac{b_n}{a_n}$$
 
 holds and the correlation peak value is:
 

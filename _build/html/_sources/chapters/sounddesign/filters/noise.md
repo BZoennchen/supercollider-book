@@ -16,7 +16,7 @@ kernelspec:
 If we define richness by the number of sine waves that are represented in a sound, then arguably the richest is pure noise.
 Interestingly this corresponds to the *theory of information* where a random message will eliminate the most amount of uncertainty thus has a high *entropy*.
 
-In section [Additive Synthesis](sec-additive-synthesis) we have noticed that the greater the number of enharmonic spectral elements there were, the more the sound approaches noise.
+In section [Additive Synthesis](sec-additive-synthesis) we have noticed that the greater the number of inharmonic spectral elements there were, the more the sound approaches noise.
 In other words, if we add more and more sine waves, each with a random frequency, we will eventually end up with *noise*---the richest signal possible.
 Instead of adding more and more sine harmonics or inharmonics, subtractive synthesis starts with a rich signal, i.e., noise, and filters specific frequencies.
 

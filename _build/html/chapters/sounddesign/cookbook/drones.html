@@ -722,16 +722,17 @@ I use a <a class="reference internal" href="../../supercollider/scheduling/3-rou
     <span class="o">~</span><span class="nx">buffers</span> <span class="o">=</span> <span class="nc">Buffer</span><span class="p">.</span><span class="nx">allocConsecutive</span><span class="p">(</span><span class="nx">n</span><span class="p">,</span> <span class="nx">s</span><span class="p">,</span> <span class="mi">1024</span><span class="p">);</span>
     <span class="o">~</span><span class="nx">buffers</span><span class="p">.</span><span class="k">do</span><span class="p">({</span>
         <span class="kd">arg</span> <span class="nx">buf</span><span class="p">,</span> <span class="nx">i</span><span class="p">;</span>
-        <span class="nx">buf</span><span class="p">.</span><span class="nx">loadCollection</span><span class="p">(</span><span class="o">~</span><span class="nx">funcRandSignal</span><span class="p">.());</span>
+        <span class="c1">// 512 samples in wavetable format require 1024 frames</span>
+        <span class="nx">buf</span><span class="p">.</span><span class="nx">loadCollection</span><span class="p">(</span><span class="o">~</span><span class="nx">funcRandSignal</span><span class="p">.().</span><span class="nx">asSignal</span><span class="p">(</span><span class="mi">512</span><span class="p">).</span><span class="nx">asWavetable</span><span class="p">);</span>
     <span class="p">});</span>
-<span class="p">}.</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">};</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<p>Using <span class="xref myst">VOsc</span> we can interpolate between multiple wavetable buffers if they are aligned consecutive and are all of the same size.
+<p>Using <a class="reference external" href="https://doc.sccode.org/Classes/VOsc.html">VOsc</a> we can interpolate between multiple wavetable buffers if they are aligned consecutively and are all of the same size.
 Here I use a simple synth definition with a fade-in and fade-out envelope, multiple detuned frequencies and multiple buffer positions randomly moving within <code class="docutils literal notranslate"><span class="pre">[0;numBufs-1]</span></code>.
-Note that if, for example, <a class="reference external" href="https://doc.sccode.org/Classes/LFNoise1.html">LFNoise1</a> goes from <code class="docutils literal notranslate"><span class="pre">0</span></code> to <code class="docutils literal notranslate"><span class="pre">3</span></code> we sweep across 4 different wavetables in the same period another <a class="reference external" href="https://doc.sccode.org/Classes/LFNoise1.html">LFNoise1</a> might goes from <code class="docutils literal notranslate"><span class="pre">1</span></code> to <code class="docutils literal notranslate"><span class="pre">2</span></code>.
-The more wavetables we use, the faster will sweep over them.</p>
+Note that if, for example, <a class="reference external" href="https://doc.sccode.org/Classes/LFNoise1.html">LFNoise1</a> goes from <code class="docutils literal notranslate"><span class="pre">0</span></code> to <code class="docutils literal notranslate"><span class="pre">3</span></code> we sweep across 4 different wavetables in the same period another <a class="reference external" href="https://doc.sccode.org/Classes/LFNoise1.html">LFNoise1</a> might go from <code class="docutils literal notranslate"><span class="pre">1</span></code> to <code class="docutils literal notranslate"><span class="pre">2</span></code>.
+The more wavetables we use, the faster we sweep over them.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\vosc</span><span class="p">,</span> <span class="p">{</span>
     <span class="kd">arg</span> <span class="nx">out</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="nx">buf</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="nx">numBufs</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="nx">freq</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="nx">amp</span><span class="o">=</span><span class="mf">0.2</span><span class="p">;</span>

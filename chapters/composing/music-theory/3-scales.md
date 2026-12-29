@@ -151,7 +151,7 @@ Other than the [chromatic scale](sec-chromatic-scale) the *diatonic scale* is mu
 Scale.major;
 ```
 
-Instead of twelve, it has only eight pitches (and seven pitch classes), named with the seven letters C, D, E, F, A, B, C corresponding to the seven *degrees* of this scale.
+Instead of twelve, it has only eight pitches (and seven pitch classes), named with the seven letters C, D, E, F, G, A, B, C corresponding to the seven *degrees* of this scale.
 In German, we swap the B for the H.
 The *diatonic scale* is built from two-interval sizes, the *half step* (*semitone*) and the *whole step* where a *whole step* (*whole tone*) contains exactly two *half steps*.
 A half step is equal to 100 (minor second) and a whole step to 200 cents (major second).
@@ -169,7 +169,7 @@ Pbind(
     \instrument, \default,
     \scale, Scale.major,
     \degree, Pseq((0..7), 1),
-    \root, 5, // A (C=0, D=1, E=2, F=3, G=4, A=5)
+    \root, 9, // A (C=0, D=2, E=4, F=5, G=7, A=9), i.e., semitones above C
     \dur, 0.25
 ).play;
 )
@@ -242,13 +242,13 @@ The following code computes this sequence.
         'F# / Gb', 'G', 'G# / Ab',
         'A', 'A# / Bb', 'B'
     ];
-    notes[midinote % 12] ++ (midinote / 12 - 2).floor.asInteger;
+    notes[midinote % 12] ++ (midinote / 12 - 1).floor.asInteger;
 };
 
-// F3
+// F4
 ~toNote.(65); 
 
-// [ F3, C4, G4, D5, A5, E6, B6 ]
+// [ F4, C5, G5, D6, A6, E7, B7 ]
 Array.series(size: 7, start: 65, step: 7).collect({arg k; ~toNote.(k)});
 )
 ```
@@ -268,7 +268,7 @@ Note that in SuperCollider we [count](attention-sc-counting) from 0.
 
 
 Looking closely at the [interval](sec-intervals) sequence, the group $(2,2,1)$ is followed by $(2,2,2,1)$.
-From the tonic to any other note, all intervals of the major scale are major intervals!
+From the tonic to any other note, all intervals of the major scale are either major or perfect intervals!
 Therefore, the diatonic scale has a strong *leading tone* pulling us heavily into its *tonic* since it is only one semitone apart from it.
 The dominant as well as the subdominant are **perfect** (P5 / P4) thus very consonant with the *tonic*.
 
@@ -317,7 +317,7 @@ audio_path = '../../../sounds/d-minor-scale.mp3'
 ipd.Audio(audio_path)
 ```
 
-The *minor scale* is also called **natural minor** and is also known as the *Aolian [mode](sec-modes)*.
+The *minor scale* is also called **natural minor** and is also known as the *Aeolian [mode](sec-modes)*.
 
 \begin{equation}
     (2,1,2,2,1,2,2)_\text{nat. minor}
@@ -353,14 +353,14 @@ This makes the *natural minor* a little bit exotic.
 | 4      | Subdominant   | IV             | 5         |
 | 5      | Dominant      | V              | 7         |
 | 6      | Submediant    | vi             | 8         |
-| 7      | Leading tone  | vii            | 10        |
+| 7      | Subtonic      | vii            | 10        |
 
 
 As mentioned above, there is also the **harmonic minor scale** for which the seventh note is raised by one semitone such that we recover the strong leading tone of the major scale.
-It is often used for harmonization within a major key.
+It is often used for harmonization within a minor key.
 
 \begin{equation}
-    (2,1,2,2,1,3,1)_\text{ham. minor}
+    (2,1,2,2,1,3,1)_\text{harm. minor}
 \end{equation}
 
 This gives us: C, D, Eb, F, G, Ab, B.
@@ -392,7 +392,7 @@ The last variation is the **melodic minor scale** for which the sixth and sevent
 \end{equation}
 
 This gives us: C, D, Eb, F, G, A, B.
-Sometimes the natural minor is used if we play in descending order which gives us: C, D, Eb, F, G, A, B, A, G, F, E, D, C.
+Sometimes the natural minor is used if we play in descending order which gives us: C, D, Eb, F, G, A, B, C, Bb, Ab, G, F, Eb, D, C.
 
 ```isc
 ( // D melodic minor  
@@ -440,7 +440,7 @@ $$F_\text{major} = (6, 8, 10, 11, 1, 3, 5) = (\text{F, G, A, A#, C, D, E}).$$
 Transposing again and again by seven semitones will add additional sharps and flats.
 Consecutive transpositions by seven semitones, i.e. by **perfect fifths**, sound similar.
 They share many notes thus musical properties.
-Therefore, composers tend to move on the circle of fifth if they move at all.
+Therefore, composers tend to move on the circle of fifths if they move at all.
 
 The following code generates all *major* scales by transposing by seven semitones.
 Note that I use only sharps instead of mixing in flats:
@@ -517,19 +517,19 @@ gives us
 
 ```isc
 [
-[ F3, C4, G4, D5, A5, E6, B6 ],
-[ C4, G4, D5, A5, E6, B6, F#7 ],
-[ G4, D5, A5, E6, B6, F#7, C#8 ],
-[ D5, A5, E6, B6, F#7, C#8, G#8 ],
-[ A5, E6, B6, F#7, C#8, G#8, D#9 ],
-[ E6, B6, F#7, C#8, G#8, D#9, A#9 ],
-[ B6, F#7, C#8, G#8, D#9, A#9, F10 ],
-[ F#7, C#8, G#8, D#9, A#9, F10, C11 ],
-[ C#8, G#8, D#9, A#9, F10, C11, G11 ],
-[ G#8, D#9, A#9, F10, C11, G11, D12 ],
-[ D#9, A#9, F10, C11, G11, D12, A12 ],
-[ A#9, F10, C11, G11, D12, A12, E13 ],
-[ F10, C11, G11, D12, A12, E13, B13 ]
+[ F4, C5, G5, D6, A6, E7, B7 ],
+[ C5, G5, D6, A6, E7, B7, F#8 ],
+[ G5, D6, A6, E7, B7, F#8, C#9 ],
+[ D6, A6, E7, B7, F#8, C#9, G#9 ],
+[ A6, E7, B7, F#8, C#9, G#9, D#10 ],
+[ E7, B7, F#8, C#9, G#9, D#10, A#10 ],
+[ B7, F#8, C#9, G#9, D#10, A#10, F11 ],
+[ F#8, C#9, G#9, D#10, A#10, F11, C12 ],
+[ C#9, G#9, D#10, A#10, F11, C12, G12 ],
+[ G#9, D#10, A#10, F11, C12, G12, D13 ],
+[ D#10, A#10, F11, C12, G12, D13, A13 ],
+[ A#10, F11, C12, G12, D13, A13, E14 ],
+[ F11, C12, G12, D13, A13, E14, B14 ]
 ]
 ```
 
@@ -575,11 +575,16 @@ In SuperCollider we can generate all the different modes by *array rotation* usi
 
 ```isc
 // generation of different modes
-~majorIntervalOrder = [2,2,1,2,2,2,1]                // major interval sequence
-~minorIntervalOrder = [2,1,2,2,1,2,2]                // (nat.) minor interval sequence
-~intervalToDegrees.(~majorIntervalOrder)             // major degrees
-~intervalToDegrees.(~minorIntervalOrder)             // (nat.) minor degrees
-~intervalToDegrees.(~majorIntervalOrder.rotate(2))   // (nat.) minor degrees (by rotation)
+(
+// accumulates the intervals, starting from 0
+~intervalToDegrees = {|intervals| [0] ++ intervals.integrate.drop(-1)};
+~majorIntervalOrder = [2,2,1,2,2,2,1];               // major interval sequence
+~minorIntervalOrder = [2,1,2,2,1,2,2];               // (nat.) minor interval sequence
+)
+
+~intervalToDegrees.(~majorIntervalOrder);            // major degrees
+~intervalToDegrees.(~minorIntervalOrder);            // (nat.) minor degrees
+~intervalToDegrees.(~majorIntervalOrder.rotate(2));  // (nat.) minor degrees (by rotation)
 ```
 
 *Major* and *minor scales* are synonyms for *Ionian* and *Aeolian mode*.
@@ -598,7 +603,7 @@ To change the *mode* and the *key* of our piece we change both: the *tonic* note
 | Lydian          | $(2, 2, 2, 1, 2, 2, 1)$            | G A B C# D E F#   |
 | Mixolydian      | $(2, 2, 1, 2, 2, 1, 2)$            | G A B C D E F     |
 | Aeolian (Minor) | $(2, 1, 2, 2, 1, 2, 2)$            | G A Bb C D Eb F   |
-| Locrain         | $(1, 2, 2, 1, 2, 2, 2)$            | G Ab Bb C Db Eb F |
+| Locrian         | $(1, 2, 2, 1, 2, 2, 2)$            | G Ab Bb C Db Eb F |
 
 Overall a **scale** is fully defined by the note of the **tonic** and a **mode** (an interval sequence).
 Any transposition is a valid example of the corresponding mode.
@@ -606,7 +611,7 @@ In other words, transposition preserves mode.
 
 Two *parallel keys* have the same *tonic note*.
 For example, in both **C** (C major) and **Cm** (C minor), the tonic is C.
-However, *relative keys* (two different scales that share a *key signature*) have different *tonics*
+However, *relative keys* (two different scales that share a *key signature*) have different *tonics*.
 For example, **C** and **Am** share a *key signature*, despite having different tonic pitches (C and A, respectively).
 
 So there are scales and modes.
@@ -628,7 +633,7 @@ It is minor, i.e., a little bit dark but also spicy, and has a little pep and br
 It is a watered-down minor because it has the *natural sixth* detouring from the flat sixth, which gives the mode some of the major's quality.
 
 **Phrygian** sounds a little creepy, dark, and tense.
-The note of interest is the *flat second* Ab
+The note of interest is the *flat second* Ab.
 It has an exotic flavor to it.
 The flat second can be used to bring in a lot of tension.
 
@@ -649,7 +654,7 @@ The note of interest is the *minor sixth* Eb.
 The aeolian is the foundation of most classic rock music pieces.
 It is darker than dorian, and less exotic than phrygian.
 
-Looking at the table above, we can see that all except the **locrain** mode contain G and D, i.e., the *fifth*!
+Looking at the table above, we can see that all except the **locrian** mode contain G and D, i.e., the *fifth*!
 Not having a *fifth* makes the tonic chord of the *Locrian* a diminished [triad](sec-triads) which makes the mode rather inharmonic.
 Since there are better options to have something with a lot of tension or something odd, locrian is not really used.
 
@@ -688,7 +693,7 @@ ipd.Audio(audio_path)
 ## SuperCollider Scales
 
 An object of the [Scale](https://doc.sccode.org/Classes/Scale.html) class represents not really a *scale* but a *mode*.
-To get a scale we have to specifiy the ``\root``, i.e. the *tonic*.
+To get a scale we have to specify the ``\root``, i.e. the *tonic*.
 ``\root`` expects the number of semitones to go up from C.
 ``sclang`` provides you with many well-known predefined modes.
 You can look them up by calling:
@@ -712,7 +717,7 @@ Pbindef(\melody,
     \scale, Scale.melodicMinor,
     \degree, Pseq((0..7), inf),
     \octave, 4,
-    \root, 4, // G
+    \root, 7, // G
     \dur, 0.25,
     \amp, 1
 ).play;

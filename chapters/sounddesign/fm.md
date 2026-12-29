@@ -50,10 +50,13 @@ As a consequence of the success of *FM synthesis*, the company sold millions of 
 Let us start with the very basic equation of a sine wave.
 
 \begin{equation}
-y(t) = A \cdot \sin(2\pi f(t) \cdot t),
+y(t) = A \cdot \sin\left(2\pi \int_0^t f(\tau) d\tau \right),
 \end{equation}
 
 where $t$ is the time, $f(t)$ is the frequency and $A$ the (maximal) amplitude.
+If the frequency is constant, i.e. $f(t) = f$, this is the well-known $A \cdot \sin(2\pi f t)$.
+However, if the frequency changes over time, we have to sum up, i.e. integrate, all past frequencies to get the current phase.
+This is exactly what an oscillator such as [SinOsc](https://doc.sccode.org/Classes/SinOsc.html) does for us if we modulate its ``freq`` argument.
 For frequency modulation, $f(t)$ is not a constant but a function over time which looks like the following
 
 \begin{equation}
@@ -63,7 +66,7 @@ f(t) = \left[ f_\text{car} + A_{\text{mod}} \cdot \sin(2\pi f_{\text{mod}} \cdot
 In summary, we get
 
 \begin{equation}
-y(t) = A_{\text{car}} \cdot \sin(2\pi \left[ f_\text{car} + A_{\text{mod}} \cdot \sin(2\pi f_{\text{mod}} \cdot t) \right] \cdot t),
+y(t) = A_{\text{car}} \cdot \sin\left(2\pi f_\text{car} \cdot t + \frac{A_{\text{mod}}}{f_{\text{mod}}} \cdot \left[ 1 - \cos(2\pi f_{\text{mod}} \cdot t) \right] \right),
 \end{equation}
 
 which looks very intimidating but don't worry and just experiment with it!
@@ -72,7 +75,7 @@ $f_\text{car}$ is called *carrier frequency*, $f_{\text{mod}}$ *modulator freque
 Those numbers and their relation influence the generated sound fundamentally.
 We can also use different oscillators and modulate the frequency of the most outer oscillator by multiple modulators!
 
-FM is a very powerful technique to generate a rich spectrum in a very computational efficient way.
+FM is a very powerful technique to generate a rich spectrum in a computationally very efficient way.
 Above we only use two oscillators but as you will see, we already achieve a quite complex spectrum.
 
 ## Vibrato & Sirens
@@ -167,7 +170,7 @@ In this case, the vibration becomes a wobbling effect or siren-type sound.
 
 ## Harmonic Relation
 
-Let us look at this distortion by plotting $y(t)$ for $f_{\text{car}} = f_{\text{mod}} = A_{\text{mod}} = \beta = 200$:
+Let us look at this distortion by plotting $y(t)$ for $f_{\text{car}} = f_{\text{mod}} = A_{\text{mod}} = 200$:
 
 ```isc
 (
@@ -224,13 +227,13 @@ such that
 $$f_\text{mod} = f_\text{car} \cdot r^{-1}_{\text{mod}}.$$
 
 ```isc
-// fm using the ratio to keep the bandwidth realtion the same
+// fm using the ratio to keep the bandwidth relation the same
 // while varying the carrier frequency
 (
 Spec.add(\ratio, [1/10, 10]);
 Spec.add(\freq_car, [1, 1000]);
 Ndef(\fm_low_mod, {
-    var freq_mod = \freq_car.kr(400) * \ratio.kr(1);
+    var freq_mod = \freq_car.kr(400) / \ratio.kr(1);
     var mod = SinOsc.ar(freq_mod) * \freq_car.kr(400);
     SinOsc.ar(\freq_car.kr(400) + mod) * 0.5 ! 2;
 }).play;
@@ -251,9 +254,9 @@ We can only control their amplitudes as a whole!
 
 Also, the *modulator's amplitude* is not solely responsible for this effect, but the relationship between it and the *modulation frequency* $f_{\text{mod}}$.
 The so-called *modulation index* gives us this relationship.
-It is equal to the ratio of frequency deviation of $y(t)$ and the modulation frequency $f_{\text{mod}}$:
+It is equal to the ratio of the frequency deviation of $y(t)$ from $f_\text{car}$ and the modulation frequency $f_{\text{mod}}$:
 
-$$\beta(t) = A_{\text{mod}} \frac{d \sin(2\pi f_{\text{mod}} \cdot t)}{dt} \cdot f_{\text{mod}}^{-1}$$
+$$\beta(t) = \frac{A_{\text{mod}} \cdot \sin(2\pi f_{\text{mod}} \cdot t)}{f_{\text{mod}}}.$$
 
 We can compute the *maximum modulation index* $\beta_{\text{max}}$ by
 
@@ -275,9 +278,9 @@ The *modulation index*  $\beta_{\text{max}}$, i.e., ratio of the modulation ampl
 Ok, but wait, we still have no formula for the amplitude of each pair of sidebands with frequency $f_{\text{sb},n^{\pm}}$.
 This amplitude is given by the *Bessel function (of first kind)*:
 
-$$A_{ \text{sb},n^{\pm} } = J_n(\beta_\text{max}) = \sum^{\infty}_{k=0} \frac{ (-1)^k \cdot \left(\frac{\beta_\text{max}}{2}\right)^{n+2k} }{k! \cdot (n+k)!}.$$
+$$\left| A_{ \text{sb},n^{\pm} } \right| = A_\text{car} \cdot \left| J_n(\beta_\text{max}) \right|, \quad J_n(\beta_\text{max}) = \sum^{\infty}_{k=0} \frac{ (-1)^k \cdot \left(\frac{\beta_\text{max}}{2}\right)^{n+2k} }{k! \cdot (n+k)!}.$$
 
-The series is a converging series and especially in our case where $\beta_\text{max}$ is not too large, the values of each term become very small very quick.
+The series is a converging series and especially in our case where $\beta_\text{max}$ is not too large, the values of each term become very small very quickly.
 
 ```{figure} ../../figs/sounddesign/bessel-function.png
 ---
@@ -288,7 +291,7 @@ Plot of Bessel function of the first kind, $J_n(x)$, for integer orders $n = 0, 
 Figure made by Inductiveload - Own work, made with Inkscape, Public Domain, [link](https://commons.wikimedia.org/w/index.php?curid=3564725).
 ```
 
-As we can see, $A_{ \text{sb},n^{\pm} }$ depend only on $\beta_\text{max}$ but oscillate for increasing $\beta_\text{max}$!
+As we can see, $A_{ \text{sb},n^{\pm} }$ depend, apart from $A_\text{car}$, only on $\beta_\text{max}$ but oscillate for increasing $\beta_\text{max}$!
 
 ## Bandwidth
 
@@ -343,7 +346,7 @@ SynthDef(\fm, {
     modFreq2 = f * \ratio2.kr(3).reciprocal + {Rand(-2, 2)}.dup;
     modFreq3 = f * \ratio3.kr(4).reciprocal + {Rand(-2, 2)}.dup;
 
-    // (11.4b) A_mod = f_mod + beta_max
+    // (11.4b) A_mod = f_mod * beta_max
     ampmod1 = modFreq1 * \modIndex1.kr(1);
     ampmod2 = modFreq2 * \modIndex2.kr(0.5);
     ampmod3 = modFreq3 * \modIndex3.kr(0.8);
@@ -354,7 +357,7 @@ SynthDef(\fm, {
     mod2 = SinOsc.ar(modFreq2) * ampmod2 * env;
     mod3 = SinOsc.ar(modFreq3) * ampmod3 * env;
 
-    // (11.1 or 11.3) y(t) = A_car * sin(f_car + A_mid * sin(2pi*f_mod t) t)
+    // (11.1 or 11.3) f(t) = f_car + A_mod * sin(2pi*f_mod t), SinOsc integrates f(t)
     car = \amp.kr(0.5) * SinOsc.ar(
         // f_car
         f +

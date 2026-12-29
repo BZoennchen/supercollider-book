@@ -26,7 +26,7 @@ name: fig-diatonic-scale
 Notes written down on a musical sheet with a *treble staff*.
 ```
 
-Black keys are sharps and flats of the white keys: C#/Bb-D#/Eb-F#/Gb-G#/Ab-A#/Bb.
+Black keys are sharps and flats of the white keys: C#/Db-D#/Eb-F#/Gb-G#/Ab-A#/Bb.
 To arrive at a black key we either raise a white key by a semitone, e.g. C to C#.
 Or we lower a white key by a semitone, e.g. E to Eb.
 All these letters represent a *note*.
@@ -39,7 +39,7 @@ We also say that they are in the same *pitch class* A.
 Additionally, the frequency of A3 is equal to the frequency of A1 multiplied by $2^2 = 4$.
 In general, the frequency doubles after each successive 12 keys.
 
-Suppose we number all notes by natural numbers, e.g. F0 = 4, G0 = 5, A0 = 6, B0 = 7,  and so on.
+Suppose we number all notes by natural numbers, counting white and black keys, e.g. F0 = 4, F#0 = 5, G0 = 6, G#0 = 7, A0 = 8, and so on.
 Then to compute the fundamental frequency $f(p+1)$ of the note number $p+1$ given the frequency $f(p)$ of the note number $p$, we have to multiply $f(p)$ by $2^{\frac{1}{12}}$.
 In other words
 
@@ -81,7 +81,7 @@ Using Eq. {eq}`eq:note:to:frequency` and the fact that the midi note 69 correspo
 
 ## Conversion
 
-There are twelve piano keys within an octave: C, C#/Bb, D, D#/Eb, E, F, F#/Gb, G, G#/Ab, A, A#/Bb, B.
+There are twelve piano keys within an octave: C, C#/Db, D, D#/Eb, E, F, F#/Gb, G, G#/Ab, A, A#/Bb, B.
 This is equivalent to the [chromatic scale](sec-chromatic-scale).
 The letter gives us the *pitch class / tone* while the number tells us in which *octave* we are.
 The combination determines the actual *pitch*.
@@ -106,7 +106,7 @@ The following function computes the note for a given midi note.
 // F4
 ~toNote.(65); 
 
-// [ F4, C5, G6, D7, A7, E7, B7 ]
+// [ F4, C5, G5, D6, A6, E7, B7 ]
 Array.series(size: 7, start: 65, step: 7).collect({arg k; ~toNote.(k)});
 )
 ```
