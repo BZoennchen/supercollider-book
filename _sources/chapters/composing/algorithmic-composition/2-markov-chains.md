@@ -297,7 +297,7 @@ Crafting an $n^{th}$-order chain manually becomes exceedingly intricate when $n$
 
 ## Learning the Chain
 
-Instead of defining the chain by hand, one can use a corpus of pieces and extract the transition and its probability from it.
+Instead of defining the chain by hand, one can use a corpus of pieces and extract the transitions and their probabilities from it.
 Let's say we have the following piece defined by pairs of midi note and duration.
 
 ```isc
@@ -351,9 +351,146 @@ audio_path = '../../../sounds/bach-ex1.mp3'
 ipd.Audio(audio_path)
 ```
 
+Each pair, i.e., each combination of pitch and duration, is one event of our alphabet $S$.
+The melody consists of 65 notes but contains only 18 different events.
 
+### Counting Transitions
 
-TODO
+How do we get the transition probabilities?
+We count!
+Let $c(x_i, x_j)$ be the number of times event $x_j$ follows event $x_i$ within the piece.
+Then we estimate the probability $p_{ij}$ by the relative frequency
+
+$$p_{ij} = \frac{c(x_i, x_j)}{\sum\limits_{k=1}^m c(x_i, x_k)}.$$
+
+In code, we do not even have to compute these probabilities.
+Instead, we use a [Dictionary](https://doc.sccode.org/Classes/Dictionary.html) that maps each state to the list of **all** events that follow it, including duplicates.
+If an event follows more often, it appears more often in the list.
+Therefore, picking an element uniformly at random by calling ``choose`` gives us exactly the probabilities defined above.
+
+The following function learns a chain of arbitrary ``order``.
+A state is an array of the last ``order`` events.
+
+```isc
+(
+~learn = { |notes, order=1|
+    var chain = Dictionary.new;
+    notes.size.do { |i|
+        var state = Array.fill(order, { |k| notes.wrapAt(i+k) });
+        var next = notes.wrapAt(i+order);
+        chain[state] = chain[state].add(next);
+    };
+    chain;
+};
+)
+```
+
+Note that I use ``wrapAt``, that is, I pretend that the piece starts all over again after its last note.
+Without this trick, we could run into a dead end: the last event ``[67, 1.5]`` appears only once, thus there would be no transition starting from it.
+
+Let us learn a first-order chain and look at the events that follow a G4 with a duration of half a beat:
+
+```isc
+~chain = ~learn.(~notes, order: 1);
+
+// [ [ 67, 0.5 ], [ 76, 0.5 ], [ 67, 0.5 ], [ 72, 0.5 ],
+//   [ 67, 0.5 ], [ 76, 0.5 ], [ 67, 0.5 ], [ 72, 0.5 ] ]
+~chain[[[67, 0.5]]];
+```
+
+In four out of eight cases, the note is repeated.
+In the other cases, the melody jumps to E5 or C5.
+So the chain learned the probabilities $1/2$, $1/4$, and $1/4$.
+
+### Generating a New Melody
+
+To generate a new melody, we start with some events and repeatedly choose one of the possible successors of the current state, i.e., of the last ``order`` events.
+
+```isc
+(
+~generate = { |chain, start, n|
+    var order = start.size;
+    var melody = start.copy;
+    (n - order).do {
+        var state = melody.keep(order.neg);
+        melody = melody.add(chain[state].choose);
+    };
+    melody;
+};
+
+~play = { |melody|
+    {
+        melody.do { |pair|
+            Synth(\saw_approx, [freq: pair[0].midicps, rel: 1.1]);
+            pair[1].wait;
+        };
+    }.fork;
+};
+)
+```
+
+As the start, we use the first event of the original piece.
+Each evaluation gives us a different melody:
+
+```isc
+~play.(~generate.(~learn.(~notes, order: 1), start: ~notes.keep(1), n: 64));
+```
+
+```{code-cell} python3
+:tags: [remove-input]
+audio_path = '../../../sounds/markov-learned-order-1.mp3'
+ipd.Audio(audio_path)
+```
+
+The result resembles the original since each single transition also appears in the original.
+However, the melody wanders around without any direction because the chain only knows the current note.
+
+### Increasing the Order
+
+Let us give the chain more memory by using the last two events as a state:
+
+```isc
+~play.(~generate.(~learn.(~notes, order: 2), start: ~notes.keep(2), n: 64));
+```
+
+```{code-cell} python3
+:tags: [remove-input]
+audio_path = '../../../sounds/markov-learned-order-2.mp3'
+ipd.Audio(audio_path)
+```
+
+Now we recognize longer fragments of the original piece.
+But how much freedom is left?
+We can count the states for which the chain has a real choice, that is, states followed by at least two different events:
+
+```isc
+(
+(1..4).do { |order|
+    var chain = ~learn.(~notes, order);
+    var choices = chain.count({ |nexts| nexts.asSet.size > 1 });
+    [order, chain.size, choices].postln;
+};
+)
+```
+
+This gives us the following numbers:
+
+| Order | States | States with a choice |
+| ----- | ------ | -------------------- |
+| 1     | 18     | 8                    |
+| 2     | 33     | 4                    |
+| 3     | 38     | 3                    |
+| 4     | 42     | 1                    |
+
+For order four, there is only one state left where the chain has to make a decision!
+Everywhere else, it just reproduces the original piece.
+This is the *overfitting* I described above: our corpus is far too small for a chain with that much memory.
+To use higher orders in a meaningful way, we need more material, for example, multiple pieces in the same key.
+
+Also keep in mind what our chain does **not** learn.
+It knows nothing about bars, phrases, or the harmony below the melody.
+Therefore, the generated durations do not necessarily fill complete bars, and the melody might end on any note.
+One way to deal with this is to let the chain control only one aspect, such as the pitch, while we define the rhythm and the form ourselves.
 
 ## Summary
 
