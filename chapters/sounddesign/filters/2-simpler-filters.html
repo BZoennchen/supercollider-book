@@ -293,6 +293,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="../../composing/algorithmic-composition/2-markov-chains.html">Markov Chain Music</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/algorithmic-composition/3-fractals.html">Fractal Music</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/algorithmic-composition/4-evolution.html">Evolutionary Music</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../composing/algorithmic-composition/5-machine-learning.html">Machine Learning</a></li>
 </ul>
 </li>
 </ul>
@@ -565,16 +566,16 @@ Using <span class="math notranslate nohighlight">\(\alpha = -0.5\)</span> gives 
 <div class="math notranslate nohighlight">
 \[y[n] = 0.5 \cdot x[n] - 0.5 \cdot x[n-1].\]</div>
 <p>In other words, we get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-818f54e0-4091-406a-a963-83965a43f1e5">
-<span class="eqno">(71)<a class="headerlink" href="#equation-818f54e0-4091-406a-a963-83965a43f1e5" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-9cde4082-e755-4755-a269-00842258b186">
+<span class="eqno">(71)<a class="headerlink" href="#equation-9cde4082-e755-4755-a269-00842258b186" title="Permalink to this equation">#</a></span>\[\begin{equation}
     \frac{x(t) - x(t - \Delta t)}{2\Delta t},
 \end{equation}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\Delta t\)</span> is <span class="math notranslate nohighlight">\(f_s^{-1}\)</span> seconds.
 To get the <em>difference quotient</em>, we have to multiply by a factor of two.</p>
 <p>To test this result, let us compute the cosine using <a class="reference external" href="https://doc.sccode.org/Classes/SinOsc.html">SinOsc</a> and a <a class="reference external" href="https://doc.sccode.org/Classes/OneZero.html">OneZero</a>.
 Remember</p>
-<div class="amsmath math notranslate nohighlight" id="equation-6ae089db-4fb8-4eea-ac08-e12968c4e9d1">
-<span class="eqno">(72)<a class="headerlink" href="#equation-6ae089db-4fb8-4eea-ac08-e12968c4e9d1" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-7502e940-14b8-42d9-a1a8-1718b4cad312">
+<span class="eqno">(72)<a class="headerlink" href="#equation-7502e940-14b8-42d9-a1a8-1718b4cad312" title="Permalink to this equation">#</a></span>\[\begin{equation}
     \frac{d\sin(2\pi \cdot \omega \cdot t)}{dt} = 2 \pi \cdot \omega \cdot \cos(2\pi \cdot \omega \cdot t) 
 \end{equation}\]</div>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">({</span>
@@ -617,8 +618,8 @@ Again let us try our best to understand what is going on without using the <a cl
 <span class="eqno">(73)<a class="headerlink" href="#equation-eq-onepole" title="Permalink to this equation">#</a></span>\[y[n] = (1 - |\alpha|) \cdot x[n] + \alpha \cdot y[n-1]\]</div>
 <p>with <span class="math notranslate nohighlight">\(-1 \leq \alpha \leq 1\)</span>.
 I assume</p>
-<div class="amsmath math notranslate nohighlight" id="equation-bd200638-2acc-4fd3-9f2e-e2452b9da861">
-<span class="eqno">(74)<a class="headerlink" href="#equation-bd200638-2acc-4fd3-9f2e-e2452b9da861" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-dbe96a8f-c14f-4375-854f-44f01ed6be53">
+<span class="eqno">(74)<a class="headerlink" href="#equation-dbe96a8f-c14f-4375-854f-44f01ed6be53" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y[0] = (1 - |\alpha|) \cdot x[0]
 \end{equation}\]</div>
 <p>holds. <span class="math notranslate nohighlight">\(y\)</span> is the resulting signal and <span class="math notranslate nohighlight">\(x\)</span> the input signal of <a class="reference external" href="https://doc.sccode.org/Classes/OnePole.html">OnePole</a>.
@@ -630,8 +631,8 @@ Let us assume <span class="math notranslate nohighlight">\(1 \geq \alpha \geq 0\
 <span class="eqno">(76)<a class="headerlink" href="#equation-eq-onepole3" title="Permalink to this equation">#</a></span>\[    y[i] = y[i-1] + \beta \cdot (x[i] - y[i-1])\]</div>
 <p>with <span class="math notranslate nohighlight">\(\beta = 1-\alpha\)</span>.
 If <span class="math notranslate nohighlight">\(\beta\)</span> is small, (<span class="math notranslate nohighlight">\(\alpha\)</span> is large respectively), then output samples <span class="math notranslate nohighlight">\(y[0], \ldots y[n]\)</span> respond more slowly to a change in the input samples <span class="math notranslate nohighlight">\(x[0], \ldots x[n]\)</span>. For example,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e78e9a9d-6a83-4309-b8bc-7875bc87a602">
-<span class="eqno">(77)<a class="headerlink" href="#equation-e78e9a9d-6a83-4309-b8bc-7875bc87a602" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-8904ec26-0eb5-4fd9-929f-f5dd4bf7d119">
+<span class="eqno">(77)<a class="headerlink" href="#equation-8904ec26-0eb5-4fd9-929f-f5dd4bf7d119" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \begin{split}
 y[2] &amp; = y[1] + \beta \cdot (x[2] - y[1]) \\
   &amp; = x[2] \cdot \beta + x[1] \cdot (\beta - \beta^2) + x[0] \cdot (\beta - 2\beta^2 + \beta^3)\\
@@ -640,8 +641,8 @@ y[2] &amp; = y[1] + \beta \cdot (x[2] - y[1]) \\
 \end{split}
 \end{equation}\]</div>
 <p>and in general we get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a915eedd-28e2-4f15-aa5b-44c07b235e94">
-<span class="eqno">(78)<a class="headerlink" href="#equation-a915eedd-28e2-4f15-aa5b-44c07b235e94" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-3d65dac4-562f-4d8b-9af3-ed3dca5b86f7">
+<span class="eqno">(78)<a class="headerlink" href="#equation-3d65dac4-562f-4d8b-9af3-ed3dca5b86f7" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \begin{split}
 y[i] = (1-\alpha) \cdot \sum\limits_{k=0}^{i} \alpha^{i-k} \cdot x[k].
 \end{split}
@@ -775,7 +776,7 @@ By Benedikt Zönnchen
     
   <p class="copyright">
     
-      © Copyright 2022.
+      © Copyright 2022-2026.
       <br/>
     
   </p>

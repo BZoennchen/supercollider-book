@@ -291,6 +291,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="2-markov-chains.html">Markov Chain Music</a></li>
 <li class="toctree-l2"><a class="reference internal" href="3-fractals.html">Fractal Music</a></li>
 <li class="toctree-l2"><a class="reference internal" href="4-evolution.html">Evolutionary Music</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5-machine-learning.html">Machine Learning</a></li>
 </ul>
 </li>
 </ul>
@@ -485,7 +486,9 @@ document.write(`
   </button>
 `);
 </script>
-
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
 </div></div>
       
     </div>
@@ -501,6 +504,16 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#five-approaches">Five Approaches</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#who-decides">Who Decides?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">Before You Start</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -511,11 +524,88 @@ document.write(`
                 <article class="bd-article" role="main">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="algorithmic-composition">
-<h1>Algorithmic Composition<a class="headerlink" href="#algorithmic-composition" title="Permalink to this headline">#</a></h1>
+<span id="sec-algorithmic-composition"></span><h1>Algorithmic Composition<a class="headerlink" href="#algorithmic-composition" title="Permalink to this headline">#</a></h1>
 <blockquote>
 <div><p>Art, and above all, music has a fundamental function, which is to catalyze the sublimation that it can bring about through all means of expression. It must aim through fixations which are landmarks to draw towards a total exaltation in which the individual mingles, losing his consciousness in a truth immediate, rare, enormous, and perfect. If a work of art succeeds in this undertaking even for a single moment, it attains its goal. This tremendous truth is not made of objects, emotions, or sensations; it is beyond these, as Beethoven’s Seventh Symphony is beyond music. This is why art can lead to realms that religion still occupies for some people. – Iannis Xenakis</p>
 </div></blockquote>
-<p>TODO</p>
+<p>This is a strong demand, and it might seem strange that it comes from a composer who worked with probability distributions, Markov chains, and computers.
+But for Xenakis, there was no contradiction.
+Mathematics was not the goal of his music but a means to reach sounds and forms he could not have reached otherwise.
+I would like you to read this chapter in the same spirit.</p>
+<p><em>Algorithmic composition</em> means that we do not write down each note.
+Instead, we define a process, i.e., an <a class="reference internal" href="../../preamble/algorithms.html#sec-algorithms"><span class="std std-ref">algorithm</span></a>, that generates the notes for us.
+We step back from the single event and compose the rules from which the events emerge.
+As a result, we no longer get one piece but a whole space of possible pieces, and each execution of the algorithm shows us one point in it.
+In doing so, we give up some control.
+What we get in return is the possibility of being surprised by our own work.</p>
+<section id="five-approaches">
+<h2>Five Approaches<a class="headerlink" href="#five-approaches" title="Permalink to this headline">#</a></h2>
+<p>There are countless ways to generate music by algorithms.
+In this chapter, we look at five of them:</p>
+<ol class="arabic simple">
+<li><p><a class="reference internal" href="1-dice-music.html"><span class="doc std std-doc">Dice Music</span></a>: we roll dice to choose from phrases that have been prepared beforehand, a popular game in the 18th century.</p></li>
+<li><p><a class="reference internal" href="2-markov-chains.html"><span class="doc std std-doc">Markov Chain Music</span></a>: the next event depends on the current one. We define the probabilities by hand or learn them from an existing piece.</p></li>
+<li><p><a class="reference internal" href="3-fractals.html"><span class="doc std std-doc">Fractal Music</span></a>: a single principle shapes the notes, the phrases, and the whole piece.</p></li>
+<li><p><a class="reference internal" href="4-evolution.html"><span class="doc std std-doc">Evolutionary Music</span></a>: a population of melodies competes, reproduces, and mutates. The fittest survive.</p></li>
+<li><p><a class="reference internal" href="5-machine-learning.html"><span class="doc std std-doc">Machine Learning</span></a>: a small neural network learns from Bach’s chorales to predict the next note.</p></li>
+</ol>
+<p>I recommend reading them in this order because each section starts from a question the previous ones leave open.
+Dice have no memory, so we introduce Markov chains.
+Markov chains do not know anything about the large form, so we turn to fractals.
+None of these methods can judge its own results, so we let melodies evolve.
+And since it is hard to write down what makes a melody good, we finally try to learn it from examples.</p>
+</section>
+<section id="who-decides">
+<h2>Who Decides?<a class="headerlink" href="#who-decides" title="Permalink to this headline">#</a></h2>
+<p>There is one question that accompanies us through the entire chapter: if an algorithm generates the music, what is left for us to do?
+Each method gives a different answer:</p>
+<table class="colwidths-auto table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>What the algorithm does</p></th>
+<th class="head"><p>What we decide</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Dice</p></td>
+<td><p>selects at random</p></td>
+<td><p>the phrases and the harmony</p></td>
+</tr>
+<tr class="row-odd"><td><p>Markov chains</p></td>
+<td><p>follows transition probabilities</p></td>
+<td><p>the transitions or the piece to learn from</p></td>
+</tr>
+<tr class="row-even"><td><p>Fractals</p></td>
+<td><p>applies a rule on several levels</p></td>
+<td><p>the motif, the rule, and the voices</p></td>
+</tr>
+<tr class="row-odd"><td><p>Evolution</p></td>
+<td><p>varies and selects</p></td>
+<td><p>what counts as good</p></td>
+</tr>
+<tr class="row-even"><td><p>Machine learning</p></td>
+<td><p>imitates patterns in the data</p></td>
+<td><p>the data and how we represent it</p></td>
+</tr>
+</tbody>
+</table>
+<p>The decisions never disappear.
+They only move to another place, and with them, our role changes: from the author of the notes to the author of rules, a judge, or a curator.
+Therefore, do not ask which method is the best.
+Ask which decisions you <strong>want</strong> to make yourself and which ones you are willing to give away.</p>
+</section>
+<section id="before-you-start">
+<h2>Before You Start<a class="headerlink" href="#before-you-start" title="Permalink to this headline">#</a></h2>
+<p>You should be familiar with <a class="reference internal" href="../../supercollider/basics/3-arrays.html#sec-array"><span class="std std-ref">arrays</span></a>, <a class="reference internal" href="../../supercollider/basics/4-functions.html#sec-functions"><span class="std std-ref">functions</span></a>, and <a class="reference internal" href="../../supercollider/pattern/pattern.html#sec-playing-pattern"><span class="std std-ref">patterns</span></a>.
+Some basic knowledge of <a class="reference internal" href="../music-theory/music-theory.html#sec-music-theory"><span class="std std-ref">music theory</span></a>, especially of scales and <a class="reference internal" href="../music-theory/4-chords.html#sec-chords"><span class="std std-ref">chords</span></a>, is helpful too.
+For the section on machine learning, we leave SuperCollider for a while and use Python.</p>
+<p>Do not take the examples as finished pieces.
+They are small on purpose, and most of them depend on chance, so your results will sound different from my recordings.
+Change the numbers, break the rules, and combine the methods.
+For example, let a Markov chain choose the harmony for a fractal melody, or let evolution search for the motif.
+An algorithm can generate thousands of melodies in a second.
+To recognize the one that leads to the moment Xenakis writes about is still up to us.</p>
+</section>
 <div class="toctree-wrapper compound">
 </div>
 </section>
@@ -579,6 +669,22 @@ document.write(`
             
             
               
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#five-approaches">Five Approaches</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#who-decides">Who Decides?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">Before You Start</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
             
           </div>
           <footer class="bd-footer-content">
@@ -597,7 +703,7 @@ By Benedikt Zönnchen
     
   <p class="copyright">
     
-      © Copyright 2022.
+      © Copyright 2022-2026.
       <br/>
     
   </p>

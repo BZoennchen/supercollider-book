@@ -293,6 +293,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="../../composing/algorithmic-composition/2-markov-chains.html">Markov Chain Music</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/algorithmic-composition/3-fractals.html">Fractal Music</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/algorithmic-composition/4-evolution.html">Evolutionary Music</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../composing/algorithmic-composition/5-machine-learning.html">Machine Learning</a></li>
 </ul>
 </li>
 </ul>
@@ -594,8 +595,8 @@ y[+3] &amp;= +3 \cdot 4 &amp;= 12
 <div class="definition admonition" id="def-discrete-convolution">
 <p class="admonition-title">Convolution of Discrete Signals</p>
 <p>Given two discrete and finite signals <span class="math notranslate nohighlight">\(y_1, y_2 : \mathbb{N} \rightarrow \mathbb{R}\)</span> of length <span class="math notranslate nohighlight">\(N_1\)</span> and <span class="math notranslate nohighlight">\(N_2\)</span> respectively. Then the convolution of those two signals is defined by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-da2555fd-e6b9-4cfb-bdfd-e57e6cb87934">
-<span class="eqno">(34)<a class="headerlink" href="#equation-da2555fd-e6b9-4cfb-bdfd-e57e6cb87934" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-6292a583-90c5-4181-affc-57639ce0e793">
+<span class="eqno">(34)<a class="headerlink" href="#equation-6292a583-90c5-4181-affc-57639ce0e793" title="Permalink to this equation">#</a></span>\[\begin{equation}
 (y_1 * y_2)[n] = y[n] = \sum\limits_{k=0, \, 0 \leq n-k &lt; N_2}^{N_1-1} y_1[k] \cdot y_2[n-k],
 \end{equation}\]</div>
 <p>where <span class="math notranslate nohighlight">\(y: \{0, \ldots, N_1 + N_2 - 2\} \rightarrow \mathbb{R}\)</span>.</p>
@@ -605,8 +606,8 @@ In that case, we take <span class="math notranslate nohighlight">\(y_2\)</span> 
 <div class="definition admonition" id="def-circular-discrete-convolution">
 <p class="admonition-title">Circular Discrete Convolution</p>
 <p>Given two discrete signals <span class="math notranslate nohighlight">\(y_1, y_2\)</span>, where <span class="math notranslate nohighlight">\(y_1\)</span> is defined for <span class="math notranslate nohighlight">\(0, \ldots N-1\)</span> and <span class="math notranslate nohighlight">\(y_2\)</span> is a periodic function with period equal to <span class="math notranslate nohighlight">\(N_2\)</span>. Then the circular convolution of those two signals is defined by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-9a1b5310-cbc7-4d61-bfa3-fca0d42f8219">
-<span class="eqno">(35)<a class="headerlink" href="#equation-9a1b5310-cbc7-4d61-bfa3-fca0d42f8219" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-ad63fda2-38c5-4dd5-aee7-af9c726572d1">
+<span class="eqno">(35)<a class="headerlink" href="#equation-ad63fda2-38c5-4dd5-aee7-af9c726572d1" title="Permalink to this equation">#</a></span>\[\begin{equation}
 (y_1 * y_2)[n] = y[n] = \sum\limits_{k=0}^{N-1} y_1[k] \cdot y_2[n-k],
 \end{equation}\]</div>
 <p>where <span class="math notranslate nohighlight">\(y : \mathbb{Z} \rightarrow \mathbb{R}\)</span> is periodic.</p>
@@ -643,8 +644,8 @@ In our example, we can see that <span class="math notranslate nohighlight">\(y_2
 The argument <span class="math notranslate nohighlight">\(n\)</span> of <span class="math notranslate nohighlight">\((y_1 * y_2)[n]\)</span> defines the shift of the second function, which determines the <strong>phase</strong> if we are in the domain of periodic functions!
 Therefore, the biggest value in <span class="math notranslate nohighlight">\((y_1 * y_2)[n]\)</span> indicates the phase for which the mirrored version of <span class="math notranslate nohighlight">\(y_2\)</span> is most similar to <span class="math notranslate nohighlight">\(y_1\)</span>.</p>
 <p>If both signals are discrete but infinite (and defined on <span class="math notranslate nohighlight">\(\mathbb{Z}\)</span>), the discrete convolution of <span class="math notranslate nohighlight">\(y_1, y_2\)</span> is given by:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-554a69b6-e717-4025-a495-eb6f10088287">
-<span class="eqno">(36)<a class="headerlink" href="#equation-554a69b6-e717-4025-a495-eb6f10088287" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-3984b3fd-b5b6-46a9-8d13-57bd416e447d">
+<span class="eqno">(36)<a class="headerlink" href="#equation-3984b3fd-b5b6-46a9-8d13-57bd416e447d" title="Permalink to this equation">#</a></span>\[\begin{equation}
 (y_1 * y_2)[n] = \sum\limits_{k=-\infty}^{\infty} y_1[k] \cdot y_2[n-k] = \sum\limits_{k=-\infty}^{\infty} y_1[n-k] \cdot y_2[k].
 \end{equation}\]</div>
 </section>
@@ -654,8 +655,8 @@ Therefore, the biggest value in <span class="math notranslate nohighlight">\((y_
 <div class="definition admonition" id="def-convolution">
 <p class="admonition-title">Convolution</p>
 <p>Given two functions <span class="math notranslate nohighlight">\(y_1, y_2 : \mathbb{R} \rightarrow \mathbb{R}\)</span> then the <em>convolution</em> is defined by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-acd8d1d5-ae8d-45cc-ba2f-79b4d1869cf3">
-<span class="eqno">(37)<a class="headerlink" href="#equation-acd8d1d5-ae8d-45cc-ba2f-79b4d1869cf3" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-a0ed9551-1d75-4e65-a332-0cff32323359">
+<span class="eqno">(37)<a class="headerlink" href="#equation-a0ed9551-1d75-4e65-a332-0cff32323359" title="Permalink to this equation">#</a></span>\[\begin{equation}
 (y_1 * y_2)(t) = y(t) = \int_{-\infty}^{\infty} y_1(\tau) \cdot y_2(t-\tau) d\tau.
 \end{equation}\]</div>
 </div>
@@ -851,7 +852,7 @@ By Benedikt Zönnchen
     
   <p class="copyright">
     
-      © Copyright 2022.
+      © Copyright 2022-2026.
       <br/>
     
   </p>
