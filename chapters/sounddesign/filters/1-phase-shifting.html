@@ -528,8 +528,8 @@ document.write(`
 <span id="sec-filter-by-delay"></span><h1>Filtering by Delays<a class="headerlink" href="#filtering-by-delays" title="Permalink to this headline">#</a></h1>
 <p>Delays are one of the building blocks of music synthesis and musical performances.
 In the digital world and in its basic form, it comes down to playing a signal <span class="math notranslate nohighlight">\(x\)</span> again after a certain amount of time, s.t. the result <span class="math notranslate nohighlight">\(y\)</span> is defined by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-8251ae9a-055b-4f46-a366-de0e6763aed9">
-<span class="eqno">(64)<a class="headerlink" href="#equation-8251ae9a-055b-4f46-a366-de0e6763aed9" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-83a9e6e8-0726-40c5-a9ea-863ab5c2d28f">
+<span class="eqno">(64)<a class="headerlink" href="#equation-83a9e6e8-0726-40c5-a9ea-863ab5c2d28f" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y[n] = \begin{cases} x[n] + \alpha \cdot x[n-k], &amp; \text{ for } n \geq k\\ x[n], &amp; \text{ else } \end{cases}
 \end{equation}\]</div>
 <p>for some <span class="math notranslate nohighlight">\(k \in \mathbb{N}\)</span>.
@@ -549,16 +549,16 @@ As we will see, we can filter a signal by using a simple oscillator, which shows
 <h2>Phase Shifting<a class="headerlink" href="#phase-shifting" title="Permalink to this headline">#</a></h2>
 <p>Let us combine two (analog) sine waves.
 First two identical ones</p>
-<div class="amsmath math notranslate nohighlight" id="equation-199e6d57-8fc6-4d1f-9a73-92a5d7bee782">
-<span class="eqno">(65)<a class="headerlink" href="#equation-199e6d57-8fc6-4d1f-9a73-92a5d7bee782" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-191b4aec-3af3-40bf-beeb-1dc9dd47da37">
+<span class="eqno">(65)<a class="headerlink" href="#equation-191b4aec-3af3-40bf-beeb-1dc9dd47da37" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y_1(t) = \sin(2\pi f t) + \sin(2\pi f t) = 2 \sin(2\pi f t),
 \end{equation}\]</div>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span> <span class="o">+</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">200</span><span class="p">)}.</span><span class="nx">play</span>
 </pre></div>
 </div>
 <p>and then two where the second one is phase-shifted by <span class="math notranslate nohighlight">\(\pi\)</span>, that is,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-edcb5835-0c2a-47c2-868b-987c6b05294b">
-<span class="eqno">(66)<a class="headerlink" href="#equation-edcb5835-0c2a-47c2-868b-987c6b05294b" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-2c0e60f2-dfde-4621-8cc3-8bc36638ed0b">
+<span class="eqno">(66)<a class="headerlink" href="#equation-2c0e60f2-dfde-4621-8cc3-8bc36638ed0b" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y_2(t) = \sin(2\pi f t) + \sin(2\pi f t + \pi) = \sin(2\pi f t) - \sin(2\pi f t) = 0.
 \end{equation}\]</div>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span> <span class="o">+</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="nx">pi</span><span class="p">)}.</span><span class="nx">play</span>
@@ -570,8 +570,8 @@ Of course, we can not hear any difference between a sine wave and its shifted co
 Only in combination, the phase plays a role!</p>
 <p>If we combine any number of signals, the <em>maximal loudness</em> of the result lies within the sum of absolute maximum loudness of each signal and zero.</p>
 <p>A phase of <span class="math notranslate nohighlight">\(\pi\)</span> (one half cycle) for an oscillator with a frequency of <span class="math notranslate nohighlight">\(200\)</span> Hz (<span class="math notranslate nohighlight">\(200\)</span> cycles per second) results in a shift of</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ae6eca28-c509-4f25-ba63-ba5be24f6b1c">
-<span class="eqno">(67)<a class="headerlink" href="#equation-ae6eca28-c509-4f25-ba63-ba5be24f6b1c" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-b7014dfe-94df-40fa-a00a-c31c82145158">
+<span class="eqno">(67)<a class="headerlink" href="#equation-b7014dfe-94df-40fa-a00a-c31c82145158" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \frac{1}{200} \cdot \frac{1}{2} = \frac{1}{400} = 0.0025
 \end{equation}\]</div>
 <p>seconds.
@@ -607,13 +607,13 @@ As before, the fundamentals of frequency <span class="math notranslate nohighlig
 However, the next harmonic – with frequency <span class="math notranslate nohighlight">\(2f\)</span> Hz – is reinforced, i.e., its amplitude is doubled.
 This is because after <span class="math notranslate nohighlight">\(1/(2f)\)</span> seconds this harmonic has gone through <span class="math notranslate nohighlight">\((2f)/(2f) = 1\)</span> cycle.
 In fact, the amplitude of each even harmonic is reinforced since</p>
-<div class="amsmath math notranslate nohighlight" id="equation-6e82dbf2-f21d-4ce4-b798-7b9efb3e4913">
-<span class="eqno">(68)<a class="headerlink" href="#equation-6e82dbf2-f21d-4ce4-b798-7b9efb3e4913" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-e9f27d80-153d-4a73-ae22-156a64a530ac">
+<span class="eqno">(68)<a class="headerlink" href="#equation-e9f27d80-153d-4a73-ae22-156a64a530ac" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \frac{2nf}{2f} = n 
 \end{equation}\]</div>
 <p>is a whole number but each odd harmonic gets canceled out since</p>
-<div class="amsmath math notranslate nohighlight" id="equation-65dae064-2d82-4fe8-a607-7314b81fc58c">
-<span class="eqno">(69)<a class="headerlink" href="#equation-65dae064-2d82-4fe8-a607-7314b81fc58c" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-8fe56991-6e96-407e-9c29-e7a18c4b88f3">
+<span class="eqno">(69)<a class="headerlink" href="#equation-8fe56991-6e96-407e-9c29-e7a18c4b88f3" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \frac{nf}{2f} = \frac{n}{2} = k + \frac{1}{2},
 \end{equation}\]</div>
 <p>where <span class="math notranslate nohighlight">\(n\)</span> is an odd number and <span class="math notranslate nohighlight">\(k \in \mathbb{N}_0\)</span> (one odd harmonic starts at the beginning of a cycle while the second one half way through).</p>
@@ -675,8 +675,8 @@ A <em>feedforward comb filter</em> is also a <a class="reference internal" href=
 <section id="feedback-comb-filter">
 <h2>Feedback Comb Filter<a class="headerlink" href="#feedback-comb-filter" title="Permalink to this headline">#</a></h2>
 <p>A <em>feedback comb filter</em> fulfills the following equation:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-de1ed15f-f80c-490e-b59d-63b84a769da1">
-<span class="eqno">(70)<a class="headerlink" href="#equation-de1ed15f-f80c-490e-b59d-63b84a769da1" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-5f43f5e4-bb26-4ca3-b49e-abafb2f8e623">
+<span class="eqno">(70)<a class="headerlink" href="#equation-5f43f5e4-bb26-4ca3-b49e-abafb2f8e623" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y[n] = \begin{cases} x[n] + \beta \cdot y[n-k], &amp; \text{ for } n \geq k\\ x[n], &amp; \text{ else. } \end{cases}
 \end{equation}\]</div>
 <p>The <a class="reference internal" href="../math/lti-filters.html#sec-impulse-response"><span class="std std-ref">impulse response</span></a> of this type of delay gives us infinite peaks.
