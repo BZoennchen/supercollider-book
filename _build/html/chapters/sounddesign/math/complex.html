@@ -244,6 +244,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="dft.html">Discrete Fourier Transform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="convolution.html">Convolution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="z-transform.html">z-Transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="poles-and-zeros.html">Poles and Zeros</a></li>
 <li class="toctree-l2"><a class="reference internal" href="lti-filters.html">LTI Filters</a></li>
 </ul>
 </li>
@@ -551,15 +552,16 @@ To define complex numbers, we introduce a special symbol <span class="math notra
 <p>We can define <span class="math notranslate nohighlight">\(i\)</span> in a self-referential manner and it was Spencer-Brown <span id="id1">[<a class="reference internal" href="../../misc/bibliography.html#id70" title="Georg Spencer-Brown. Laws of Form. London: Allen and Unwin, 1969.">SB69</a>]</span> who thought about such paradoxical definitions as generator:</p>
 <div class="math notranslate nohighlight">
 \[i \leftarrow -1/i.\]</div>
-<p>Assuming, we initialize <span class="math notranslate nohighlight">\(i\)</span> with one, this generator would generate the following oscillation: <span class="math notranslate nohighlight">\(-1, 1, -1, 1, \ldots \)</span> which is an interesting perspective.
+<p>Assuming we initialize <span class="math notranslate nohighlight">\(i\)</span> with one, this generator would generate the following oscillation: <span class="math notranslate nohighlight">\(-1, 1, -1, 1, \ldots \)</span> which is an interesting perspective.
 However, in general, we just use the static definition above without the need for the involvement of time.
 Again, complex numbers are invented but they are also discovered because everything works out, i.e., they have all the rich mathematical properties we desire and require.
 Let us solve Eq. <a class="reference internal" href="#equation-eq-complex-ex1">(2)</a>:</p>
 <div class="math notranslate nohighlight">
-\[x^2 = -2 = 2 i^2 \iff x = \sqrt{2i^2} = \sqrt{2} \sqrt{i^2} = \sqrt{2}i\]</div>
+\[x^2 = -2 = 2 i^2 = (\sqrt{2} i)^2 \iff x = \sqrt{2}i \ \text{ or } \ x = -\sqrt{2}i.\]</div>
+<p>As for real numbers, there are two solutions.</p>
 <p><code class="docutils literal notranslate"><span class="pre">sclang</span></code> provides a class called <a class="reference external" href="https://doc.sccode.org/Classes/Complex.html">Complex</a>.
 Objects of that class represent complex numbers.
-Let us solve Eq. <a class="reference internal" href="#equation-eq-complex-ex1">(2)</a> with <code class="docutils literal notranslate"><span class="pre">sclang</span></code>:</p>
+Let us solve Eq. <a class="reference internal" href="#equation-eq-complex-ex1">(2)</a> with <code class="docutils literal notranslate"><span class="pre">sclang</span></code> (<code class="docutils literal notranslate"><span class="pre">sqrt</span></code> returns only one of the two solutions):</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">n</span> <span class="o">=</span> <span class="nc">Complex</span><span class="p">(</span><span class="na">real:</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="na">imag:</span> <span class="mi">0</span><span class="p">)</span> <span class="c1">// -2</span>
 <span class="nx">x</span> <span class="o">=</span> <span class="nx">sqrt</span><span class="p">(</span><span class="nx">n</span><span class="p">)</span>                    <span class="c1">// i*sqrt(2)</span>
 </pre></div>
@@ -569,8 +571,8 @@ For instance, what does the expression <span class="math notranslate nohighlight
 <div class="definition admonition" id="def-complex-number">
 <p class="admonition-title">Complex Numbers </p>
 <p>A <em>complex number</em></p>
-<div class="amsmath math notranslate nohighlight" id="equation-5a287168-d551-4933-a36d-e8aa08032fd7">
-<span class="eqno">(4)<a class="headerlink" href="#equation-5a287168-d551-4933-a36d-e8aa08032fd7" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-02fdd981-10e6-4b41-abe1-38a8952ac31c">
+<span class="eqno">(4)<a class="headerlink" href="#equation-02fdd981-10e6-4b41-abe1-38a8952ac31c" title="Permalink to this equation">#</a></span>\[\begin{equation}
 z = (a + bi) \in \mathbb{C},
 \end{equation}\]</div>
 <p>with <span class="math notranslate nohighlight">\(i = \sqrt{-1}\)</span>, is the sum of a <em>real number</em> <span class="math notranslate nohighlight">\(a = \textbf{Re}(z) \in \mathbb{R}\)</span> and an <em>imaginary number</em> <span class="math notranslate nohighlight">\(bi\)</span> with <span class="math notranslate nohighlight">\(b = \textbf{Im}(z) \in \mathbb{R}\)</span>.</p>
@@ -578,13 +580,13 @@ z = (a + bi) \in \mathbb{C},
 <p>A complex number <span class="math notranslate nohighlight">\(z\)</span> has two parts: a real <code class="docutils literal notranslate"><span class="pre">real</span></code> and an imaginary <code class="docutils literal notranslate"><span class="pre">imag</span></code> part.
 Note that squaring an imaginary number gives a real number, i.e. <span class="math notranslate nohighlight">\((bi)^2 = -1b^2 = -b^2\)</span>.
 Furthermore, we get <span class="math notranslate nohighlight">\(0 = 0 + 0i\)</span>, <span class="math notranslate nohighlight">\(bi = 0 + bi\)</span>, <span class="math notranslate nohighlight">\(a = a + 0i\)</span>.</p>
-<p>Equality, addition, multiplication and negation works as expected.
+<p>Equality, addition, multiplication and negation work as expected.
 There is however an additional special operation called <em>complex conjugation</em>.</p>
 <div class="definition admonition" id="def-complex-conjugate">
 <p class="admonition-title">Complex Conjugation </p>
 <p>The conjugation <span class="math notranslate nohighlight">\(\overline{z}\)</span> of a complex number <span class="math notranslate nohighlight">\(z = a + bi\)</span> is the negation of its imaginary part, i.e.,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d0a2a7b7-b078-4598-a31d-1e61aa828b48">
-<span class="eqno">(5)<a class="headerlink" href="#equation-d0a2a7b7-b078-4598-a31d-1e61aa828b48" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-37fea816-489a-42bc-b145-6aac630d5b11">
+<span class="eqno">(5)<a class="headerlink" href="#equation-37fea816-489a-42bc-b145-6aac630d5b11" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \overline{z} = \overline{a + bi} = \overline{a} + \overline{bi} = a - bi.
 \end{equation}\]</div>
 </div>
@@ -611,42 +613,39 @@ There is however an additional special operation called <em>complex conjugation<
 <div class="cell tag_remove-input docutils container">
 <div class="cell_output docutils container">
 <figure class="align-default" id="id2">
-<a class="reference internal image-reference" href="../../../_images/b935cea2045de6badc54295046fc48da74b488915eb4275d17e44fe179699efb.png"><img alt="../../../_images/b935cea2045de6badc54295046fc48da74b488915eb4275d17e44fe179699efb.png" src="../../../_images/b935cea2045de6badc54295046fc48da74b488915eb4275d17e44fe179699efb.png" style="width: 600px;" /></a>
+<a class="reference internal image-reference" href="../../../_images/68559b44ec2b142cf15ec7c2e5b4ddbb955d741e41b047ef785e43709c0e2271.png"><img alt="../../../_images/68559b44ec2b142cf15ec7c2e5b4ddbb955d741e41b047ef785e43709c0e2271.png" src="../../../_images/68559b44ec2b142cf15ec7c2e5b4ddbb955d741e41b047ef785e43709c0e2271.png" style="width: 600px;" /></a>
 </figure>
 </div>
 </div>
 <p>This gives us another representation using the angle <span class="math notranslate nohighlight">\(\phi\)</span> and the magnitude <span class="math notranslate nohighlight">\(r\)</span> of the vector <span class="math notranslate nohighlight">\((a, b)\)</span>.
 We have</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ce1f20b1-874e-4138-b5c4-19d5b1507c66">
-<span class="eqno">(6)<a class="headerlink" href="#equation-ce1f20b1-874e-4138-b5c4-19d5b1507c66" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-f0379f14-9212-46d3-bef8-0485cb3356f8">
+<span class="eqno">(6)<a class="headerlink" href="#equation-f0379f14-9212-46d3-bef8-0485cb3356f8" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \begin{split}
 a &amp;= r \cdot \cos(\phi)\\
 bi &amp;= r \cdot i\sin(\phi)
 \end{split}
 \end{equation}\]</div>
 <p>thus</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ab01ae23-704e-4a98-baee-a2a5681814cf">
-<span class="eqno">(7)<a class="headerlink" href="#equation-ab01ae23-704e-4a98-baee-a2a5681814cf" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-287b888b-56c1-4074-b344-399f5706e651">
+<span class="eqno">(7)<a class="headerlink" href="#equation-287b888b-56c1-4074-b344-399f5706e651" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \begin{split}
 z &amp;= a + bi\\
   &amp;= (r \cdot \cos(\phi)) + (r \cdot i \sin(\phi))\\
   &amp;= r \cdot (\cos(\phi) + i \sin(\phi)).
 \end{split}
 \end{equation}\]</div>
-<p>We write <span class="math notranslate nohighlight">\(z = (r, \phi)\)</span>, <span class="math notranslate nohighlight">\(z = a + bi\)</span>, <span class="math notranslate nohighlight">\(z = r \cdot (\cos(\phi) + i \sin(\phi))\)</span> interchangeable.
+<p>We write <span class="math notranslate nohighlight">\(z = (r, \phi)\)</span>, <span class="math notranslate nohighlight">\(z = a + bi\)</span>, <span class="math notranslate nohighlight">\(z = r \cdot (\cos(\phi) + i \sin(\phi))\)</span> interchangeably.
 Given <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>, we can compute <span class="math notranslate nohighlight">\(r\)</span> by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-01f070f2-a8f4-47cc-985c-1270300e641b">
-<span class="eqno">(8)<a class="headerlink" href="#equation-01f070f2-a8f4-47cc-985c-1270300e641b" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-d2ff4112-54a3-465a-8738-10baefcb02ab">
+<span class="eqno">(8)<a class="headerlink" href="#equation-d2ff4112-54a3-465a-8738-10baefcb02ab" title="Permalink to this equation">#</a></span>\[\begin{equation}
 r^2 = a^2 + b^2 = z \cdot \overline{z}
 \end{equation}\]</div>
-<p>and <span class="math notranslate nohighlight">\(\phi\)</span> using</p>
-<div class="amsmath math notranslate nohighlight" id="equation-aaf1ccb2-5637-418e-9ace-790d8f5007a0">
-<span class="eqno">(9)<a class="headerlink" href="#equation-aaf1ccb2-5637-418e-9ace-790d8f5007a0" title="Permalink to this equation">#</a></span>\[\begin{equation}
-\phi = \cos^{-1}(a/r).
-\end{equation}\]</div>
-<p>Furthermore we can compute <span class="math notranslate nohighlight">\(\phi\)</span> if only <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> are given using the <a class="reference external" href="https://de.wikipedia.org/wiki/Arctan2">arctan2</a> function</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ae72b241-e046-485f-afed-7c44ae4c4142">
-<span class="eqno">(10)<a class="headerlink" href="#equation-ae72b241-e046-485f-afed-7c44ae4c4142" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<p>and <span class="math notranslate nohighlight">\(\phi\)</span> from <span class="math notranslate nohighlight">\(\cos(\phi) = a/r\)</span> and <span class="math notranslate nohighlight">\(\sin(\phi) = b/r\)</span>.
+Note that <span class="math notranslate nohighlight">\(\cos^{-1}(a/r)\)</span> alone is not enough: it is the same for <span class="math notranslate nohighlight">\(z\)</span> and <span class="math notranslate nohighlight">\(\overline{z}\)</span>, so it only gives the correct angle if <span class="math notranslate nohighlight">\(b \geq 0\)</span>.
+The function <a class="reference external" href="https://en.wikipedia.org/wiki/Atan2">arctan2</a> looks at the signs of both <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> and always gives us the correct angle in <span class="math notranslate nohighlight">\((-\pi, \pi]\)</span>:</p>
+<div class="amsmath math notranslate nohighlight" id="equation-6cf93489-3b2e-401b-b8a1-95dd8476f99c">
+<span class="eqno">(9)<a class="headerlink" href="#equation-6cf93489-3b2e-401b-b8a1-95dd8476f99c" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \phi = \text{arctan2}(b, a).
 \end{equation}\]</div>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
@@ -662,7 +661,7 @@ r^2 = a^2 + b^2 = z \cdot \overline{z}
 If one of the numbers is a real number, we just scale the magnitude.</p>
 <p>Let <span class="math notranslate nohighlight">\(z_1 = r_1 \cdot (\cos(\alpha) + i \sin(\alpha))\)</span> and <span class="math notranslate nohighlight">\(z_2 = r_2 \cdot (\cos(\beta) + i \sin(\beta))\)</span> then</p>
 <div class="math notranslate nohighlight" id="equation-eq-complex-mul">
-<span class="eqno">(11)<a class="headerlink" href="#equation-eq-complex-mul" title="Permalink to this equation">#</a></span>\[\begin{split}\begin{split}
+<span class="eqno">(10)<a class="headerlink" href="#equation-eq-complex-mul" title="Permalink to this equation">#</a></span>\[\begin{split}\begin{split}
 z_1 \cdot z_2 &amp;= r_1 \cdot (\cos(\alpha) + i \sin(\alpha)) \cdot r_2 \cdot (\cos(\beta) + i \sin(\beta))\\
 &amp;= r_1r_2 \cdot (\cos(\alpha)\cos(\beta) + i\cos(\alpha)\sin(\beta) + i \sin(\alpha)\cos(\beta) + i^2 \sin(\alpha)\sin(\beta))\\
 &amp;= r_1r_2 \cdot [(\cos(\alpha)\cos(\beta) - \sin(\alpha)\sin(\beta)) + i (\cos(\alpha)\sin(\beta)+\sin(\alpha)\cos(\beta))] \\
@@ -678,14 +677,15 @@ z_1 \cdot z_2 &amp;= r_1 \cdot (\cos(\alpha) + i \sin(\alpha)) \cdot r_2 \cdot (
 \[\begin{equation*}
 \cos(\alpha)\sin(\beta)+\sin(\alpha)\cos(\beta) = \sin(\alpha + \beta).
 \end{equation*}\]</div>
-<p>Eq. <a class="reference internal" href="#equation-eq-complex-mul">(11)</a> gives us some insights.
-The product of two complex numbers equates to scaling and rotating by magnitude and angle of the second number respectively.</p>
+<p>Eq. <a class="reference internal" href="#equation-eq-complex-mul">(10)</a> gives us some insights.
+Multiplying the first number by the second one scales it by the magnitude of the second number and rotates it by the angle of the second number.</p>
 <div class="theorem admonition" id="theorem-complex-multiplication">
 <p class="admonition-title">Product of Complex Numbers </p>
-<p>The product of two complex numbers is the product of their magnitudes and the sum of their angles.</p>
+<p>The magnitude of the product of two complex numbers is the product of their magnitudes, and its angle is the sum of their angles.</p>
 </div>
-<p>Since <span class="math notranslate nohighlight">\(i = 1 \cdot (\cos(90) + i\sin(90))\)</span> holds, multiplying by <span class="math notranslate nohighlight">\(i\)</span> equates to a counterclockwise rotation by 90 degrees.
-Since <span class="math notranslate nohighlight">\(-i = 1 \cdot (\cos(90) - i\sin(90)) = 1 \cdot (\cos(-90) + i\sin(-90))\)</span>, dividing by <span class="math notranslate nohighlight">\(i\)</span> equates to multiplying by <span class="math notranslate nohighlight">\(-i\)</span> thus</p>
+<p>Since <span class="math notranslate nohighlight">\(i = 1 \cdot (\cos(90°) + i\sin(90°))\)</span> holds, multiplying by <span class="math notranslate nohighlight">\(i\)</span> equates to a counterclockwise rotation by 90 degrees.
+Since <span class="math notranslate nohighlight">\(-i = 1 \cdot (\cos(-90°) + i\sin(-90°))\)</span>, multiplying by <span class="math notranslate nohighlight">\(-i\)</span> equates to a clockwise rotation by 90 degrees.
+It undoes the multiplication by <span class="math notranslate nohighlight">\(i\)</span> thus</p>
 <div class="math notranslate nohighlight">
 \[\frac{1}{i} = -i\]</div>
 <p>and</p>
@@ -694,9 +694,9 @@ Since <span class="math notranslate nohighlight">\(-i = 1 \cdot (\cos(90) - i\si
 <p>From the rule of products of complex numbers <em>de Moivre’s Theorem</em> follows.</p>
 <div class="theorem admonition" id="theorem-de-moivre">
 <p class="admonition-title">De Moivre’s Theorem </p>
-<p>Let <span class="math notranslate nohighlight">\(z = r \cdot (\cos(\phi) + i \sin(\phi))\)</span> be a <em>complex number</em>, then</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ef0448be-2207-4b68-84a6-eb41aefed042">
-<span class="eqno">(12)<a class="headerlink" href="#equation-ef0448be-2207-4b68-84a6-eb41aefed042" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<p>Let <span class="math notranslate nohighlight">\(z = r \cdot (\cos(\phi) + i \sin(\phi))\)</span> be a <em>complex number</em> and <span class="math notranslate nohighlight">\(n \in \mathbb{Z}\)</span>, then</p>
+<div class="amsmath math notranslate nohighlight" id="equation-f5936a25-b44b-4269-979b-f4bae47bde04">
+<span class="eqno">(11)<a class="headerlink" href="#equation-f5936a25-b44b-4269-979b-f4bae47bde04" title="Permalink to this equation">#</a></span>\[\begin{equation}
 z^n = r^n (\cos(n\phi) + i \sin(n\phi))
 \end{equation}\]</div>
 <p>holds.</p>
@@ -704,22 +704,23 @@ z^n = r^n (\cos(n\phi) + i \sin(n\phi))
 </section>
 <section id="euler-s-formula">
 <h2>Euler’s Formula<a class="headerlink" href="#euler-s-formula" title="Permalink to this headline">#</a></h2>
-<p><em>Euler’s formula</em> or <em>Euler’s equation</em> is one of the most beautiful relationships one can think of.
-It connects <em>Euler’s number</em> <span class="math notranslate nohighlight">\(e\)</span>, <span class="math notranslate nohighlight">\(0\)</span>, <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(\pi\)</span>.
+<p><em>Euler’s formula</em> is one of the most beautiful relationships one can think of.
+It connects the exponential function with sine and cosine, and a special case of it, <em>Euler’s identity</em>, connects the five numbers <span class="math notranslate nohighlight">\(e\)</span>, <span class="math notranslate nohighlight">\(i\)</span>, <span class="math notranslate nohighlight">\(\pi\)</span>, <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(0\)</span>.
 To arrive at the formula we first have to do some work.</p>
 <div class="definition admonition" id="def-taylor-series">
 <p class="admonition-title">Taylor Series</p>
 <p>Let <span class="math notranslate nohighlight">\(y(t)\)</span> be a real or complex-valued function that is infinitely differentiable at a real or complex number <span class="math notranslate nohighlight">\(z,\)</span> then</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e3c1782e-ae13-42ca-a2be-bbafb59faa1f">
-<span class="eqno">(13)<a class="headerlink" href="#equation-e3c1782e-ae13-42ca-a2be-bbafb59faa1f" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-b33df5dc-24e0-4471-9ced-a7501dc81b8f">
+<span class="eqno">(12)<a class="headerlink" href="#equation-b33df5dc-24e0-4471-9ced-a7501dc81b8f" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \begin{split}
-T_{y(z)}(t) &amp;= y(z) + \frac{y'(z)}{1!}(t-z) + \frac{y''(z)}{2!}(t-z)^2 + \frac{y'''(z)}{3!}(t-z)^3 + \ldots \\
-&amp;= \sum\limits_{k=0}^{\infty} \frac{y^{(k)}(z)}{k!}(t-z)^k = y(t)
+T(t) &amp;= y(z) + \frac{y'(z)}{1!}(t-z) + \frac{y''(z)}{2!}(t-z)^2 + \frac{y'''(z)}{3!}(t-z)^3 + \ldots \\
+&amp;= \sum\limits_{k=0}^{\infty} \frac{y^{(k)}(z)}{k!}(t-z)^k
 \end{split}
 \end{equation}\]</div>
 <p>is the <em>Taylor series</em> of <span class="math notranslate nohighlight">\(y(t)\)</span> at <span class="math notranslate nohighlight">\(t = z\)</span>.
 If <span class="math notranslate nohighlight">\(z = 0\)</span> the series is also called <em>Maclaurin series</em>.</p>
 </div>
+<p>The Taylor series does not have to be equal to <span class="math notranslate nohighlight">\(y(t)\)</span> for every function, but for sine, cosine, and the exponential function it is, i.e., <span class="math notranslate nohighlight">\(T(t) = y(t)\)</span> holds for all <span class="math notranslate nohighlight">\(t\)</span> (even for complex <span class="math notranslate nohighlight">\(t\)</span>).</p>
 <p>One often approximates a function using only the initial terms of Taylor’s series.
 What we require are the Taylor series for sine, cosine, and the natural exponential functions.
 We know that</p>
@@ -730,8 +731,8 @@ We know that</p>
 \[\sin(0) = 0 \text{ and } \cos(0) = 1.\]</div>
 <p>Therefore, we get</p>
 <div class="math notranslate nohighlight" id="equation-eq-taylor-sin">
-<span class="eqno">(14)<a class="headerlink" href="#equation-eq-taylor-sin" title="Permalink to this equation">#</a></span>\[\begin{split}\begin{split}
-\sin(t) &amp;= T_{\sin(0)}(t) = \sum\limits_{k=0}^{\infty} \frac{\sin^{(k)}(0)}{k!}t^k\\
+<span class="eqno">(13)<a class="headerlink" href="#equation-eq-taylor-sin" title="Permalink to this equation">#</a></span>\[\begin{split}\begin{split}
+\sin(t) &amp;= \sum\limits_{k=0}^{\infty} \frac{\sin^{(k)}(0)}{k!}t^k\\
 &amp;= 0 + t - 0 - \frac{t^3}{3!} + 0 + \frac{t^5}{5!} - 0 - \frac{t^7}{7!} + \ldots \\
 &amp;= t - \frac{t^3}{3!} +  \frac{t^5}{5!} - \frac{t^7}{7!} + \ldots
 \end{split}\end{split}\]</div>
@@ -739,13 +740,13 @@ We know that</p>
 <figure class="align-default" id="fig-taylor-sine">
 <a class="reference internal image-reference" href="../../../_images/taylor_sin.png"><img alt="../../../_images/taylor_sin.png" src="../../../_images/taylor_sin.png" style="width: 800px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 13 </span><span class="caption-text"><em>Taylor series</em> that approximates <span class="math notranslate nohighlight">\(\sin(x)\)</span> at <span class="math notranslate nohighlight">\(x=0\)</span> using <span class="math notranslate nohighlight">\(1, 2, 3, 4, 5\)</span> terms.</span><a class="headerlink" href="#fig-taylor-sine" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 13 </span><span class="caption-text"><em>Taylor series</em> that approximates <span class="math notranslate nohighlight">\(\sin(x)\)</span> around <span class="math notranslate nohighlight">\(x=0\)</span> using <span class="math notranslate nohighlight">\(1, 2, 3, 4, 5\)</span> terms.</span><a class="headerlink" href="#fig-taylor-sine" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>And we get</p>
 <div class="math notranslate nohighlight" id="equation-eq-taylor-cos">
-<span class="eqno">(15)<a class="headerlink" href="#equation-eq-taylor-cos" title="Permalink to this equation">#</a></span>\[\begin{split}\begin{split}
-\cos(t) &amp;= T_{\cos(0)}(t) = \sum\limits_{k=0}^{\infty} \frac{\cos^{(k)}(0)}{k!}t^k\\
+<span class="eqno">(14)<a class="headerlink" href="#equation-eq-taylor-cos" title="Permalink to this equation">#</a></span>\[\begin{split}\begin{split}
+\cos(t) &amp;= \sum\limits_{k=0}^{\infty} \frac{\cos^{(k)}(0)}{k!}t^k\\
 &amp;= 1 - 0 - \frac{t^2}{2!} + 0 + \frac{t^4}{4!} - 0 - \frac{t^6}{6!} + \ldots \\
 &amp;= 1 - \frac{t^2}{2!} + \frac{t^4}{4!} - \frac{t^6}{6!} + \ldots
 \end{split}\end{split}\]</div>
@@ -753,13 +754,13 @@ We know that</p>
 <figure class="align-default" id="fig-taylor-cos">
 <a class="reference internal image-reference" href="../../../_images/taylor_cos.png"><img alt="../../../_images/taylor_cos.png" src="../../../_images/taylor_cos.png" style="width: 800px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 14 </span><span class="caption-text"><em>Taylor series</em> that approximates <span class="math notranslate nohighlight">\(\cos(x)\)</span> at <span class="math notranslate nohighlight">\(x=0\)</span> using <span class="math notranslate nohighlight">\(1, 2, 3, 4, 5\)</span> terms.</span><a class="headerlink" href="#fig-taylor-cos" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 14 </span><span class="caption-text"><em>Taylor series</em> that approximates <span class="math notranslate nohighlight">\(\cos(x)\)</span> around <span class="math notranslate nohighlight">\(x=0\)</span> using <span class="math notranslate nohighlight">\(1, 2, 3, 4, 5\)</span> terms.</span><a class="headerlink" href="#fig-taylor-cos" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Furthermore, the natural exponential function has a quite nice form too, that is,</p>
 <div class="math notranslate nohighlight" id="equation-eq-taylor-euler">
-<span class="eqno">(16)<a class="headerlink" href="#equation-eq-taylor-euler" title="Permalink to this equation">#</a></span>\[\begin{split}\begin{split}
-e^t &amp;= T_{e^0}(t) = \sum\limits_{k=0}^{\infty} \frac{\text{exp}^{(k)}(0)}{k!}t^k \\
+<span class="eqno">(15)<a class="headerlink" href="#equation-eq-taylor-euler" title="Permalink to this equation">#</a></span>\[\begin{split}\begin{split}
+e^t &amp;= \sum\limits_{k=0}^{\infty} \frac{\text{exp}^{(k)}(0)}{k!}t^k \\
 &amp;= \sum\limits_{k=0}^{\infty} \frac{t^k}{k!}
 \end{split}\end{split}\]</div>
 <p>since <span class="math notranslate nohighlight">\(\text{exp}^{(k)}(t) = \text{exp}(t)\)</span> for all <span class="math notranslate nohighlight">\(k \in \mathbb{N}_0\)</span> and <span class="math notranslate nohighlight">\(e^0 = 1\)</span>.
@@ -767,25 +768,26 @@ Note that we denote <span class="math notranslate nohighlight">\(e^t\)</span> by
 <figure class="align-default" id="fig-taylor-exp">
 <a class="reference internal image-reference" href="../../../_images/taylor_exp.png"><img alt="../../../_images/taylor_exp.png" src="../../../_images/taylor_exp.png" style="width: 300px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 15 </span><span class="caption-text"><em>Taylor series</em> that approximates <span class="math notranslate nohighlight">\(e^x\)</span> at <span class="math notranslate nohighlight">\(x=0\)</span> using <span class="math notranslate nohighlight">\(1, 2, 3, 4, 5\)</span> terms.</span><a class="headerlink" href="#fig-taylor-exp" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 15 </span><span class="caption-text"><em>Taylor series</em> that approximates <span class="math notranslate nohighlight">\(e^x\)</span> around <span class="math notranslate nohighlight">\(x=0\)</span> using <span class="math notranslate nohighlight">\(1, 2, 3, 4, 5\)</span> terms.</span><a class="headerlink" href="#fig-taylor-exp" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>What happens if we plug in an imaginary number like <span class="math notranslate nohighlight">\(\phi i\)</span>, with <span class="math notranslate nohighlight">\(\phi\in \mathbb{R}\)</span>?
 Well let’s see:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{split}
-e^{\phi i} &amp;= T_{e^0}(\phi i) = \sum\limits_{k=0}^{\infty} \frac{(\phi i)^k}{k!}\\
-&amp;= 1 + \frac{\phi i}{1!} + \frac{\phi^2i^2}{2!} + \frac{\phi^3i^3}{3!} + \frac{\phi^4i^4}{4!} + \frac{\phi^5i^5}{5!} + \frac{\phi^6i^6}{6!} \ldots \\
+e^{\phi i} &amp;= \sum\limits_{k=0}^{\infty} \frac{(\phi i)^k}{k!}\\
+&amp;= 1 + \frac{\phi i}{1!} + \frac{\phi^2i^2}{2!} + \frac{\phi^3i^3}{3!} + \frac{\phi^4i^4}{4!} + \frac{\phi^5i^5}{5!} + \frac{\phi^6i^6}{6!} + \ldots \\
 &amp;= 1 + \frac{\phi i}{1!} - \frac{\phi^2}{2!} - \frac{\phi^3i}{3!} + \frac{\phi^4}{4!} + \frac{\phi^5i}{5!} - \frac{\phi^6}{6!} - \ldots \\
 &amp;= \left( 1 - \frac{\phi^2}{2!} + \frac{\phi^4}{4!} - \frac{\phi^6}{6!} + \ldots  \right) + i\left(\frac{\phi}{1!} - \frac{\phi^3}{3!} + \frac{\phi^5}{5!} - \ldots \right)\\
 &amp;= \cos(\phi) + i \sin(\phi).
 \end{split}\end{split}\]</div>
-<p>We arrive at <em>Euler’s formula</em> which links the exponential function, involving <span class="math notranslate nohighlight">\(e\)</span>, to trigonometric functions, involving <span class="math notranslate nohighlight">\(\pi\)</span>!</p>
+<p>In the fourth line we sorted the terms: those without <span class="math notranslate nohighlight">\(i\)</span> are the series of the cosine, those with <span class="math notranslate nohighlight">\(i\)</span> are the series of the sine.
+We arrive at <em>Euler’s formula</em> which links the exponential function to the trigonometric functions!</p>
 <div class="theorem admonition" id="theorem-euler-formula">
 <p class="admonition-title">Euler’s Formula</p>
 <p>Let <span class="math notranslate nohighlight">\(i \phi\)</span> be an imaginary number, then</p>
 <div class="math notranslate nohighlight" id="equation-eq-euler">
-<span class="eqno">(17)<a class="headerlink" href="#equation-eq-euler" title="Permalink to this equation">#</a></span>\[e^{i\phi} = \cos(\phi) + i \sin(\phi)\]</div>
+<span class="eqno">(16)<a class="headerlink" href="#equation-eq-euler" title="Permalink to this equation">#</a></span>\[e^{i\phi} = \cos(\phi) + i \sin(\phi)\]</div>
 <p>holds. This relation is called <em>Euler’s formula</em>.</p>
 </div>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">exp</span><span class="p">(</span><span class="nc">Complex</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nx">pi</span><span class="o">/</span><span class="mi">3</span><span class="p">))</span> <span class="o">==</span> <span class="nc">Polar</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nx">pi</span><span class="o">/</span><span class="mi">3</span><span class="p">).</span><span class="nx">asComplex</span> <span class="c1">// true</span>
@@ -798,15 +800,15 @@ e^{\phi i} &amp;= T_{e^0}(\phi i) = \sum\limits_{k=0}^{\infty} \frac{(\phi i)^k}
 <span class="nx">exp</span><span class="p">(</span><span class="nc">Complex</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nx">pi</span><span class="p">))</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&gt;</span> <span class="o">-</span><span class="mf">0.00001</span> <span class="c1">// true</span>
 </pre></div>
 </div>
-<p>Therefore, the most beautiful formula of all times, called <em>Euler’s identity</em>, emerges</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7e90d2f6-27b9-4e3b-92f1-63ce8ff6113a">
-<span class="eqno">(18)<a class="headerlink" href="#equation-7e90d2f6-27b9-4e3b-92f1-63ce8ff6113a" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<p>Therefore, the most beautiful formula of all time, called <em>Euler’s identity</em>, emerges</p>
+<div class="amsmath math notranslate nohighlight" id="equation-8865b044-f5e5-4ae3-adfd-87d1bc757e9d">
+<span class="eqno">(17)<a class="headerlink" href="#equation-8865b044-f5e5-4ae3-adfd-87d1bc757e9d" title="Permalink to this equation">#</a></span>\[\begin{equation}
 e^{i\pi} + 1 = 0.
 \end{equation}\]</div>
-<p>Looking at Eq. <a class="reference internal" href="#equation-eq-euler">(17)</a> we immediately see that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-29f50a07-4ea6-4730-a1a8-ab9c444048e3">
-<span class="eqno">(19)<a class="headerlink" href="#equation-29f50a07-4ea6-4730-a1a8-ab9c444048e3" title="Permalink to this equation">#</a></span>\[\begin{equation}
-\forall \omega \in \mathbb{R}: |e^{i \omega}| = 1
+<p>Looking at Eq. <a class="reference internal" href="#equation-eq-euler">(16)</a> we immediately see that</p>
+<div class="amsmath math notranslate nohighlight" id="equation-b4110b5a-8cf2-4f7b-a5d4-5d41a9a87237">
+<span class="eqno">(18)<a class="headerlink" href="#equation-b4110b5a-8cf2-4f7b-a5d4-5d41a9a87237" title="Permalink to this equation">#</a></span>\[\begin{equation}
+\forall \omega \in \mathbb{R}: |e^{i \omega}| = \sqrt{\cos^2(\omega) + \sin^2(\omega)} = 1
 \end{equation}\]</div>
 <p>holds.
 Therefore,</p>
@@ -814,7 +816,7 @@ Therefore,</p>
 \[z = e^{i\omega} \Rightarrow |z^k| = 1.\]</div>
 <p>I illustrate this fact by using <span class="math notranslate nohighlight">\(z = e^{i \frac{2\pi}{N}}\)</span>, i.e. <span class="math notranslate nohighlight">\(\omega = \frac{2\pi}{N}\)</span> and the following plot, where the plotted points are defined by</p>
 <div class="math notranslate nohighlight">
-\[z^k = e^{i \frac{2\pi}{N} k} \quad \text{ for } k = 0,1,2 \ldots, N-1 \text{ with } N=19.\]</div>
+\[z^k = e^{i \frac{2\pi}{N} k} \quad \text{ for } k = 0,1,2 \ldots, N-1 \text{ with } N=20.\]</div>
 <p>All points lie on the red unit circle.</p>
 <div class="cell tag_remove-input docutils container">
 <div class="cell_output docutils container">
@@ -825,23 +827,26 @@ Therefore,</p>
 </div>
 <p>Furthermore, we can see that the discrete function <span class="math notranslate nohighlight">\(g(k): \mathbb{Z} \rightarrow \mathbb{C}, \ g(k) = z^k\)</span> is periodic and that its period is <span class="math notranslate nohighlight">\(N\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[g(N+1) = \left( e^{i \frac{2\pi}{N}} \right)^{N+1} = e^{i \frac{2\pi (N+1)}{N}} = e^{i 2\pi} \cdot e^{i \frac{2\pi}{N}} = e^{i 0} \cdot e^{i \frac{2\pi}{N}} = 1 \cdot e^{i \frac{2\pi}{N}} = z = g(1).\]</div>
-<p>If <span class="math notranslate nohighlight">\(|z|\)</span> would be greater than 1, then <span class="math notranslate nohighlight">\(z^k\)</span> would grow to infinity and if <span class="math notranslate nohighlight">\(|z| &lt; 1\)</span>, it would converge to <span class="math notranslate nohighlight">\(0\)</span>.</p>
-<p>Using Euler’s formula, i.e. Eq. <a class="reference internal" href="#equation-eq-euler">(17)</a>, we can represent our well-known trigonometric functions by exponential functions.
+\[g(k+N) = e^{i \frac{2\pi}{N} (k+N)} = e^{i \frac{2\pi}{N} k} \cdot e^{i 2\pi} = e^{i \frac{2\pi}{N} k} \cdot 1 = g(k).\]</div>
+<p>After <span class="math notranslate nohighlight">\(N\)</span> steps we have completed one full rotation.
+We will meet these <span class="math notranslate nohighlight">\(N\)</span> points again: they are the core of the <a class="reference internal" href="dft.html#sec-dft"><span class="std std-ref">discrete Fourier transform</span></a>.</p>
+<p>If <span class="math notranslate nohighlight">\(|z| &gt; 1\)</span>, then <span class="math notranslate nohighlight">\(|z^k|\)</span> grows to infinity (the points spiral outwards) and if <span class="math notranslate nohighlight">\(|z| &lt; 1\)</span>, <span class="math notranslate nohighlight">\(z^k\)</span> converges to <span class="math notranslate nohighlight">\(0\)</span> (the points spiral inwards).
+This is the reason why some filters are stable and others are not, see section <a class="reference internal" href="z-transform.html#sec-z-transform"><span class="std std-ref"><span class="math notranslate nohighlight">\(z\)</span>-Transform</span></a>.</p>
+<p>Using Euler’s formula, i.e. Eq. <a class="reference internal" href="#equation-eq-euler">(16)</a>, we can represent our well-known trigonometric functions by exponential functions.
 We start with</p>
 <div class="math notranslate nohighlight">
 \[(\cos(\phi) + i\sin(\phi)) + (\cos(\phi) - i\sin(\phi)) = 2 \cos(\phi) = e^{i\phi} + e^{-i\phi}.\]</div>
 <p>Therefore, we get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-418d12cf-9fa9-4171-8946-9806f7ce837d">
-<span class="eqno">(20)<a class="headerlink" href="#equation-418d12cf-9fa9-4171-8946-9806f7ce837d" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-ccfe69a8-402d-4242-ad94-ed21df930202">
+<span class="eqno">(19)<a class="headerlink" href="#equation-ccfe69a8-402d-4242-ad94-ed21df930202" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \cos(\phi) = \frac{e^{i\phi} + e^{-i\phi}}{2}.
 \end{equation}\]</div>
 <p>For the sine, we start with</p>
 <div class="math notranslate nohighlight">
 \[(\cos(\phi) + i\sin(\phi)) - (\cos(\phi) - i\sin(\phi)) = 2i \sin(\phi) = e^{i\phi} - e^{-i\phi}.\]</div>
 <p>Therefore, we get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-71b15bb2-e0a1-4f04-a0ee-fa6bce3ffd18">
-<span class="eqno">(21)<a class="headerlink" href="#equation-71b15bb2-e0a1-4f04-a0ee-fa6bce3ffd18" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-5d68981c-2b90-430f-a0ca-2f0c699faf1b">
+<span class="eqno">(20)<a class="headerlink" href="#equation-5d68981c-2b90-430f-a0ca-2f0c699faf1b" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \sin(\phi) = \frac{e^{i\phi} - e^{-i\phi}}{2i} = -i\frac{e^{i\phi} - e^{-i\phi}}{2}.
 \end{equation}\]</div>
 </section>
@@ -850,22 +855,22 @@ We start with</p>
 <p>Interestingly, by using <em>Euler’s formula</em>, we can encode the <strong>phase</strong> and <strong>amplitude</strong> of a sinusoid by one very compact representation which we call <em>phasor</em>.</p>
 <div class="definition admonition" id="def-phasor">
 <p class="admonition-title">Phasor</p>
-<p>A <em>phasor</em> is the <em>polar representation</em> of any complex variable</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f155db88-3aa6-48b2-a84d-a9da56627e04">
-<span class="eqno">(22)<a class="headerlink" href="#equation-f155db88-3aa6-48b2-a84d-a9da56627e04" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<p>A <em>phasor</em> is a complex number in <em>polar representation</em></p>
+<div class="amsmath math notranslate nohighlight" id="equation-a4f0223a-d730-49d9-a455-71bfeac6cae1">
+<span class="eqno">(21)<a class="headerlink" href="#equation-a4f0223a-d730-49d9-a455-71bfeac6cae1" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \hat{r}_\phi = r e^{i\phi},
 \end{equation}\]</div>
-<p>where <span class="math notranslate nohighlight">\(r, \phi \in \mathbb{R}\)</span>.
-It represents the amplitude and phase shift of some sinusoid.</p>
+<p>where <span class="math notranslate nohighlight">\(r, \phi \in \mathbb{R}\)</span> and <span class="math notranslate nohighlight">\(r \geq 0\)</span>.
+It represents the amplitude <span class="math notranslate nohighlight">\(r\)</span> and the phase <span class="math notranslate nohighlight">\(\phi\)</span> of some sinusoid.</p>
 </div>
 <p>We can define any sinusoid of the form</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f3d2657c-eba4-4a75-acfa-609a5e02ad66">
-<span class="eqno">(23)<a class="headerlink" href="#equation-f3d2657c-eba4-4a75-acfa-609a5e02ad66" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-b15879f1-c249-47fa-9e8c-050c37a36104">
+<span class="eqno">(22)<a class="headerlink" href="#equation-b15879f1-c249-47fa-9e8c-050c37a36104" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y(t) = r \cdot \cos(2\pi f t + \phi)
 \end{equation}\]</div>
 <p>using <strong>only the real part</strong> of</p>
-<div class="amsmath math notranslate nohighlight" id="equation-c1998209-d386-4358-8e79-5918b4991ad3">
-<span class="eqno">(24)<a class="headerlink" href="#equation-c1998209-d386-4358-8e79-5918b4991ad3" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-943613fd-21ff-400d-92bd-2cd60d746972">
+<span class="eqno">(23)<a class="headerlink" href="#equation-943613fd-21ff-400d-92bd-2cd60d746972" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \begin{split}
 \underbrace{\hat{r}_\phi}_{\text{phasor}} \cdot \underbrace{e^{i 2\pi f t}}_{\text{circular motion}} &amp;= r e^{i\phi} \cdot e^{i 2\pi f t} = r e^{i (2\pi f t + \phi)}\\
 &amp;= r \cdot (\cos(2\pi f t + \phi) + i \sin(2\pi f t + \phi))\\
@@ -873,10 +878,11 @@ y(t) = r \cdot \cos(2\pi f t + \phi)
 \end{split}
 \end{equation}\]</div>
 <p>where the <strong>phasor</strong> <span class="math notranslate nohighlight">\(\hat{r}_\phi = r e^{i\phi}\)</span> is a constant, <span class="math notranslate nohighlight">\(f\)</span> is the <strong>frequency</strong>, and <span class="math notranslate nohighlight">\(\phi\)</span> the <strong>phase</strong> of the sinusoid.
-The <em>phasor</em> <span class="math notranslate nohighlight">\(\hat{r}_\phi\)</span> tells us everything about the amplitude and the phase <span class="math notranslate nohighlight">\(\phi\)</span> of the signal <span class="math notranslate nohighlight">\(y(t)\)</span>.</p>
-<p>In many text books you will find</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d7a2d05d-9244-4022-8488-d048e463a03f">
-<span class="eqno">(25)<a class="headerlink" href="#equation-d7a2d05d-9244-4022-8488-d048e463a03f" title="Permalink to this equation">#</a></span>\[\begin{equation}
+The <em>phasor</em> <span class="math notranslate nohighlight">\(\hat{r}_\phi\)</span> tells us everything about the amplitude and the phase of the signal <span class="math notranslate nohighlight">\(y(t)\)</span>.
+It does <strong>not</strong> tell us its frequency, which we have to remember separately.</p>
+<p>In many textbooks you will find</p>
+<div class="amsmath math notranslate nohighlight" id="equation-3c382803-7412-4fff-8a5d-41ba35cd05a9">
+<span class="eqno">(24)<a class="headerlink" href="#equation-3c382803-7412-4fff-8a5d-41ba35cd05a9" title="Permalink to this equation">#</a></span>\[\begin{equation}
 r e^{i (\omega t + \phi)} = r \cdot (\cos(\omega t + \phi) + i \sin(\omega t + \phi)) = y(t) + i r \sin(\omega t + \phi)
 \end{equation}\]</div>
 <p>instead, where <span class="math notranslate nohighlight">\(\omega = 2\pi f\)</span> is the <em>angular speed</em> or <em>speed of rotation</em>.</p>
@@ -887,8 +893,15 @@ r e^{i (\omega t + \phi)} = r \cdot (\cos(\omega t + \phi) + i \sin(\omega t + \
 The phasor is the first red point, i.e. <span class="math notranslate nohighlight">\(y(0)\)</span>.</span><a class="headerlink" href="#fig-phasor-function" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
-<p>Remember, we can represent any audio signal as a sum of sinusoids.
-Since each phasor is also a vector, a sinusoid comprising multiple frequencies can be represented as a sum of <em>phasors</em>.</p>
+<p>Phasors make it very easy to add sinusoids of the <strong>same</strong> frequency: we just add their phasors since</p>
+<div class="math notranslate nohighlight">
+\[\hat{r}_\phi \cdot e^{i 2\pi f t} + \hat{s}_\theta \cdot e^{i 2\pi f t} = (\hat{r}_\phi + \hat{s}_\theta) \cdot e^{i 2\pi f t}.\]</div>
+<p>The result is again a sinusoid of the same frequency.
+In other words, two sine waves of the same frequency can amplify each other or cancel each other out, but they never create a new frequency.</p>
+<p>If the frequencies differ, we cannot merge the phasors into one.
+Instead, each phasor rotates at its own speed.
+We can still add these rotating arrows (each of them is a vector) at any point in time <span class="math notranslate nohighlight">\(t\)</span>, which gives us a more complicated curve.
+Since audio signals can be represented as a sum of sinusoids, as we will see in the next section, any audio signal can be drawn in this way.</p>
 <figure class="align-default" id="fig-phasor-complex-function">
 <a class="reference internal image-reference" href="../../../_images/phasor_complex_function.jpeg"><img alt="../../../_images/phasor_complex_function.jpeg" src="../../../_images/phasor_complex_function.jpeg" style="width: 500px;" /></a>
 <figcaption>

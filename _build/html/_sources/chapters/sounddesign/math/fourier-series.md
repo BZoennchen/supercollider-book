@@ -67,7 +67,7 @@ Take the example of the simplest analog signal of all, a sine wave of period $1$
 
 $$y(t) = \sin(2\pi \cdot t)$$
 
-An alternative representation would be
+If we ignore the phase, an alternative representation would be
 
 $$
 Y(\Omega) = \begin{cases}
@@ -92,9 +92,10 @@ can be constructed by an infinite sum
 ```
 ````
 
-In mathematics, the meaning of *transform* and *transformation* is somewhat specific, but it still is relatively wide or loose.
-It is called a mathematical quantity obtained from a given quantity by an algebraic, geometric, or functional operation.
-And in *transform theory*, mathematicians talk about a suitable choice of a function called *kernel* (from the German *nucleus* or *core*), by which a problem may be simplified.
+In mathematics, the words *transform* and *transformation* are used in a relatively loose way.
+In general, a *transform* turns one mathematical object, e.g. a function, into another one by an algebraic, geometric, or functional operation.
+The transforms in this chapter all follow the same recipe: multiply the signal by a suitable function, called *kernel* (from the German *Kern*, i.e., *nucleus* or *core*), and sum up (integrate) the result.
+If the kernel is chosen well, a difficult problem becomes a simple one.
 
 In 1822 *Jean-Baptiste Joseph Fourier* discovered a truly remarkable *transformation* which gives us insights into our knowledge of waveforms in general and music in particular.
 He claimed that any *periodic* function, whether continuous or discontinuous, can be transformed into a series of sines.
@@ -166,7 +167,7 @@ mystnb:
 ---
 ft = sp.fft.fft(signal)
 magnitude = np.absolute(ft)
-frequency = np.linspace(0, sr, len(magnitude))
+frequency = np.linspace(0, sr, len(magnitude), endpoint=False)
 
 plt.figure(figsize=(10,5))
 plt.plot(frequency[:10000], magnitude[:10000]/len(magnitude)*2)
@@ -234,7 +235,7 @@ mystnb:
 ---
 ft = sp.fft.fft(signal)
 magnitude = np.absolute(ft)
-frequency = np.linspace(0, sr, len(magnitude))
+frequency = np.linspace(0, sr, len(magnitude), endpoint=False)
 
 plt.figure(figsize=(10,5))
 plt.plot(frequency[:2000], magnitude[:2000]/len(magnitude)*2)
@@ -262,16 +263,21 @@ For now we assume that all phases are zero.
 
 The question that we have to answer is: how much of a specific sinusoid is in $y(t)$.
 If the answer is *a lot*, then the amplitude of the respective sinusoid should be large.
-Therefore, computing *sinusoids* that are **similar** to $y(t)$ seems to be a good starting point.
-Instead of similarity one speaks of *cross-correlation* which is a measure of similarity of two series as a function of the displacement of one relative to the other, also known as *sliding dot product* or *sliding inner-product*.
+Therefore, measuring how **similar** a sinusoid is to $y(t)$ seems to be a good starting point.
 
-Functions are similar if their product result in a positive function.
-In other words, if the integral of their product is positive.
+How can we measure the similarity of two functions?
+We multiply them and integrate the product over one period.
+Wherever both functions have the same sign, the product is positive; wherever they have different signs, it is negative.
+If they mostly agree, the integral is a large positive number.
+If agreement and disagreement balance each other out, the integral is zero.
+
+If we compute this number for every possible displacement of one function relative to the other, we get the so-called *cross-correlation*, also known as *sliding dot product* or *sliding inner product*.
+We will need this idea later to find the phases.
 
 In the following plot we can see this intuition at play.
-The integral of $\sin(2\pi t)^2$ gives us $0.5$, i.e., there is a lot of $\sin(2\pi t)$ in $\sin(2\pi t)$.
+The integral of $\sin(2\pi t)^2$ over one second gives us $0.5$, i.e., there is a lot of $\sin(2\pi t)$ in $\sin(2\pi t)$.
 We also get a positive value for the integral of $\sin(2\pi t)$ multiplied with the [sawtooth wave](sec-sawtooth-wave).
-The integrals of the other products are zero.
+The integrals of the other products over the plotted range are zero.
 
 ```isc
 ( // generate the y(t) * sin(2*pi*u)
@@ -329,7 +335,8 @@ ax[1,1].legend()
 txt = fig.suptitle(r'Product $y(t) \cdot \sin(2\pi t)$ for different $y(t)$.')
 ```
 
-Let's have a look at the sum of the first terms of the [sawtooth wave](sec-sawtooth-wave):
+Let's have a look at the sum of the first terms of a [sawtooth wave](sec-sawtooth-wave).
+To keep the formula simple, I use a sawtooth that falls instead of rises, so there are no alternating signs:
 
 $$y(t) = \sum_{k=1}^8 \frac{1}{k}\sin(2\pi \cdot k \cdot t).$$
 
@@ -388,7 +395,7 @@ We get
 
 $$\int_0^1 g_1(t)dt = \frac{1}{2}, \int_0^1 g_2(t)dt = \frac{1}{4}, \int_0^1 g_3(t)dt = \frac{1}{6}, \int_0^1 g_4(t)dt = \frac{1}{8}, \ldots$$
 
-In general we get
+In general, for $n = 1, \ldots, 8$, we get
 
 ```{math}
     \int_0^1 g_n(t)dt = \frac{1}{2n}.
@@ -413,11 +420,12 @@ holds **and**
 ```
 
 holds.
-Finally, using Eq. {eq}`eq:perp:sines` and the rule of integration for addition, we can follow that
+Finally, using Eq. {eq}`eq:perp:sines` and the rule of integration for addition, we can conclude that
 
 $$\int_0^1 g_n(t) dt = \frac{1}{n}\int_0^1 \sin(2\pi \cdot n \cdot t)^2 dt = \frac{1}{2n}$$
 
-holds because all terms integrate to zero except where $n=m$.
+holds because all terms integrate to zero except for the one with the same frequency $n$.
+So multiplying by a sine wave and integrating works like a filter: it picks exactly **one** sine wave out of the sum and tells us its amplitude (divided by 2)!
 
 ```{admonition} Perpendicular Functions
 :name: theorem-perp-sine
@@ -478,31 +486,34 @@ We say that these functions are **perpendicular** to each other because their sc
 
 Following up on this, the similarity measure of two functions is similar to the similarity of two vectors.
 One way to compare two vectors $\mathbf{a} = (a_1, \ldots, a_n)$ and $\mathbf{b} = (b_1, \ldots, b_n)$ is to compute their *inner product*.
-If two vectors $\mathbf{a}, \mathbf{b}$ are perpendicular, i.e., if they are very different, their *inner product* 
+If two vectors $\mathbf{a}, \mathbf{b}$ are perpendicular, i.e., if they have nothing in common, their *inner product* 
 
-$$<\mathbf{a}, \mathbf{b}> := \sum\limits_{i=1}^n a_i \cdot b_i$$
+$$\langle \mathbf{a}, \mathbf{b} \rangle := \sum\limits_{i=1}^n a_i \cdot b_i$$
 
 is zero.
-Their inner product is large if they are similar.
-We can define the inner product of two functions $h: \mathbb{R} \rightarrow \mathbb{R}$ and $g: \mathbb{R} \rightarrow \mathbb{R}$ in a similar fashion.
-The sum changes to an integral.
+For vectors of a given length, the inner product is largest if they point in the same direction.
+We can define the inner product of two periodic functions $h$ and $g$ in a similar fashion.
+The sum changes to an integral over one period.
 
 ````{admonition} Inner Product of two Functions
 :name: def-scalar-product
 :class: definition
 
-Let $h: \mathbb{R} \rightarrow \mathbb{R}$ and $g: \mathbb{R} \rightarrow \mathbb{R}$ then 
+Let $h: \mathbb{R} \rightarrow \mathbb{R}$ and $g: \mathbb{R} \rightarrow \mathbb{R}$ be two $T$-periodic functions, then 
 
 ```{math}
 :label: eq:inner:product
-    <h,g> := \int_{t \in \mathbb{R}} h(t)g(t) dt
+    \langle h,g \rangle := \int_0^T h(t)g(t) dt
 ```
+
 is the inner product of $h$ and $g$.
 It is a measure of the similarity of $h$ and $g$.
+For complex-valued functions, $g(t)$ is replaced by its [conjugate](def-complex-conjugate) $\overline{g(t)}$.
 ````
 
-We can conclude that our steps work if $y(t)$ is not a sawtooth wave but also if some frequencies are missing.
-However, if some sine waves are shifted or if their frequencies are non-integral, it is not yet clear that our steps still work.
+None of these steps depends on the sawtooth wave.
+They work for any sum of sine waves with integer frequencies, no matter what their amplitudes are; if a frequency is missing, the integral is zero.
+However, two questions are still open: what if the sine waves are shifted, i.e., have different phases, and what if the period of the signal is not one second?
 
 ## Fourier Synthesis
 
@@ -533,6 +544,7 @@ $f_0$ is the *fundamental frequency* of the signal.
 
 Except for pathological functions, any periodic function can be represented by a *Fourier series (FS)* that converges.
 Convergence of *Fourier series* means that as more and more harmonics from the series are summed, each successive partial *Fourier series sum* will better approximate the function, and will equal the function with a potentially infinite number of harmonics.
+There is one exception: where the function jumps, like the sawtooth wave, the series converges to the midpoint of the jump, and each partial sum overshoots a little bit right before and after it (this is called the *Gibbs phenomenon*).
 
 Still, we did not prove completeness, that is, that we really can represent **all** periodic functions in this way.
 For that one has to prove that our orthogonal functions are in fact a *complete basis* for $L^2([0,T])$, meaning that if a function $h$ is orthogonal to all our basis, it follows that $h = 0$ (in $L^2$)!
@@ -554,40 +566,44 @@ Next we want to put things together and compute all frequency intensities and ph
 ## Fourier Analysis
 
 Until now, we assumed that all *phase shifts* are zero and that the period of the fundamental $T$ is $1$.
-Then we concluded that if we compute the integral of signal $y(t)$---a sawtooth wave---multiplied with a sinusoid of the same phase we get:
+Then we concluded that if we compute the integral of the signal $y(t)$---a sawtooth wave---multiplied by a sine wave of frequency $n \in \mathbb{N}$ and the same phase, we get:
 
-1. either some positive number $A_n \cdot T/2$ (similarity) where $A_n$ was the frequency intensity of frequency $n \in \mathbb{N}$
-2. or zero, in this case $y(t)$ is perpendicular to the sinusoid (non-similarity)
+1. some positive number $A_n/2$ (similarity), where $A_n$ is the amplitude of the frequency $n$ in the signal,
+2. or zero, in which case $y(t)$ is perpendicular to the sine wave (non-similarity).
 
-We can easily adapt to an arbitrary period $T$ if we change the integrals accordingly.
-Then, to find the correct *phase* $\phi_n$, we can reformulate the problem of similarity into an optimization problem.
-Let's say $y(t)$ is our analog signal (it's no longer a sawtooth wave but some arbitrary signal).
+For an arbitrary period $T$, we integrate over $T$ instead of $1$, and the first result becomes $A_n \cdot T/2$.
+Therefore, we multiply the integral by $2/T$ to get $A_n$.
+
+To find the correct *phase* $\phi_n$, we use a simple idea: we shift the sinusoid until it is as similar as possible to the signal.
+In other words, we turn the problem of similarity into an optimization problem.
+Let's say $y(t)$ is our analog signal (it's no longer a sawtooth wave but some arbitrary periodic signal).
 And let us reconsider the *[Fourier series](def-fourier-series)*:
 
 ```{math}
 y_N(t) = \frac{A_0}{2} + \sum\limits_{n=1}^N A_n \cdot \cos\left(\frac{2\pi \cdot n}{T}t - \phi_n\right).
 ```
 
-We can multiply a single term of the sum of $y_N(t)$ with our signal $y(t)$ and integrate over the period of our signal to compute the measure of similarity:
+We take a single sinusoid of the sum (with amplitude 1 and an unknown phase $\phi$), multiply it by our signal $y(t)$, integrate over one period, and multiply by $2/T$:
 
 $$Y_n(\phi) = \frac{2}{T}\int_T y(t) \cdot \cos\left(\frac{2\pi \cdot n}{T}t - \phi\right) dt, \quad \phi \in [0;2\pi].$$
 
-Following our discussion at the start of section [Similarity of Periodic Functions](sec-similarity-of-functions), at the maximum of $Y_n(\phi)$ the integral is equal to the **amplitude** $A_n \cdot T/2$.
-If the respective sinusoid is part of the *Fourier series* 
+$Y_n(\phi)$ tells us how similar the signal is to the sinusoid shifted by $\phi$.
+The **amplitude** $A_n$ is the maximum of this function
 
 $$A_n = \max\limits_{\phi \in [0;2\pi]} Y_n(\phi)$$
 
-is non-zero, otherwise it is zero.
-Therefore, we multiply the integral by $2/T$ to get $A_n$.
-Furthermore, we get the missing **phase shift** defined by
+and the **phase shift** $\phi_n$ is the $\phi$ for which the maximum is reached:
 
-$$\phi_n = \arg\max\limits_{\phi \in [0;2\pi]} Y_n(\phi)$$
+$$\phi_n = \arg\max\limits_{\phi \in [0;2\pi]} Y_n(\phi).$$
 
-Using the equivalence of polar and Cartesian forms, that is,
+If the frequency $n/T$ is not part of the signal, $Y_n(\phi)$ is zero for all $\phi$ and thus $A_n = 0$.
+
+Luckily, we do not have to try out all possible shifts.
+Any shifted cosine can be written as a mix of an unshifted cosine and an unshifted sine, that is,
 
 $$\cos\left(\frac{2\pi \cdot n}{T}t - \phi_n\right) \equiv \cos(\phi_n) \cdot \cos\left(\frac{2\pi \cdot n}{T}t \right) + \sin(\phi_n) \cdot \sin\left(\frac{2\pi \cdot n}{T}t \right)$$
 
-We can simplify $Y_n(\phi)$:
+Therefore, we can simplify $Y_n(\phi)$:
 
 \begin{equation*}
 \begin{split}
@@ -597,12 +613,19 @@ Y_n(\phi) &= \frac{2}{T}\int_T y(t) \cdot \cos\left(\frac{2\pi \cdot n}{T}t - \p
 \end{split}
 \end{equation*}
 
+So two integrals, $a_n$ and $b_n$, are enough to know $Y_n(\phi)$ for every $\phi$.
+
 The derivative of $Y_n(\phi)$ is zero at the **phase** of maximum correlation.
 Therefore,
 
 $$Y'_n(\phi_n) = -\sin(\phi_n) \cdot a_n + \cos(\phi_n) \cdot b_n = 0 \Rightarrow \tan(\phi_n) = \frac{b_n}{a_n}$$
 
-holds and the correlation peak value is:
+holds.
+The tangent has the same value at the maximum and at the minimum, so to get the maximum we have to consider the signs of $a_n$ and $b_n$, i.e.,
+
+$$\phi_n = \text{arctan2}(b_n, a_n).$$
+
+The value at the maximum is:
 
 $$A_n = Y_n(\phi_n) = \cos(\phi_n) a_n + \sin(\phi_n) b_n = \sqrt{a_n^2 + b_n^2}.$$
 
@@ -640,6 +663,8 @@ Here we have used the following notations:
 $$c_0 = \frac{a_0}{2}, \ c_n = \frac{a_n - ib_n}{2}, \ c_{-n} = \frac{a_n + ib_n}{2}.$$
 
 We finally arrive at the *Fourier series in its exponential form*.
+Each real sinusoid is now represented by **two** complex ones that rotate in opposite directions, one with the positive frequency $n/T$ and one with the negative frequency $-n/T$.
+Their imaginary parts cancel each other out, and each of them carries half of the amplitude.
 
 ````{admonition} Fourier Series (FS) in its Exponential Form
 :name: def-fourier-series-exp
@@ -649,28 +674,36 @@ The *Fourier series* in *exponential form* $y_N: \mathbb{R} \rightarrow \mathbb{
 
 $$y_N(t) = \sum\limits_{n = -N}^N c_n \cdot e^{i2\pi n t / T}$$
 
-where $N$ is potentially an infinite integer. 
-$T$ is the period of $y(t)$, $A_n$ is the $n$-th harmonic's *amplitude*
-$c_n$ is defined by
+where $N$ is potentially infinite, $T$ is the period of $y(t)$ and
+
+$$c_n = \frac{1}{T} \int_T y(t) \cdot e^{-i2\pi n t / T}dt.$$
+
+If $y(t)$ is **real-valued**, the coefficients are related to the amplitudes $A_n$ and phases $\phi_n$ of the *[Fourier series](def-fourier-series)* by
 
 $$
-c_n = \frac{1}{T} \int_T y(t) \cdot e^{-i2\pi n t / T}dt = \begin{cases} 
-A_0/2 &= a_0 / 2 & \text{ if } n = 0\\
-\frac{A_n}{2}e^{-i \phi_n} &= \frac{1}{2} (a_n - i b_n), & \text{ if } n > 0\\
-\overline{c}_{|n|}, & & \text{ if } n < 0
+c_n = \begin{cases} 
+\frac{A_0}{2} = \frac{a_0}{2}, & \text{ if } n = 0\\
+\frac{A_n}{2}e^{-i \phi_n} = \frac{1}{2} (a_n - i b_n), & \text{ if } n > 0\\
+\overline{c_{|n|}}, & \text{ if } n < 0.
 \end{cases}
 $$
 
 This form generalizes to **complex-valued functions**.
 ````
 
-In this form **phase** and **amplitude** are represented by a phasor, e.g., $A_n / 2 e^{-i \phi_n}$ and we can re-define $Y_N : \mathbb{Z} \rightarrow \mathbb{C}$
+In this form, **amplitude** and **phase** are represented by one complex number, the [phasor](def-phasor) $c_n = \frac{A_n}{2} e^{-i \phi_n}$.
+To read off the values of a real signal, we compute for $n > 0$
+
+$$A_n = 2 |c_n| \quad \text{ and } \quad \phi_n = -\angle c_n.$$
+
+The minus sign is only a matter of convention: in the Fourier series I wrote $\cos(\ldots - \phi_n)$, i.e., a positive $\phi_n$ *delays* the sinusoid, while a phasor $r e^{i\phi}$ stands for $r \cos(\ldots + \phi)$.
+
+We can regard the coefficients as a function $Y : \mathbb{Z} \rightarrow \mathbb{C}$ with
 
 \begin{equation}
-Y_N(n) = c_n,
+Y(n) = c_n
 \end{equation}
 
-to be the [phasor](def-phasor) of the respective sinusoid with **frequency** $n$ times the fundamental frequency $f_0$ of the *Fourier series* of a (real) **periodic function** $y(t)$ with period equal to $1/f_0$.
-
-
-
+that returns the phasor for the **frequency** $n \cdot f_0$, where $f_0 = 1/T$ is the fundamental frequency.
+This function is the *spectrum* of the **periodic** signal $y(t)$.
+It contains the same information as $y(t)$, just seen from the perspective of frequency instead of time.

@@ -244,6 +244,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="dft.html">Discrete Fourier Transform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="convolution.html">Convolution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="z-transform.html">z-Transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="poles-and-zeros.html">Poles and Zeros</a></li>
 <li class="toctree-l2"><a class="reference internal" href="lti-filters.html">LTI Filters</a></li>
 </ul>
 </li>
@@ -533,14 +534,14 @@ document.write(`
 <div class="cell tag_remove-input docutils container">
 </div>
 <p>This section introduces sampling.
-It is the necessary fundament for all digital signal processing and communication.
-Different from music production where <a class="reference internal" href="../../supercollider/sampling/intro.html#sec-file-sampling"><span class="std std-ref">sampling</span></a> means to reuse and tinker with a recorded audio material (and usually involves the sampling I introduce in this section), sampling here is defined as the process of measuring an analog signal at distinct and usually a finite number of points.
+It is the necessary foundation for all digital signal processing and communication.
+Different from music production where <a class="reference internal" href="../../supercollider/sampling/intro.html#sec-file-sampling"><span class="std std-ref">sampling</span></a> means to reuse and tinker with recorded audio material (and usually involves the sampling I introduce in this section), sampling here is defined as the process of measuring an analog signal at distinct and usually a finite number of points.
 Digital representations of analog signals offer advantages in terms of</p>
 <ul class="simple">
-<li><p>robustness towards noise, meaning we can send more bits/s</p></li>
+<li><p>robustness towards noise: small disturbances do not change the stored numbers</p></li>
 <li><p>use of flexible processing equipment, in particular the (digital) computer</p></li>
 <li><p>more reliable processing equipment</p></li>
-<li><p>easier to adapt complex algorithms</p></li>
+<li><p>complex algorithms that are easy to adapt</p></li>
 </ul>
 <div class="definition admonition" id="def-math-sampling">
 <p class="admonition-title">Sampling</p>
@@ -567,18 +568,19 @@ Sampling is the technique to transform a continuous function</p>
 <p>into a discrete representation</p>
 <div class="math notranslate nohighlight">
 \[y_{N}: \mathbb{Z} \rightarrow \mathbb{C}.\]</div>
-<p>Remember, we are interested in continuous and discrete <em>1D signals</em> <span class="math notranslate nohighlight">\(y(t)\)</span> and <span class="math notranslate nohighlight">\(y_N(n)\)</span> respectively where the independent variable is time <span class="math notranslate nohighlight">\(t\)</span> and the timestep <span class="math notranslate nohighlight">\(n\)</span>.
+<p>Remember, we are interested in continuous and discrete <em>1D signals</em> <span class="math notranslate nohighlight">\(y(t)\)</span> and <span class="math notranslate nohighlight">\(y_N[n]\)</span>, where the independent variable is the time <span class="math notranslate nohighlight">\(t\)</span> and the timestep <span class="math notranslate nohighlight">\(n\)</span> respectively.
 So we start off with an analog signal which is then sampled <strong>uniformly</strong>!
 Uniform sampling implies that we sample every <span class="math notranslate nohighlight">\(T_s\)</span> seconds or <span class="math notranslate nohighlight">\(f_s\)</span> times a second.</p>
 <section id="loss-of-information">
 <h3>Loss of Information<a class="headerlink" href="#loss-of-information" title="Permalink to this headline">#</a></h3>
-<p>Indeed, that’s not quite precise enough because we represent all <a class="reference internal" href="complex.html#sec-complex-numbers"><span class="std std-ref">complex numbers</span></a> or irrational numbers by floating point numbers.
-Therefore, for a complex number <span class="math notranslate nohighlight">\(z = a + ib\)</span>,</p>
-<div class="math notranslate nohighlight">
-\[a, b \in \mathbb{Q}\]</div>
-<p>holds (most of the time).
-Sometimes one also wants to quantize the values of <span class="math notranslate nohighlight">\(y_N\)</span>.
-Sampling in the context of audio means that we use equidistant sample points.</p>
+<p>Turning an analog signal into numbers involves two separate steps, and each of them can lose information:</p>
+<ol class="arabic simple">
+<li><p><strong>Sampling</strong> discretizes the <strong>time</strong>: we only keep the values at equidistant points in time and forget everything in between.</p></li>
+<li><p><strong>Quantization</strong> discretizes the <strong>amplitude</strong>: each value has to be stored with a finite number of bits, so it is rounded to the nearest number the computer can represent.</p></li>
+</ol>
+<p>The second step is the reason why I write <span class="math notranslate nohighlight">\(y_N[n] \approx y(n \cdot T_s)\)</span> and not <span class="math notranslate nohighlight">\(y_N[n] = y(n \cdot T_s)\)</span>.
+The rounding error is tiny if we use floating point numbers.
+The effect of the first step is much more interesting, and the rest of this section deals with it.</p>
 <div class="cell tag_remove-input docutils container">
 <div class="cell_output docutils container">
 <figure class="align-default" id="id1">
@@ -594,9 +596,10 @@ Then</p>
 <p>and in general</p>
 <div class="math notranslate nohighlight">
 \[y_N[n] \approx y\left(n \cdot \frac{1}{f_s} \right) = y(n \cdot T_s) = \sin(2\pi n \cdot 1/9)\]</div>
-<p>I indicate, that the value <span class="math notranslate nohighlight">\(y_N[n]\)</span> is only an approximation, since on a computer we use a certain bit depth of our floating point numbers!
+<p>The <span class="math notranslate nohighlight">\(\approx\)</span> sign accounts for the quantization, i.e., the limited bit depth of our numbers.
 In the image above the orange points indicate our sample points of the continuous function.
-You can also see that if we only use a sample rate of 2 Hz all our sample values would be zero, indicating that the sample rate is surely too small in comparison to the frequency of the sine wave.</p>
+If we only used a sample rate of 2 Hz, we would sample at <span class="math notranslate nohighlight">\(t = 0, 0.5, 1, \ldots\)</span> and all our sample values would be zero.
+The samples would look like silence, so this sample rate is surely too small in comparison to the frequency of the sine wave.</p>
 <p>The following code generates the samples for our example.
 You can play around with the <code class="docutils literal notranslate"><span class="pre">sampleRate</span></code> <span class="math notranslate nohighlight">\(f_s\)</span> and the frequency <span class="math notranslate nohighlight">\(f\)</span>.
 Note however that the <span class="math notranslate nohighlight">\(x\)</span>-axis gives you the sample number (starting from 0) instead of the time <span class="math notranslate nohighlight">\(t\)</span>.</p>
@@ -606,12 +609,11 @@ Note however that the <span class="math notranslate nohighlight">\(x\)</span>-ax
 <span class="nx">y</span> <span class="o">=</span> <span class="p">{</span><span class="o">|</span><span class="nx">t</span><span class="o">|</span>
   <span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="nx">pi</span><span class="o">*</span><span class="nx">frequency</span><span class="o">*</span><span class="nx">t</span><span class="p">).</span><span class="nx">sin</span><span class="p">;</span>
 <span class="p">};</span>
-<span class="nc">Array</span><span class="p">.</span><span class="nx">interpolation</span><span class="p">(</span><span class="nb">sampleRate</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">1.0</span><span class="p">).</span><span class="nx">collect</span><span class="p">({</span><span class="o">|</span><span class="nx">t</span><span class="o">|</span> <span class="nx">y</span><span class="p">.(</span><span class="nx">t</span><span class="p">)}).</span><span class="nx">plot</span><span class="p">(</span><span class="na">discrete:</span> <span class="kc">true</span><span class="p">)</span>
+<span class="nc">Array</span><span class="p">.</span><span class="nx">interpolation</span><span class="p">(</span><span class="nb">sampleRate</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">).</span><span class="nx">collect</span><span class="p">({</span><span class="o">|</span><span class="nx">t</span><span class="o">|</span> <span class="nx">y</span><span class="p">.(</span><span class="nx">t</span><span class="p">)}).</span><span class="nx">plot</span><span class="p">(</span><span class="na">discrete:</span> <span class="kc">true</span><span class="p">)</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<p>In summary, we lose information, i.e. accuracy on two ends:
-(1) first of all in the <strong>time direction</strong> but also (2) in the <strong>amplitude direction</strong>.</p>
+<p>We need <code class="docutils literal notranslate"><span class="pre">sampleRate+1</span></code> points because both ends, <span class="math notranslate nohighlight">\(t = 0\)</span> and <span class="math notranslate nohighlight">\(t = 1\)</span>, are included.</p>
 </section>
 </section>
 <section id="aliasing">
@@ -622,50 +624,71 @@ Note however that the <span class="math notranslate nohighlight">\(x\)</span>-ax
 </div>
 <p>gives us the <em>sample rate</em> of our audio signals.</p>
 <p>On my machine, I use a sample rate of 44100 Hz, i.e. 44100 samples per second.
-Therefore, an audio signal <span class="math notranslate nohighlight">\(y: \mathbb{N} \rightarrow \mathbb{Q}\)</span> represents 1 second by 44100 samples (rational numbers)</p>
+Therefore, an audio signal <span class="math notranslate nohighlight">\(y: \mathbb{N} \rightarrow \mathbb{Q}\)</span> represents 1 second by 44100 samples (rational numbers), e.g.,</p>
 <div class="math notranslate nohighlight">
 \[y[n], y[n+1], \ldots, y[n+44099].\]</div>
 <p>If we use single-precision floating point, then each sample requires 32-bit or 4 bytes.
-Therefore, the signal uses up approximately 0.17 MiB per second and channel (often wrongly written as MB / MegaByte).
+Therefore, the signal uses up approximately 0.17 MiB per second and channel (1 MiB = 1024 · 1024 bytes).
 Sound in its raw form is quite memory intensive!</p>
-<p>When the highest frequency of a signal is less than one-half of the sample rate, the resulting discrete-time sequence is said to be free of the distortion known as <strong>aliasing</strong> (different signals become indistinguishable to each other).
-This follows from the so called <em>Nyquist–Shannon sampling theorem</em>.</p>
+<p>But how large does the sample rate have to be?
+Surprisingly, a finite sample rate can be enough to lose <strong>nothing</strong> at all in the time direction.</p>
 <div class="theorem admonition" id="theorem-sampling">
 <p class="admonition-title">Nyquist–Shannon Sampling Theorem</p>
-<p>If a function <span class="math notranslate nohighlight">\(y(t)\)</span> contains no frequencies higher than <span class="math notranslate nohighlight">\(f\)</span> hertz, it is completely determined by giving its ordinates at a series of points spaced <span class="math notranslate nohighlight">\(1/(2f)\)</span> seconds apart. In other words, when sampling an analog signal the sampling frequency must be greater than twice the highest frequency component of the analog signal to be able to reconstruct the original signal from the sampled version.</p>
+<p>If a signal <span class="math notranslate nohighlight">\(y(t)\)</span> contains only frequencies <strong>below</strong> <span class="math notranslate nohighlight">\(f_{\text{max}}\)</span>, it is completely determined by samples taken at the rate</p>
+<div class="math notranslate nohighlight">
+\[f_s \geq 2 f_{\text{max}},\]</div>
+<p>that is, <span class="math notranslate nohighlight">\(y(t)\)</span> can be perfectly reconstructed from its samples.
+Half of the sample rate, <span class="math notranslate nohighlight">\(f_s/2\)</span>, is called the <em>Nyquist frequency</em>.</p>
 </div>
-<p>I will not prove this theorem here because it involves techniques like the <a class="reference internal" href="fourier-transform.html#sec-fourier-transform"><span class="std std-ref">Fourier transform</span></a> that we have not yet covered, but from our example you get some of the intuition.</p>
-<div class="theorem admonition" id="theorem-aliasing">
-<p class="admonition-title">Aliasing</p>
-<p>If the sample frequency is less than twice the highest frequency component, then frequencies in the original signal that are above half the sampling rate will be “aliased” and will appear in the resulting signal as lower frequencies.</p>
-</div>
-<p>The consequence of <em>aliasing</em> is that we cannot recover the original signal, so aliasing has to be avoided except if you want to use it intentionally.
-Sampling too slowly will produce a sequence <span class="math notranslate nohighlight">\(y[n]\)</span> that could have originated from a number of signals.
-So there is <strong>no</strong> chance of recovering the original one.</p>
-<p>To avoid aliasing we have to sample fast enough.
-But if we can’t sample fast enough (possibly due to costs) we can include an <em>anti-aliasing filter</em>—usually a <a class="reference internal" href="../filters/3-frequency-filters.html#sec-lowpass-filter"><span class="std std-ref">low-pass filter</span></a> that is applied before sampling to ensure that no more components with frequencies greater than half the sample frequency remain.
-This will give us an inexact reconstruction but can still be a good enough solution.</p>
+<p>In other words, all frequencies in the signal have to be <strong>strictly</strong> below the Nyquist frequency.
+The word <em>strictly</em> matters: if we sample a sine wave of 1 Hz with <span class="math notranslate nohighlight">\(f_s = 2\)</span> Hz, the frequency is exactly at the Nyquist frequency and, as we have seen, we might only get zeros.</p>
+<p>I will not prove this theorem here because it involves techniques like the <a class="reference internal" href="fourier-transform.html#sec-fourier-transform"><span class="std std-ref">Fourier transform</span></a> that we have not yet covered, but let us see what goes wrong if the condition is violated.</p>
 <div class="definition admonition" id="def-aliasing">
 <p class="admonition-title">Aliasing</p>
-<p><em>Aliasing</em> is the effect that results from a too-small <em>sample rate</em> by which different signals become indistinguishable from each other.</p>
+<p><em>Aliasing</em> is the effect that different signals become indistinguishable from each other because the <em>sample rate</em> is too small.</p>
 </div>
-<p>In the example above we can observe aliasing.
-We can see that a sample rate of 2 Hz is too low to capture <span class="math notranslate nohighlight">\(y(t) = \sin(2\pi \cdot f \cdot t)\)</span> for <span class="math notranslate nohighlight">\(f = 2, 3, 6\)</span> Hz.
-All these sine waves could also appear as a sine wave of 1 Hz.
-They are indistinguishable if we use a <em>sample rate</em> that low.</p>
+<p>Which signals are mixed up?
+Let us sample a sine wave of frequency <span class="math notranslate nohighlight">\(f + f_s\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\sin\left(2\pi (f + f_s) \cdot \frac{n}{f_s}\right) = \sin\left(2\pi f \cdot \frac{n}{f_s} + 2\pi n\right) = \sin\left(2\pi f \cdot \frac{n}{f_s}\right).\]</div>
+<p>Since <span class="math notranslate nohighlight">\(n\)</span> is an integer, we just add full rotations.
+We get exactly the same samples as for the frequency <span class="math notranslate nohighlight">\(f\)</span>!
+The same is true if we add <span class="math notranslate nohighlight">\(2f_s, 3f_s, \ldots\)</span> or subtract them.</p>
+<div class="theorem admonition" id="theorem-aliasing">
+<p class="admonition-title">Alias Frequency</p>
+<p>Sampled at the rate <span class="math notranslate nohighlight">\(f_s\)</span>, the frequencies <span class="math notranslate nohighlight">\(f\)</span> and <span class="math notranslate nohighlight">\(f + k \cdot f_s\)</span> are indistinguishable for every integer <span class="math notranslate nohighlight">\(k \in \mathbb{Z}\)</span>.
+A frequency <span class="math notranslate nohighlight">\(f\)</span> above half the sample rate therefore appears as the lower frequency</p>
+<div class="math notranslate nohighlight">
+\[f_{\text{alias}} = |f - k \cdot f_s|,\]</div>
+<p>where <span class="math notranslate nohighlight">\(k\)</span> is the integer for which <span class="math notranslate nohighlight">\(f_{\text{alias}} \leq f_s/2\)</span>.</p>
+</div>
+<p>If <span class="math notranslate nohighlight">\(f - k \cdot f_s\)</span> is negative, we get a sine wave that runs backwards, i.e., it is flipped, since <span class="math notranslate nohighlight">\(\sin(-x) = -\sin(x)\)</span>.
+For example, let us use <span class="math notranslate nohighlight">\(f_s = 8\)</span> Hz. The Nyquist frequency is 4 Hz.
+Then</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\sin(2\pi \cdot 9 \cdot t)\)</span> appears as <span class="math notranslate nohighlight">\(\sin(2\pi t)\)</span> because <span class="math notranslate nohighlight">\(9 - 8 = 1\)</span>, and</p></li>
+<li><p><span class="math notranslate nohighlight">\(\sin(2\pi \cdot 7 \cdot t)\)</span> appears as <span class="math notranslate nohighlight">\(-\sin(2\pi t)\)</span> because <span class="math notranslate nohighlight">\(7 - 8 = -1\)</span>.</p></li>
+</ul>
+<p>All three curves in the following plot go through exactly the same sample points.
+If these points are all we have, there is <strong>no</strong> chance to tell which curve was the original one.</p>
 <div class="cell tag_remove-input docutils container">
 <div class="cell_output docutils container">
 <figure class="align-default" id="id2">
-<a class="reference internal image-reference" href="../../../_images/67e6a2be3d7c44ec0b104a98c7869cc85fc03c36493de1ba8e0495d9f0c76d00.png"><img alt="../../../_images/67e6a2be3d7c44ec0b104a98c7869cc85fc03c36493de1ba8e0495d9f0c76d00.png" src="../../../_images/67e6a2be3d7c44ec0b104a98c7869cc85fc03c36493de1ba8e0495d9f0c76d00.png" style="width: 600px;" /></a>
+<a class="reference internal image-reference" href="../../../_images/03e98b3292b77d7e9f77b7c60bbe607c31ae620fe9f69acad1f7e720e70203fd.png"><img alt="../../../_images/03e98b3292b77d7e9f77b7c60bbe607c31ae620fe9f69acad1f7e720e70203fd.png" src="../../../_images/03e98b3292b77d7e9f77b7c60bbe607c31ae620fe9f69acad1f7e720e70203fd.png" style="width: 600px;" /></a>
 </figure>
 </div>
 </div>
-<p>The human ear is able to recognize frequencies up to round about 20000 Hz.
-Since we need double the <em>sample rate</em>, 44100 gives us a little bit of room.</p>
+<p>Because the original signal cannot be recovered, aliasing has to be avoided—except if you want to use it intentionally.
+There are two ways to do so.
+Either we sample fast enough, or we apply an <em>anti-aliasing filter</em> <strong>before</strong> sampling, that is, a <a class="reference internal" href="../filters/3-frequency-filters.html#sec-lowpass-filter"><span class="std std-ref">low-pass filter</span></a> that removes the frequencies above half the sample rate.
+With the filter we lose the high frequencies, but at least they do not come back as wrong low frequencies.</p>
+<p>The human ear is able to recognize frequencies up to roughly 20000 Hz.
+The sample rate has to be more than twice as high, i.e., more than 40000 Hz, so 44100 Hz gives us a little bit of room.</p>
 <p>You can play around with the following code to see the effect of a sample rate that is too low.
 Change <code class="docutils literal notranslate"><span class="pre">sampleRate</span></code> and re-evaluate the code.
 The first plot shows a good approximation of the real signal.
-The second plot shows the result of the sampling process.</p>
+The second plot shows the result of the sampling process.
+With <code class="docutils literal notranslate"><span class="pre">sampleRate</span> <span class="pre">=</span> <span class="pre">8</span></code> and <code class="docutils literal notranslate"><span class="pre">frequency</span> <span class="pre">=</span> <span class="pre">6</span></code> you will see a (flipped) sine wave of 2 Hz because <span class="math notranslate nohighlight">\(6 - 8 = -2\)</span>.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="kd">var</span> <span class="nb">sampleRate</span> <span class="o">=</span> <span class="mf">8.0</span><span class="p">;</span>
 <span class="kd">var</span> <span class="nx">frequency</span> <span class="o">=</span> <span class="mf">6.0</span><span class="p">;</span>
@@ -674,7 +697,7 @@ The second plot shows the result of the sampling process.</p>
 <span class="p">};</span>
 <span class="p">[</span>
 	<span class="nc">Array</span><span class="p">.</span><span class="nx">interpolation</span><span class="p">(</span><span class="mi">10000</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">1.0</span><span class="p">).</span><span class="nx">collect</span><span class="p">({</span><span class="o">|</span><span class="nx">t</span><span class="o">|</span> <span class="nx">y</span><span class="p">.(</span><span class="nx">t</span><span class="p">)}),</span>
-	<span class="nc">Array</span><span class="p">.</span><span class="nx">interpolation</span><span class="p">(</span><span class="nb">sampleRate</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">1.0</span><span class="p">).</span><span class="nx">collect</span><span class="p">({</span><span class="o">|</span><span class="nx">t</span><span class="o">|</span> <span class="nx">y</span><span class="p">.(</span><span class="nx">t</span><span class="p">)})</span>
+	<span class="nc">Array</span><span class="p">.</span><span class="nx">interpolation</span><span class="p">(</span><span class="nb">sampleRate</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">1.0</span><span class="p">).</span><span class="nx">collect</span><span class="p">({</span><span class="o">|</span><span class="nx">t</span><span class="o">|</span> <span class="nx">y</span><span class="p">.(</span><span class="nx">t</span><span class="p">)})</span>
 <span class="p">].</span><span class="nx">plot</span><span class="p">(</span><span class="na">discrete:</span><span class="kc">false</span><span class="p">)</span>
 <span class="p">)</span>
 </pre></div>

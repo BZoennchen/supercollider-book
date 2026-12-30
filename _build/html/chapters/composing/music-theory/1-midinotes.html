@@ -244,6 +244,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/dft.html">Discrete Fourier Transform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/convolution.html">Convolution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/z-transform.html">z-Transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/poles-and-zeros.html">Poles and Zeros</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/lti-filters.html">LTI Filters</a></li>
 </ul>
 </li>
@@ -532,7 +533,7 @@ Both are motivated and related to piano keys.</p>
 <figure class="align-default" id="fig-piano-keys-notes-midi-notes">
 <a class="reference internal image-reference" href="../../../_images/piano-keys.png"><img alt="../../../_images/piano-keys.png" src="../../../_images/piano-keys.png" style="width: 800px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 73 </span><span class="caption-text">Piano keys labeled by their <em>note</em> and corresponding <em>midi note</em>.</span><a class="headerlink" href="#fig-piano-keys-notes-midi-notes" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 78 </span><span class="caption-text">Piano keys labeled by their <em>note</em> and corresponding <em>midi note</em>.</span><a class="headerlink" href="#fig-piano-keys-notes-midi-notes" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <section id="notes">
@@ -543,7 +544,7 @@ But normally we start from C, that is, C-D-E-F-G-A-B.</p>
 <figure class="align-default" id="fig-diatonic-scale">
 <a class="reference internal image-reference" href="../../../_images/diatonic-scale.png"><img alt="../../../_images/diatonic-scale.png" src="../../../_images/diatonic-scale.png" style="width: 800px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 74 </span><span class="caption-text">Notes written down on a musical sheet with a <em>treble staff</em>.</span><a class="headerlink" href="#fig-diatonic-scale" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 79 </span><span class="caption-text">Notes written down on a musical sheet with a <em>treble staff</em>.</span><a class="headerlink" href="#fig-diatonic-scale" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Black keys are sharps and flats of the white keys: C#/Db-D#/Eb-F#/Gb-G#/Ab-A#/Bb.
@@ -561,7 +562,7 @@ In general, the frequency doubles after each successive 12 keys.</p>
 Then to compute the fundamental frequency <span class="math notranslate nohighlight">\(f(p+1)\)</span> of the note number <span class="math notranslate nohighlight">\(p+1\)</span> given the frequency <span class="math notranslate nohighlight">\(f(p)\)</span> of the note number <span class="math notranslate nohighlight">\(p\)</span>, we have to multiply <span class="math notranslate nohighlight">\(f(p)\)</span> by <span class="math notranslate nohighlight">\(2^{\frac{1}{12}}\)</span>.
 In other words</p>
 <div class="math notranslate nohighlight" id="equation-eq-note-to-frequency">
-<span class="eqno">(94)<a class="headerlink" href="#equation-eq-note-to-frequency" title="Permalink to this equation">#</a></span>\[  f(p+1) = f(p) \cdot 2^{\frac{1}{12}}.\]</div>
+<span class="eqno">(95)<a class="headerlink" href="#equation-eq-note-to-frequency" title="Permalink to this equation">#</a></span>\[  f(p+1) = f(p) \cdot 2^{\frac{1}{12}}.\]</div>
 <p>Since there are the same number of keys for each octave but higher octaves cover a much larger range of frequencies, we can conclude that high frequencies are likely to appear much sparser in a piano piece.</p>
 </section>
 <section id="midi-notes">
@@ -576,7 +577,7 @@ In general, the note A<span class="math notranslate nohighlight">\(k\)</span> co
 \[21 + 12 \cdot k, \quad k \in \mathbb{N}_0\]</div>
 <p>because the key pattern of a piano repeats itself and each successive 12 keys corresponds to one <em>octave</em> (see section <a class="reference internal" href="2-intervals.html#sec-intervals"><span class="std std-ref">Intervals</span></a>).
 Consecutive piano keys have consecutive natural number as midi notes.</p>
-<p>Using Eq. <a class="reference internal" href="#equation-eq-note-to-frequency">(94)</a> and the fact that the midi note 69 corresponds to A4 which corresponds to 440 Hz, we can compute the fundamental frequency <span class="math notranslate nohighlight">\(f(p)\)</span> for a specific midi note <span class="math notranslate nohighlight">\(p\)</span> by the following function:</p>
+<p>Using Eq. <a class="reference internal" href="#equation-eq-note-to-frequency">(95)</a> and the fact that the midi note 69 corresponds to A4 which corresponds to 440 Hz, we can compute the fundamental frequency <span class="math notranslate nohighlight">\(f(p)\)</span> for a specific midi note <span class="math notranslate nohighlight">\(p\)</span> by the following function:</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
     f(p) = 2^\frac{p-69}{12} \cdot 440.

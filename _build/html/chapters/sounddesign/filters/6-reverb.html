@@ -244,6 +244,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="../math/dft.html">Discrete Fourier Transform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../math/convolution.html">Convolution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../math/z-transform.html">z-Transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/poles-and-zeros.html">Poles and Zeros</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../math/lti-filters.html">LTI Filters</a></li>
 </ul>
 </li>
@@ -653,7 +654,7 @@ Early reflections can be used to alter the timbre of a sound; to make it louder,
 <figure class="align-default" id="fig-reverberation">
 <a class="reference internal image-reference" href="../../../_images/reverberation.png"><img alt="../../../_images/reverberation.png" src="../../../_images/reverberation.png" style="width: 800px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 61 </span><span class="caption-text">Ideal reverberation profile (according to D. Griesinger).
+<p><span class="caption-number">Fig. 66 </span><span class="caption-text">Ideal reverberation profile (according to D. Griesinger).
 Time <span class="math notranslate nohighlight">\(t\)</span> is measured in milliseconds.</span><a class="headerlink" href="#fig-reverberation" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
@@ -670,13 +671,13 @@ Therefore, it can be useful to introduce a reverb effect.</p>
 The <a class="reference external" href="https://doc.sccode.org/Classes/Impulse.html">Impulse</a> decays over a period of <code class="docutils literal notranslate"><span class="pre">0.2</span></code> seconds.
 <a class="reference external" href="https://doc.sccode.org/Classes/Decay.html">Decay</a> works similar to <a class="reference external" href="https://doc.sccode.org/Classes/Integrator.html">Integrator</a> which basically integrates an incoming signal with a <em>leak</em>, that is, it sums up all past values of the signal where older values are weighted less and less.
 It realizes the following formula:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-b86b1b67-6650-432b-ad17-15e4342a3181">
-<span class="eqno">(79)<a class="headerlink" href="#equation-b86b1b67-6650-432b-ad17-15e4342a3181" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-6feae14e-5141-40fe-9b08-cb19be3b4420">
+<span class="eqno">(80)<a class="headerlink" href="#equation-6feae14e-5141-40fe-9b08-cb19be3b4420" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y[n] = \sum\limits_{i=0}^n \alpha^{n-i} x[i], \quad 0 \leq \alpha &lt; 1,
 \end{equation}\]</div>
 <p>which is realized inductively by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-1ea45d8c-c7c1-4d2b-b1c6-11d1682cd9ae">
-<span class="eqno">(80)<a class="headerlink" href="#equation-1ea45d8c-c7c1-4d2b-b1c6-11d1682cd9ae" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-780c5ded-9e24-44ab-8da8-27c2a5e99c10">
+<span class="eqno">(81)<a class="headerlink" href="#equation-780c5ded-9e24-44ab-8da8-27c2a5e99c10" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y[n] = x[n] + \alpha y[n-1].
 \end{equation}\]</div>
 <p><a class="reference external" href="https://doc.sccode.org/Classes/Decay.html">Decay</a> operates on the basis of more meaningful parameters which are independent from the <em>sample rate</em>.
@@ -842,7 +843,7 @@ Since I add the <code class="docutils literal notranslate"><span class="pre">~im
 <figure class="align-default" id="fig-pluck">
 <a class="reference internal image-reference" href="../../../_images/sfg-pluck-dark.png"><img alt="../../../_images/sfg-pluck-dark.png" src="../../../_images/sfg-pluck-dark.png" style="width: 800px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 62 </span><span class="caption-text">Signal-flow graph of the construction above.</span><a class="headerlink" href="#fig-pluck" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 67 </span><span class="caption-text">Signal-flow graph of the construction above.</span><a class="headerlink" href="#fig-pluck" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Using <a class="reference external" href="https://doc.sccode.org/Classes/Pluck.html">Pluck</a> instead generates a slightly different sound:</p>

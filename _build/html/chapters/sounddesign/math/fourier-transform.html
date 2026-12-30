@@ -244,6 +244,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="dft.html">Discrete Fourier Transform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="convolution.html">Convolution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="z-transform.html">z-Transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="poles-and-zeros.html">Poles and Zeros</a></li>
 <li class="toctree-l2"><a class="reference internal" href="lti-filters.html">LTI Filters</a></li>
 </ul>
 </li>
@@ -524,17 +525,16 @@ Similar to the concept of the <em>Fourier series</em> we are looking in two dire
 <li><p><strong>Inverse Fourier transform</strong>: going from the frequency domain <span class="math notranslate nohighlight">\(Y: \mathbb{R} \rightarrow \mathbb{C}\)</span> to the time domain <span class="math notranslate nohighlight">\(y: \mathbb{R} \rightarrow \mathbb{C}\)</span>.</p></li>
 </ol>
 <p><em>Fourier series</em> are limited to <em>periodic functions</em>.
-Musical signals are mostly periodic, but what if they are not?
+The sustained part of many musical tones is nearly periodic, but what about a drum hit, a consonant, or a tone that fades away?
 Well, the <em>Fourier series</em> is used to represent a <em>periodic function</em> by a discrete sum of <em>complex exponentials</em>, while the <em>Fourier transform</em> is then used to represent a <strong>general, non-periodic function</strong> by a <em>continuous superposition</em> or <em>integral of complex exponentials</em>.</p>
 <p>The <em>Fourier transform</em> can be thought of as the <em>Fourier series</em> of a function with a period that approaches infinity.
 We switch from a <em>discrete superposition</em> to a <em>continuous superposition</em>.
-Of course, the <em>Fourier transform</em> can also deal with periodic functions.
-Therefore, one might say that it is more powerful.</p>
+The <em>Fourier transform</em> can even deal with periodic functions, but then we need a mathematical trick: the spectrum of a periodic function consists of infinitely thin and infinitely high peaks, so-called <a class="reference internal" href="lti-filters.html#sec-impulse-response"><span class="std std-ref">Dirac delta functions</span></a>, at the frequencies of the Fourier series.</p>
 <div class="definition admonition" id="def-fourier-transform-exp">
 <p class="admonition-title">Fourier Transform (FT)</p>
 <p>The <em>Fourier transform (FT)</em> of a complex-valued <em>(Lebesgue) integrable</em> function <span class="math notranslate nohighlight">\(y : \mathbb{R} \rightarrow \mathbb{C}\)</span> is defined by</p>
 <div class="math notranslate nohighlight" id="equation-eq-fourier-transform-exp">
-<span class="eqno">(31)<a class="headerlink" href="#equation-eq-fourier-transform-exp" title="Permalink to this equation">#</a></span>\[\mathcal{F}\{y\} = Y(f) = \int\limits_{-\infty}^\infty y(t) e^{-i 2\pi f t} dt, \quad \forall f \in \mathbb{R}.\]</div>
+<span class="eqno">(30)<a class="headerlink" href="#equation-eq-fourier-transform-exp" title="Permalink to this equation">#</a></span>\[\mathcal{F}\{y\} = Y(f) = \int\limits_{-\infty}^\infty y(t) e^{-i 2\pi f t} dt, \quad \forall f \in \mathbb{R}.\]</div>
 <p>The transform of function <span class="math notranslate nohighlight">\(y(t)\)</span> at frequency <span class="math notranslate nohighlight">\(f\)</span> is given by the complex number <span class="math notranslate nohighlight">\(Y(f)\)</span>.</p>
 </div>
 <p>Let me give you an intuition of how this follows from the coefficients of the <em><a class="reference internal" href="fourier-series.html#def-fourier-series-exp"><span class="std std-ref">Fourier series</span></a></em>.
@@ -552,42 +552,46 @@ First remember, for a <span class="math notranslate nohighlight">\(T-\)</span>pe
 <p>Consider now an infinite period, i.e., <span class="math notranslate nohighlight">\(T\)</span> goes to infinity, that is, <span class="math notranslate nohighlight">\(T \rightarrow \infty\)</span>.
 Then the fundamental frequency <span class="math notranslate nohighlight">\(1 / T = f_0\)</span> becomes very small—it approaches zero.
 Therefore, the harmonic frequencies <span class="math notranslate nohighlight">\(f_n = n f_0 = n / T\)</span> get closer and closer together as <span class="math notranslate nohighlight">\(T\)</span> approaches infinity.</p>
-<p>Let us define</p>
+<p>How large are the coefficients?
+Because of the factor <span class="math notranslate nohighlight">\(1/T\)</span>, they all shrink to zero if <span class="math notranslate nohighlight">\(T\)</span> grows.
+Therefore, we look at the coefficients without this factor.
+For <span class="math notranslate nohighlight">\(f = n/T\)</span> we define</p>
 <div class="math notranslate nohighlight">
-\[Y_T(f) := Tc_n = \int_T y(t) e^{-i 2 \pi n t / T} dt, \quad f = n / T\]</div>
-<p>making the corresponding Fourier series</p>
+\[Y_T(f) := Tc_n = \int_{-T/2}^{T/2} y(t) e^{-i 2 \pi f t} dt.\]</div>
+<p>If <span class="math notranslate nohighlight">\(T\)</span> goes to infinity, we integrate over the whole time axis and get exactly the definition of the Fourier transform:</p>
 <div class="math notranslate nohighlight">
-\[y_T(t) = \sum\limits_{n=-\infty}^{\infty} Y_T(f) e^{i 2 \pi n t / T} \frac{1}{T}.\]</div>
-<p>As the period increases, the spectral lines become closer together, becoming a continuum.
-The sum becomes an integral, that is,</p>
-<div class="math notranslate nohighlight">
-\[\lim_{T \rightarrow \infty} y_T(t) = y(t) = \int_{-\infty}^\infty Y(f) e^{i 2 \pi f t} df.\]</div>
-<p>Let’s do it a little more slowly in multiple steps.</p>
+\[\lim_{T \rightarrow \infty} Y_T(f) = \int_{-\infty}^{\infty} y(t) e^{-i 2 \pi f t} dt = Y(f).\]</div>
+<p>Can we also get our signal back?
+We insert <span class="math notranslate nohighlight">\(c_n = Y_T(f_n) \cdot \frac{1}{T}\)</span> into the Fourier series.
+The distance between two neighboring frequencies is <span class="math notranslate nohighlight">\(\Delta f = f_0 = 1/T\)</span>, so we can write</p>
 <div class="math notranslate nohighlight" id="equation-eq-transform-step1">
-<span class="eqno">(32)<a class="headerlink" href="#equation-eq-transform-step1" title="Permalink to this equation">#</a></span>\[\begin{split}y(t) =&amp; \lim_{T \rightarrow \infty} \sum\limits_{n=-\infty}^{\infty} (Tc_n) e^{i 2 \pi n t / T} \frac{1}{T}\\
-=&amp; \lim_{T \rightarrow \infty} \sum\limits_{n=-\infty}^{\infty} \left( \int_T y(\tau) e^{-i 2 \pi n \tau / T} d\tau \right) e^{i 2 \pi n t / T} \frac{1}{T}\\
-=&amp; \int_{-\infty}^{\infty} \left( \int_{-\infty}^{\infty} y(\tau) e^{-i 2 \pi f \tau} d\tau \right) e^{i 2 \pi f t} df\\
-=&amp; \int_{-\infty}^\infty Y(f) e^{i 2 \pi f t} df\end{split}\]</div>
-<p>where <span class="math notranslate nohighlight">\(\Delta f = f_0 = 1 / T\)</span> thus for <span class="math notranslate nohighlight">\(T \rightarrow \infty\)</span>, <span class="math notranslate nohighlight">\(\Delta f\)</span> approaches <span class="math notranslate nohighlight">\(df\)</span> and with</p>
+<span class="eqno">(31)<a class="headerlink" href="#equation-eq-transform-step1" title="Permalink to this equation">#</a></span>\[\begin{split}\begin{split}
+y(t) &amp;= \lim_{T \rightarrow \infty} \sum\limits_{n=-\infty}^{\infty} c_n e^{i 2 \pi n t / T}\\
+&amp;= \lim_{T \rightarrow \infty} \sum\limits_{n=-\infty}^{\infty} Y_T(f_n) e^{i 2 \pi f_n t} \Delta f\\
+&amp;= \int_{-\infty}^\infty Y(f) e^{i 2 \pi f t} df.
+\end{split}\end{split}\]</div>
+<p>The second line is a sum of thin rectangles of width <span class="math notranslate nohighlight">\(\Delta f\)</span>.
+If <span class="math notranslate nohighlight">\(\Delta f\)</span> approaches zero, the sum becomes an integral.
+This is no rigorous proof, but it shows where the two formulas come from.</p>
+<p>There is also a direct connection between the two spectra.
+If we take a signal that is zero outside of an interval of length <span class="math notranslate nohighlight">\(T\)</span> and repeat it with period <span class="math notranslate nohighlight">\(T\)</span>, the coefficients of the <a class="reference internal" href="fourier-series.html#def-fourier-series-exp"><span class="std std-ref">Fourier series</span></a> of the repeated signal are samples of the Fourier transform of the original signal:</p>
 <div class="math notranslate nohighlight">
-\[Y(f) = \int_{-\infty}^\infty y(t) e^{-i 2\pi f t} dt\]</div>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-\lim_{T \rightarrow \infty} T c_n = Y\left( n \cdot \frac{1}{T}\right) = Y(f)
-\end{equation*}\]</div>
-<p>Everything works out.
-Thus we can use the <em>Fourier transform</em> to compute the coefficients for the <em><a class="reference internal" href="fourier-series.html#def-fourier-series-exp"><span class="std std-ref">Fourier series</span></a></em>.</p>
+\[c_n = \frac{1}{T} Y\left(\frac{n}{T}\right).\]</div>
 <p>Evaluating <span class="math notranslate nohighlight">\(Y(f) \in \mathbb{C}\)</span> for all values of <span class="math notranslate nohighlight">\(f\)</span> produces the <strong>frequency-domain</strong> function.
-Similar to <span class="math notranslate nohighlight">\(Y(n)\)</span> of the <em>Fourier series</em>, the complex number <span class="math notranslate nohighlight">\(Y(f)\)</span> (a <a class="reference internal" href="complex.html#def-phasor"><span class="std std-ref">phasor</span></a>), conveys both <strong>amplitude</strong> and <strong>phase</strong> of the <strong>frequency</strong> <span class="math notranslate nohighlight">\(f\)</span>.</p>
-<p>The effect of multiplying <span class="math notranslate nohighlight">\(y(t)\)</span> by <span class="math notranslate nohighlight">\(e^{-i2\pi f t}\)</span> is to subtract <span class="math notranslate nohighlight">\(f\)</span> from every frequency component of <span class="math notranslate nohighlight">\(y(t)\)</span>.
-So the component that was at <span class="math notranslate nohighlight">\(f\)</span> ends up at zero hertz.
-The integral produces its amplitude because all the other components are orthogonal and consequently integrate to zero over an infinite interval.
+Similar to <span class="math notranslate nohighlight">\(Y(n)\)</span> of the <em>Fourier series</em>, the complex number <span class="math notranslate nohighlight">\(Y(f)\)</span> conveys information about <strong>amplitude</strong> and <strong>phase</strong> of the <strong>frequency</strong> <span class="math notranslate nohighlight">\(f\)</span>.
+However, there is a difference: <span class="math notranslate nohighlight">\(Y(f)\)</span> is a <em>density</em>.
+Since the signal is made of infinitely many frequencies, a single frequency contributes (almost) nothing.
+Only a range of frequencies has a measurable amplitude, similar to a wire that has a weight per meter while a single point of it weighs nothing.</p>
+<p>What does the integral do?
+Multiplying <span class="math notranslate nohighlight">\(y(t)\)</span> by <span class="math notranslate nohighlight">\(e^{-i2\pi f t}\)</span> subtracts <span class="math notranslate nohighlight">\(f\)</span> from every frequency component of <span class="math notranslate nohighlight">\(y(t)\)</span>.
+So the component that was at <span class="math notranslate nohighlight">\(f\)</span> ends up at zero hertz, i.e., it stops rotating and adds up.
+All the other components keep rotating and average out.
 In section <a class="reference internal" href="fourier-series.html#sec-similarity-of-functions"><span class="std std-ref">Similarity of Periodic Functions</span></a>, I tried to give an intuition for this phenomenon.</p>
 <div class="definition admonition" id="def-inverse-fourier-transform-exp">
 <p class="admonition-title">Inverse Fourier Transform (IFT)</p>
 <p>Under suitable conditions <span class="math notranslate nohighlight">\(y: \mathbb{R} \rightarrow \mathbb{C}\)</span> can be represented as a recombination of <em>complex exponentials</em> of all possible frequencies, called <em>inverse Fourier transform (IFT)</em>:</p>
 <div class="math notranslate nohighlight" id="equation-eq-inverse-fourier-transform-exp">
-<span class="eqno">(33)<a class="headerlink" href="#equation-eq-inverse-fourier-transform-exp" title="Permalink to this equation">#</a></span>\[\mathcal{F}^{-1}\{Y\} = y(t) = \int\limits_{-\infty}^\infty Y(f) e^{i2\pi f t} df, \quad \forall t \in \mathbb{R}.\]</div>
+<span class="eqno">(32)<a class="headerlink" href="#equation-eq-inverse-fourier-transform-exp" title="Permalink to this equation">#</a></span>\[\mathcal{F}^{-1}\{Y\} = y(t) = \int\limits_{-\infty}^\infty Y(f) e^{i2\pi f t} df, \quad \forall t \in \mathbb{R}.\]</div>
 <p>The inverse transform of function <span class="math notranslate nohighlight">\(Y(f)\)</span> at time <span class="math notranslate nohighlight">\(t\)</span> is given by the complex number <span class="math notranslate nohighlight">\(y(t)\)</span>.</p>
 </div>
 <p>The pair <span class="math notranslate nohighlight">\((y, Y)\)</span> are called <em>Fourier integral pair</em> or <em>Fourier transform pair</em> and we define <span class="math notranslate nohighlight">\(\mathcal{F}\)</span> to be the Fourier transform operator with</p>
@@ -597,7 +601,8 @@ In section <a class="reference internal" href="fourier-series.html#sec-similarit
 Real-valued functions are just a special case where <span class="math notranslate nohighlight">\(y(t) = \overline{y(t)}\)</span> which implies</p>
 <div class="math notranslate nohighlight">
 \[Y(-f) = \overline{Y(f)},\]</div>
-<p>i.e., we do not have to remember or compute anything for negative frequencies.</p>
+<p>i.e., we do not have to remember or compute anything for negative frequencies.
+The magnitudes for <span class="math notranslate nohighlight">\(f\)</span> and <span class="math notranslate nohighlight">\(-f\)</span> are equal, and the phases only differ in their sign.</p>
 </section>
 
     <script type="text/x-thebe-config">

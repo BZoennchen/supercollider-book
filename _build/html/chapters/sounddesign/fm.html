@@ -244,6 +244,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="math/dft.html">Discrete Fourier Transform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="math/convolution.html">Convolution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="math/z-transform.html">z-Transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="math/poles-and-zeros.html">Poles and Zeros</a></li>
 <li class="toctree-l2"><a class="reference internal" href="math/lti-filters.html">LTI Filters</a></li>
 </ul>
 </li>
@@ -564,8 +565,8 @@ As a consequence of the success of <em>FM synthesis</em>, the company sold milli
 <section id="theory">
 <h2>Theory<a class="headerlink" href="#theory" title="Permalink to this headline">#</a></h2>
 <p>Let us start with the very basic equation of a sine wave.</p>
-<div class="amsmath math notranslate nohighlight" id="equation-499df0cb-a0b4-405f-a779-abc7aeac0fbb">
-<span class="eqno">(90)<a class="headerlink" href="#equation-499df0cb-a0b4-405f-a779-abc7aeac0fbb" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-952f2019-f7dc-406d-9c5e-93b56ecaf609">
+<span class="eqno">(91)<a class="headerlink" href="#equation-952f2019-f7dc-406d-9c5e-93b56ecaf609" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y(t) = A \cdot \sin\left(2\pi \int_0^t f(\tau) d\tau \right),
 \end{equation}\]</div>
 <p>where <span class="math notranslate nohighlight">\(t\)</span> is the time, <span class="math notranslate nohighlight">\(f(t)\)</span> is the frequency and <span class="math notranslate nohighlight">\(A\)</span> the (maximal) amplitude.
@@ -573,13 +574,13 @@ If the frequency is constant, i.e. <span class="math notranslate nohighlight">\(
 However, if the frequency changes over time, we have to sum up, i.e. integrate, all past frequencies to get the current phase.
 This is exactly what an oscillator such as <a class="reference external" href="https://doc.sccode.org/Classes/SinOsc.html">SinOsc</a> does for us if we modulate its <code class="docutils literal notranslate"><span class="pre">freq</span></code> argument.
 For frequency modulation, <span class="math notranslate nohighlight">\(f(t)\)</span> is not a constant but a function over time which looks like the following</p>
-<div class="amsmath math notranslate nohighlight" id="equation-35b14b42-cacd-4342-914f-061a765e02a9">
-<span class="eqno">(91)<a class="headerlink" href="#equation-35b14b42-cacd-4342-914f-061a765e02a9" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-dde7ae5f-afd0-479a-b2e9-758cc8c7eb91">
+<span class="eqno">(92)<a class="headerlink" href="#equation-dde7ae5f-afd0-479a-b2e9-758cc8c7eb91" title="Permalink to this equation">#</a></span>\[\begin{equation}
 f(t) = \left[ f_\text{car} + A_{\text{mod}} \cdot \sin(2\pi f_{\text{mod}} \cdot t) \right].
 \end{equation}\]</div>
 <p>In summary, we get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-b06a9039-7684-4c40-a7dd-07f57aa0f253">
-<span class="eqno">(92)<a class="headerlink" href="#equation-b06a9039-7684-4c40-a7dd-07f57aa0f253" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-abd6341a-ab0f-4ae2-a884-58ccb402940f">
+<span class="eqno">(93)<a class="headerlink" href="#equation-abd6341a-ab0f-4ae2-a884-58ccb402940f" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y(t) = A_{\text{car}} \cdot \sin\left(2\pi f_\text{car} \cdot t + \frac{A_{\text{mod}}}{f_{\text{mod}}} \cdot \left[ 1 - \cos(2\pi f_{\text{mod}} \cdot t) \right] \right),
 \end{equation}\]</div>
 <p>which looks very intimidating but don’t worry and just experiment with it!</p>
@@ -695,7 +696,7 @@ To make the distortion more prominent, we have to increase the amplitude of the 
 <figure class="align-default" id="fig-fm-cycle-high-freq">
 <a class="reference internal image-reference" href="../../_images/fm-cycle-high-freq.png"><img alt="../../_images/fm-cycle-high-freq.png" src="../../_images/fm-cycle-high-freq.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 66 </span><span class="caption-text">One cycle of <span class="math notranslate nohighlight">\(y(t)\)</span> for a high frequency modulation frequency.</span><a class="headerlink" href="#fig-fm-cycle-high-freq" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 71 </span><span class="caption-text">One cycle of <span class="math notranslate nohighlight">\(y(t)\)</span> for a high frequency modulation frequency.</span><a class="headerlink" href="#fig-fm-cycle-high-freq" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>If we look at the stethoscope, we observe multiple sidebands, i.e., there are numerous frequencies apart from the fundamental frequency (which is equal to the carrier frequency) present.
@@ -708,7 +709,7 @@ Fortunately, there is a formula for the frequencies <span class="math notranslat
 <figure class="align-default" id="fig-fm-side-band-frequencies">
 <a class="reference internal image-reference" href="../../_images/fm-side-band-frequencies.png"><img alt="../../_images/fm-side-band-frequencies.png" src="../../_images/fm-side-band-frequencies.png" style="width: 200px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 67 </span><span class="caption-text">Snapshot of the stethoscope using a logarithmic frequency scale (<span class="math notranslate nohighlight">\(x\)</span>-axis).</span><a class="headerlink" href="#fig-fm-side-band-frequencies" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 72 </span><span class="caption-text">Snapshot of the stethoscope using a logarithmic frequency scale (<span class="math notranslate nohighlight">\(x\)</span>-axis).</span><a class="headerlink" href="#fig-fm-side-band-frequencies" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>If we want to keep the same sideband relation for different carrier frequencies, we have to compute the <em>modulation frequency</em> based on the <em>carrier frequency</em>.
@@ -772,7 +773,7 @@ This amplitude is given by the <em>Bessel function (of first kind)</em>:</p>
 <figure class="align-default" id="fig-bessel-function">
 <a class="reference internal image-reference" href="../../_images/bessel-function.png"><img alt="../../_images/bessel-function.png" src="../../_images/bessel-function.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 68 </span><span class="caption-text">Plot of Bessel function of the first kind, <span class="math notranslate nohighlight">\(J_n(x)\)</span>, for integer orders <span class="math notranslate nohighlight">\(n = 0, 1, 2\)</span>.
+<p><span class="caption-number">Fig. 73 </span><span class="caption-text">Plot of Bessel function of the first kind, <span class="math notranslate nohighlight">\(J_n(x)\)</span>, for integer orders <span class="math notranslate nohighlight">\(n = 0, 1, 2\)</span>.
 Figure made by Inductiveload - Own work, made with Inkscape, Public Domain, <a class="reference external" href="https://commons.wikimedia.org/w/index.php?curid=3564725">link</a>.</span><a class="headerlink" href="#fig-bessel-function" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
@@ -792,8 +793,8 @@ The larger the index, the larger the bandwidth.</p>
 <section id="summary">
 <h2>Summary<a class="headerlink" href="#summary" title="Permalink to this headline">#</a></h2>
 <p>Given <span class="math notranslate nohighlight">\(f_\text{car}\)</span>, <span class="math notranslate nohighlight">\(r_\text{mod}\)</span>, <span class="math notranslate nohighlight">\(\beta_\text{max}\)</span> we compute <span class="math notranslate nohighlight">\(f_\text{mod}\)</span> and  <span class="math notranslate nohighlight">\(A_\text{mod}\)</span> by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-1a61e956-439f-4a33-b147-8a81522a61a9">
-<span class="eqno">(93)<a class="headerlink" href="#equation-1a61e956-439f-4a33-b147-8a81522a61a9" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-ff9f6c09-81fe-43bf-948f-866515564c53">
+<span class="eqno">(94)<a class="headerlink" href="#equation-ff9f6c09-81fe-43bf-948f-866515564c53" title="Permalink to this equation">#</a></span>\[\begin{equation}
 f_\text{mod} = f_\text{car} \cdot r^{-1}_\text{mod} \text{ and } A_\text{mod} = f_\text{mod} \cdot \beta_\text{max}.
 \end{equation}\]</div>
 </section>

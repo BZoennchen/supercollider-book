@@ -244,6 +244,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="dft.html">Discrete Fourier Transform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="convolution.html">Convolution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="z-transform.html">z-Transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="poles-and-zeros.html">Poles and Zeros</a></li>
 <li class="toctree-l2"><a class="reference internal" href="lti-filters.html">LTI Filters</a></li>
 </ul>
 </li>
@@ -541,7 +542,7 @@ By <em>transforming</em> the representation of a signal, we can catapult ourselv
 <p>Take the example of the simplest analog signal of all, a sine wave of period <span class="math notranslate nohighlight">\(1\)</span> second and amplitude 1:</p>
 <div class="math notranslate nohighlight">
 \[y(t) = \sin(2\pi \cdot t)\]</div>
-<p>An alternative representation would be</p>
+<p>If we ignore the phase, an alternative representation would be</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 Y(\Omega) = \begin{cases}
@@ -558,9 +559,10 @@ For example, the (periodic) <a class="reference internal" href="../additive-synt
 <div class="math notranslate nohighlight">
 \[    y_\text{saw}(t) = -\frac{2A}{\pi} \sum_{k=1}^{\infty} (-1)^k \frac{\sin(2\pi k f t)}{k}.\]</div>
 </div>
-<p>In mathematics, the meaning of <em>transform</em> and <em>transformation</em> is somewhat specific, but it still is relatively wide or loose.
-It is called a mathematical quantity obtained from a given quantity by an algebraic, geometric, or functional operation.
-And in <em>transform theory</em>, mathematicians talk about a suitable choice of a function called <em>kernel</em> (from the German <em>nucleus</em> or <em>core</em>), by which a problem may be simplified.</p>
+<p>In mathematics, the words <em>transform</em> and <em>transformation</em> are used in a relatively loose way.
+In general, a <em>transform</em> turns one mathematical object, e.g. a function, into another one by an algebraic, geometric, or functional operation.
+The transforms in this chapter all follow the same recipe: multiply the signal by a suitable function, called <em>kernel</em> (from the German <em>Kern</em>, i.e., <em>nucleus</em> or <em>core</em>), and sum up (integrate) the result.
+If the kernel is chosen well, a difficult problem becomes a simple one.</p>
 <p>In 1822 <em>Jean-Baptiste Joseph Fourier</em> discovered a truly remarkable <em>transformation</em> which gives us insights into our knowledge of waveforms in general and music in particular.
 He claimed that any <em>periodic</em> function, whether continuous or discontinuous, can be transformed into a series of sines.
 That important work was corrected to</p>
@@ -609,7 +611,7 @@ The note played is A0 = 27.5 Hz.</p>
 <div class="cell tag_remove-input docutils container">
 <div class="cell_output docutils container">
 <figure class="align-default" id="waveform-frequency">
-<a class="reference internal image-reference" href="../../../_images/183c716ab1dd3f746b2c885b50f94de1e9462006ffdbd9b5e6ce81b635c10db3.png"><img alt="../../../_images/183c716ab1dd3f746b2c885b50f94de1e9462006ffdbd9b5e6ce81b635c10db3.png" src="../../../_images/183c716ab1dd3f746b2c885b50f94de1e9462006ffdbd9b5e6ce81b635c10db3.png" style="width: 700px;" /></a>
+<a class="reference internal image-reference" href="../../../_images/97bfbf6c5a21f4c220253a5620ba7471486be7d7d532fe98b12d82cf91e156d0.png"><img alt="../../../_images/97bfbf6c5a21f4c220253a5620ba7471486be7d7d532fe98b12d82cf91e156d0.png" src="../../../_images/97bfbf6c5a21f4c220253a5620ba7471486be7d7d532fe98b12d82cf91e156d0.png" style="width: 700px;" /></a>
 <figcaption>
 <p><span class="caption-number">Fig. 19 </span><span class="caption-text">Fourier coefficients, i.e., the audio signal in the frequency domain.</span><a class="headerlink" href="#waveform-frequency" title="Permalink to this image">#</a></p>
 </figcaption>
@@ -652,7 +654,7 @@ The piano might also be out of tune.</p>
 <div class="cell tag_remove-input docutils container">
 <div class="cell_output docutils container">
 <figure class="align-default" id="synthetic-waveform-frequency">
-<a class="reference internal image-reference" href="../../../_images/3f1ce3e15dc570ade39d0d12c2a66e18c4e8a0d49dc511f0b292f72e104b153f.png"><img alt="../../../_images/3f1ce3e15dc570ade39d0d12c2a66e18c4e8a0d49dc511f0b292f72e104b153f.png" src="../../../_images/3f1ce3e15dc570ade39d0d12c2a66e18c4e8a0d49dc511f0b292f72e104b153f.png" style="width: 700px;" /></a>
+<a class="reference internal image-reference" href="../../../_images/880615782808a8de64e7bd064600cbfc28ca401ba715c32c33453cddb6feb512.png"><img alt="../../../_images/880615782808a8de64e7bd064600cbfc28ca401ba715c32c33453cddb6feb512.png" src="../../../_images/880615782808a8de64e7bd064600cbfc28ca401ba715c32c33453cddb6feb512.png" style="width: 700px;" /></a>
 <figcaption>
 <p><span class="caption-number">Fig. 21 </span><span class="caption-text">Synthetic Fourier coefficients, i.e., the audio signal in the frequency domain.</span><a class="headerlink" href="#synthetic-waveform-frequency" title="Permalink to this image">#</a></p>
 </figcaption>
@@ -675,14 +677,18 @@ Let’s ignore the phase for a moment.
 For now we assume that all phases are zero.</p>
 <p>The question that we have to answer is: how much of a specific sinusoid is in <span class="math notranslate nohighlight">\(y(t)\)</span>.
 If the answer is <em>a lot</em>, then the amplitude of the respective sinusoid should be large.
-Therefore, computing <em>sinusoids</em> that are <strong>similar</strong> to <span class="math notranslate nohighlight">\(y(t)\)</span> seems to be a good starting point.
-Instead of similarity one speaks of <em>cross-correlation</em> which is a measure of similarity of two series as a function of the displacement of one relative to the other, also known as <em>sliding dot product</em> or <em>sliding inner-product</em>.</p>
-<p>Functions are similar if their product result in a positive function.
-In other words, if the integral of their product is positive.</p>
+Therefore, measuring how <strong>similar</strong> a sinusoid is to <span class="math notranslate nohighlight">\(y(t)\)</span> seems to be a good starting point.</p>
+<p>How can we measure the similarity of two functions?
+We multiply them and integrate the product over one period.
+Wherever both functions have the same sign, the product is positive; wherever they have different signs, it is negative.
+If they mostly agree, the integral is a large positive number.
+If agreement and disagreement balance each other out, the integral is zero.</p>
+<p>If we compute this number for every possible displacement of one function relative to the other, we get the so-called <em>cross-correlation</em>, also known as <em>sliding dot product</em> or <em>sliding inner product</em>.
+We will need this idea later to find the phases.</p>
 <p>In the following plot we can see this intuition at play.
-The integral of <span class="math notranslate nohighlight">\(\sin(2\pi t)^2\)</span> gives us <span class="math notranslate nohighlight">\(0.5\)</span>, i.e., there is a lot of <span class="math notranslate nohighlight">\(\sin(2\pi t)\)</span> in <span class="math notranslate nohighlight">\(\sin(2\pi t)\)</span>.
+The integral of <span class="math notranslate nohighlight">\(\sin(2\pi t)^2\)</span> over one second gives us <span class="math notranslate nohighlight">\(0.5\)</span>, i.e., there is a lot of <span class="math notranslate nohighlight">\(\sin(2\pi t)\)</span> in <span class="math notranslate nohighlight">\(\sin(2\pi t)\)</span>.
 We also get a positive value for the integral of <span class="math notranslate nohighlight">\(\sin(2\pi t)\)</span> multiplied with the <a class="reference internal" href="../additive-synthesis/1-waveforms.html#sec-sawtooth-wave"><span class="std std-ref">sawtooth wave</span></a>.
-The integrals of the other products are zero.</p>
+The integrals of the other products over the plotted range are zero.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span> <span class="c1">// generate the y(t) * sin(2*pi*u)</span>
 <span class="p">{[</span>
     <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> 
@@ -700,7 +706,8 @@ The integrals of the other products are zero.</p>
 </figure>
 </div>
 </div>
-<p>Let’s have a look at the sum of the first terms of the <a class="reference internal" href="../additive-synthesis/1-waveforms.html#sec-sawtooth-wave"><span class="std std-ref">sawtooth wave</span></a>:</p>
+<p>Let’s have a look at the sum of the first terms of a <a class="reference internal" href="../additive-synthesis/1-waveforms.html#sec-sawtooth-wave"><span class="std std-ref">sawtooth wave</span></a>.
+To keep the formula simple, I use a sawtooth that falls instead of rises, so there are no alternating signs:</p>
 <div class="math notranslate nohighlight">
 \[y(t) = \sum_{k=1}^8 \frac{1}{k}\sin(2\pi \cdot k \cdot t).\]</div>
 <p>For shorthand let us also define the product with a sine wave of a certain frequency of <span class="math notranslate nohighlight">\(n \in \mathbb{N}\)</span> Hz:</p>
@@ -724,7 +731,7 @@ The integrals of the other products are zero.</p>
 <p>We get</p>
 <div class="math notranslate nohighlight">
 \[\int_0^1 g_1(t)dt = \frac{1}{2}, \int_0^1 g_2(t)dt = \frac{1}{4}, \int_0^1 g_3(t)dt = \frac{1}{6}, \int_0^1 g_4(t)dt = \frac{1}{8}, \ldots\]</div>
-<p>In general we get</p>
+<p>In general, for <span class="math notranslate nohighlight">\(n = 1, \ldots, 8\)</span>, we get</p>
 <div class="math notranslate nohighlight">
 \[    \int_0^1 g_n(t)dt = \frac{1}{2n}.\]</div>
 <p>Why is that? Well because <span class="math notranslate nohighlight">\(\forall n \in \mathbb{N}:\)</span></p>
@@ -735,15 +742,16 @@ The integrals of the other products are zero.</p>
 \[\int_0^1 \frac{1}{n}\sin(2\pi \cdot n \cdot t)^2 dt = \frac{1}{n} \int_0^1 \sin(2\pi \cdot n \cdot t)^2 dt = \frac{1}{2n}\]</div>
 <p>holds <strong>and</strong></p>
 <div class="math notranslate nohighlight" id="equation-eq-perp-sines">
-<span class="eqno">(26)<a class="headerlink" href="#equation-eq-perp-sines" title="Permalink to this equation">#</a></span>\[\begin{split}
+<span class="eqno">(25)<a class="headerlink" href="#equation-eq-perp-sines" title="Permalink to this equation">#</a></span>\[\begin{split}
 \forall n, m \in \mathbb{N}, n \neq m: 
 \int_0^1 \sin(2\pi \cdot n \cdot t) \cdot \sin(2\pi \cdot m \cdot t) dt = 0
 \end{split}\]</div>
 <p>holds.
-Finally, using Eq. <a class="reference internal" href="#equation-eq-perp-sines">(26)</a> and the rule of integration for addition, we can follow that</p>
+Finally, using Eq. <a class="reference internal" href="#equation-eq-perp-sines">(25)</a> and the rule of integration for addition, we can conclude that</p>
 <div class="math notranslate nohighlight">
 \[\int_0^1 g_n(t) dt = \frac{1}{n}\int_0^1 \sin(2\pi \cdot n \cdot t)^2 dt = \frac{1}{2n}\]</div>
-<p>holds because all terms integrate to zero except where <span class="math notranslate nohighlight">\(n=m\)</span>.</p>
+<p>holds because all terms integrate to zero except for the one with the same frequency <span class="math notranslate nohighlight">\(n\)</span>.
+So multiplying by a sine wave and integrating works like a filter: it picks exactly <strong>one</strong> sine wave out of the sum and tells us its amplitude (divided by 2)!</p>
 <div class="theorem admonition" id="theorem-perp-sine">
 <p class="admonition-title">Perpendicular Functions</p>
 <p>For all frequencies <span class="math notranslate nohighlight">\(n, m \in \mathbb{N}\)</span> with <span class="math notranslate nohighlight">\(n \neq m\)</span></p>
@@ -772,23 +780,25 @@ Finally, using Eq. <a class="reference internal" href="#equation-eq-perp-sines">
 <p>We say that these functions are <strong>perpendicular</strong> to each other because their scalar product (the integral of their product) is zero!</p>
 <p>Following up on this, the similarity measure of two functions is similar to the similarity of two vectors.
 One way to compare two vectors <span class="math notranslate nohighlight">\(\mathbf{a} = (a_1, \ldots, a_n)\)</span> and <span class="math notranslate nohighlight">\(\mathbf{b} = (b_1, \ldots, b_n)\)</span> is to compute their <em>inner product</em>.
-If two vectors <span class="math notranslate nohighlight">\(\mathbf{a}, \mathbf{b}\)</span> are perpendicular, i.e., if they are very different, their <em>inner product</em></p>
+If two vectors <span class="math notranslate nohighlight">\(\mathbf{a}, \mathbf{b}\)</span> are perpendicular, i.e., if they have nothing in common, their <em>inner product</em></p>
 <div class="math notranslate nohighlight">
-\[&lt;\mathbf{a}, \mathbf{b}&gt; := \sum\limits_{i=1}^n a_i \cdot b_i\]</div>
+\[\langle \mathbf{a}, \mathbf{b} \rangle := \sum\limits_{i=1}^n a_i \cdot b_i\]</div>
 <p>is zero.
-Their inner product is large if they are similar.
-We can define the inner product of two functions <span class="math notranslate nohighlight">\(h: \mathbb{R} \rightarrow \mathbb{R}\)</span> and <span class="math notranslate nohighlight">\(g: \mathbb{R} \rightarrow \mathbb{R}\)</span> in a similar fashion.
-The sum changes to an integral.</p>
+For vectors of a given length, the inner product is largest if they point in the same direction.
+We can define the inner product of two periodic functions <span class="math notranslate nohighlight">\(h\)</span> and <span class="math notranslate nohighlight">\(g\)</span> in a similar fashion.
+The sum changes to an integral over one period.</p>
 <div class="definition admonition" id="def-scalar-product">
 <p class="admonition-title">Inner Product of two Functions</p>
-<p>Let <span class="math notranslate nohighlight">\(h: \mathbb{R} \rightarrow \mathbb{R}\)</span> and <span class="math notranslate nohighlight">\(g: \mathbb{R} \rightarrow \mathbb{R}\)</span> then</p>
+<p>Let <span class="math notranslate nohighlight">\(h: \mathbb{R} \rightarrow \mathbb{R}\)</span> and <span class="math notranslate nohighlight">\(g: \mathbb{R} \rightarrow \mathbb{R}\)</span> be two <span class="math notranslate nohighlight">\(T\)</span>-periodic functions, then</p>
 <div class="math notranslate nohighlight" id="equation-eq-inner-product">
-<span class="eqno">(27)<a class="headerlink" href="#equation-eq-inner-product" title="Permalink to this equation">#</a></span>\[    &lt;h,g&gt; := \int_{t \in \mathbb{R}} h(t)g(t) dt\]</div>
+<span class="eqno">(26)<a class="headerlink" href="#equation-eq-inner-product" title="Permalink to this equation">#</a></span>\[    \langle h,g \rangle := \int_0^T h(t)g(t) dt\]</div>
 <p>is the inner product of <span class="math notranslate nohighlight">\(h\)</span> and <span class="math notranslate nohighlight">\(g\)</span>.
-It is a measure of the similarity of <span class="math notranslate nohighlight">\(h\)</span> and <span class="math notranslate nohighlight">\(g\)</span>.</p>
+It is a measure of the similarity of <span class="math notranslate nohighlight">\(h\)</span> and <span class="math notranslate nohighlight">\(g\)</span>.
+For complex-valued functions, <span class="math notranslate nohighlight">\(g(t)\)</span> is replaced by its <a class="reference internal" href="complex.html#def-complex-conjugate"><span class="std std-ref">conjugate</span></a> <span class="math notranslate nohighlight">\(\overline{g(t)}\)</span>.</p>
 </div>
-<p>We can conclude that our steps work if <span class="math notranslate nohighlight">\(y(t)\)</span> is not a sawtooth wave but also if some frequencies are missing.
-However, if some sine waves are shifted or if their frequencies are non-integral, it is not yet clear that our steps still work.</p>
+<p>None of these steps depends on the sawtooth wave.
+They work for any sum of sine waves with integer frequencies, no matter what their amplitudes are; if a frequency is missing, the integral is zero.
+However, two questions are still open: what if the sine waves are shifted, i.e., have different phases, and what if the period of the signal is not one second?</p>
 </section>
 <section id="fourier-synthesis">
 <h2>Fourier Synthesis<a class="headerlink" href="#fourier-synthesis" title="Permalink to this headline">#</a></h2>
@@ -800,7 +810,7 @@ The process of constructing a periodic function by a <em>Fourier series</em> is 
 The frequency of each wave in the sum is an integer multiple of the periodic function’s fundamental frequency.
 The <em>Fourier series</em> in amplitude-phase form <span class="math notranslate nohighlight">\(y_N(t)\)</span> of a periodic function <span class="math notranslate nohighlight">\(y(t)\)</span> is defined by</p>
 <div class="math notranslate nohighlight" id="equation-eq-fourier-series">
-<span class="eqno">(28)<a class="headerlink" href="#equation-eq-fourier-series" title="Permalink to this equation">#</a></span>\[y_N(t) = \frac{A_0}{2} + \sum\limits_{n=1}^N A_n \cdot \cos\left(\frac{2\pi \cdot n}{T}t - \phi_n\right)\]</div>
+<span class="eqno">(27)<a class="headerlink" href="#equation-eq-fourier-series" title="Permalink to this equation">#</a></span>\[y_N(t) = \frac{A_0}{2} + \sum\limits_{n=1}^N A_n \cdot \cos\left(\frac{2\pi \cdot n}{T}t - \phi_n\right)\]</div>
 <p>where <span class="math notranslate nohighlight">\(N\)</span> is potentially equal to infinity.
 <span class="math notranslate nohighlight">\(T = \frac{1}{f_0}\)</span> is the period of <span class="math notranslate nohighlight">\(y(t)\)</span>, <span class="math notranslate nohighlight">\(A_n\)</span> is the <span class="math notranslate nohighlight">\(n\)</span>-th harmonic’s <em>amplitude</em> and <span class="math notranslate nohighlight">\(\phi_n\)</span> is its <em>phase (shift)</em>.
 <span class="math notranslate nohighlight">\(A_0/2\)</span> is the direct current (DC) component/bias, with</p>
@@ -810,7 +820,8 @@ The <em>Fourier series</em> in amplitude-phase form <span class="math notranslat
 <span class="math notranslate nohighlight">\(f_0\)</span> is the <em>fundamental frequency</em> of the signal.</p>
 </div>
 <p>Except for pathological functions, any periodic function can be represented by a <em>Fourier series (FS)</em> that converges.
-Convergence of <em>Fourier series</em> means that as more and more harmonics from the series are summed, each successive partial <em>Fourier series sum</em> will better approximate the function, and will equal the function with a potentially infinite number of harmonics.</p>
+Convergence of <em>Fourier series</em> means that as more and more harmonics from the series are summed, each successive partial <em>Fourier series sum</em> will better approximate the function, and will equal the function with a potentially infinite number of harmonics.
+There is one exception: where the function jumps, like the sawtooth wave, the series converges to the midpoint of the jump, and each partial sum overshoots a little bit right before and after it (this is called the <em>Gibbs phenomenon</em>).</p>
 <p>Still, we did not prove completeness, that is, that we really can represent <strong>all</strong> periodic functions in this way.
 For that one has to prove that our orthogonal functions are in fact a <em>complete basis</em> for <span class="math notranslate nohighlight">\(L^2([0,T])\)</span>, meaning that if a function <span class="math notranslate nohighlight">\(h\)</span> is orthogonal to all our basis, it follows that <span class="math notranslate nohighlight">\(h = 0\)</span> (in <span class="math notranslate nohighlight">\(L^2\)</span>)!
 We will not prove this because it is not important for our application but it is true.
@@ -827,33 +838,35 @@ This transform thus can generate frequency domain representations of non-periodi
 <section id="fourier-analysis">
 <h2>Fourier Analysis<a class="headerlink" href="#fourier-analysis" title="Permalink to this headline">#</a></h2>
 <p>Until now, we assumed that all <em>phase shifts</em> are zero and that the period of the fundamental <span class="math notranslate nohighlight">\(T\)</span> is <span class="math notranslate nohighlight">\(1\)</span>.
-Then we concluded that if we compute the integral of signal <span class="math notranslate nohighlight">\(y(t)\)</span>—a sawtooth wave—multiplied with a sinusoid of the same phase we get:</p>
+Then we concluded that if we compute the integral of the signal <span class="math notranslate nohighlight">\(y(t)\)</span>—a sawtooth wave—multiplied by a sine wave of frequency <span class="math notranslate nohighlight">\(n \in \mathbb{N}\)</span> and the same phase, we get:</p>
 <ol class="arabic simple">
-<li><p>either some positive number <span class="math notranslate nohighlight">\(A_n \cdot T/2\)</span> (similarity) where <span class="math notranslate nohighlight">\(A_n\)</span> was the frequency intensity of frequency <span class="math notranslate nohighlight">\(n \in \mathbb{N}\)</span></p></li>
-<li><p>or zero, in this case <span class="math notranslate nohighlight">\(y(t)\)</span> is perpendicular to the sinusoid (non-similarity)</p></li>
+<li><p>some positive number <span class="math notranslate nohighlight">\(A_n/2\)</span> (similarity), where <span class="math notranslate nohighlight">\(A_n\)</span> is the amplitude of the frequency <span class="math notranslate nohighlight">\(n\)</span> in the signal,</p></li>
+<li><p>or zero, in which case <span class="math notranslate nohighlight">\(y(t)\)</span> is perpendicular to the sine wave (non-similarity).</p></li>
 </ol>
-<p>We can easily adapt to an arbitrary period <span class="math notranslate nohighlight">\(T\)</span> if we change the integrals accordingly.
-Then, to find the correct <em>phase</em> <span class="math notranslate nohighlight">\(\phi_n\)</span>, we can reformulate the problem of similarity into an optimization problem.
-Let’s say <span class="math notranslate nohighlight">\(y(t)\)</span> is our analog signal (it’s no longer a sawtooth wave but some arbitrary signal).
+<p>For an arbitrary period <span class="math notranslate nohighlight">\(T\)</span>, we integrate over <span class="math notranslate nohighlight">\(T\)</span> instead of <span class="math notranslate nohighlight">\(1\)</span>, and the first result becomes <span class="math notranslate nohighlight">\(A_n \cdot T/2\)</span>.
+Therefore, we multiply the integral by <span class="math notranslate nohighlight">\(2/T\)</span> to get <span class="math notranslate nohighlight">\(A_n\)</span>.</p>
+<p>To find the correct <em>phase</em> <span class="math notranslate nohighlight">\(\phi_n\)</span>, we use a simple idea: we shift the sinusoid until it is as similar as possible to the signal.
+In other words, we turn the problem of similarity into an optimization problem.
+Let’s say <span class="math notranslate nohighlight">\(y(t)\)</span> is our analog signal (it’s no longer a sawtooth wave but some arbitrary periodic signal).
 And let us reconsider the <em><a class="reference internal" href="#def-fourier-series"><span class="std std-ref">Fourier series</span></a></em>:</p>
 <div class="math notranslate nohighlight">
 \[y_N(t) = \frac{A_0}{2} + \sum\limits_{n=1}^N A_n \cdot \cos\left(\frac{2\pi \cdot n}{T}t - \phi_n\right).\]</div>
-<p>We can multiply a single term of the sum of <span class="math notranslate nohighlight">\(y_N(t)\)</span> with our signal <span class="math notranslate nohighlight">\(y(t)\)</span> and integrate over the period of our signal to compute the measure of similarity:</p>
+<p>We take a single sinusoid of the sum (with amplitude 1 and an unknown phase <span class="math notranslate nohighlight">\(\phi\)</span>), multiply it by our signal <span class="math notranslate nohighlight">\(y(t)\)</span>, integrate over one period, and multiply by <span class="math notranslate nohighlight">\(2/T\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[Y_n(\phi) = \frac{2}{T}\int_T y(t) \cdot \cos\left(\frac{2\pi \cdot n}{T}t - \phi\right) dt, \quad \phi \in [0;2\pi].\]</div>
-<p>Following our discussion at the start of section <a class="reference internal" href="#sec-similarity-of-functions"><span class="std std-ref">Similarity of Periodic Functions</span></a>, at the maximum of <span class="math notranslate nohighlight">\(Y_n(\phi)\)</span> the integral is equal to the <strong>amplitude</strong> <span class="math notranslate nohighlight">\(A_n \cdot T/2\)</span>.
-If the respective sinusoid is part of the <em>Fourier series</em></p>
+<p><span class="math notranslate nohighlight">\(Y_n(\phi)\)</span> tells us how similar the signal is to the sinusoid shifted by <span class="math notranslate nohighlight">\(\phi\)</span>.
+The <strong>amplitude</strong> <span class="math notranslate nohighlight">\(A_n\)</span> is the maximum of this function</p>
 <div class="math notranslate nohighlight">
 \[A_n = \max\limits_{\phi \in [0;2\pi]} Y_n(\phi)\]</div>
-<p>is non-zero, otherwise it is zero.
-Therefore, we multiply the integral by <span class="math notranslate nohighlight">\(2/T\)</span> to get <span class="math notranslate nohighlight">\(A_n\)</span>.
-Furthermore, we get the missing <strong>phase shift</strong> defined by</p>
+<p>and the <strong>phase shift</strong> <span class="math notranslate nohighlight">\(\phi_n\)</span> is the <span class="math notranslate nohighlight">\(\phi\)</span> for which the maximum is reached:</p>
 <div class="math notranslate nohighlight">
-\[\phi_n = \arg\max\limits_{\phi \in [0;2\pi]} Y_n(\phi)\]</div>
-<p>Using the equivalence of polar and Cartesian forms, that is,</p>
+\[\phi_n = \arg\max\limits_{\phi \in [0;2\pi]} Y_n(\phi).\]</div>
+<p>If the frequency <span class="math notranslate nohighlight">\(n/T\)</span> is not part of the signal, <span class="math notranslate nohighlight">\(Y_n(\phi)\)</span> is zero for all <span class="math notranslate nohighlight">\(\phi\)</span> and thus <span class="math notranslate nohighlight">\(A_n = 0\)</span>.</p>
+<p>Luckily, we do not have to try out all possible shifts.
+Any shifted cosine can be written as a mix of an unshifted cosine and an unshifted sine, that is,</p>
 <div class="math notranslate nohighlight">
 \[\cos\left(\frac{2\pi \cdot n}{T}t - \phi_n\right) \equiv \cos(\phi_n) \cdot \cos\left(\frac{2\pi \cdot n}{T}t \right) + \sin(\phi_n) \cdot \sin\left(\frac{2\pi \cdot n}{T}t \right)\]</div>
-<p>We can simplify <span class="math notranslate nohighlight">\(Y_n(\phi)\)</span>:</p>
+<p>Therefore, we can simplify <span class="math notranslate nohighlight">\(Y_n(\phi)\)</span>:</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 \begin{split}
@@ -862,18 +875,23 @@ Y_n(\phi) &amp;= \frac{2}{T}\int_T y(t) \cdot \cos\left(\frac{2\pi \cdot n}{T}t 
 &amp;= \cos(\phi) \cdot a_n + \sin(\phi) \cdot b_n.
 \end{split}
 \end{equation*}\]</div>
+<p>So two integrals, <span class="math notranslate nohighlight">\(a_n\)</span> and <span class="math notranslate nohighlight">\(b_n\)</span>, are enough to know <span class="math notranslate nohighlight">\(Y_n(\phi)\)</span> for every <span class="math notranslate nohighlight">\(\phi\)</span>.</p>
 <p>The derivative of <span class="math notranslate nohighlight">\(Y_n(\phi)\)</span> is zero at the <strong>phase</strong> of maximum correlation.
 Therefore,</p>
 <div class="math notranslate nohighlight">
 \[Y'_n(\phi_n) = -\sin(\phi_n) \cdot a_n + \cos(\phi_n) \cdot b_n = 0 \Rightarrow \tan(\phi_n) = \frac{b_n}{a_n}\]</div>
-<p>holds and the correlation peak value is:</p>
+<p>holds.
+The tangent has the same value at the maximum and at the minimum, so to get the maximum we have to consider the signs of <span class="math notranslate nohighlight">\(a_n\)</span> and <span class="math notranslate nohighlight">\(b_n\)</span>, i.e.,</p>
+<div class="math notranslate nohighlight">
+\[\phi_n = \text{arctan2}(b_n, a_n).\]</div>
+<p>The value at the maximum is:</p>
 <div class="math notranslate nohighlight">
 \[A_n = Y_n(\phi_n) = \cos(\phi_n) a_n + \sin(\phi_n) b_n = \sqrt{a_n^2 + b_n^2}.\]</div>
 <p>In other words, <span class="math notranslate nohighlight">\(a_n\)</span> and <span class="math notranslate nohighlight">\(b_n\)</span> are the <em>Cartesian coordinates</em> of a vector with <em>polar coordinates</em> <span class="math notranslate nohighlight">\(A_n\)</span> and <span class="math notranslate nohighlight">\(\phi_n\)</span>.
 That is quite remarkable.
-Furthermore, we can write the Fourier series replacing Eq. <a class="reference internal" href="#equation-eq-fourier-series">(28)</a> using <span class="math notranslate nohighlight">\(a_n\)</span> and <span class="math notranslate nohighlight">\(b_n\)</span> instead of <span class="math notranslate nohighlight">\(A_n\)</span>:</p>
+Furthermore, we can write the Fourier series replacing Eq. <a class="reference internal" href="#equation-eq-fourier-series">(27)</a> using <span class="math notranslate nohighlight">\(a_n\)</span> and <span class="math notranslate nohighlight">\(b_n\)</span> instead of <span class="math notranslate nohighlight">\(A_n\)</span>:</p>
 <div class="math notranslate nohighlight" id="equation-eq-fourier-series-alternative">
-<span class="eqno">(29)<a class="headerlink" href="#equation-eq-fourier-series-alternative" title="Permalink to this equation">#</a></span>\[y_N(t) = \frac{a_0}{2} + \sum\limits_{n=1}^N \left[ a_n \cos\left( \frac{2\pi \cdot n}{T}t \right) + b_n \sin\left( \frac{2\pi \cdot n}{T}t \right) \right]\]</div>
+<span class="eqno">(28)<a class="headerlink" href="#equation-eq-fourier-series-alternative" title="Permalink to this equation">#</a></span>\[y_N(t) = \frac{a_0}{2} + \sum\limits_{n=1}^N \left[ a_n \cos\left( \frac{2\pi \cdot n}{T}t \right) + b_n \sin\left( \frac{2\pi \cdot n}{T}t \right) \right]\]</div>
 <p>where <span class="math notranslate nohighlight">\(a_0 = A_0\)</span>. In this formula, the phase <span class="math notranslate nohighlight">\(\phi\)</span> is encoded in the interplay between sine and cosine.</p>
 <p>Recalling <a class="reference internal" href="complex.html#sec-complex-numbers"><span class="std std-ref">complex numbers</span></a>, remember that</p>
 <div class="math notranslate nohighlight">
@@ -882,7 +900,7 @@ Furthermore, we can write the Fourier series replacing Eq. <a class="reference i
 <div class="math notranslate nohighlight">
 \[\sin(\alpha) = \frac{e^{i\alpha} - e^{-i\alpha}}{2i}\]</div>
 <p>holds.
-Therefore, we can write the Fourier series of a function in <em>complex form</em> by adapting Eq. <a class="reference internal" href="#equation-eq-fourier-series-alternative">(29)</a>:</p>
+Therefore, we can write the Fourier series of a function in <em>complex form</em> by adapting Eq. <a class="reference internal" href="#equation-eq-fourier-series-alternative">(28)</a>:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 y_N(t) &amp;= \frac{a_0}{2} + \sum\limits_{n=1}^N \left[ a_n \cos\left( \frac{2\pi \cdot n}{T}t \right) + b_n \sin\left( \frac{2\pi \cdot n}{T}t \right) \right]\\
@@ -893,31 +911,41 @@ y_N(t) &amp;= \frac{a_0}{2} + \sum\limits_{n=1}^N \left[ a_n \cos\left( \frac{2\
 <p>Here we have used the following notations:</p>
 <div class="math notranslate nohighlight">
 \[c_0 = \frac{a_0}{2}, \ c_n = \frac{a_n - ib_n}{2}, \ c_{-n} = \frac{a_n + ib_n}{2}.\]</div>
-<p>We finally arrive at the <em>Fourier series in its exponential form</em>.</p>
+<p>We finally arrive at the <em>Fourier series in its exponential form</em>.
+Each real sinusoid is now represented by <strong>two</strong> complex ones that rotate in opposite directions, one with the positive frequency <span class="math notranslate nohighlight">\(n/T\)</span> and one with the negative frequency <span class="math notranslate nohighlight">\(-n/T\)</span>.
+Their imaginary parts cancel each other out, and each of them carries half of the amplitude.</p>
 <div class="definition admonition" id="def-fourier-series-exp">
 <p class="admonition-title">Fourier Series (FS) in its Exponential Form</p>
 <p>The <em>Fourier series</em> in <em>exponential form</em> <span class="math notranslate nohighlight">\(y_N: \mathbb{R} \rightarrow \mathbb{C}\)</span> of a periodic function <span class="math notranslate nohighlight">\(y: \mathbb{R} \rightarrow \mathbb{C}\)</span> is defined by</p>
 <div class="math notranslate nohighlight">
 \[y_N(t) = \sum\limits_{n = -N}^N c_n \cdot e^{i2\pi n t / T}\]</div>
-<p>where <span class="math notranslate nohighlight">\(N\)</span> is potentially an infinite integer.
-<span class="math notranslate nohighlight">\(T\)</span> is the period of <span class="math notranslate nohighlight">\(y(t)\)</span>, <span class="math notranslate nohighlight">\(A_n\)</span> is the <span class="math notranslate nohighlight">\(n\)</span>-th harmonic’s <em>amplitude</em>
-<span class="math notranslate nohighlight">\(c_n\)</span> is defined by</p>
+<p>where <span class="math notranslate nohighlight">\(N\)</span> is potentially infinite, <span class="math notranslate nohighlight">\(T\)</span> is the period of <span class="math notranslate nohighlight">\(y(t)\)</span> and</p>
+<div class="math notranslate nohighlight">
+\[c_n = \frac{1}{T} \int_T y(t) \cdot e^{-i2\pi n t / T}dt.\]</div>
+<p>If <span class="math notranslate nohighlight">\(y(t)\)</span> is <strong>real-valued</strong>, the coefficients are related to the amplitudes <span class="math notranslate nohighlight">\(A_n\)</span> and phases <span class="math notranslate nohighlight">\(\phi_n\)</span> of the <em><a class="reference internal" href="#def-fourier-series"><span class="std std-ref">Fourier series</span></a></em> by</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-c_n = \frac{1}{T} \int_T y(t) \cdot e^{-i2\pi n t / T}dt = \begin{cases} 
-A_0/2 &amp;= a_0 / 2 &amp; \text{ if } n = 0\\
-\frac{A_n}{2}e^{-i \phi_n} &amp;= \frac{1}{2} (a_n - i b_n), &amp; \text{ if } n &gt; 0\\
-\overline{c}_{|n|}, &amp; &amp; \text{ if } n &lt; 0
+c_n = \begin{cases} 
+\frac{A_0}{2} = \frac{a_0}{2}, &amp; \text{ if } n = 0\\
+\frac{A_n}{2}e^{-i \phi_n} = \frac{1}{2} (a_n - i b_n), &amp; \text{ if } n &gt; 0\\
+\overline{c_{|n|}}, &amp; \text{ if } n &lt; 0.
 \end{cases}
 \end{split}\]</div>
 <p>This form generalizes to <strong>complex-valued functions</strong>.</p>
 </div>
-<p>In this form <strong>phase</strong> and <strong>amplitude</strong> are represented by a phasor, e.g., <span class="math notranslate nohighlight">\(A_n / 2 e^{-i \phi_n}\)</span> and we can re-define <span class="math notranslate nohighlight">\(Y_N : \mathbb{Z} \rightarrow \mathbb{C}\)</span></p>
-<div class="amsmath math notranslate nohighlight" id="equation-0c3ef374-bb0f-4ed7-a1f3-b43454168401">
-<span class="eqno">(30)<a class="headerlink" href="#equation-0c3ef374-bb0f-4ed7-a1f3-b43454168401" title="Permalink to this equation">#</a></span>\[\begin{equation}
-Y_N(n) = c_n,
+<p>In this form, <strong>amplitude</strong> and <strong>phase</strong> are represented by one complex number, the <a class="reference internal" href="complex.html#def-phasor"><span class="std std-ref">phasor</span></a> <span class="math notranslate nohighlight">\(c_n = \frac{A_n}{2} e^{-i \phi_n}\)</span>.
+To read off the values of a real signal, we compute for <span class="math notranslate nohighlight">\(n &gt; 0\)</span></p>
+<div class="math notranslate nohighlight">
+\[A_n = 2 |c_n| \quad \text{ and } \quad \phi_n = -\angle c_n.\]</div>
+<p>The minus sign is only a matter of convention: in the Fourier series I wrote <span class="math notranslate nohighlight">\(\cos(\ldots - \phi_n)\)</span>, i.e., a positive <span class="math notranslate nohighlight">\(\phi_n\)</span> <em>delays</em> the sinusoid, while a phasor <span class="math notranslate nohighlight">\(r e^{i\phi}\)</span> stands for <span class="math notranslate nohighlight">\(r \cos(\ldots + \phi)\)</span>.</p>
+<p>We can regard the coefficients as a function <span class="math notranslate nohighlight">\(Y : \mathbb{Z} \rightarrow \mathbb{C}\)</span> with</p>
+<div class="amsmath math notranslate nohighlight" id="equation-f03f1e89-6b16-4a25-a605-55e9f60c7d0e">
+<span class="eqno">(29)<a class="headerlink" href="#equation-f03f1e89-6b16-4a25-a605-55e9f60c7d0e" title="Permalink to this equation">#</a></span>\[\begin{equation}
+Y(n) = c_n
 \end{equation}\]</div>
-<p>to be the <a class="reference internal" href="complex.html#def-phasor"><span class="std std-ref">phasor</span></a> of the respective sinusoid with <strong>frequency</strong> <span class="math notranslate nohighlight">\(n\)</span> times the fundamental frequency <span class="math notranslate nohighlight">\(f_0\)</span> of the <em>Fourier series</em> of a (real) <strong>periodic function</strong> <span class="math notranslate nohighlight">\(y(t)\)</span> with period equal to <span class="math notranslate nohighlight">\(1/f_0\)</span>.</p>
+<p>that returns the phasor for the <strong>frequency</strong> <span class="math notranslate nohighlight">\(n \cdot f_0\)</span>, where <span class="math notranslate nohighlight">\(f_0 = 1/T\)</span> is the fundamental frequency.
+This function is the <em>spectrum</em> of the <strong>periodic</strong> signal <span class="math notranslate nohighlight">\(y(t)\)</span>.
+It contains the same information as <span class="math notranslate nohighlight">\(y(t)\)</span>, just seen from the perspective of frequency instead of time.</p>
 </section>
 </section>
 

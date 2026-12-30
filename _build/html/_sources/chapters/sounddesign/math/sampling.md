@@ -54,14 +54,14 @@ def lineplot(x, y, filename=None, title=None, xlim=None, ylim=None, ax=None, fig
 ```
 
 This section introduces sampling.
-It is the necessary fundament for all digital signal processing and communication.
-Different from music production where [sampling](sec-file-sampling) means to reuse and tinker with a recorded audio material (and usually involves the sampling I introduce in this section), sampling here is defined as the process of measuring an analog signal at distinct and usually a finite number of points.
+It is the necessary foundation for all digital signal processing and communication.
+Different from music production where [sampling](sec-file-sampling) means to reuse and tinker with recorded audio material (and usually involves the sampling I introduce in this section), sampling here is defined as the process of measuring an analog signal at distinct and usually a finite number of points.
 Digital representations of analog signals offer advantages in terms of
 
-+ robustness towards noise, meaning we can send more bits/s
++ robustness towards noise: small disturbances do not change the stored numbers
 + use of flexible processing equipment, in particular the (digital) computer
 + more reliable processing equipment
-+ easier to adapt complex algorithms
++ complex algorithms that are easy to adapt
 
 ```{admonition} Sampling
 :name: def-math-sampling
@@ -93,20 +93,20 @@ into a discrete representation
 
 $$y_{N}: \mathbb{Z} \rightarrow \mathbb{C}.$$
 
-Remember, we are interested in continuous and discrete *1D signals* $y(t)$ and $y_N(n)$ respectively where the independent variable is time $t$ and the timestep $n$.
+Remember, we are interested in continuous and discrete *1D signals* $y(t)$ and $y_N[n]$, where the independent variable is the time $t$ and the timestep $n$ respectively.
 So we start off with an analog signal which is then sampled **uniformly**!
 Uniform sampling implies that we sample every $T_s$ seconds or $f_s$ times a second.
 
 ### Loss of Information
 
-Indeed, that's not quite precise enough because we represent all [complex numbers](sec-complex-numbers) or irrational numbers by floating point numbers.
-Therefore, for a complex number $z = a + ib$,
+Turning an analog signal into numbers involves two separate steps, and each of them can lose information:
 
-$$a, b \in \mathbb{Q}$$
+1. **Sampling** discretizes the **time**: we only keep the values at equidistant points in time and forget everything in between.
+2. **Quantization** discretizes the **amplitude**: each value has to be stored with a finite number of bits, so it is rounded to the nearest number the computer can represent.
 
-holds (most of the time).
-Sometimes one also wants to quantize the values of $y_N$.
-Sampling in the context of audio means that we use equidistant sample points.
+The second step is the reason why I write $y_N[n] \approx y(n \cdot T_s)$ and not $y_N[n] = y(n \cdot T_s)$.
+The rounding error is tiny if we use floating point numbers.
+The effect of the first step is much more interesting, and the rest of this section deals with it.
 
 ```{code-cell} python3
 ---
@@ -143,9 +143,10 @@ and in general
 
 $$y_N[n] \approx y\left(n \cdot \frac{1}{f_s} \right) = y(n \cdot T_s) = \sin(2\pi n \cdot 1/9)$$
 
-I indicate, that the value $y_N[n]$ is only an approximation, since on a computer we use a certain bit depth of our floating point numbers!
+The $\approx$ sign accounts for the quantization, i.e., the limited bit depth of our numbers.
 In the image above the orange points indicate our sample points of the continuous function.
-You can also see that if we only use a sample rate of 2 Hz all our sample values would be zero, indicating that the sample rate is surely too small in comparison to the frequency of the sine wave.
+If we only used a sample rate of 2 Hz, we would sample at $t = 0, 0.5, 1, \ldots$ and all our sample values would be zero.
+The samples would look like silence, so this sample rate is surely too small in comparison to the frequency of the sine wave.
 
 The following code generates the samples for our example.
 You can play around with the ``sampleRate`` $f_s$ and the frequency $f$.
@@ -158,12 +159,11 @@ var frequency = 1.0;
 y = {|t|
   (2*pi*frequency*t).sin;
 };
-Array.interpolation(sampleRate,0.0,1.0).collect({|t| y.(t)}).plot(discrete: true)
+Array.interpolation(sampleRate+1, 0.0, 1.0).collect({|t| y.(t)}).plot(discrete: true)
 )
 ```
 
-In summary, we lose information, i.e. accuracy on two ends:
-(1) first of all in the **time direction** but also (2) in the **amplitude direction**.
+We need ``sampleRate+1`` points because both ends, $t = 0$ and $t = 1$, are included.
 
 (sec-aliasing)=
 ## Aliasing
@@ -177,52 +177,71 @@ s.sampleRate // 44100 Hz
 gives us the *sample rate* of our audio signals.
 
 On my machine, I use a sample rate of 44100 Hz, i.e. 44100 samples per second.
-Therefore, an audio signal $y: \mathbb{N} \rightarrow \mathbb{Q}$ represents 1 second by 44100 samples (rational numbers)
+Therefore, an audio signal $y: \mathbb{N} \rightarrow \mathbb{Q}$ represents 1 second by 44100 samples (rational numbers), e.g.,
 
 $$y[n], y[n+1], \ldots, y[n+44099].$$
 
 If we use single-precision floating point, then each sample requires 32-bit or 4 bytes.
-Therefore, the signal uses up approximately 0.17 MiB per second and channel (often wrongly written as MB / MegaByte).
+Therefore, the signal uses up approximately 0.17 MiB per second and channel (1 MiB = 1024 · 1024 bytes).
 Sound in its raw form is quite memory intensive!
 
-When the highest frequency of a signal is less than one-half of the sample rate, the resulting discrete-time sequence is said to be free of the distortion known as **aliasing** (different signals become indistinguishable to each other).
-This follows from the so called *Nyquist–Shannon sampling theorem*.
+But how large does the sample rate have to be?
+Surprisingly, a finite sample rate can be enough to lose **nothing** at all in the time direction.
 
 ````{admonition} Nyquist–Shannon Sampling Theorem
 :name: theorem-sampling
 :class: theorem
 
-If a function $y(t)$ contains no frequencies higher than $f$ hertz, it is completely determined by giving its ordinates at a series of points spaced $1/(2f)$ seconds apart. In other words, when sampling an analog signal the sampling frequency must be greater than twice the highest frequency component of the analog signal to be able to reconstruct the original signal from the sampled version.
+If a signal $y(t)$ contains only frequencies **below** $f_{\text{max}}$, it is completely determined by samples taken at the rate
+
+$$f_s \geq 2 f_{\text{max}},$$
+
+that is, $y(t)$ can be perfectly reconstructed from its samples.
+Half of the sample rate, $f_s/2$, is called the *Nyquist frequency*.
 ````
 
-I will not prove this theorem here because it involves techniques like the [Fourier transform](sec-fourier-transform) that we have not yet covered, but from our example you get some of the intuition.
+In other words, all frequencies in the signal have to be **strictly** below the Nyquist frequency.
+The word *strictly* matters: if we sample a sine wave of 1 Hz with $f_s = 2$ Hz, the frequency is exactly at the Nyquist frequency and, as we have seen, we might only get zeros.
 
-````{admonition} Aliasing
-:name: theorem-aliasing
-:class: theorem
-
-If the sample frequency is less than twice the highest frequency component, then frequencies in the original signal that are above half the sampling rate will be "aliased" and will appear in the resulting signal as lower frequencies.
-````
-
-The consequence of *aliasing* is that we cannot recover the original signal, so aliasing has to be avoided except if you want to use it intentionally.
-Sampling too slowly will produce a sequence $y[n]$ that could have originated from a number of signals.
-So there is **no** chance of recovering the original one.
-
-To avoid aliasing we have to sample fast enough.
-But if we can't sample fast enough (possibly due to costs) we can include an *anti-aliasing filter*---usually a [low-pass filter](sec-lowpass-filter) that is applied before sampling to ensure that no more components with frequencies greater than half the sample frequency remain.
-This will give us an inexact reconstruction but can still be a good enough solution.
+I will not prove this theorem here because it involves techniques like the [Fourier transform](sec-fourier-transform) that we have not yet covered, but let us see what goes wrong if the condition is violated.
 
 ````{admonition} Aliasing
 :name: def-aliasing
 :class: definition
 
-*Aliasing* is the effect that results from a too-small *sample rate* by which different signals become indistinguishable from each other.
+*Aliasing* is the effect that different signals become indistinguishable from each other because the *sample rate* is too small.
 ````
 
-In the example above we can observe aliasing.
-We can see that a sample rate of 2 Hz is too low to capture $y(t) = \sin(2\pi \cdot f \cdot t)$ for $f = 2, 3, 6$ Hz.
-All these sine waves could also appear as a sine wave of 1 Hz.
-They are indistinguishable if we use a *sample rate* that low.
+Which signals are mixed up?
+Let us sample a sine wave of frequency $f + f_s$:
+
+$$\sin\left(2\pi (f + f_s) \cdot \frac{n}{f_s}\right) = \sin\left(2\pi f \cdot \frac{n}{f_s} + 2\pi n\right) = \sin\left(2\pi f \cdot \frac{n}{f_s}\right).$$
+
+Since $n$ is an integer, we just add full rotations.
+We get exactly the same samples as for the frequency $f$!
+The same is true if we add $2f_s, 3f_s, \ldots$ or subtract them.
+
+````{admonition} Alias Frequency
+:name: theorem-aliasing
+:class: theorem
+
+Sampled at the rate $f_s$, the frequencies $f$ and $f + k \cdot f_s$ are indistinguishable for every integer $k \in \mathbb{Z}$.
+A frequency $f$ above half the sample rate therefore appears as the lower frequency
+
+$$f_{\text{alias}} = |f - k \cdot f_s|,$$
+
+where $k$ is the integer for which $f_{\text{alias}} \leq f_s/2$.
+````
+
+If $f - k \cdot f_s$ is negative, we get a sine wave that runs backwards, i.e., it is flipped, since $\sin(-x) = -\sin(x)$.
+For example, let us use $f_s = 8$ Hz. The Nyquist frequency is 4 Hz.
+Then
+
++ $\sin(2\pi \cdot 9 \cdot t)$ appears as $\sin(2\pi t)$ because $9 - 8 = 1$, and
++ $\sin(2\pi \cdot 7 \cdot t)$ appears as $-\sin(2\pi t)$ because $7 - 8 = -1$.
+
+All three curves in the following plot go through exactly the same sample points.
+If these points are all we have, there is **no** chance to tell which curve was the original one.
 
 ```{code-cell} python3
 ---
@@ -234,39 +253,32 @@ mystnb:
   figure:
     name: aliasing
 ---
-f = 6
-f_s = 2
-x1 = np.linspace(0, 1, 1000)
-y1 = np.sin(2*np.pi*f*x1)
-
+f_s = 8
+x = np.linspace(0, 1, 1000)
 x_s = np.linspace(0, 1, f_s+1)
-y_s = np.sin(2*np.pi*f*x_s)
 
-x2 = np.linspace(0, 1, 1000)
-y2 = np.sin(2*np.pi*f/2*x2)
-
-x3 = np.linspace(0, 1, 1000)
-y3 = np.sin(2*np.pi*f/3*x2)
-
-x4 = np.linspace(0, 1, 1000)
-y4 = np.sin(2*np.pi*f/6*x2)
-
-fig, ax = lineplot(x1, y1, label=r'6 Hz')
-lineplot(x2, y2, ax= ax, fig=fig, linestyle = '--', label=r'3 Hz')
-lineplot(x3, y3, ax= ax, fig=fig, linestyle = '--', label=r'2 Hz')
-lineplot(x4, y4, ax= ax, fig=fig, linestyle = '--', label=r'1 Hz')
-lineplot(x_s, y_s, ax= ax, fig=fig, marker = 'o', ms=7.0, linestyle = 'None', label='sample points');
-ax.legend();
-fig.suptitle(r'The effect of aliasing.');
+fig, ax = plt.subplots(figsize=(8, 4))
+lineplot(x, np.sin(2*np.pi*9*x), ax=ax, fig=fig, linestyle='--', linewidth=1, label=r'$\sin(2\pi \cdot 9 \cdot t)$')
+lineplot(x, -np.sin(2*np.pi*7*x), ax=ax, fig=fig, linestyle=':', linewidth=1.3, label=r'$-\sin(2\pi \cdot 7 \cdot t)$')
+lineplot(x, np.sin(2*np.pi*x), ax=ax, fig=fig, linewidth=2, label=r'$\sin(2\pi t)$')
+lineplot(x_s, np.sin(2*np.pi*x_s), ax=ax, fig=fig, marker='o', ms=7.0, linestyle='None', c='black', label='sample points')
+ax.legend(loc='upper right');
+fig.suptitle(r'Aliasing: three different sine waves, one set of samples ($f_s = 8$ Hz).');
 ```
 
-The human ear is able to recognize frequencies up to round about 20000 Hz.
-Since we need double the *sample rate*, 44100 gives us a little bit of room.
+Because the original signal cannot be recovered, aliasing has to be avoided---except if you want to use it intentionally.
+There are two ways to do so.
+Either we sample fast enough, or we apply an *anti-aliasing filter* **before** sampling, that is, a [low-pass filter](sec-lowpass-filter) that removes the frequencies above half the sample rate.
+With the filter we lose the high frequencies, but at least they do not come back as wrong low frequencies.
+
+The human ear is able to recognize frequencies up to roughly 20000 Hz.
+The sample rate has to be more than twice as high, i.e., more than 40000 Hz, so 44100 Hz gives us a little bit of room.
 
 You can play around with the following code to see the effect of a sample rate that is too low.
 Change ``sampleRate`` and re-evaluate the code.
 The first plot shows a good approximation of the real signal.
 The second plot shows the result of the sampling process.
+With ``sampleRate = 8`` and ``frequency = 6`` you will see a (flipped) sine wave of 2 Hz because $6 - 8 = -2$.
 
 ```isc
 (
@@ -277,7 +289,7 @@ y = {|t|
 };
 [
 	Array.interpolation(10000,0.0,1.0).collect({|t| y.(t)}),
-	Array.interpolation(sampleRate,0.0,1.0).collect({|t| y.(t)})
+	Array.interpolation(sampleRate+1,0.0,1.0).collect({|t| y.(t)})
 ].plot(discrete:false)
 )
 ```

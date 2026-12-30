@@ -244,6 +244,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/dft.html">Discrete Fourier Transform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/convolution.html">Convolution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/z-transform.html">z-Transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/poles-and-zeros.html">Poles and Zeros</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/lti-filters.html">LTI Filters</a></li>
 </ul>
 </li>
@@ -621,8 +622,8 @@ In German, we swap the B for the H.
 The <em>diatonic scale</em> is built from two-interval sizes, the <em>half step</em> (<em>semitone</em>) and the <em>whole step</em> where a <em>whole step</em> (<em>whole tone</em>) contains exactly two <em>half steps</em>.
 A half step is equal to 100 (minor second) and a whole step to 200 cents (major second).
 The <em>interval sequence</em> of the diatonic scale, defined by the following tuple,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-82aa7e6e-7eca-4308-8dc0-f340f2baae4e">
-<span class="eqno">(95)<a class="headerlink" href="#equation-82aa7e6e-7eca-4308-8dc0-f340f2baae4e" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-8754cddf-7c47-4ea5-8d12-0a0c61b33ed4">
+<span class="eqno">(96)<a class="headerlink" href="#equation-8754cddf-7c47-4ea5-8d12-0a0c61b33ed4" title="Permalink to this equation">#</a></span>\[\begin{equation}
     (2,2,1,2,2,2,1)_{\text{major}}
 \end{equation}\]</div>
 <p>is the sequence of whole (2 semitones / 1 tone / whole step) and half steps (1 semitone / half step) in the scale.</p>
@@ -654,7 +655,7 @@ Together, <em>sparsity</em> and <em>asymmetry</em> provide the listener with a c
 <figure class="align-default" id="fig-piano-keys-major-scales">
 <a class="reference internal image-reference" href="../../../_images/piano-keys-major-scales-2.png"><img alt="../../../_images/piano-keys-major-scales-2.png" src="../../../_images/piano-keys-major-scales-2.png" style="width: 800px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 76 </span><span class="caption-text">C major scale <strong>C</strong> (or keys of C major) in blue and D# major <strong>D#</strong> scale in red.</span><a class="headerlink" href="#fig-piano-keys-major-scales" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 81 </span><span class="caption-text">C major scale <strong>C</strong> (or keys of C major) in blue and D# major <strong>D#</strong> scale in red.</span><a class="headerlink" href="#fig-piano-keys-major-scales" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The diatonic scale is so important, that it is built into the piano keys and the <em>staff notation</em>, e.g., C, C# and Cb occupy the same staff line.</p>
@@ -786,8 +787,8 @@ Therefore, it has the same <em>sparsity</em> as well as <em>asymmetry</em> as th
               </div></div>
 </div>
 <p>The <em>minor scale</em> is also called <strong>natural minor</strong> and is also known as the <em>Aeolian <a class="reference internal" href="#sec-modes"><span class="std std-ref">mode</span></a></em>.</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f6d4138e-75ad-4530-987d-c71d35337367">
-<span class="eqno">(96)<a class="headerlink" href="#equation-f6d4138e-75ad-4530-987d-c71d35337367" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-36700a40-3163-4994-8d79-2d0abdc96d80">
+<span class="eqno">(97)<a class="headerlink" href="#equation-36700a40-3163-4994-8d79-2d0abdc96d80" title="Permalink to this equation">#</a></span>\[\begin{equation}
     (2,1,2,2,1,2,2)_\text{nat. minor}
 \end{equation}\]</div>
 <p>This gives us: C, D, Eb, F, G, Ab, Bb.</p>
@@ -797,7 +798,7 @@ Therefore, it has the same <em>sparsity</em> as well as <em>asymmetry</em> as th
 <figure class="align-default" id="fig-piano-keys-minor-scales">
 <a class="reference internal image-reference" href="../../../_images/piano-keys-minor-scales-2.png"><img alt="../../../_images/piano-keys-minor-scales-2.png" src="../../../_images/piano-keys-minor-scales-2.png" style="width: 800px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 77 </span><span class="caption-text">C minor scale (or keys of C minor) in blue and D# minor scale in red.</span><a class="headerlink" href="#fig-piano-keys-minor-scales" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 82 </span><span class="caption-text">C minor scale (or keys of C minor) in blue and D# minor scale in red.</span><a class="headerlink" href="#fig-piano-keys-minor-scales" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Looking closely at the <a class="reference internal" href="2-intervals.html#sec-intervals"><span class="std std-ref">interval</span></a> sequence, one can see that the minor scale has a less strong <em>leading tone</em> because it is two semitones apart from the <em>tonic</em>.
@@ -852,8 +853,8 @@ This makes the <em>natural minor</em> a little bit exotic.</p>
 </table>
 <p>As mentioned above, there is also the <strong>harmonic minor scale</strong> for which the seventh note is raised by one semitone such that we recover the strong leading tone of the major scale.
 It is often used for harmonization within a minor key.</p>
-<div class="amsmath math notranslate nohighlight" id="equation-bb2460b2-54e4-45e3-8d21-f18a7c14d07b">
-<span class="eqno">(97)<a class="headerlink" href="#equation-bb2460b2-54e4-45e3-8d21-f18a7c14d07b" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-755ac776-4d36-4235-811b-c3d656fd6373">
+<span class="eqno">(98)<a class="headerlink" href="#equation-755ac776-4d36-4235-811b-c3d656fd6373" title="Permalink to this equation">#</a></span>\[\begin{equation}
     (2,1,2,2,1,3,1)_\text{harm. minor}
 \end{equation}\]</div>
 <p>This gives us: C, D, Eb, F, G, Ab, B.
@@ -879,8 +880,8 @@ The gap between A flat and B introduces a new large interval of three semitones.
               </div></div>
 </div>
 <p>The last variation is the <strong>melodic minor scale</strong> for which the sixth and seventh notes are raised.</p>
-<div class="amsmath math notranslate nohighlight" id="equation-78119b32-0067-43d2-9c4a-47dc3f04b248">
-<span class="eqno">(98)<a class="headerlink" href="#equation-78119b32-0067-43d2-9c4a-47dc3f04b248" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-a29ed910-2427-4c31-ace7-61581d9c0d6b">
+<span class="eqno">(99)<a class="headerlink" href="#equation-a29ed910-2427-4c31-ace7-61581d9c0d6b" title="Permalink to this equation">#</a></span>\[\begin{equation}
     (2,1,2,2,2,2,1)_\text{mel. minor}
 \end{equation}\]</div>
 <p>This gives us: C, D, Eb, F, G, A, B.
@@ -1076,7 +1077,7 @@ This relationship is often depicted as the so-called <em>circle of fifths</em>, 
 <figure class="align-default" id="fig-circle-of-fifths">
 <a class="reference internal image-reference" href="../../../_images/circle-of-fifths-dark.png"><img alt="../../../_images/circle-of-fifths-dark.png" src="../../../_images/circle-of-fifths-dark.png" style="width: 800px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 78 </span><span class="caption-text">The <em>circle of fifths</em> and the <em>circle of fourths</em>.</span><a class="headerlink" href="#fig-circle-of-fifths" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 83 </span><span class="caption-text">The <em>circle of fifths</em> and the <em>circle of fourths</em>.</span><a class="headerlink" href="#fig-circle-of-fifths" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>If the Western system is used, then the <em>circle of fifths</em> reflects the degree of musical similarity between different scales; the closer two scales are located on the circle, the more they share in terms of tonal material.

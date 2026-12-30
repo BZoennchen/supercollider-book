@@ -10,13 +10,12 @@ Similar to the concept of the *Fourier series* we are looking in two directions:
 1. **Inverse Fourier transform**: going from the frequency domain $Y: \mathbb{R} \rightarrow \mathbb{C}$ to the time domain $y: \mathbb{R} \rightarrow \mathbb{C}$.
 
 *Fourier series* are limited to *periodic functions*.
-Musical signals are mostly periodic, but what if they are not?
+The sustained part of many musical tones is nearly periodic, but what about a drum hit, a consonant, or a tone that fades away?
 Well, the *Fourier series* is used to represent a *periodic function* by a discrete sum of *complex exponentials*, while the *Fourier transform* is then used to represent a **general, non-periodic function** by a *continuous superposition* or *integral of complex exponentials*.
 
 The *Fourier transform* can be thought of as the *Fourier series* of a function with a period that approaches infinity.
 We switch from a *discrete superposition* to a *continuous superposition*.
-Of course, the *Fourier transform* can also deal with periodic functions.
-Therefore, one might say that it is more powerful.
+The *Fourier transform* can even deal with periodic functions, but then we need a mathematical trick: the spectrum of a periodic function consists of infinitely thin and infinitely high peaks, so-called [Dirac delta functions](sec-impulse-response), at the frequencies of the Fourier series.
 
 ````{admonition} Fourier Transform (FT)
 :name: def-fourier-transform-exp
@@ -50,46 +49,49 @@ Consider now an infinite period, i.e., $T$ goes to infinity, that is, $T \righta
 Then the fundamental frequency $1 / T = f_0$ becomes very small---it approaches zero.
 Therefore, the harmonic frequencies $f_n = n f_0 = n / T$ get closer and closer together as $T$ approaches infinity.
 
-Let us define 
+How large are the coefficients?
+Because of the factor $1/T$, they all shrink to zero if $T$ grows.
+Therefore, we look at the coefficients without this factor.
+For $f = n/T$ we define
 
-$$Y_T(f) := Tc_n = \int_T y(t) e^{-i 2 \pi n t / T} dt, \quad f = n / T$$
+$$Y_T(f) := Tc_n = \int_{-T/2}^{T/2} y(t) e^{-i 2 \pi f t} dt.$$
 
-making the corresponding Fourier series
+If $T$ goes to infinity, we integrate over the whole time axis and get exactly the definition of the Fourier transform:
 
-$$y_T(t) = \sum\limits_{n=-\infty}^{\infty} Y_T(f) e^{i 2 \pi n t / T} \frac{1}{T}.$$
+$$\lim_{T \rightarrow \infty} Y_T(f) = \int_{-\infty}^{\infty} y(t) e^{-i 2 \pi f t} dt = Y(f).$$
 
-As the period increases, the spectral lines become closer together, becoming a continuum.
-The sum becomes an integral, that is,
-
-$$\lim_{T \rightarrow \infty} y_T(t) = y(t) = \int_{-\infty}^\infty Y(f) e^{i 2 \pi f t} df.$$
-
-Let's do it a little more slowly in multiple steps. 
+Can we also get our signal back?
+We insert $c_n = Y_T(f_n) \cdot \frac{1}{T}$ into the Fourier series.
+The distance between two neighboring frequencies is $\Delta f = f_0 = 1/T$, so we can write
 
 ```{math}
 :label: eq:transform:step1
-y(t) =& \lim_{T \rightarrow \infty} \sum\limits_{n=-\infty}^{\infty} (Tc_n) e^{i 2 \pi n t / T} \frac{1}{T}\\
-=& \lim_{T \rightarrow \infty} \sum\limits_{n=-\infty}^{\infty} \left( \int_T y(\tau) e^{-i 2 \pi n \tau / T} d\tau \right) e^{i 2 \pi n t / T} \frac{1}{T}\\
-=& \int_{-\infty}^{\infty} \left( \int_{-\infty}^{\infty} y(\tau) e^{-i 2 \pi f \tau} d\tau \right) e^{i 2 \pi f t} df\\
-=& \int_{-\infty}^\infty Y(f) e^{i 2 \pi f t} df
+\begin{split}
+y(t) &= \lim_{T \rightarrow \infty} \sum\limits_{n=-\infty}^{\infty} c_n e^{i 2 \pi n t / T}\\
+&= \lim_{T \rightarrow \infty} \sum\limits_{n=-\infty}^{\infty} Y_T(f_n) e^{i 2 \pi f_n t} \Delta f\\
+&= \int_{-\infty}^\infty Y(f) e^{i 2 \pi f t} df.
+\end{split}
 ```
 
-where $\Delta f = f_0 = 1 / T$ thus for $T \rightarrow \infty$, $\Delta f$ approaches $df$ and with
+The second line is a sum of thin rectangles of width $\Delta f$.
+If $\Delta f$ approaches zero, the sum becomes an integral.
+This is no rigorous proof, but it shows where the two formulas come from.
 
-$$Y(f) = \int_{-\infty}^\infty y(t) e^{-i 2\pi f t} dt$$
+There is also a direct connection between the two spectra.
+If we take a signal that is zero outside of an interval of length $T$ and repeat it with period $T$, the coefficients of the [Fourier series](def-fourier-series-exp) of the repeated signal are samples of the Fourier transform of the original signal:
 
-\begin{equation*}
-\lim_{T \rightarrow \infty} T c_n = Y\left( n \cdot \frac{1}{T}\right) = Y(f)
-\end{equation*}
-
-Everything works out.
-Thus we can use the *Fourier transform* to compute the coefficients for the *[Fourier series](def-fourier-series-exp)*.
+$$c_n = \frac{1}{T} Y\left(\frac{n}{T}\right).$$
 
 Evaluating $Y(f) \in \mathbb{C}$ for all values of $f$ produces the **frequency-domain** function.
-Similar to $Y(n)$ of the *Fourier series*, the complex number $Y(f)$ (a [phasor](def-phasor)), conveys both **amplitude** and **phase** of the **frequency** $f$.
+Similar to $Y(n)$ of the *Fourier series*, the complex number $Y(f)$ conveys information about **amplitude** and **phase** of the **frequency** $f$.
+However, there is a difference: $Y(f)$ is a *density*.
+Since the signal is made of infinitely many frequencies, a single frequency contributes (almost) nothing.
+Only a range of frequencies has a measurable amplitude, similar to a wire that has a weight per meter while a single point of it weighs nothing.
 
-The effect of multiplying $y(t)$ by $e^{-i2\pi f t}$ is to subtract $f$ from every frequency component of $y(t)$.
-So the component that was at $f$ ends up at zero hertz.
-The integral produces its amplitude because all the other components are orthogonal and consequently integrate to zero over an infinite interval.
+What does the integral do?
+Multiplying $y(t)$ by $e^{-i2\pi f t}$ subtracts $f$ from every frequency component of $y(t)$.
+So the component that was at $f$ ends up at zero hertz, i.e., it stops rotating and adds up.
+All the other components keep rotating and average out.
 In section [Similarity of Periodic Functions](sec-similarity-of-functions), I tried to give an intuition for this phenomenon.
 
 ````{admonition} Inverse Fourier Transform (IFT)
@@ -116,3 +118,4 @@ Real-valued functions are just a special case where $y(t) = \overline{y(t)}$ whi
 $$Y(-f) = \overline{Y(f)},$$
 
 i.e., we do not have to remember or compute anything for negative frequencies.
+The magnitudes for $f$ and $-f$ are equal, and the phases only differ in their sign.
