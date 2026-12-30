@@ -274,6 +274,10 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/superdirt.html">SuperDirt Synths</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/drones.html">Drones</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/percussive-sound.html">Percussive Sound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/soundscapes.html">Soundscapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/pads-and-strings.html">Pads and Strings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/basses-and-leads.html">Basses and Leads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/voices-and-machines.html">Voices and Machines</a></li>
 </ul>
 </li>
 </ul>
@@ -739,8 +743,8 @@ A typical choice is</p>
 <div class="definition admonition" id="def-frequency-response">
 <p class="admonition-title">Frequency, Amplitude, and Phase Response</p>
 <p>The <em>frequency response</em> of a <em>linear time-invariant filter</em> can be represented in one formula:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-924fb7cb-f2c4-46dd-a9d6-584a6d30efb1">
-<span class="eqno">(47)<a class="headerlink" href="#equation-924fb7cb-f2c4-46dd-a9d6-584a6d30efb1" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-3e112960-d7d0-46f3-b163-b236733816c6">
+<span class="eqno">(47)<a class="headerlink" href="#equation-3e112960-d7d0-46f3-b163-b236733816c6" title="Permalink to this equation">#</a></span>\[\begin{equation}
 H(e^{i \omega T}) = \underbrace{G(\omega T)}_{\text{Amplitude}} \cdot \underbrace{e^{i \mathcal{\Theta}(\omega T)}}_{\text{Phase}},
 \end{equation}\]</div>
 <p>where <span class="math notranslate nohighlight">\(G(\omega T) := |H(e^{i \omega T})|\)</span> is the <em>amplitude (frequency) response</em> and <span class="math notranslate nohighlight">\(\mathcal{\Theta}(\omega T) := \angle H(e^{i \omega T})\)</span> the <em>phase response</em> of the filter.</p>
@@ -750,8 +754,8 @@ H(e^{i \omega T}) = \underbrace{G(\omega T)}_{\text{Amplitude}} \cdot \underbrac
 <span id="sec-analysis-simple-filter"></span><h2>Analysis of a Simple Filter<a class="headerlink" href="#analysis-of-a-simple-filter" title="Permalink to this headline">#</a></h2>
 <p>Let <span class="math notranslate nohighlight">\(x[n]\)</span> be an input signal, <span class="math notranslate nohighlight">\(y[n]\)</span> the output signal of the filter and <span class="math notranslate nohighlight">\(f_s = \frac{1}{T}\)</span> the sample rate.
 Let us start with a very <em>simple filter</em>:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-0aed2ae1-2b49-43cd-9f69-f32217d922cd">
-<span class="eqno">(48)<a class="headerlink" href="#equation-0aed2ae1-2b49-43cd-9f69-f32217d922cd" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-628f38c8-75e5-46a3-a9da-cb1ad59ea2f9">
+<span class="eqno">(48)<a class="headerlink" href="#equation-628f38c8-75e5-46a3-a9da-cb1ad59ea2f9" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y[n] = x[n] + x[n-1], \quad n = 0, 1, 2, \ldots
 \end{equation}\]</div>
 <p>Note that <span class="math notranslate nohighlight">\(x[n]\)</span> is the value of the signal at the time <span class="math notranslate nohighlight">\(t = n T\)</span>.
@@ -877,8 +881,8 @@ This only works because the phase response is a straight line.</p>
 <div class="theorem admonition" id="def-form-lti-filter">
 <p class="admonition-title">Response of an LTI Filter to a Sinusoid</p>
 <p>If the input of an LTI filter is the complex sinusoid <span class="math notranslate nohighlight">\(x[n] = A \cdot e^{i (\omega n T + \phi)}\)</span>, its output is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-6b87fe51-94d8-4194-95d8-48a6624e4787">
-<span class="eqno">(49)<a class="headerlink" href="#equation-6b87fe51-94d8-4194-95d8-48a6624e4787" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-db43a7b3-4815-4bbe-aa30-34c7dfb99246">
+<span class="eqno">(49)<a class="headerlink" href="#equation-db43a7b3-4815-4bbe-aa30-34c7dfb99246" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \begin{split}
 y[n] &amp;= \text{Frequency response} \cdot \text{Circular motion}\\
 &amp;= G(\omega T) \cdot e^{i \mathcal{\Theta}(\omega T)} \cdot A \cdot e^{i (\omega n T + \phi)}\\
@@ -1276,8 +1280,8 @@ One can define</p>
 <div class="definition admonition" id="def-kronecker-delta">
 <p class="admonition-title">Kronecker <span class="math notranslate nohighlight">\(\delta\)</span>-Function</p>
 <p>The <em>Kronecker delta function</em> <span class="math notranslate nohighlight">\(\delta : \mathbb{Z} \rightarrow \{0, 1\}\)</span> is defined by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-c5658db7-a1ab-4200-b000-e715255e9511">
-<span class="eqno">(52)<a class="headerlink" href="#equation-c5658db7-a1ab-4200-b000-e715255e9511" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-ee582a17-113b-43bb-9184-a415e1b73393">
+<span class="eqno">(52)<a class="headerlink" href="#equation-ee582a17-113b-43bb-9184-a415e1b73393" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \delta[n] = \begin{cases}
 1, &amp; \text{if } n = 0,\\
 0, &amp; \text{otherwise}.
@@ -1301,8 +1305,8 @@ And because of the linearity, we can scale and add these outputs:</p>
 <p class="admonition-title">FIR Filter</p>
 <p>A filter with a finite impulse response, e.g. a fixed number of echoes, is called a <em>finite impulse response (FIR)</em> filter.
 All filters of the form</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a644b675-9f10-40c0-9758-34783f28fc69">
-<span class="eqno">(53)<a class="headerlink" href="#equation-a644b675-9f10-40c0-9758-34783f28fc69" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-b2b4dd52-6168-494f-9c00-f5a5731d59c8">
+<span class="eqno">(53)<a class="headerlink" href="#equation-b2b4dd52-6168-494f-9c00-f5a5731d59c8" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y[n] = \sum\limits_{k=0}^M b_k x[n-k]
 \end{equation}\]</div>
 <p>are <em>FIR filters</em>.</p>
