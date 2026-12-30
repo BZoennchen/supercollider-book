@@ -1,6 +1,6 @@
 # Mathematical Foundation
 
->Mathematics and music, the most sharply contrasted fields or scientific activity, are yet so related as to reveal the secret connection binding together all the activities of our mind. -- Hermann von Helmholtz
+>Mathematics and music, the most sharply contrasted fields of scientific activity, are yet so related as to reveal the secret connection binding together all the activities of our mind. -- Hermann von Helmholtz
 
 ## What is Mathematics?
 
@@ -11,11 +11,11 @@ If numbers are real, mind-independent things, then they were *discovered*, if no
 
 ### Positions
 
-*Platonists* also sometimes called *mathematical realists* such as Gödel and Penrose claim that mathematical objects (numbers, sets, functions, etc.) exist independent of human thought, in a timeless, abstract realm.
+*Platonists* also sometimes called *mathematical realists* such as Gödel and Penrose claim that mathematical objects (numbers, sets, functions, etc.) exist independently of human thought, in a timeless, abstract realm.
 Just as astronomers *discover* planets, mathematicians *discover* mathematical truths.
 The obvious question or problem with this view is that it is unclear where and how these objects exist and how we humans access them.
 
-*Logicians* claim that mathematics is reducible to pure logic, that is, all mathematical truths are logical truths in disguise.
+*Logicists* claim that mathematics is reducible to pure logic, that is, all mathematical truths are logical truths in disguise.
 The promoters of this field of theory (Frege, Russell, Whitehead, Carnap) wanted to derive all of mathematics from logical axioms and rules of inference but Gödel's incompleteness theorems showed that not all mathematical truth can be captured this way.
 Logicists often assumed numbers were real abstract entities, but that they could be reduced to logical notions.
 So Logicism is both a program (reduce math to logic) and compatible with a Platonist ontology.
@@ -39,7 +39,7 @@ Formalism is also counter-intuitive to the mathematicians because they experienc
 But it's still indispensable as a methodological backbone. Today, philosophers usually combine it with other views rather than defending it on its own.
 
 *Intuitionists* and *constructivists* like L.E.J. Brouwer, Heyting and Bishop claim that mathematics is a creation of the human mind.
-This ties mathematics to human mental activities but it also restricts many classical results (e.g., nonconstructive proofs are invalid) because this foundational theory rejects the *law of excluded middle* in infinite contexts (e.g., "either a number is prime or it isn't" is not true unless we can prove one or the other).
+This ties mathematics to human mental activities but it also restricts many classical results (e.g., nonconstructive proofs are invalid) because this foundational theory rejects the *law of excluded middle* in infinite contexts (e.g., "either every even number greater than 2 is the sum of two primes or there is a counterexample" only counts as true once we can prove the statement or present a counterexample).
 Intuitionism is a strict version of constructivism. Both reject non-constructive proofs and see math as human-made mental constructions.
 Many constructivists are intuitionists in practice, though some are looser about which constructions "count".
 
@@ -47,7 +47,7 @@ Many constructivists are intuitionists in practice, though some are looser about
 In their view, mathematics is just a convenient shorthand for talking about the physical world or about symbol manipulations.
 One variant, i.e. *fictionalism*, claims that mathematics is like a useful story---not true, but indispensable.
 The other variant, that is, *deflationary nominalism* assumes that numbers are just ways of speaking about properties of the world (e.g., "there are three apples" describes a property of apples, not an abstract "3").
-*Nominalism* avoids mysterious abstract realms but it is hard to or even impossible to account for the objectivity and universality of mathematics.
+*Nominalism* avoids mysterious abstract realms but it is hard or even impossible to account for the objectivity and universality of mathematics.
 
 There are also *empiricists* like Mill, Lakatos and Putnam (at some stage) who think that mathematics is ultimately derived from our experience with the world, much like the sciences.
 In this view, mathematical knowledge grows by conjecture, refutation, and revision, not by pure deduction.
@@ -59,7 +59,7 @@ This explains why mathematics changes historically and culturally but it seems t
 Both *empiricism* or *quasi-empiricism* and *social constructivism* emphasize the human, evolving nature of math.
 They are compatible with one another because they downplay the idea of math as eternal, perfect truth.
 
-There is also the view held by e.g. George Lakoff and Rafael Núnez that mathematics arises from human cognition and the way our brains metaphorically extend embodied experience. (e.g. "two apples" -> abstract "2").
+There is also the view held by e.g. George Lakoff and Rafael Núñez that mathematics arises from human cognition and the way our brains metaphorically extend embodied experience. (e.g. "two apples" -> abstract "2").
 This can explain the origins of mathematics in human thought and language but it seems to leave unclear why mathematics describes physics so uncannily well.
 The cognitive-metaphor approach sits well with *constructivist* or social accounts, since all highlight the human origin of mathematics.
 It doesn't claim math is eternal and abstract---just that it arises from how humans conceptualize and share patterns.
@@ -122,22 +122,22 @@ At some point in time, someone called football a 'game' and that description kep
 Our language is deeply connected to social practices.
 There would be no words, no language, and no thinking without the social.
 
-Wittgenstein brings up the example of a beatle in a box.
+Wittgenstein brings up the example of a beetle in a box.
 Imagine a group of people.
-Each have a box and in everyone's box is something they call "a beetle".
-However, no one is ever allowed to look into anyone elses box.
+Each person has a box, and in everyone's box is something they call "a beetle".
+However, no one is ever allowed to look into anyone else's box.
 They can only look into their own box---the beetle is an analogy of our personal feelings, e.g. pain.
 However, they can talk meaningfully about beetles even though they don't know what others have in their boxes or, indeed, if there is anything in them at all.
 The thing in each person's box is irrelevant to the *shared public meaning* of the term "beetle".
-The words meaning is determined by the use people make of the term and not the *private* something hidden away from view.
+The word's meaning is determined by the use people make of the term and not by the *private* something hidden away from view.
 Whatever is or isn't in each person's box is irrelevant.
 It cancels out.
 Wittgenstein uses this analogy to argue against the assumption that meaning is or can be private to us.
 We think that no one knows my personal color or pain sensation.
 In other words, no one can see the beetle in my box.
 Of course, it is true that your pain can not be felt by someone else.
-But the meaning of sensation words such as "pain" and "red" isn't given by referring to some private inner introspective something---a sensation to which you alone have access to.
-The meaning of these words come from how the word is used in shared practices and *language-games*.
+But the meaning of sensation words such as "pain" and "red" isn't given by referring to some private inner introspective something---a sensation to which you alone have access.
+The meaning of these words comes from how they are used in shared practices and *language-games*.
 In Wittgenstein's view there cannot be more to the *public meaning* of our language than we are capable of teaching each other.
 The private something---the beetle---may or may not exist and may or may not be different from other beetles.
 It cannot have a role in that teaching because we cannot get at it linguistically.
@@ -173,7 +173,7 @@ And it devalues life as something to overcome instead of something to embrace.
 Call me impulsive, but after I read Nietzsche, Heidegger, and Wittgenstein, I despise the *Platonic* worldview more and more.
 This frustrates *Platonists* and *structuralists*, who think the ontological question is real and can't be dismissed.
 
-*Platon* believed that these abstractions are more accurate than what we perceive.
+*Plato* believed that these abstractions are more accurate than what we perceive.
 He thought that the perception of a chair is an obscuration of the perfect idea that shines through it.
 Thereby contradicting Wittgenstein by establishing an essence of the chair.
 I think it is the other way around, and instead of perfect and imperfect, I use the terms *concrete* and *abstract*.
@@ -184,20 +184,20 @@ For a number, e.g. the number one, this is similar.
 But this meaning can shift.
 It has to be re-established again and again in social practice.
 
-In this regard, it is no surprise that the *Greeks* had troubles with defining negative numbers because of a lack of experience.
+In this regard, it is no surprise that the *Greeks* had trouble defining negative numbers because of a lack of experience.
 Since they focused mostly on geometry, negative numbers were never an issue.
 The invention of money made negative numbers a necessity thus they were invented and discovered.
-I think this is an argument for *Kant's* assumption because if negative numbers came from within, there is no reason why the *Greeks* had trouble with finding them.
+I think this is an argument for *Kant's* assumption because if negative numbers came from within, there is no reason why the *Greeks* had trouble finding them.
 
 This does not mean we have to experience negative numbers to find them.
 *Einstein* came up with his theory by virtually thinking about it. 
 Back then, there was no way to experience it.
 But I would argue that he had lived through everything to make his *leap of understanding*.
-He had learned a good fundament, lived in a certain time and had a brilliant mind.
+He had a good foundation, lived in a certain time and had a brilliant mind.
 Similar to thinking about pink elephants, he knew $A$ and $B$ and was able to connect both.
 In other words, he had the imagination to come up with a concept that was useful enough that it rendered Newton's theory 'wrong' or maybe to use a better term *inaccurate*.
 
-Only because we have never experienced a perfect circle does not mean we can not find a description of one.
+Just because we have never experienced a perfect circle does not mean we cannot find a description of one.
 I have never experienced a pink elephant, but I can perfectly picture one.
 One might say: "Ok but you know what 'pink' and 'elephant' means" but the same is true for the mathematical objects from which the perfect circle emerges.
 Does this mean there has to be another perfect world where the idea of a pink elephant lives?
@@ -215,7 +215,7 @@ $$K = \{(\cos(\phi), \sin(\phi)) : \phi \in [0;2\pi]\}$$
 The abstraction is an objectified version that we often silently agree on because our experiences endorse it.
 In that sense it is not really objective, rather we call things objective we all agree on.
 The language game of mathematics is one most people agree on because it turned out so amazingly useful.
-Because mathematics is unreasonable useful in describing nature we are tempted to believe that there has to be traces of an objective truth.
+Because mathematics is unreasonably useful in describing nature, we are tempted to believe that there have to be traces of an objective truth.
 I believe this.
 But at the time of writing I also believe that we cannot prove this and we can never know with certainty.
 Our language and we as creatures are finite.
@@ -234,7 +234,7 @@ It is an elegant and precise act.
 So how can we neglect the cat's intuitive understanding of gravity?
 In a way the cat has a better grasp on it than we do.
 Similarly, as musicians, we are perfectly able to create great sounds and tones without knowing what *complex numbers* or the *Fourier transform* is.
-We do not really care about sample rates or the *Nyquist sample theorem*.
+We do not really care about sample rates or the *Nyquist–Shannon sampling theorem*.
 In fact, we might even have a better understanding of it without knowing the term and how it is defined by a mathematical formula.
 
 Mathematics is a kind of technology, that is, a way of seeing.
@@ -257,7 +257,7 @@ It is more like a cultural production of the Zeitgeist of computation than the w
 The experience of generating artificial images is shallow because the effort, the struggle, and the social and cultural context is missing.
 Furthermore, the logic of a loose coupled medium seems to be broken because the artist can not color each pixel as she desires.
 The outcome is contingent but probably not contingent enough?
-Do we still ask: Why did the algorithm produced this outcome over any other?
+Do we still ask: Why did the algorithm produce this outcome over any other?
 
 Whenever we use tools that hide specific details, we limit ourselves to the interface of those tools.
 Furthermore, our artwork will be a product of those tools.
@@ -287,8 +287,7 @@ Math in that sense can also conceal aspects of artistic craftsmanship.
 ## Digital Signal Processing
 
 Sound is what we call a *signal*.
-A *signal* is any physical quantity that carries information.
-It is defined as any physical quantity that varies with one or more independent variables such as time (one-dimensional signal), or space (2D or 3D signal).
+A *signal* is a quantity that carries information and varies with one or more independent variables, such as time (one-dimensional signal) or space (2D or 3D signal).
 Signals exist in several types.
 Of course, we are interested in the one-dimensional case and our independent variable is time $t$.
 In the real world, most signals are continuous-time or analog signals that have values continuously at every value of time.
@@ -304,7 +303,8 @@ The two main characters in DSP are *signals* and *systems*.
 A *system* is defined as a process whose input and output are signals.
 We need those to further transform the signal, for example, to filter high or low frequencies.
 As we will see, an important class of systems is the class of [*linear time-invariant (LTI) systems*](sec-lti-filters).
-These systems have a remarkable property, that is, each of them can be completely characterized by an *impulse response function*, and the system is defined by a *convolution* (also referred as *filtering*) operation.
+These systems have a remarkable property: each of them is completely characterized by a single function, its [*impulse response*](sec-impulse-response).
+The output of the system is the [*convolution*](sec-convolution) of the input with that impulse response (also referred to as *filtering*).
 Thus, a linear time-invariant system is equivalent to a *(linear) filter*.
 LTI systems are classified into two types, those that have *finite-duration impulse response (FIR)* and those that have an *infinite-duration impulse response (IIR)*.
 In practice for our musical purposes we will create filters that vary over time but the theory of LTI systems is still very useful to induce understanding.
@@ -312,11 +312,11 @@ In practice for our musical purposes we will create filters that vary over time 
 A signal can be viewed as a *vector* in a *vector space*.
 Thus, *linear algebra* provides a powerful framework to study signals and linear systems.
 In particular, given a vector space, each signal can be represented (or expanded) as a *linear combination of elementary signals*.
-The most important *signal expansion* are provided by the [*Fourier transform*](sec-fourier-transform).
-The Fourier transforms, as with general transforms, are often used effectively to transform a problem from one domain to another domain where it is much easier to solve or analyze.
-The two domains of Fourier transform have physical meaning and are called *time domain* and *frequency domain*.
+The most important *signal expansions* are provided by the [*Fourier transform*](sec-fourier-transform).
+Like other transforms, the Fourier transform is used to move a problem from one domain to another where it is easier to solve or analyze.
+The two domains of the Fourier transform have a physical meaning and are called *time domain* and *frequency domain*.
 
-*Sampling*, or the conversion of *continuous-domain real-life* to *discrete numbers* that can be processed by computers, is the essential bridge between the analog and the digital world.
+*Sampling*, that is, the conversion of a *continuous* real-world signal into *discrete numbers* that can be processed by computers, is the essential bridge between the analog and the digital world.
 It is important to understand the connections between signals and systems in the real world and inside a computer.
 These connections are convenient to analyze in the frequency domain.
 Moreover, many signals and systems are specified by their *frequency characteristics*.
@@ -324,3 +324,32 @@ Moreover, many signals and systems are specified by their *frequency characteris
 Because any *linear time-invariant system* can be characterized as a [*filter*](sec-filters), the design of such systems boils down to the design of the associated filter.
 Typically, in the *filter design* process, we determine the coefficients of an *FIR* or *IIR* filter that closely approximates the desired *frequency response* specification.
 Together with Fourier transforms, the [*z-transform*](sec-z-transform) provides an effective tool to analyze and design filters.
+
+## How the Following Sections Fit Together
+
+Each of the following sections answers one question, and each answer is needed later on:
+
+1. [Sampling](sec-sampling): How does a continuous signal become a list of numbers, and what do we lose?
+2. [Complex Numbers](sec-complex-numbers): How can one single number represent the amplitude *and* the phase of a sinusoid?
+3. [Fourier Series](sec-fourier): Which sinusoids is a *periodic* signal made of?
+4. [Fourier Transform](sec-fourier-transform): What if the signal is *not periodic*?
+5. [Discrete Fourier Transform](sec-dft): How do we compute this for a finite number of *samples*?
+6. [Convolution](sec-convolution): How does one signal shape another?
+7. [$z$-Transform](sec-z-transform): How can we describe delays and feedback by simple algebra?
+8. [Poles and Zeros](sec-poles-zeros): What do a few points in the complex plane tell us about the sound of a filter?
+9. [LTI Filters](sec-lti-filters): How does a filter change the amplitude and phase of each frequency?
+
+I use the following symbols throughout:
+
+| Symbol | Meaning |
+|---|---|
+| $t$, $n$ | time in seconds, index of a sample |
+| $f_s$, $T_s = 1/f_s$ | sample rate in Hz, time between two samples in seconds |
+| $f$ | frequency in Hz |
+| $\omega$ | angular frequency, i.e., $2\pi f$ (radians per second) or $2\pi f/f_s$ (radians per sample) |
+| $y(t)$, $y[n]$ | continuous signal, discrete signal |
+| $i$ | imaginary unit, $i^2 = -1$ |
+
+Two symbols need a bit of attention.
+In the sections on the [$z$-transform](sec-z-transform) and on [poles and zeros](sec-poles-zeros), $\omega$ is measured in radians **per sample**, while in the section on [LTI filters](sec-lti-filters) it is measured in radians **per second**.
+In the sections on Fourier series and the Fourier transform, $T$ is the **period** of a signal, while in the section on LTI filters $T$ is the sampling interval $T_s$.

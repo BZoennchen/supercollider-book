@@ -68,16 +68,18 @@ We can define $i$ in a self-referential manner and it was Spencer-Brown {cite}`b
 
 $$i \leftarrow -1/i.$$
 
-Assuming, we initialize $i$ with one, this generator would generate the following oscillation: $-1, 1, -1, 1, \ldots $ which is an interesting perspective.
+Assuming we initialize $i$ with one, this generator would generate the following oscillation: $-1, 1, -1, 1, \ldots $ which is an interesting perspective.
 However, in general, we just use the static definition above without the need for the involvement of time.
 Again, complex numbers are invented but they are also discovered because everything works out, i.e., they have all the rich mathematical properties we desire and require.
 Let us solve Eq. {eq}`eq:complex:ex1`:
 
-$$x^2 = -2 = 2 i^2 \iff x = \sqrt{2i^2} = \sqrt{2} \sqrt{i^2} = \sqrt{2}i$$
+$$x^2 = -2 = 2 i^2 = (\sqrt{2} i)^2 \iff x = \sqrt{2}i \ \text{ or } \ x = -\sqrt{2}i.$$
+
+As for real numbers, there are two solutions.
 
 ``sclang`` provides a class called [Complex](https://doc.sccode.org/Classes/Complex.html).
 Objects of that class represent complex numbers.
-Let us solve Eq. {eq}`eq:complex:ex1` with ``sclang``:
+Let us solve Eq. {eq}`eq:complex:ex1` with ``sclang`` (``sqrt`` returns only one of the two solutions):
 
 ```isc
 n = Complex(real: -2, imag: 0) // -2
@@ -103,7 +105,7 @@ A complex number $z$ has two parts: a real ``real`` and an imaginary ``imag`` pa
 Note that squaring an imaginary number gives a real number, i.e. $(bi)^2 = -1b^2 = -b^2$.
 Furthermore, we get $0 = 0 + 0i$, $bi = 0 + bi$, $a = a + 0i$.
 
-Equality, addition, multiplication and negation works as expected.
+Equality, addition, multiplication and negation work as expected.
 There is however an additional special operation called *complex conjugation*.
 
 ```{admonition} Complex Conjugation 
@@ -157,7 +159,7 @@ r = np.arange(0, (1.0/(2*np.pi))*(np.pi/4-0.2), 0.001)
 theta = 2 * np.pi * r
 
 fig, ax = plt.subplots(figsize=(5,5), subplot_kw={'projection': 'polar'})
-ax.scatter([np.pi/4-0.2, -np.pi/4-0.2, -np.pi/4+np.pi-0.2,+np.pi/4+np.pi-0.2], [1.3, 1.3, 1.3,1.3], marker='o')
+ax.scatter([np.pi/4-0.2, -np.pi/4+0.2, np.pi-np.pi/4+0.2, np.pi+np.pi/4-0.2], [1.3, 1.3, 1.3,1.3], marker='o')
 ax.plot([0, np.pi/4-0.2], [0, 1.3], color='r')
 ax.plot([0, np.pi/4-0.2], [1.3*np.cos(np.pi/4-0.2), 1.3], color='g')
 ax.plot([0, 0], [0, 1.3*np.cos(np.pi/4-0.2)], color='orange')
@@ -184,10 +186,10 @@ ax.text(0.3, 0.5, r'$\phi$')
 ax.text(0.3, 1.2, r'$r \cdot \sin(\phi)$')
 ax.text(-0.25, 0.5, r'$r \cdot \cos(\phi)$')
 
-ax.text(np.pi/4-0.2,1.4,r'$z = a + bi = r \cdot (\cos(\phi) + i \cdot \sin(\phi)) = (\phi, r)$')
-ax.text(-np.pi/4-0.2,1.4,r'$\overline{z} = a - bi = (-\phi, r)$')
-ax.text(-np.pi/4+np.pi+0.15,2.0,r'$-\overline{z} = -a + bi = (\pi-\phi, r)$')
-ax.text(+np.pi/4+np.pi-0.1,1.3,r'$-z = -a - bi = (\pi+\phi, r)$')
+ax.text(np.pi/4-0.2,1.4,r'$z = a + bi = r \cdot (\cos(\phi) + i \cdot \sin(\phi)) = (r, \phi)$')
+ax.text(-np.pi/4+0.2,1.4,r'$\overline{z} = a - bi = (r, -\phi)$')
+ax.text(np.pi-np.pi/4+0.05,1.9,r'$-\overline{z} = -a + bi = (r, \pi-\phi)$')
+ax.text(+np.pi/4+np.pi-0.1,1.3,r'$-z = -a - bi = (r, \pi+\phi)$')
 ax.grid(True);
 ```
 
@@ -211,20 +213,16 @@ z &= a + bi\\
 \end{split}
 \end{equation}
 
-We write $z = (r, \phi)$, $z = a + bi$, $z = r \cdot (\cos(\phi) + i \sin(\phi))$ interchangeable.
+We write $z = (r, \phi)$, $z = a + bi$, $z = r \cdot (\cos(\phi) + i \sin(\phi))$ interchangeably.
 Given $a$ and $b$, we can compute $r$ by
 
 \begin{equation}
 r^2 = a^2 + b^2 = z \cdot \overline{z}
 \end{equation}
 
-and $\phi$ using 
-
-\begin{equation}
-\phi = \cos^{-1}(a/r).
-\end{equation}
-
-Furthermore we can compute $\phi$ if only $a$ and $b$ are given using the [arctan2](https://de.wikipedia.org/wiki/Arctan2) function
+and $\phi$ from $\cos(\phi) = a/r$ and $\sin(\phi) = b/r$.
+Note that $\cos^{-1}(a/r)$ alone is not enough: it is the same for $z$ and $\overline{z}$, so it only gives the correct angle if $b \geq 0$.
+The function [arctan2](https://en.wikipedia.org/wiki/Atan2) looks at the signs of both $a$ and $b$ and always gives us the correct angle in $(-\pi, \pi]$:
 
 \begin{equation}
 \phi = \text{arctan2}(b, a).
@@ -268,16 +266,17 @@ and
 \end{equation*}
 
 Eq. {eq}`eq:complex:mul` gives us some insights.
-The product of two complex numbers equates to scaling and rotating by magnitude and angle of the second number respectively.
+Multiplying the first number by the second one scales it by the magnitude of the second number and rotates it by the angle of the second number.
 
 ```{admonition} Product of Complex Numbers 
 :name: theorem-complex-multiplication
 :class: theorem
-The product of two complex numbers is the product of their magnitudes and the sum of their angles.
+The magnitude of the product of two complex numbers is the product of their magnitudes, and its angle is the sum of their angles.
 ```
 
-Since $i = 1 \cdot (\cos(90) + i\sin(90))$ holds, multiplying by $i$ equates to a counterclockwise rotation by 90 degrees.
-Since $-i = 1 \cdot (\cos(90) - i\sin(90)) = 1 \cdot (\cos(-90) + i\sin(-90))$, dividing by $i$ equates to multiplying by $-i$ thus
+Since $i = 1 \cdot (\cos(90°) + i\sin(90°))$ holds, multiplying by $i$ equates to a counterclockwise rotation by 90 degrees.
+Since $-i = 1 \cdot (\cos(-90°) + i\sin(-90°))$, multiplying by $-i$ equates to a clockwise rotation by 90 degrees.
+It undoes the multiplication by $i$ thus
 
 $$\frac{1}{i} = -i$$
 
@@ -290,7 +289,7 @@ From the rule of products of complex numbers *de Moivre's Theorem* follows.
 ```{admonition} De Moivre's Theorem 
 :name: theorem-de-moivre
 :class: theorem
-Let $z = r \cdot (\cos(\phi) + i \sin(\phi))$ be a *complex number*, then
+Let $z = r \cdot (\cos(\phi) + i \sin(\phi))$ be a *complex number* and $n \in \mathbb{Z}$, then
 
 \begin{equation}
 z^n = r^n (\cos(n\phi) + i \sin(n\phi))
@@ -301,8 +300,8 @@ holds.
 
 ## Euler's Formula
 
-*Euler's formula* or *Euler's equation* is one of the most beautiful relationships one can think of.
-It connects *Euler's number* $e$, $0$, $1$ and $\pi$.
+*Euler's formula* is one of the most beautiful relationships one can think of.
+It connects the exponential function with sine and cosine, and a special case of it, *Euler's identity*, connects the five numbers $e$, $i$, $\pi$, $1$ and $0$.
 To arrive at the formula we first have to do some work.
 
 ```{admonition} Taylor Series
@@ -312,8 +311,8 @@ Let $y(t)$ be a real or complex-valued function that is infinitely differentiabl
 
 \begin{equation}
 \begin{split}
-T_{y(z)}(t) &= y(z) + \frac{y'(z)}{1!}(t-z) + \frac{y''(z)}{2!}(t-z)^2 + \frac{y'''(z)}{3!}(t-z)^3 + \ldots \\
-&= \sum\limits_{k=0}^{\infty} \frac{y^{(k)}(z)}{k!}(t-z)^k = y(t)
+T(t) &= y(z) + \frac{y'(z)}{1!}(t-z) + \frac{y''(z)}{2!}(t-z)^2 + \frac{y'''(z)}{3!}(t-z)^3 + \ldots \\
+&= \sum\limits_{k=0}^{\infty} \frac{y^{(k)}(z)}{k!}(t-z)^k
 \end{split}
 \end{equation}
 
@@ -321,6 +320,8 @@ is the *Taylor series* of $y(t)$ at $t = z$.
 If $z = 0$ the series is also called *Maclaurin series*.
 
 ```
+
+The Taylor series does not have to be equal to $y(t)$ for every function, but for sine, cosine, and the exponential function it is, i.e., $T(t) = y(t)$ holds for all $t$ (even for complex $t$).
 
 One often approximates a function using only the initial terms of Taylor's series.
 What we require are the Taylor series for sine, cosine, and the natural exponential functions.
@@ -337,7 +338,7 @@ Therefore, we get
 ```{math}
 :label: eq:taylor:sin
 \begin{split}
-\sin(t) &= T_{\sin(0)}(t) = \sum\limits_{k=0}^{\infty} \frac{\sin^{(k)}(0)}{k!}t^k\\
+\sin(t) &= \sum\limits_{k=0}^{\infty} \frac{\sin^{(k)}(0)}{k!}t^k\\
 &= 0 + t - 0 - \frac{t^3}{3!} + 0 + \frac{t^5}{5!} - 0 - \frac{t^7}{7!} + \ldots \\
 &= t - \frac{t^3}{3!} +  \frac{t^5}{5!} - \frac{t^7}{7!} + \ldots
 \end{split}
@@ -350,7 +351,7 @@ for the sine function.
 width: 800px
 name: fig-taylor-sine
 ---
-*Taylor series* that approximates $\sin(x)$ at $x=0$ using $1, 2, 3, 4, 5$ terms.
+*Taylor series* that approximates $\sin(x)$ around $x=0$ using $1, 2, 3, 4, 5$ terms.
 ```
 
 And we get 
@@ -358,7 +359,7 @@ And we get
 ```{math}
 :label: eq:taylor:cos
 \begin{split}
-\cos(t) &= T_{\cos(0)}(t) = \sum\limits_{k=0}^{\infty} \frac{\cos^{(k)}(0)}{k!}t^k\\
+\cos(t) &= \sum\limits_{k=0}^{\infty} \frac{\cos^{(k)}(0)}{k!}t^k\\
 &= 1 - 0 - \frac{t^2}{2!} + 0 + \frac{t^4}{4!} - 0 - \frac{t^6}{6!} + \ldots \\
 &= 1 - \frac{t^2}{2!} + \frac{t^4}{4!} - \frac{t^6}{6!} + \ldots
 \end{split}
@@ -371,7 +372,7 @@ for the cosine function.
 width: 800px
 name: fig-taylor-cos
 ---
-*Taylor series* that approximates $\cos(x)$ at $x=0$ using $1, 2, 3, 4, 5$ terms.
+*Taylor series* that approximates $\cos(x)$ around $x=0$ using $1, 2, 3, 4, 5$ terms.
 ```
 
 Furthermore, the natural exponential function has a quite nice form too, that is,
@@ -379,7 +380,7 @@ Furthermore, the natural exponential function has a quite nice form too, that is
 ```{math}
 :label: eq:taylor:euler
 \begin{split}
-e^t &= T_{e^0}(t) = \sum\limits_{k=0}^{\infty} \frac{\text{exp}^{(k)}(0)}{k!}t^k \\
+e^t &= \sum\limits_{k=0}^{\infty} \frac{\text{exp}^{(k)}(0)}{k!}t^k \\
 &= \sum\limits_{k=0}^{\infty} \frac{t^k}{k!}
 \end{split}
 ```
@@ -392,7 +393,7 @@ Note that we denote $e^t$ by $\text{exp}(t)$.
 width: 300px
 name: fig-taylor-exp
 ---
-*Taylor series* that approximates $e^x$ at $x=0$ using $1, 2, 3, 4, 5$ terms.
+*Taylor series* that approximates $e^x$ around $x=0$ using $1, 2, 3, 4, 5$ terms.
 ```
 
 What happens if we plug in an imaginary number like $\phi i$, with $\phi\in \mathbb{R}$?
@@ -400,15 +401,16 @@ Well let's see:
 
 ```{math}
 \begin{split}
-e^{\phi i} &= T_{e^0}(\phi i) = \sum\limits_{k=0}^{\infty} \frac{(\phi i)^k}{k!}\\
-&= 1 + \frac{\phi i}{1!} + \frac{\phi^2i^2}{2!} + \frac{\phi^3i^3}{3!} + \frac{\phi^4i^4}{4!} + \frac{\phi^5i^5}{5!} + \frac{\phi^6i^6}{6!} \ldots \\
+e^{\phi i} &= \sum\limits_{k=0}^{\infty} \frac{(\phi i)^k}{k!}\\
+&= 1 + \frac{\phi i}{1!} + \frac{\phi^2i^2}{2!} + \frac{\phi^3i^3}{3!} + \frac{\phi^4i^4}{4!} + \frac{\phi^5i^5}{5!} + \frac{\phi^6i^6}{6!} + \ldots \\
 &= 1 + \frac{\phi i}{1!} - \frac{\phi^2}{2!} - \frac{\phi^3i}{3!} + \frac{\phi^4}{4!} + \frac{\phi^5i}{5!} - \frac{\phi^6}{6!} - \ldots \\
 &= \left( 1 - \frac{\phi^2}{2!} + \frac{\phi^4}{4!} - \frac{\phi^6}{6!} + \ldots  \right) + i\left(\frac{\phi}{1!} - \frac{\phi^3}{3!} + \frac{\phi^5}{5!} - \ldots \right)\\
 &= \cos(\phi) + i \sin(\phi).
 \end{split}
 ```
 
-We arrive at *Euler's formula* which links the exponential function, involving $e$, to trigonometric functions, involving $\pi$!
+In the fourth line we sorted the terms: those without $i$ are the series of the cosine, those with $i$ are the series of the sine.
+We arrive at *Euler's formula* which links the exponential function to the trigonometric functions!
 
 ````{admonition} Euler's Formula
 :name: theorem-euler-formula
@@ -437,7 +439,7 @@ exp(Complex(0, pi)) + 1 < 0.00001  // true
 exp(Complex(0, pi)) + 1 > -0.00001 // true
 ```
 
-Therefore, the most beautiful formula of all times, called *Euler's identity*, emerges
+Therefore, the most beautiful formula of all time, called *Euler's identity*, emerges
 
 \begin{equation}
 e^{i\pi} + 1 = 0.
@@ -446,7 +448,7 @@ e^{i\pi} + 1 = 0.
 Looking at Eq. {eq}`eq:euler` we immediately see that 
 
 \begin{equation}
-\forall \omega \in \mathbb{R}: |e^{i \omega}| = 1
+\forall \omega \in \mathbb{R}: |e^{i \omega}| = \sqrt{\cos^2(\omega) + \sin^2(\omega)} = 1
 \end{equation}
 
 holds.
@@ -456,7 +458,7 @@ $$z = e^{i\omega} \Rightarrow |z^k| = 1.$$
 
 I illustrate this fact by using $z = e^{i \frac{2\pi}{N}}$, i.e. $\omega = \frac{2\pi}{N}$ and the following plot, where the plotted points are defined by
 
-$$z^k = e^{i \frac{2\pi}{N} k} \quad \text{ for } k = 0,1,2 \ldots, N-1 \text{ with } N=19.$$
+$$z^k = e^{i \frac{2\pi}{N} k} \quad \text{ for } k = 0,1,2 \ldots, N-1 \text{ with } N=20.$$
 
 All points lie on the red unit circle.
 
@@ -500,9 +502,13 @@ ax.grid(True);
 ```
 Furthermore, we can see that the discrete function $g(k): \mathbb{Z} \rightarrow \mathbb{C}, \ g(k) = z^k$ is periodic and that its period is $N$:
 
-$$g(N+1) = \left( e^{i \frac{2\pi}{N}} \right)^{N+1} = e^{i \frac{2\pi (N+1)}{N}} = e^{i 2\pi} \cdot e^{i \frac{2\pi}{N}} = e^{i 0} \cdot e^{i \frac{2\pi}{N}} = 1 \cdot e^{i \frac{2\pi}{N}} = z = g(1).$$
+$$g(k+N) = e^{i \frac{2\pi}{N} (k+N)} = e^{i \frac{2\pi}{N} k} \cdot e^{i 2\pi} = e^{i \frac{2\pi}{N} k} \cdot 1 = g(k).$$
 
-If $|z|$ would be greater than 1, then $z^k$ would grow to infinity and if $|z| < 1$, it would converge to $0$.
+After $N$ steps we have completed one full rotation.
+We will meet these $N$ points again: they are the core of the [discrete Fourier transform](sec-dft).
+
+If $|z| > 1$, then $|z^k|$ grows to infinity (the points spiral outwards) and if $|z| < 1$, $z^k$ converges to $0$ (the points spiral inwards).
+This is the reason why some filters are stable and others are not, see section [$z$-Transform](sec-z-transform).
 
 Using Euler's formula, i.e. Eq. {eq}`eq:euler`, we can represent our well-known trigonometric functions by exponential functions.
 We start with
@@ -533,14 +539,14 @@ Interestingly, by using *Euler's formula*, we can encode the **phase** and **amp
 ```{admonition} Phasor
 :name: def-phasor
 :class: definition
-A *phasor* is the *polar representation* of any complex variable
+A *phasor* is a complex number in *polar representation*
 
 \begin{equation}
 \hat{r}_\phi = r e^{i\phi},
 \end{equation}
 
-where $r, \phi \in \mathbb{R}$.
-It represents the amplitude and phase shift of some sinusoid.
+where $r, \phi \in \mathbb{R}$ and $r \geq 0$.
+It represents the amplitude $r$ and the phase $\phi$ of some sinusoid.
 ```
 
 We can define any sinusoid of the form
@@ -560,9 +566,10 @@ using **only the real part** of
 \end{equation}
 
 where the **phasor** $\hat{r}_\phi = r e^{i\phi}$ is a constant, $f$ is the **frequency**, and $\phi$ the **phase** of the sinusoid.
-The *phasor* $\hat{r}_\phi$ tells us everything about the amplitude and the phase $\phi$ of the signal $y(t)$.
+The *phasor* $\hat{r}_\phi$ tells us everything about the amplitude and the phase of the signal $y(t)$.
+It does **not** tell us its frequency, which we have to remember separately.
 
-In many text books you will find 
+In many textbooks you will find 
 
 \begin{equation}
 r e^{i (\omega t + \phi)} = r \cdot (\cos(\omega t + \phi) + i \sin(\omega t + \phi)) = y(t) + i r \sin(\omega t + \phi)
@@ -579,8 +586,17 @@ A complex sinusoid $y(t) = r e^{i (2\pi f t + \phi)}$.
 The phasor is the first red point, i.e. $y(0)$.
 ```
 
-Remember, we can represent any audio signal as a sum of sinusoids. 
-Since each phasor is also a vector, a sinusoid comprising multiple frequencies can be represented as a sum of *phasors*.
+Phasors make it very easy to add sinusoids of the **same** frequency: we just add their phasors since
+
+$$\hat{r}_\phi \cdot e^{i 2\pi f t} + \hat{s}_\theta \cdot e^{i 2\pi f t} = (\hat{r}_\phi + \hat{s}_\theta) \cdot e^{i 2\pi f t}.$$
+
+The result is again a sinusoid of the same frequency.
+In other words, two sine waves of the same frequency can amplify each other or cancel each other out, but they never create a new frequency.
+
+If the frequencies differ, we cannot merge the phasors into one.
+Instead, each phasor rotates at its own speed.
+We can still add these rotating arrows (each of them is a vector) at any point in time $t$, which gives us a more complicated curve.
+Since audio signals can be represented as a sum of sinusoids, as we will see in the next section, any audio signal can be drawn in this way.
 
 ```{figure} ../../../figs/sounddesign/math/phasor_complex_function.jpeg
 ---

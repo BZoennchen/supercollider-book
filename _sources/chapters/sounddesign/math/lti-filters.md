@@ -35,8 +35,8 @@ sns.set_style("whitegrid")
 (sec-lti-filters)=
 # LTI Filters
 
-In the following I will discuss a special kind of filters, that is, *linear time-invariant filters* because almost all filters you will encounter in [SuperCollider](https://supercollider.github.io/) are based on this type of filters.
-It is recommended that you read section [$z$-transform](sec-z-transform) before continuing or that you go back and forth to understand the concept of a Z-transform.
+In the following I will discuss a special kind of filters, that is, *linear time-invariant filters*, because almost all filters you will encounter in [SuperCollider](https://supercollider.github.io/) are based on this type of filters.
+It is recommended that you read the sections [$z$-Transform](sec-z-transform) and [Poles and Zeros](sec-poles-zeros) before continuing or that you go back and forth to understand the concept of a $z$-transform.
 
 ## What is a Filter?
 
@@ -73,6 +73,7 @@ Importantly, for composers crafting their own sounds, mastering filter theory op
 From my own hands-on experience, a deep grasp of filter theory has been an invaluable asset in designing musical instruments.
 Often, the need arises for a simple yet unique filter, different from the conventional designs readily available through existing software.
 
+(sec-ideal-filter)=
 ## An Impossible Filter
 
 If we aim to entirely filter out all high frequencies above a cutoff frequency $f_c$, without affecting the low frequencies $(f \leq f_c)$, our ideal *brick wall filter* would exhibit an *amplitude (frequency) response* resembling the plot shown below.
@@ -112,7 +113,7 @@ $$H(e^{i\omega}) = \begin{cases} 1, & |\omega| \leq \omega_c \\ 0, & |\omega| > 
 
 such that it passes all frequencies below cutoff $\omega_c$ and completely blocks all frequencies above the cutoff.
 The transition is **infinitely sharp**!
-In practice this is impossible because we would need an infinite-length impulse response and negative-time samples (but we cannot look into the future).
+In practice this is impossible because the [impulse response](sec-impulse-response) of such a filter is infinitely long in both directions, i.e., the filter would have to react before the input occurs (but we cannot look into the future).
 
 ## A Very Simple Filter
 
@@ -134,14 +135,14 @@ name: fig-sfg-simple-filter
 Signal flow graph of the difference equation filter.
 ```
 
-The $z^{-1}$ symbol means a *delay* of one sample, i.e., $z^{-1} x[n] = x[n-1]$.
+The $z^{-1}$ symbol means a *delay* of one sample, since a delay by one sample is a multiplication by $z^{-1}$ in the [$z$-domain](sec-z-transform).
 
 It is important when working with spectra to be able to convert time from sample-numbers to seconds.
 Thus, a more physical way of writing equation Eq. {eq}`eq:simple:filter` is given by
 
 $$y[n T] = x[n T] + x[(n-1) T] \quad n = 0, 1, 2, \ldots,$$
 
-where $T$ is the sampling interval in seconds.
+where $T = 1/f_s$ is the sampling interval in seconds.
 It is convenient in digital signal processing to omit $T$, i.e. set $T = 1$, but anytime you see $n$ you can translate to seconds by thinking $nT$.
 
 We can easily define such a filter in ``sclang``:
@@ -164,10 +165,10 @@ y = simpleFilter.(x);
 )
 ```
 
-The variable ``xm1`` can be referred to as the filter's state, representing the filter's current memory at the time of invoking the filter.
+The variable ``xm1`` ("x minus 1") holds the last input sample before the current block. It is the filter's *state*, i.e., its memory.
 This filter is characterized as a *first-order filter* due to it having a single sample of state. 
 It is essential to preserve the state of the filter after processing each segment of a signal. 
-Therefore, the state of the filter following the completion of block $m$ becomes the initial state for processing the subsequent block $m+1$.
+Therefore, the last input sample of block $m$ has to be passed as ``xm1`` for processing the subsequent block $m+1$.
 
 You might suspect that since Eq. {eq}`eq:simple:filter` is the simplest possible low-pass filter, it is also somehow the worst possible low-pass filter.
 How bad is it? 
@@ -191,20 +192,25 @@ $$y[n] = A_2 \sin(2 \pi f n T + \phi_2)$$
 
 with $A_2 \approx 1.414$, $f = f_s / 4$, and phase $\phi_2 = -\pi / 4$.
 This tells us how one specific frequency is influenced by the filter.
-The gain $G(2 \pi f) = A_2 / A_1 = A_2 \approx 1.414$.
+The *gain* for this frequency is $A_2 / A_1 \approx 1.414$, i.e., $\sqrt{2}$.
 
 ```{admonition} Gain of a Single Frequency of an LTI Filter
 :name: def-gain-lti-theorem
 :class: theorem
 
-If the input to any [LTI filter](def-linear-time-invariant) is a complex waveform $A \cdot e^{i 2\pi f t}$, the output will be some constant times the input $B \cdot e^{i 2 \pi f t}$ and the *gain* $G(2 \pi f)$ is defined by
+If the input to an [LTI filter](def-linear-time-invariant) is a complex sinusoid $x[n] = A \cdot e^{i 2\pi f n T}$, the output is the same sinusoid multiplied by a complex constant, i.e., $y[n] = B \cdot e^{i 2 \pi f n T}$ with $B \in \mathbb{C}$.
+The magnitude 
 
-$$G(2 \pi f) = \frac{B}{A}.$$
+$$\left|\frac{B}{A}\right|$$
+
+is the *gain* of the filter for the frequency $f$ and the angle $\angle (B/A)$ is its *phase shift*.
 
 ```
 
+In other words, an LTI filter can change the amplitude and the phase of a sinusoid, but never its frequency, and it never adds new frequencies.
+
 What we desire is a formula that gives us the amplitude response and the phase response for all frequencies, that is, the [frequency response](sec-frequency-response) $H(e^{i \omega T})$ of the filter.
-In the general case, this is a hard problem but for *[linear time-invariant filters](def-linear-time-invariant)* we know how to compute it.
+For filters in general, this is a hard problem but for *[linear time-invariant filters](def-linear-time-invariant)* we know how to compute it.
 
 ## A Special Type of Filters
 
@@ -218,18 +224,23 @@ In most cases these linear filters are also *time invariant* (or *shift invarian
 Let $x[n]$ be the input signal and $y[n]$ be the output signal of a filter.
 Then a filter is *linear time-invariant* if the following two conditions hold:
 
-1. **Linearity**: $a \cdot x[n]$ translates to $a \cdot y[n]$ and $x_1[n] + x_2[n]$ translate to $y_1[n] + y_2[n]$ (superposition principle).
-2. **Time invariance**: whether we apply an input to the filter now or some time later does not matter. The filter's effect does not change over time.
+1. **Linearity**: the input $a \cdot x[n]$ gives the output $a \cdot y[n]$, and the input $x_1[n] + x_2[n]$ gives the output $y_1[n] + y_2[n]$ (superposition principle).
+2. **Time invariance**: the delayed input $x[n-k]$ gives the equally delayed output $y[n-k]$. The filter's effect does not change over time.
 
 ```
 
 For example, if we modulate the cutoff frequency of a filter, it is no longer *time-invariant*.
+A distortion, e.g. ``tanh``, is not *linear*.
+
 To analyse the behaviour of a *linear filter* one looks at two different effects.
 
-1. The **frequency response** $H$ in the frequency domain ($z$-plane): how does the amplitude and phase of a frequency $f$ changes.
-2. The **impulse response** $h$ in the time domain: how does the amplitude over time change.
+1. The **frequency response** in the frequency domain: how do the amplitude and phase of each frequency $f$ change?
+2. The **impulse response** $h[n]$ in the time domain: how does the filter react over time to a single impulse?
 
-From here onwards we define $\omega := 2 \pi f$.
+From here onwards we define $\omega := 2 \pi f$, i.e., $\omega$ is measured in radians per **second**.
+In section [$z$-Transform](sec-z-transform), $\omega$ was the angle per **sample**.
+This angle is now called $\omega T$, where $T = 1/f_s$ is the sampling interval.
+So the Nyquist frequency $f_s/2$ corresponds to $\omega T = \pi$.
 
 (sec-frequency-response)=
 ## Frequency Response
@@ -273,7 +284,7 @@ However, doing so would add a lot of new functions to an already notation-rich s
 Furthermore, writing $H(e^{i \omega T})$ makes the connection between the transfer function and the frequency response explicit.
 We have to keep in mind that by defining the frequency response as a function of $e^{i \omega T}$, we place the frequency 'axis' on the *unit circle* in the complex $z$-plane, since $|e^{i \omega T}| = 1$.
 
-As a result, adding multiples of the sampling frequency to $\omega$ corresponds to traversing the whole cycles around the unit circle, since
+As a result, adding multiples of the sampling frequency (times $2\pi$) to $\omega$ corresponds to traversing whole cycles around the unit circle, since
 
 $$e^{i (\omega + k 2\pi f_s)T} = e^{i (\omega T + k 2 \pi)} = e^{i \omega T},$$
 
@@ -285,7 +296,7 @@ $$-\pi \leq \omega T < \pi.$$
 
 For convenience, $\omega T \in [-\pi, \pi]$ is often allowed.
 
-Because every [complex number](sec-complex-numbers) $z$ can be represented as a **magnitude** $r = |z|$ and angle $\theta = \angle z$, i.e., $z = r \cdot e^{i \theta}$, the frequency response $H(e^{i \omega T})$ may be decomposed into two real-valued functions, the *amplitude response* $|H(e^{i \omega T})|$ and the *phase response* $\angle H(e^{i \omega T})$.
+Because every [complex number](sec-complex-numbers) $z$ can be represented as a **magnitude** $r = |z|$ and angle $\theta = \angle z$, i.e., $z = r \cdot e^{i \theta}$, the frequency response $H(e^{i \omega T})$ can be decomposed into two real-valued functions, the *amplitude response* $|H(e^{i \omega T})|$ and the *phase response* $\angle H(e^{i \omega T})$.
 
 ```{admonition} Frequency, Amplitude, and Phase Response
 :name: def-frequency-response
@@ -312,14 +323,11 @@ Let us start with a very *simple filter*:
 y[n] = x[n] + x[n-1], \quad n = 0, 1, 2, \ldots
 \end{equation}
 
-Note that $x[t]$ is defined for $t = n T$ with $n = 0, 1, 2, \ldots$
+Note that $x[n]$ is the value of the signal at the time $t = n T$.
 Our *simple filter* is a [linear and time-invariant](def-linear-time-invariant) filter.
 The [OneZero](https://doc.sccode.org/Classes/OneZero.html) unit generator is a flexible version of this filter.
 
-You might suspect that, since it is the simplest possible *lowpass filter*, it is also somehow the worst possible lowpass filter. 
-How bad is it? 
-In what sense is it bad? How do we even know it is a lowpass filter at all? 
-The answers to these and related questions will become apparent when we find the [frequency response](def-frequency-response) of this filter.
+Now we can answer the questions from above: how do we know that it is a lowpass filter, and how good or bad is it?
 
 Our goal is to use a test signal that consists of only one frequency and then reformulate $y[n]$ such that we arrive at
 
@@ -342,7 +350,7 @@ x[n] = A \cdot e^{i(2\pi f n T + \phi)}.
 {
   var sig = SinOsc.ar(s.sampleRate/5);
   [sig, OneZero.ar(sig, coef: 0.5, mul: 2)]
-}.plot(20/s.sampleRate)
+}.plot(20/s.sampleRate); // boot the server first
 )
 ```
 
@@ -426,7 +434,10 @@ ax.set_ylabel(r'Gain $G(\omega T)$')
 ax.set_xlabel(r'$\omega T\,(=2\pi f T)$');
 ```
 
-Secondly we look at the *phase response*
+So we know now that it is a lowpass filter: the gain is 2 at 0 Hz and falls to 0 at the Nyquist frequency.
+And we know that it is a bad one if we compare it to the [ideal filter](sec-ideal-filter): the gain falls very slowly, and there is no parameter to choose the cutoff frequency.
+
+Secondly, we look at the *phase response*
 
 $$\mathcal{\Theta}(\omega T) = -\frac{\omega T}{2}, \quad -\pi \leq \omega T < \pi.$$
 
@@ -455,56 +466,64 @@ ax.set_ylabel(r'Phase Shift $\mathcal{\Theta}(\omega T)$')
 ax.set_xlabel(r'$\omega T$');
 ```
 
-This *lowpass filter* has no phase delay at 0 Hz and a maximum delay of $-(\pi/2)$ at the Nyquist frequency 
+This *lowpass filter* has no phase shift at 0 Hz and its phase shift approaches $-\pi/2$ at the Nyquist frequency 
 
 $$\omega T = \pi \iff \omega f_s^{-1} = \pi \iff \omega = \pi f_s \iff 2\pi f = \pi f_s \iff f = f_s / 2.$$
 
-**Note that both responses rely on the sample period** $T = 1 / f_s$.
-If we increase the sample rate, the loss in power of high frequencies decreases!
-To achieve a similar result, we have to adapt the coefficients of the filter equation accordingly.
+**Note that both responses depend on the sampling interval** $T = 1 / f_s$.
+If we increase the sample rate, the same frequency $f$ (in Hz) moves closer to 0 on the axis of $\omega T$, so it is attenuated less!
+To achieve a similar result, we would have to adapt the coefficients of the filter equation accordingly.
 
 ```{admonition} Low- and High-Level Filters
 :name: remark-low-level-filter
 :class: remark
 
-The [frequency response](def-frequency-response) of low-level SuperCollider filters, such as [OneZero](https://doc.sccode.org/Classes/OneZero.html), [OnePole](https://doc.sccode.org/Classes/OnePole.html), [FOS](https://doc.sccode.org/Classes/FOS.html), [SOS](https://doc.sccode.org/Classes/SOS.html) rely on the sample rate $f_s$.
-High-level filters such as [LPF](https://doc.sccode.org/Classes/LPF.html) and [HPF](https://doc.sccode.org/Classes/HPF.html) do not!
+The [frequency response](def-frequency-response) of low-level SuperCollider filters, such as [OneZero](https://doc.sccode.org/Classes/OneZero.html), [OnePole](https://doc.sccode.org/Classes/OnePole.html), [FOS](https://doc.sccode.org/Classes/FOS.html), [SOS](https://doc.sccode.org/Classes/SOS.html) depend on the sample rate $f_s$.
+High-level filters such as [LPF](https://doc.sccode.org/Classes/LPF.html) and [HPF](https://doc.sccode.org/Classes/HPF.html) take the cutoff frequency in Hz and compute the matching coefficients for the current sample rate.
 Therefore, they are much easier to use.
 
 ```
 
-Furthermore, the phase shift depends on $\omega$.
-It looks like this might lead to a phase distortion, however, this frequency-dependent delay is counteracted because doubling the frequency of the input halves its period, balancing the growth in retardation introduced by the filter.
-This linear dependence is actually necessary.
+Furthermore, the phase shift depends on $\omega$: high frequencies are shifted by a larger angle than low ones.
+Does this distort the waveform?
+No! For a high frequency, a full rotation takes less time, so the same delay in *time* is a larger *angle*.
+A sinusoid with angular frequency $\omega$ and phase shift $-\omega T/2$ is delayed by
+
+$$\frac{\omega T/2}{\omega} = \frac{T}{2} \text{ seconds}.$$
+
+This is half a sample, no matter what the frequency is.
+All frequencies are delayed by the same time and stay aligned.
+This only works because the phase response is a straight line.
 
 ```{admonition} Linear Phase Filters
 :name: def-linear-phase-filter
 :class: definition
 
-If the phase response of the filter is a linear (straight-line) function of frequency (excluding phase wraps at $\pm 180$ degree), the filter is said to be *linear phase*.
+If the phase response of the filter is a linear (straight-line) function of frequency (excluding phase wraps at $\pm 180$ degrees), the filter is said to be *linear phase*.
 
 ```
 
-Filters that are not linear phase can introduce *phase distortion*.
+Filters that are not linear phase delay some frequencies more than others, which changes the shape of the waveform. This is called *phase distortion*.
 
-```{admonition} General Form of a LTI Filter
+```{admonition} Response of an LTI Filter to a Sinusoid
 :name: def-form-lti-filter
-:class: definition
+:class: theorem
 
-An LTI filter may be expressed in general as follows:
+If the input of an LTI filter is the complex sinusoid $x[n] = A \cdot e^{i (\omega n T + \phi)}$, its output is
 
 \begin{equation}
 \begin{split}
-y[n] &= \text{Transfer function} \cdot \text{Circular motion}\\
+y[n] &= \text{Frequency response} \cdot \text{Circular motion}\\
 &= G(\omega T) \cdot e^{i \mathcal{\Theta}(\omega T)} \cdot A \cdot e^{i (\omega n T + \phi)}\\
-&= G(\omega T) A \cdot e^{i(\omega n T + \Theta(\omega T) + \phi)}
+&= G(\omega T) A \cdot e^{i(\omega n T + \mathcal{\Theta}(\omega T) + \phi)}.
 \end{split}
 \end{equation}
 
 ```
 
-Thus, a filter can be characterized as circular motion with radius $G(\omega T) A$ and phase $\Theta(\omega T)+\phi$.
-The particular kind of filter implemented depends only on the definition of $G(\omega T)$ and $\Theta(\omega T)$.
+Thus, the output is again a circular motion of the same speed, but with the radius $G(\omega T) A$ and the phase $\mathcal{\Theta}(\omega T)+\phi$.
+The particular kind of filter depends only on $G(\omega T)$ and $\mathcal{\Theta}(\omega T)$.
+Since any signal is a sum of sinusoids and the filter is linear, this tells us what happens to *any* signal.
 
 (sec-one-zero-analysis)=
 ## One Zero Filter
@@ -513,13 +532,13 @@ In SuperCollider the *one zero filter* [OneZero](https://doc.sccode.org/Classes/
 
 $$y[n] = (1 - |\alpha|) \cdot x[n] + \alpha \cdot x[n-1], \quad -1 \leq \alpha \leq 1$$
 
-we have $N = 0$ and $M = 1, a_0 = 1, b_0 = (1 - |\alpha|), b_1 = \alpha$.
-We can use the [transfer function](sec-trensfer-function) of [LTI filters](def-form-lti-filter) to analyse the effects of the filter.
-Using the Z-transform, we get
+In the general [difference equation](sec-trensfer-function) we have $N = 0$, $M = 1$, $a_0 = 1$, $b_0 = 1 - |\alpha|$ and $b_1 = \alpha$.
+We can use the [transfer function](sec-trensfer-function) to analyse the effects of the filter.
+Using the $z$-transform, we get
 
 $$H(z) = \frac{\mathcal{Z}\{ y[n] \}}{\mathcal{Z}\{ x[n] \}} = \frac{(1 - |\alpha|) + \alpha \cdot z^{-1}}{1} = 1 - |\alpha| + \alpha \cdot z^{-1}.$$
 
-There is a *pole* at $z = 0$ and a *zero* at $z = \frac{\alpha}{|\alpha|-1}$.
+There is a *pole* at $z = 0$ and, for $|\alpha| < 1$, a *zero* at $z = \frac{\alpha}{|\alpha|-1}$.
 Therefore,
 
 $$H(z) = (1 - |\alpha|) \cdot \left(1 - \frac{\alpha}{|\alpha|-1} z^{-1}\right)$$
@@ -562,10 +581,13 @@ ax.legend();
 
 The unit generator [OneZero](http://doc.sccode.org/Classes/OneZero.html) got its name by the fact that it has **one zero**.
 
-Remember that, for $\alpha = 0.5$, the filter completely filters $f_s/2$.
-But since $f_s = 44100$ the overall effect of the filter is hardly audible.
-Without a *pole* the filtering effect is weak.
-This can be illustrated by using $T = 1/f_s$ with $f_s = 44 100$ for the plot combined with a log-scale:
+For $\alpha = 0.5$, the zero lies on the unit circle at $z=-1$, so the filter completely removes $f_s/2$.
+For $\alpha = 0.8$ the effect is *weaker* than for $\alpha = 0.5$ because the zero moves away from the unit circle again.
+In fact, $\alpha$ and $1-\alpha$ lead to the same gain for $0 < \alpha < 1$, and for $\alpha = 1$ the filter is just a delay of one sample.
+
+Even for $\alpha = 0.5$ the overall effect of the filter is subtle.
+We hear frequencies on a logarithmic scale, and most of what we hear lies far below $f_s/2 = 22050$ Hz.
+This can be illustrated by using $f_s = 44100$ Hz for the plot combined with a log-scale:
 
 ```{code-cell} python3
 ---
@@ -578,27 +600,27 @@ mystnb:
     name: fig-one-zero-log-scale
     caption: Gain of one zero (lowpass) filters in dB with respect to the parameter $\alpha$ on a log-scale using $T = 1 / 44100$. There is no parameter for the cutoff frequency.
 ---
-t = np.logspace(start=-2, stop=4, base=10, num=1000)
+freq = np.logspace(start=np.log10(20), stop=np.log10(20000), num=1000)
+t = 2 * np.pi * freq
 f_s = 44_100
 T = 1.0 / f_s
 gain = lambda x, alpha: np.abs((1-np.abs(alpha)) * (1-(alpha/(np.abs(alpha) -1))*np.exp(-1j*x*T)))
-#gain = lambda x, alpha: (1-np.abs(alpha)) / np.sqrt((1 - alpha * np.cos(x * T))**2.0 + (alpha * np.sin(x * T))**2.0)
 db = lambda x, alpha: 20 * np.log10(gain(x, alpha))
 
 fig, ax = plt.subplots(figsize=(10,5))
-ax.plot(t, db(t, 0.5), label=r'$\alpha = 0.5$')
-ax.plot(t, db(t, 0.1), label=r'$\alpha = 0.1$')
-ax.plot(t, db(t, 0.99), label=r'$\alpha = 0.99$')
-#ax.plot(t, db(t, 0.8), label=r'$\alpha = 0.8$')
-#ax.plot(t, db(t, -0.5), label=r'$\alpha = -0.5$')
-#ax.plot(t, db(t, -0.8), label=r'$\alpha = -0.8$')
+ax.plot(freq, db(t, 0.5), label=r'$\alpha = 0.5$')
+ax.plot(freq, db(t, 0.1), label=r'$\alpha = 0.1$')
+ax.plot(freq, db(t, 0.99), label=r'$\alpha = 0.99$')
 ax.set_xscale('log')
-ax.set_xticks([0.01, 0.1, 1, 10, 100, 1000, 10000])
-ax.set_xticklabels([r'$0.01$', r'$0.1$', r'$1.0$', r'$10$', r'$100$', r'$1000$', r'$10000$'])
+ax.set_xticks([20, 100, 1000, 5000, 20000])
+ax.set_xticklabels([r'$20$', r'$100$', r'$1000$', r'$5000$', r'$20000$'])
 ax.set_ylabel(r"Gain $G(\omega T)$ in dB")
-ax.set_xlabel(r'$\omega$ $(2\pi f)$')
+ax.set_xlabel(r'Frequency $f$ in Hz')
 ax.legend();
 ```
+
+Below 5000 Hz, almost nothing happens.
+Listen to the difference between white noise and white noise filtered by [OneZero](https://doc.sccode.org/Classes/OneZero.html):
 
 ```isc
 (
@@ -617,7 +639,7 @@ ipd.Audio(audio_path)
 ```isc
 (
 {
-  var alpha = 0.95;
+  var alpha = 0.5;
   OneZero.ar(WhiteNoise.ar(0.3!2), alpha);
 }.play;
 )
@@ -637,12 +659,14 @@ In SuperCollider the *one pole filter* [OnePole](https://doc.sccode.org/Classes/
 
 $$y[n] - \alpha \cdot y[n-1] = (1 - |\alpha|) \cdot x[n], \quad -1 \leq \alpha \leq 1$$
 
-we have $N = 1$ and $M = 0, a_0 = 1, a_1 = -\alpha, b_0 = (1 - |\alpha|)$
+This time we have $N = 1$, $M = 0$, $a_0 = 1$, $a_1 = -\alpha$ and $b_0 = 1 - |\alpha|$.
 Therefore,
 
 $$H(z) = \frac{\mathcal{Z}\{ y[n] \}}{\mathcal{Z}\{ x[n] \}} = \frac{(1 - |\alpha|)}{1 - \alpha z^{-1}}.$$
 
 There is a *pole* at $z = \alpha$ and a *zero* at $z = 0$.
+The filter is stable for $|\alpha| < 1$ because then the pole lies inside the unit circle.
+In section [Poles and Zeros](sec-pz-frequency-response), I explain how to read off the gain from the position of the pole.
 
 If we evaluate $H(z)$ for $\alpha = 0.5$ at the frequencies of interest we can see the *frequency response*:
 
@@ -682,10 +706,16 @@ This explains the name of the unit generator [OnePole](http://doc.sccode.org/Cla
 It got its name by the fact that it has **one pole**.
 Compared to the *one zero filter* it is able to have a much steeper drop / increase in *gain*.
 Similar to the *one zero filter* it is a low pass filter for positive $\alpha$ and high pass filter for negative $\alpha$.
-For both these filters, the cutoff frequency $f_c$ is equal to 0 Hz, i.e., all frequencies are affected.
 
-If we use a sample frequency $f_s = 44 100$ Hz, then we get the following realistic result below.
-As you can see, we have to choose $\alpha$ close to $1.0$ to achieve a drop in gain across audible frequencies.
+There is no parameter for the cutoff frequency, but we can compute it.
+As usual, we call the frequency $f_c$ at which the gain is $1/\sqrt{2} \approx 0.707$, i.e., $-3$ dB, the *cutoff frequency*.
+Solving $|H(e^{i \omega_c T})|^2 = 1/2$ for $0 < \alpha < 1$ gives us
+
+$$\cos(2\pi f_c / f_s) = \frac{4\alpha - 1 - \alpha^2}{2\alpha}.$$
+
+For $f_s = 44100$ Hz we get $f_c \approx 1573$ Hz for $\alpha = 0.8$, $f_c \approx 360$ Hz for $\alpha = 0.95$ and $f_c \approx 214$ Hz for $\alpha = 0.97$.
+(For $\alpha \lesssim 0.17$ there is no solution because the gain never falls that low.)
+As you can see, we have to choose $\alpha$ close to $1.0$, i.e., move the pole close to the unit circle, to affect most of the audible frequencies.
 
 ```{code-cell} python3
 ---
@@ -698,25 +728,22 @@ mystnb:
     name: fig-one-pole-log-scale
     caption: Gain of one pole (lowpass) filters in dB with respect to the parameter $\alpha$ on a log-scale using $T = 1 / 44100$. There is no parameter for the cutoff frequency.
 ---
-t = np.logspace(start=-2, stop=4, base=10, num=1000)
+freq = np.logspace(start=np.log10(20), stop=np.log10(20000), num=1000)
+t = 2 * np.pi * freq
 f_s = 44_100
 T = 1.0 / f_s
 gain = lambda x, alpha: np.abs((1-np.abs(alpha)) / (1-alpha*np.exp(-1j*x*T)))
-#gain = lambda x, alpha: (1-np.abs(alpha)) / np.sqrt((1 - alpha * np.cos(x * T))**2.0 + (alpha * np.sin(x * T))**2.0)
 db = lambda x, alpha: 20 * np.log10(gain(x, alpha))
 
 fig, ax = plt.subplots(figsize=(10,5))
-ax.plot(t, db(t, 0.8), label=r'$\alpha = 0.8$')
-ax.plot(t, db(t, 0.95), label=r'$\alpha = 0.95$')
-ax.plot(t, db(t, 0.97), label=r'$\alpha = 0.97$')
-#ax.plot(t, db(t, 0.8), label=r'$\alpha = 0.8$')
-#ax.plot(t, db(t, -0.5), label=r'$\alpha = -0.5$')
-#ax.plot(t, db(t, -0.8), label=r'$\alpha = -0.8$')
+ax.plot(freq, db(t, 0.8), label=r'$\alpha = 0.8$')
+ax.plot(freq, db(t, 0.95), label=r'$\alpha = 0.95$')
+ax.plot(freq, db(t, 0.97), label=r'$\alpha = 0.97$')
 ax.set_xscale('log')
-ax.set_xticks([0.01, 0.1, 1, 10, 100, 1000, 10000])
-ax.set_xticklabels([r'$0.01$', r'$0.1$', r'$1.0$', r'$10$', r'$100$', r'$1000$', r'$10000$'])
+ax.set_xticks([20, 100, 1000, 5000, 20000])
+ax.set_xticklabels([r'$20$', r'$100$', r'$1000$', r'$5000$', r'$20000$'])
 ax.set_ylabel(r"Gain $G(\omega T)$ in dB")
-ax.set_xlabel(r'$\omega$ $(2\pi f)$')
+ax.set_xlabel(r'Frequency $f$ in Hz')
 ax.legend();
 ```
 
@@ -751,8 +778,8 @@ ipd.Audio(audio_path)
 
 ## Butterworth Filter
 
-The default *low-* and *highpass filters* unit generators (``LPF`` and  ``HPF`` respectively) of ``sclang``, filter frequencies above or below some *cutoff frequency*.
-They are *2nd order Butterworth low-/highpass filter*.
+The default *low-* and *highpass filter* unit generators of SuperCollider (``LPF`` and ``HPF`` respectively) attenuate the frequencies above or below some *cutoff frequency*.
+They are *2nd order Butterworth low-/highpass filters*.
 
 ### Analog Butterworth Filter
 
@@ -761,7 +788,7 @@ The gain $G(\Omega)$ of an $n$-order **analog** Butterworth lowpass filter is de
 
 $$G(\Omega) = |H(i \Omega)| = \frac{1}{\sqrt{1+ (\frac{\Omega}{\Omega_c})^{2n}}},$$
 
-where $\Omega_c$ is the cutoff frequency (radian/seconds).
+where $\Omega_c$ is the cutoff frequency (in radians per second).
 For the highpass filter, the fraction is inverted, i.e., it becomes $\Omega_c / \Omega$.
 Note that we are currently looking at an analog signal thus we do not use $H(e^{i \omega T})$ but $H(i \Omega)$.
 
@@ -772,8 +799,9 @@ $$H(s) = \frac{\Omega_c^n}{\prod_{k=1}^n (s-s_k)},$$
 
 where $s_k$ are the Butterworth poles.
 
-The *[frequency response](def-frequency-response)* of a *2nd order **analog** Butterworth lowpass filter* is illustrated below.
+The *gain* of **analog** Butterworth lowpass filters is illustrated below.
 $n$ is the order as well as the number of *poles* of the filter.
+The higher the order, the closer we get to the [ideal filter](sec-ideal-filter).
 The filter reduces the gain (amplitude) for frequencies above the cutoff frequency and shifts their phases.
 Well, that is not entirely true because the gain at the cutoff frequency is already reduced by approximately 3 [decibel (dB)](sec-intensity), so the reduction starts a little bit below the cutoff frequency.
 A reduction by 3 dB means that the amplitude is multiplied by $1/\sqrt{2} \approx 0.707$, i.e., the intensity is halved.
@@ -803,7 +831,9 @@ ax.set_xlabel(r'$\Omega$ $(2\pi f)$')
 ax.legend();
 ```
 
-We can change the scaling of our axis to display gain in decibels and to reflect the exponential character of frequencies.
+We can change the scaling of our axes to display the gain in decibels and the frequency on a logarithmic scale, which is closer to how we hear.
+Now we can see that far above the cutoff frequency the gain falls by about $6n$ dB per octave.
+So ``LPF`` and ``HPF`` have a slope of 12 dB per octave.
 
 ```{code-cell} python3
 ---
@@ -834,28 +864,42 @@ ax.legend();
 ```
 
 The second effect of the filter is a phase shift.
-This effect is crucial if we combine multiple filters because they interact!
-In other words: we can not just combine a high pass and lowpass filter to get the same result as a band pass filter!
+If we connect filters **in series**, the gains are multiplied and the phase shifts are added.
+For example, a highpass filter followed by a lowpass filter with a higher cutoff frequency gives us a simple band-pass filter.
+
+The phase shift becomes crucial if we connect filters **in parallel**, i.e., if we add their outputs.
+Let us split a signal by a 2nd order Butterworth lowpass and highpass filter with the same cutoff frequency.
+You might expect that the sum of the two parts is the original signal.
+However, at the cutoff frequency the lowpass filter shifts the phase by $-90$ degrees and the highpass filter by $+90$ degrees.
+The two parts are $180$ degrees apart and have the same gain, so they cancel each other out and we hear a notch!
 
 ### Digital Butterworth Filter
 
 To digitalize the analog filter we can apply the so-called *[bilinear transform](https://en.wikipedia.org/wiki/Bilinear_transform)*.
-It is a first order Padé approximant of the natural logarithm function that is an exact mapping of the $z$-plane to the $s$-plane, where $s := i \omega$.
+The idea is simple: the analog filter is defined by a function of $s$ (the variable of the *Laplace transform*), the digital filter by a function of $z$.
+So we need to replace $s$ by an expression in $z$.
 
-When the *Laplace transform* is performed on a discrete-time signal (with each element of the discrete-time sequence attached to a correspondingly delayed unit impulse), the result is precisely the [$z$-transform](sec-z-transform) of the discrete-time sequence with the substitution of
+If we apply the *Laplace transform* to a sampled signal, we get the [$z$-transform](sec-z-transform) with the substitution
 
-$$z = e^{sT} = e^{i \omega T} = \frac{e^{i \omega T / 2}}{e^{- i \omega T / 2}} \approx \frac{1 + i \omega T / 2}{1 - i \omega T / 2}.$$
+$$z = e^{sT}.$$
 
-The inverse of this mapping (and its first-order bilinear approximation) is 
+Solving for $s$ gives us $s = \frac{1}{T} \ln(z)$.
+If we inserted this into $H(s)$, the logarithm would remain, and we would not get a difference equation.
+Therefore, we approximate the exponential function by a fraction
+
+$$z = e^{sT} = \frac{e^{s T / 2}}{e^{- s T / 2}} \approx \frac{1 + s T / 2}{1 - s T / 2}.$$
+
+Here we used the first two terms of the [Taylor series](def-taylor-series) of the numerator and of the denominator.
+Solving for $s$ gives us the *bilinear transform*
 
 $$s = \frac{1}{T} \ln(z) \approx \frac{2}{T} \frac{z-1}{z+1} = \frac{2}{T} \frac{1-z^{-1}}{1+z^{-1}},$$
 
 where $T = 1/f_s$ is the sampling period.
-After substitution, the analog transfer function $H(s)$ becomes:
+After substitution, the analog transfer function, let us call it $H_a(s)$, becomes the digital one:
 
-$$H(z) = H\left(\frac{2}{T} \frac{1-z^{-1}}{1+z^{-1}} \right).$$
+$$H(z) = H_a\left(\frac{2}{T} \frac{1-z^{-1}}{1+z^{-1}} \right).$$
 
-This gives you a rational function in $z^{-1}$:
+This gives us a rational function in $z^{-1}$:
 
 $$H(z) = \frac{B(z^{-1})}{A(z^{-1})},$$
 
@@ -871,7 +915,11 @@ Therefore, the gain $G(\omega T)$ of an $n$-order **digital** Butterworth lowpas
 $$G(\omega T) = \frac{1}{\sqrt{1+ \left(\frac{2}{T \Omega_c} \tan\left( \frac{\omega T}{2} \right) \right)^{2n}}}$$
 
 Plotting this function does not give the same result compared to the analog version.
-There is a clear difference: the frequency axis is warped such that the gain drops to zero at the Nyquist frequency.
+The analog frequencies from $0$ to infinity are squeezed into the range from $0$ to the Nyquist frequency.
+This is called *frequency warping*.
+For low frequencies, there is almost no difference because $\tan(x) \approx x$ for small $x$, but close to the Nyquist frequency the gain drops to zero.
+As a consequence, the cutoff frequency is also moved: in the plot below, the gain of $1/\sqrt{2}$ is not reached at $1$ but at $2\arctan(1/2) \approx 0.93$.
+We will correct this in the next section.
 
 ```{code-cell} python3
 ---
@@ -894,7 +942,7 @@ ax.plot(omega, np.abs(gain(omega, 5)), label=r'$n = 5$')
 ax.set_xticks([-np.pi, 0, 1, np.pi])
 ax.set_xticklabels([r'$-\pi$', r'0', r'1', r'$+\pi$']);
 ax.set_ylabel(r'Gain $G(\omega T)$')
-ax.set_xlabel(r'$\omega$ $(2\pi f T)$')
+ax.set_xlabel(r'$\omega T$ $(2\pi f T)$')
 ax.legend();
 ```
 
@@ -959,15 +1007,16 @@ To implement digitally, map $s$ to $z$ with the *bilinear transform*:
 
 $$s = \frac{2}{T}\frac{1-z^{-1}}{1+z^{-1}}, \quad T = \frac{1}{f_s}.$$
 
-Because the bilinear transform warps frequency, prewarp the desired digital cutoff $\omega_c$ (radian/sample) to the analog cutoff:
+Because the bilinear transform warps the frequencies, we do not use the desired cutoff frequency $\omega_c = 2\pi f_c$ for the analog filter.
+Instead, we choose the analog cutoff $\Omega_c$ such that it ends up at $\omega_c$ after the warping (this is called *prewarping*):
 
-$$\Omega_c = \frac{2}{T} \tan\left( \frac{\omega_c}{2} \right).$$
+$$\Omega_c = \frac{2}{T} \tan\left( \frac{\omega_c T}{2} \right).$$
 
 It's convenient to set
 
-$$K = \tan\left( \frac{\omega_c}{2} \right) = \tan\left( \pi \frac{f_c}{f_s} \right).$$
+$$K = \tan\left( \frac{\omega_c T}{2} \right) = \tan\left( \pi \frac{f_c}{f_s} \right).$$
 
-Now we substitute $s = \frac{2}{T}\frac{1-z^{-1}}{1+z^{-1}}$ and $\Omega_c = \frac{2}{T} K$ into {eq}`eq:butterworth:example:1`, clear the $(1+z^{-1})$ factors, and collect powers of $z^{-1}$. After simplifying and normalizing so that $a_0 = 1$, you get **biquad**:
+Now we substitute $s = \frac{2}{T}\frac{1-z^{-1}}{1+z^{-1}}$ and $\Omega_c = \frac{2}{T} K$ into {eq}`eq:butterworth:example:1`, clear the $(1+z^{-1})$ factors, and collect powers of $z^{-1}$. After simplifying and normalizing so that $a_0 = 1$, we get a so-called **biquad**:
 
 ```{math}
 :label: eq:butterworth:example:2
@@ -980,12 +1029,33 @@ with the Butterworth lowpass coefficients (unity DC gain):
 
 $$
 \text{norm} &= \frac{1}{1+\sqrt{2} K + K^2},\\
-b_0 &= K^2 \cdot \text{norm}, b_1 = 2K^2 \cdot \text{norm}, b_2 = K^2 \cdot \text{norm},\\
-a_1 &= 2 \frac{K^2-1}{1+\sqrt{2}K + K^2} = 2(K^2-1) \cdot \text{norm},\\
-a_2 &= \frac{1-\sqrt{2}K + K^2}{1+\sqrt{2}K + K^2} = (1-\sqrt{2}K+K^2) \cdot \text{norm}.
+b_0 &= K^2 \cdot \text{norm}, \quad b_1 = 2 b_0, \quad b_2 = b_0,\\
+a_1 &= 2(K^2-1) \cdot \text{norm},\\
+a_2 &= (1-\sqrt{2}K+K^2) \cdot \text{norm}.
 $$
 
-That’s the standard 2nd-order digital Butterworth low-pass centered at cutoff $f_c$ (or $\omega_c$) with sampling rate $f_s$.
+That’s the standard 2nd-order digital Butterworth lowpass filter with the cutoff frequency $f_c$ at the sample rate $f_s$.
+We can test it in ``sclang`` for $f_c = 600$ Hz.
+The unit generator [SOS](https://doc.sccode.org/Classes/SOS.html) (*second order section*) is a biquad for which we can choose the coefficients ourselves.
+Beware that it *adds* the feedback terms, so we have to flip the signs of $a_1$ and $a_2$:
+
+```isc
+(
+{
+  var k, norm, b0, a1, a2, in, sos, lpf;
+  k = tan(pi * 600 / SampleRate.ir);
+  norm = 1 / (1 + (sqrt(2) * k) + (k * k));
+  b0 = k * k * norm;
+  a1 = 2 * ((k * k) - 1) * norm;
+  a2 = (1 - (sqrt(2) * k) + (k * k)) * norm;
+
+  in = WhiteNoise.ar(0.3);
+  sos = SOS.ar(in, b0, 2 * b0, b0, a1.neg, a2.neg);
+  lpf = LPF.ar(in, 600);
+  [sos, lpf]
+}.plot(0.02); // two identical curves
+)
+```
 
 (sec-impulse-response)=
 ## Impulse Response
@@ -994,6 +1064,10 @@ Another fundamental result in [LTI](def-linear-time-invariant) system theory is 
 The output of the filter $y[n]$ is given by the [convolution](sec-convolution) of the input of the filter $x[n]$ with the system's *impulse response* $h[n]$, that is,
 
 $$y[n] = (x * h)[n].$$
+
+In the frequency domain, this convolution becomes the multiplication $Y(z) = H(z)X(z)$ we already know.
+So the frequency response and the impulse response are two views on the same thing.
+This is also how *convolution reverbs* work: one records the impulse response of a real room, e.g., the sound of a popped balloon in a church, and convolves a dry signal with it.
 
 ```{admonition} Impulse Response
 :name: def-impulse-response
@@ -1035,7 +1109,7 @@ The *Kronecker delta function* $\delta : \mathbb{Z} \rightarrow \{0, 1\}$ is def
 ```
 
 It is the discrete analog of the *Dirac delta function*.
-For example, the filter response of our *simple filter* is
+For example, the impulse response of our *simple filter* is
 
 $$h[n] = \delta[n] + \delta[n-1], \quad  n = 0, 1, 2, \ldots$$
 
@@ -1044,11 +1118,17 @@ Note that any signal $x[\cdot]$ can be expressed as a combination of weighted de
 
 $$x[n] = \sum\limits_{k=-\infty}^{\infty} x[k] \cdot \delta[n-k].$$
 
+Now we can see why the impulse response is all we need.
+Because of the time invariance, the impulse $\delta[n-k]$ triggers the output $h[n-k]$.
+And because of the linearity, we can scale and add these outputs:
+
+$$y[n] = \sum\limits_{k=-\infty}^{\infty} x[k] \cdot h[n-k] = (x * h)[n].$$
+
 ```{admonition} FIR Filter
 :name: def-fir-filter
 :class: definition
 
-A filter with a finite impulse response, e.g. echoes, is called a *finite impulse response (FIR)* filter.
+A filter with a finite impulse response, e.g. a fixed number of echoes, is called a *finite impulse response (FIR)* filter.
 All filters of the form
 
 \begin{equation}
@@ -1079,11 +1159,10 @@ It follows that $h[1] = 0.25$, $h[2] = 0.125$ and in general
 
 $$h[n] = 0.5^{n+1}, \quad n = 0, 1, 2, \ldots$$
 
-In other words the impulse response $h$ converges to zero $\lim_{n \rightarrow \infty} h[n] = 0$ but never reaches it.
+So the impulse response converges to zero, i.e. $\lim_{n \rightarrow \infty} h[n] = 0$, but never reaches it.
 If we compute the *discrete-time Fourier transform* of $h[\cdot]$ we should get the frequency response $H(e^{i \omega T})$:
 
-$$\sum\limits_{n=-\infty}^\infty h[n] e^{-i \omega n T} = \sum\limits_{n = 0}^\infty 0.5^{n+1} e^{-i \omega n T} = \frac{1}{2-e^{-i \omega T}}$$
+$$\sum\limits_{n=-\infty}^\infty h[n] e^{-i \omega n T} = \sum\limits_{n = 0}^\infty 0.5^{n+1} e^{-i \omega n T} = 0.5 \sum\limits_{n = 0}^\infty \left(0.5 e^{-i \omega T}\right)^n = \frac{0.5}{1 - 0.5 e^{-i \omega T}} = \frac{1}{2-e^{-i \omega T}}.$$
 
-Note that the last step is non-trivial!
-
-<!-- TODO? -->
+In the third step we used the geometric series $\sum_{n=0}^\infty r^n = \frac{1}{1-r}$, which converges because $|0.5 e^{-i \omega T}| = 0.5 < 1$.
+The result is exactly the frequency response we computed in section [One Pole Filter](sec-one-pole-analysis) by using the $z$-transform.

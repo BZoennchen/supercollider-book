@@ -244,6 +244,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="dft.html">Discrete Fourier Transform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="convolution.html">Convolution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="z-transform.html">z-Transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="poles-and-zeros.html">Poles and Zeros</a></li>
 <li class="toctree-l2"><a class="reference internal" href="lti-filters.html">LTI Filters</a></li>
 </ul>
 </li>
@@ -518,6 +519,7 @@ document.write(`
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-we-need-mathematics">Do we need Mathematics?</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#digital-signal-processing">Digital Signal Processing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-the-following-sections-fit-together">How the Following Sections Fit Together</a></li>
 </ul>
             </nav>
         </div>
@@ -532,7 +534,7 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="mathematical-foundation">
 <h1>Mathematical Foundation<a class="headerlink" href="#mathematical-foundation" title="Permalink to this headline">#</a></h1>
 <blockquote>
-<div><p>Mathematics and music, the most sharply contrasted fields or scientific activity, are yet so related as to reveal the secret connection binding together all the activities of our mind. – Hermann von Helmholtz</p>
+<div><p>Mathematics and music, the most sharply contrasted fields of scientific activity, are yet so related as to reveal the secret connection binding together all the activities of our mind. – Hermann von Helmholtz</p>
 </div></blockquote>
 <section id="what-is-mathematics">
 <h2>What is Mathematics?<a class="headerlink" href="#what-is-mathematics" title="Permalink to this headline">#</a></h2>
@@ -542,10 +544,10 @@ This is the main question all the different positions answer a little bit differ
 If numbers are real, mind-independent things, then they were <em>discovered</em>, if not then we seem to <em>invent</em> them.</p>
 <section id="positions">
 <h3>Positions<a class="headerlink" href="#positions" title="Permalink to this headline">#</a></h3>
-<p><em>Platonists</em> also sometimes called <em>mathematical realists</em> such as Gödel and Penrose claim that mathematical objects (numbers, sets, functions, etc.) exist independent of human thought, in a timeless, abstract realm.
+<p><em>Platonists</em> also sometimes called <em>mathematical realists</em> such as Gödel and Penrose claim that mathematical objects (numbers, sets, functions, etc.) exist independently of human thought, in a timeless, abstract realm.
 Just as astronomers <em>discover</em> planets, mathematicians <em>discover</em> mathematical truths.
 The obvious question or problem with this view is that it is unclear where and how these objects exist and how we humans access them.</p>
-<p><em>Logicians</em> claim that mathematics is reducible to pure logic, that is, all mathematical truths are logical truths in disguise.
+<p><em>Logicists</em> claim that mathematics is reducible to pure logic, that is, all mathematical truths are logical truths in disguise.
 The promoters of this field of theory (Frege, Russell, Whitehead, Carnap) wanted to derive all of mathematics from logical axioms and rules of inference but Gödel’s incompleteness theorems showed that not all mathematical truth can be captured this way.
 Logicists often assumed numbers were real abstract entities, but that they could be reduced to logical notions.
 So Logicism is both a program (reduce math to logic) and compatible with a Platonist ontology.</p>
@@ -566,14 +568,14 @@ This meant Hilbert’s dream was unachievable in principle.
 Formalism is also counter-intuitive to the mathematicians because they experience proofs as <em>discoveries</em>, not as arbitrary symbol games.
 But it’s still indispensable as a methodological backbone. Today, philosophers usually combine it with other views rather than defending it on its own.</p>
 <p><em>Intuitionists</em> and <em>constructivists</em> like L.E.J. Brouwer, Heyting and Bishop claim that mathematics is a creation of the human mind.
-This ties mathematics to human mental activities but it also restricts many classical results (e.g., nonconstructive proofs are invalid) because this foundational theory rejects the <em>law of excluded middle</em> in infinite contexts (e.g., “either a number is prime or it isn’t” is not true unless we can prove one or the other).
+This ties mathematics to human mental activities but it also restricts many classical results (e.g., nonconstructive proofs are invalid) because this foundational theory rejects the <em>law of excluded middle</em> in infinite contexts (e.g., “either every even number greater than 2 is the sum of two primes or there is a counterexample” only counts as true once we can prove the statement or present a counterexample).
 Intuitionism is a strict version of constructivism. Both reject non-constructive proofs and see math as human-made mental constructions.
 Many constructivists are intuitionists in practice, though some are looser about which constructions “count”.</p>
 <p><em>Nominalists</em> such as Ockham, Field, and Goodman suggest that mathematical objects do not exist at all, not even as abstract entities.
 In their view, mathematics is just a convenient shorthand for talking about the physical world or about symbol manipulations.
 One variant, i.e. <em>fictionalism</em>, claims that mathematics is like a useful story—not true, but indispensable.
 The other variant, that is, <em>deflationary nominalism</em> assumes that numbers are just ways of speaking about properties of the world (e.g., “there are three apples” describes a property of apples, not an abstract “3”).
-<em>Nominalism</em> avoids mysterious abstract realms but it is hard to or even impossible to account for the objectivity and universality of mathematics.</p>
+<em>Nominalism</em> avoids mysterious abstract realms but it is hard or even impossible to account for the objectivity and universality of mathematics.</p>
 <p>There are also <em>empiricists</em> like Mill, Lakatos and Putnam (at some stage) who think that mathematics is ultimately derived from our experience with the world, much like the sciences.
 In this view, mathematical knowledge grows by conjecture, refutation, and revision, not by pure deduction.
 This makes sense of the evolving, human side of mathematics but seems at odds with the timelessness and necessity of mathematics.</p>
@@ -582,7 +584,7 @@ Promoters of this position such as Hersh, Ernest, and partly Kuhn argue that the
 This explains why mathematics changes historically and culturally but it seems to downplay the objectivity of mathematics (e.g. would <span class="math notranslate nohighlight">\(\pi\)</span> stop being 3.14159… if society said so?).
 Both <em>empiricism</em> or <em>quasi-empiricism</em> and <em>social constructivism</em> emphasize the human, evolving nature of math.
 They are compatible with one another because they downplay the idea of math as eternal, perfect truth.</p>
-<p>There is also the view held by e.g. George Lakoff and Rafael Núnez that mathematics arises from human cognition and the way our brains metaphorically extend embodied experience. (e.g. “two apples” -&gt; abstract “2”).
+<p>There is also the view held by e.g. George Lakoff and Rafael Núñez that mathematics arises from human cognition and the way our brains metaphorically extend embodied experience. (e.g. “two apples” -&gt; abstract “2”).
 This can explain the origins of mathematics in human thought and language but it seems to leave unclear why mathematics describes physics so uncannily well.
 The cognitive-metaphor approach sits well with <em>constructivist</em> or social accounts, since all highlight the human origin of mathematics.
 It doesn’t claim math is eternal and abstract—just that it arises from how humans conceptualize and share patterns.</p>
@@ -638,22 +640,22 @@ It helps us navigate through the mess.
 At some point in time, someone called football a ‘game’ and that description kept being used because it was useful and made sense at the time and place.
 Our language is deeply connected to social practices.
 There would be no words, no language, and no thinking without the social.</p>
-<p>Wittgenstein brings up the example of a beatle in a box.
+<p>Wittgenstein brings up the example of a beetle in a box.
 Imagine a group of people.
-Each have a box and in everyone’s box is something they call “a beetle”.
-However, no one is ever allowed to look into anyone elses box.
+Each person has a box, and in everyone’s box is something they call “a beetle”.
+However, no one is ever allowed to look into anyone else’s box.
 They can only look into their own box—the beetle is an analogy of our personal feelings, e.g. pain.
 However, they can talk meaningfully about beetles even though they don’t know what others have in their boxes or, indeed, if there is anything in them at all.
 The thing in each person’s box is irrelevant to the <em>shared public meaning</em> of the term “beetle”.
-The words meaning is determined by the use people make of the term and not the <em>private</em> something hidden away from view.
+The word’s meaning is determined by the use people make of the term and not by the <em>private</em> something hidden away from view.
 Whatever is or isn’t in each person’s box is irrelevant.
 It cancels out.
 Wittgenstein uses this analogy to argue against the assumption that meaning is or can be private to us.
 We think that no one knows my personal color or pain sensation.
 In other words, no one can see the beetle in my box.
 Of course, it is true that your pain can not be felt by someone else.
-But the meaning of sensation words such as “pain” and “red” isn’t given by referring to some private inner introspective something—a sensation to which you alone have access to.
-The meaning of these words come from how the word is used in shared practices and <em>language-games</em>.
+But the meaning of sensation words such as “pain” and “red” isn’t given by referring to some private inner introspective something—a sensation to which you alone have access.
+The meaning of these words comes from how they are used in shared practices and <em>language-games</em>.
 In Wittgenstein’s view there cannot be more to the <em>public meaning</em> of our language than we are capable of teaching each other.
 The private something—the beetle—may or may not exist and may or may not be different from other beetles.
 It cannot have a role in that teaching because we cannot get at it linguistically.</p>
@@ -685,7 +687,7 @@ It introduces something extra, something godly that we do not need.
 And it devalues life as something to overcome instead of something to embrace.
 Call me impulsive, but after I read Nietzsche, Heidegger, and Wittgenstein, I despise the <em>Platonic</em> worldview more and more.
 This frustrates <em>Platonists</em> and <em>structuralists</em>, who think the ontological question is real and can’t be dismissed.</p>
-<p><em>Platon</em> believed that these abstractions are more accurate than what we perceive.
+<p><em>Plato</em> believed that these abstractions are more accurate than what we perceive.
 He thought that the perception of a chair is an obscuration of the perfect idea that shines through it.
 Thereby contradicting Wittgenstein by establishing an essence of the chair.
 I think it is the other way around, and instead of perfect and imperfect, I use the terms <em>concrete</em> and <em>abstract</em>.
@@ -695,18 +697,18 @@ The <em>second-order abstraction</em> of it, e.g., using the word “chair”, i
 For a number, e.g. the number one, this is similar.
 But this meaning can shift.
 It has to be re-established again and again in social practice.</p>
-<p>In this regard, it is no surprise that the <em>Greeks</em> had troubles with defining negative numbers because of a lack of experience.
+<p>In this regard, it is no surprise that the <em>Greeks</em> had trouble defining negative numbers because of a lack of experience.
 Since they focused mostly on geometry, negative numbers were never an issue.
 The invention of money made negative numbers a necessity thus they were invented and discovered.
-I think this is an argument for <em>Kant’s</em> assumption because if negative numbers came from within, there is no reason why the <em>Greeks</em> had trouble with finding them.</p>
+I think this is an argument for <em>Kant’s</em> assumption because if negative numbers came from within, there is no reason why the <em>Greeks</em> had trouble finding them.</p>
 <p>This does not mean we have to experience negative numbers to find them.
 <em>Einstein</em> came up with his theory by virtually thinking about it.
 Back then, there was no way to experience it.
 But I would argue that he had lived through everything to make his <em>leap of understanding</em>.
-He had learned a good fundament, lived in a certain time and had a brilliant mind.
+He had a good foundation, lived in a certain time and had a brilliant mind.
 Similar to thinking about pink elephants, he knew <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> and was able to connect both.
 In other words, he had the imagination to come up with a concept that was useful enough that it rendered Newton’s theory ‘wrong’ or maybe to use a better term <em>inaccurate</em>.</p>
-<p>Only because we have never experienced a perfect circle does not mean we can not find a description of one.
+<p>Just because we have never experienced a perfect circle does not mean we cannot find a description of one.
 I have never experienced a pink elephant, but I can perfectly picture one.
 One might say: “Ok but you know what ‘pink’ and ‘elephant’ means” but the same is true for the mathematical objects from which the perfect circle emerges.
 Does this mean there has to be another perfect world where the idea of a pink elephant lives?
@@ -722,7 +724,7 @@ Such an object does not exist, like an apple right in front of me but it is a go
 <p>The abstraction is an objectified version that we often silently agree on because our experiences endorse it.
 In that sense it is not really objective, rather we call things objective we all agree on.
 The language game of mathematics is one most people agree on because it turned out so amazingly useful.
-Because mathematics is unreasonable useful in describing nature we are tempted to believe that there has to be traces of an objective truth.
+Because mathematics is unreasonably useful in describing nature, we are tempted to believe that there have to be traces of an objective truth.
 I believe this.
 But at the time of writing I also believe that we cannot prove this and we can never know with certainty.
 Our language and we as creatures are finite.
@@ -741,7 +743,7 @@ It is an elegant and precise act.
 So how can we neglect the cat’s intuitive understanding of gravity?
 In a way the cat has a better grasp on it than we do.
 Similarly, as musicians, we are perfectly able to create great sounds and tones without knowing what <em>complex numbers</em> or the <em>Fourier transform</em> is.
-We do not really care about sample rates or the <em>Nyquist sample theorem</em>.
+We do not really care about sample rates or the <em>Nyquist–Shannon sampling theorem</em>.
 In fact, we might even have a better understanding of it without knowing the term and how it is defined by a mathematical formula.</p>
 <p>Mathematics is a kind of technology, that is, a way of seeing.
 However, as it turned out, it is an especially effective way of seeing.
@@ -762,7 +764,7 @@ It is more like a cultural production of the Zeitgeist of computation than the w
 The experience of generating artificial images is shallow because the effort, the struggle, and the social and cultural context is missing.
 Furthermore, the logic of a loose coupled medium seems to be broken because the artist can not color each pixel as she desires.
 The outcome is contingent but probably not contingent enough?
-Do we still ask: Why did the algorithm produced this outcome over any other?</p>
+Do we still ask: Why did the algorithm produce this outcome over any other?</p>
 <p>Whenever we use tools that hide specific details, we limit ourselves to the interface of those tools.
 Furthermore, our artwork will be a product of those tools.
 That can be a good thing!
@@ -787,8 +789,7 @@ Math in that sense can also conceal aspects of artistic craftsmanship.</p>
 <section id="digital-signal-processing">
 <span id="sec-dsp"></span><h2>Digital Signal Processing<a class="headerlink" href="#digital-signal-processing" title="Permalink to this headline">#</a></h2>
 <p>Sound is what we call a <em>signal</em>.
-A <em>signal</em> is any physical quantity that carries information.
-It is defined as any physical quantity that varies with one or more independent variables such as time (one-dimensional signal), or space (2D or 3D signal).
+A <em>signal</em> is a quantity that carries information and varies with one or more independent variables, such as time (one-dimensional signal) or space (2D or 3D signal).
 Signals exist in several types.
 Of course, we are interested in the one-dimensional case and our independent variable is time <span class="math notranslate nohighlight">\(t\)</span>.
 In the real world, most signals are continuous-time or analog signals that have values continuously at every value of time.</p>
@@ -802,23 +803,70 @@ The two main characters in DSP are <em>signals</em> and <em>systems</em>.
 A <em>system</em> is defined as a process whose input and output are signals.
 We need those to further transform the signal, for example, to filter high or low frequencies.
 As we will see, an important class of systems is the class of <a class="reference internal" href="lti-filters.html#sec-lti-filters"><span class="std std-ref"><em>linear time-invariant (LTI) systems</em></span></a>.
-These systems have a remarkable property, that is, each of them can be completely characterized by an <em>impulse response function</em>, and the system is defined by a <em>convolution</em> (also referred as <em>filtering</em>) operation.
+These systems have a remarkable property: each of them is completely characterized by a single function, its <a class="reference internal" href="lti-filters.html#sec-impulse-response"><span class="std std-ref"><em>impulse response</em></span></a>.
+The output of the system is the <a class="reference internal" href="convolution.html#sec-convolution"><span class="std std-ref"><em>convolution</em></span></a> of the input with that impulse response (also referred to as <em>filtering</em>).
 Thus, a linear time-invariant system is equivalent to a <em>(linear) filter</em>.
 LTI systems are classified into two types, those that have <em>finite-duration impulse response (FIR)</em> and those that have an <em>infinite-duration impulse response (IIR)</em>.
 In practice for our musical purposes we will create filters that vary over time but the theory of LTI systems is still very useful to induce understanding.</p>
 <p>A signal can be viewed as a <em>vector</em> in a <em>vector space</em>.
 Thus, <em>linear algebra</em> provides a powerful framework to study signals and linear systems.
 In particular, given a vector space, each signal can be represented (or expanded) as a <em>linear combination of elementary signals</em>.
-The most important <em>signal expansion</em> are provided by the <a class="reference internal" href="fourier-transform.html#sec-fourier-transform"><span class="std std-ref"><em>Fourier transform</em></span></a>.
-The Fourier transforms, as with general transforms, are often used effectively to transform a problem from one domain to another domain where it is much easier to solve or analyze.
-The two domains of Fourier transform have physical meaning and are called <em>time domain</em> and <em>frequency domain</em>.</p>
-<p><em>Sampling</em>, or the conversion of <em>continuous-domain real-life</em> to <em>discrete numbers</em> that can be processed by computers, is the essential bridge between the analog and the digital world.
+The most important <em>signal expansions</em> are provided by the <a class="reference internal" href="fourier-transform.html#sec-fourier-transform"><span class="std std-ref"><em>Fourier transform</em></span></a>.
+Like other transforms, the Fourier transform is used to move a problem from one domain to another where it is easier to solve or analyze.
+The two domains of the Fourier transform have a physical meaning and are called <em>time domain</em> and <em>frequency domain</em>.</p>
+<p><em>Sampling</em>, that is, the conversion of a <em>continuous</em> real-world signal into <em>discrete numbers</em> that can be processed by computers, is the essential bridge between the analog and the digital world.
 It is important to understand the connections between signals and systems in the real world and inside a computer.
 These connections are convenient to analyze in the frequency domain.
 Moreover, many signals and systems are specified by their <em>frequency characteristics</em>.</p>
 <p>Because any <em>linear time-invariant system</em> can be characterized as a <a class="reference internal" href="../filters/filters.html#sec-filters"><span class="std std-ref"><em>filter</em></span></a>, the design of such systems boils down to the design of the associated filter.
 Typically, in the <em>filter design</em> process, we determine the coefficients of an <em>FIR</em> or <em>IIR</em> filter that closely approximates the desired <em>frequency response</em> specification.
 Together with Fourier transforms, the <a class="reference internal" href="z-transform.html#sec-z-transform"><span class="std std-ref"><em>z-transform</em></span></a> provides an effective tool to analyze and design filters.</p>
+</section>
+<section id="how-the-following-sections-fit-together">
+<h2>How the Following Sections Fit Together<a class="headerlink" href="#how-the-following-sections-fit-together" title="Permalink to this headline">#</a></h2>
+<p>Each of the following sections answers one question, and each answer is needed later on:</p>
+<ol class="arabic simple">
+<li><p><a class="reference internal" href="sampling.html#sec-sampling"><span class="std std-ref">Sampling</span></a>: How does a continuous signal become a list of numbers, and what do we lose?</p></li>
+<li><p><a class="reference internal" href="complex.html#sec-complex-numbers"><span class="std std-ref">Complex Numbers</span></a>: How can one single number represent the amplitude <em>and</em> the phase of a sinusoid?</p></li>
+<li><p><a class="reference internal" href="fourier-series.html#sec-fourier"><span class="std std-ref">Fourier Series</span></a>: Which sinusoids is a <em>periodic</em> signal made of?</p></li>
+<li><p><a class="reference internal" href="fourier-transform.html#sec-fourier-transform"><span class="std std-ref">Fourier Transform</span></a>: What if the signal is <em>not periodic</em>?</p></li>
+<li><p><a class="reference internal" href="dft.html#sec-dft"><span class="std std-ref">Discrete Fourier Transform</span></a>: How do we compute this for a finite number of <em>samples</em>?</p></li>
+<li><p><a class="reference internal" href="convolution.html#sec-convolution"><span class="std std-ref">Convolution</span></a>: How does one signal shape another?</p></li>
+<li><p><a class="reference internal" href="z-transform.html#sec-z-transform"><span class="std std-ref"><span class="math notranslate nohighlight">\(z\)</span>-Transform</span></a>: How can we describe delays and feedback by simple algebra?</p></li>
+<li><p><a class="reference internal" href="poles-and-zeros.html#sec-poles-zeros"><span class="std std-ref">Poles and Zeros</span></a>: What do a few points in the complex plane tell us about the sound of a filter?</p></li>
+<li><p><a class="reference internal" href="lti-filters.html#sec-lti-filters"><span class="std std-ref">LTI Filters</span></a>: How does a filter change the amplitude and phase of each frequency?</p></li>
+</ol>
+<p>I use the following symbols throughout:</p>
+<table class="colwidths-auto table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(t\)</span>, <span class="math notranslate nohighlight">\(n\)</span></p></td>
+<td><p>time in seconds, index of a sample</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(f_s\)</span>, <span class="math notranslate nohighlight">\(T_s = 1/f_s\)</span></p></td>
+<td><p>sample rate in Hz, time between two samples in seconds</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(f\)</span></p></td>
+<td><p>frequency in Hz</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\omega\)</span></p></td>
+<td><p>angular frequency, i.e., <span class="math notranslate nohighlight">\(2\pi f\)</span> (radians per second) or <span class="math notranslate nohighlight">\(2\pi f/f_s\)</span> (radians per sample)</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(y(t)\)</span>, <span class="math notranslate nohighlight">\(y[n]\)</span></p></td>
+<td><p>continuous signal, discrete signal</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(i\)</span></p></td>
+<td><p>imaginary unit, <span class="math notranslate nohighlight">\(i^2 = -1\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<p>Two symbols need a bit of attention.
+In the sections on the <a class="reference internal" href="z-transform.html#sec-z-transform"><span class="std std-ref"><span class="math notranslate nohighlight">\(z\)</span>-transform</span></a> and on <a class="reference internal" href="poles-and-zeros.html#sec-poles-zeros"><span class="std std-ref">poles and zeros</span></a>, <span class="math notranslate nohighlight">\(\omega\)</span> is measured in radians <strong>per sample</strong>, while in the section on <a class="reference internal" href="lti-filters.html#sec-lti-filters"><span class="std std-ref">LTI filters</span></a> it is measured in radians <strong>per second</strong>.
+In the sections on Fourier series and the Fourier transform, <span class="math notranslate nohighlight">\(T\)</span> is the <strong>period</strong> of a signal, while in the section on LTI filters <span class="math notranslate nohighlight">\(T\)</span> is the sampling interval <span class="math notranslate nohighlight">\(T_s\)</span>.</p>
 </section>
 <div class="toctree-wrapper compound">
 </div>
@@ -898,6 +946,7 @@ Together with Fourier transforms, the <a class="reference internal" href="z-tran
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-we-need-mathematics">Do we need Mathematics?</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#digital-signal-processing">Digital Signal Processing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-the-following-sections-fit-together">How the Following Sections Fit Together</a></li>
 </ul>
   </nav></div>
 

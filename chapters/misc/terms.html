@@ -244,6 +244,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="../sounddesign/math/dft.html">Discrete Fourier Transform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../sounddesign/math/convolution.html">Convolution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../sounddesign/math/z-transform.html">z-Transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sounddesign/math/poles-and-zeros.html">Poles and Zeros</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../sounddesign/math/lti-filters.html">LTI Filters</a></li>
 </ul>
 </li>
@@ -558,7 +559,7 @@ A pattern of lower and higher molecule density emerges.</p>
 <figure class="align-default" id="fig-molecules">
 <a class="reference internal image-reference" href="../../_images/molecules-dark.png"><img alt="../../_images/molecules-dark.png" src="../../_images/molecules-dark.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 81 </span><span class="caption-text">A pattern of lower and higher molecule density.</span><a class="headerlink" href="#fig-molecules" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 86 </span><span class="caption-text">A pattern of lower and higher molecule density.</span><a class="headerlink" href="#fig-molecules" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>On a larger scale, this change in air pressure is a mechanical wave that travels from the oscillating object, called <em>oscillator</em>, to other objects.
@@ -589,13 +590,13 @@ For example, a normal conversation has roughly the power of <span class="math no
 <p><em>Sound intensity</em> is sound power per unit area, i.e. watt per square meter.
 The sound we can perceive can have a surprisingly small intensity.
 The threshold of hearing <span class="math notranslate nohighlight">\(TOH\)</span> is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-73012c30-cab9-4c2d-84d7-6bb7a6cf291e">
-<span class="eqno">(100)<a class="headerlink" href="#equation-73012c30-cab9-4c2d-84d7-6bb7a6cf291e" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-57787350-becb-4fe6-a7aa-148c1fb09a1f">
+<span class="eqno">(101)<a class="headerlink" href="#equation-57787350-becb-4fe6-a7aa-148c1fb09a1f" title="Permalink to this equation">#</a></span>\[\begin{equation}
     TOH = 10^{-12} \,\text{W/m}^2.
 \end{equation}\]</div>
 <p>On the other end, the threshold of pain <span class="math notranslate nohighlight">\(TOP\)</span> is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-4e5a0819-ba97-43ba-9f4f-ee3f9326a682">
-<span class="eqno">(101)<a class="headerlink" href="#equation-4e5a0819-ba97-43ba-9f4f-ee3f9326a682" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-f3caa26c-81e0-471f-8a4f-d36ff56b309e">
+<span class="eqno">(102)<a class="headerlink" href="#equation-f3caa26c-81e0-471f-8a4f-d36ff56b309e" title="Permalink to this equation">#</a></span>\[\begin{equation}
     TOP = 10 \,\text{W/m}^2.
 \end{equation}\]</div>
 <p>At that intensity we start suffering.</p>
@@ -616,8 +617,8 @@ It is convenient to start with</p>
 <li><p>a balloon popping 157 dB</p></li>
 </ul>
 <p>If we follow that convention, we can compute the decibels of a sound intensity <span class="math notranslate nohighlight">\(I\)</span> by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-4a913f00-4850-462f-bb7f-6be0c69401ac">
-<span class="eqno">(102)<a class="headerlink" href="#equation-4a913f00-4850-462f-bb7f-6be0c69401ac" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-f94cc843-c82d-4484-80f6-a9fc6c05e6c9">
+<span class="eqno">(103)<a class="headerlink" href="#equation-f94cc843-c82d-4484-80f6-a9fc6c05e6c9" title="Permalink to this equation">#</a></span>\[\begin{equation}
     db(I) = 10 \cdot \log_{10}\left( \frac{I}{I_{TOH}} \right),
 \end{equation}\]</div>
 <p>where <span class="math notranslate nohighlight">\(I_{TOH}\)</span> is the sound intensity of the threshold of hearing.</p>
@@ -662,8 +663,8 @@ It is measured in phons.</p>
 Waveforms can be <em>periodic</em> or <em>aperiodic</em>.
 A periodic waveform can be <em>simple</em> (e.g. a single sine wave) or <em>complex</em> and an aperiodic waveform can be <em>continuous</em> (e.g. noise) or <em>transient</em> (e.g. impulse).</p>
 <p>The simplest and most fundamental waveform is a <strong>sinusoid</strong></p>
-<div class="amsmath math notranslate nohighlight" id="equation-29e503d1-188a-40fd-a39f-9c496ff3d558">
-<span class="eqno">(103)<a class="headerlink" href="#equation-29e503d1-188a-40fd-a39f-9c496ff3d558" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-c1bcaa69-8b4f-4044-9413-4ba57fe197d7">
+<span class="eqno">(104)<a class="headerlink" href="#equation-c1bcaa69-8b4f-4044-9413-4ba57fe197d7" title="Permalink to this equation">#</a></span>\[\begin{equation}
     y(t) = A \cdot \sin(2\pi \cdot (f \cdot t + \phi)),
 \end{equation}\]</div>
 <p>where the <em>frequency</em> <span class="math notranslate nohighlight">\(f\)</span> is the inverse of the <em>period</em> <span class="math notranslate nohighlight">\(T\)</span>.
@@ -731,7 +732,7 @@ In SuperCollider we create envelopes by combining envelope generators <a class="
 <figure class="align-default" id="fig-adrs-env">
 <a class="reference internal image-reference" href="../../_images/adsr-env.png"><img alt="../../_images/adsr-env.png" src="../../_images/adsr-env.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 82 </span><span class="caption-text">ADSR envelope with an attack of 1 second, decay of 2 seconds, a sustain (level) of 0.6 and a release of 4 seconds.</span><a class="headerlink" href="#fig-adrs-env" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 87 </span><span class="caption-text">ADSR envelope with an attack of 1 second, decay of 2 seconds, a sustain (level) of 0.6 and a release of 4 seconds.</span><a class="headerlink" href="#fig-adrs-env" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Another simpler envelope is the percussive envelope (for modelling percussive instruments) which has only two stages: a very short attack, and medium decay.</p>

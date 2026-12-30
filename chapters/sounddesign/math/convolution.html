@@ -244,6 +244,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="dft.html">Discrete Fourier Transform</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Convolution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="z-transform.html">z-Transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="poles-and-zeros.html">Poles and Zeros</a></li>
 <li class="toctree-l2"><a class="reference internal" href="lti-filters.html">LTI Filters</a></li>
 </ul>
 </li>
@@ -561,16 +562,34 @@ The idea is to mirror the second function and to compute the weighted sum of a s
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 \begin{split}
-y[-3] &amp;= -1 \cdot 1 &amp;= -1 \\
-y[-2] &amp;= -1 \cdot 2 + 3 \cdot 1 &amp;= 1 \\
-y[-1] &amp;= -1 \cdot 3 + 3 \cdot 2 - 1 \cdot 1 &amp;= 2 \\
-y[+0] &amp;= -1 \cdot 4 + 3 \cdot 3 - 1 \cdot 2 + 3 \cdot 1 &amp;= 6 \\
-y[+1] &amp;= +3 \cdot 4 -1 \cdot 3 + 3 \cdot 2 &amp;= 15\\
-y[+2] &amp;= -1 \cdot 4 + 3 \cdot 3 &amp;= 5 \\
-y[+3] &amp;= +3 \cdot 4 &amp;= 12
+y[0] &amp;= 1 \cdot (-1) &amp;= -1 \\
+y[1] &amp;= 1 \cdot 3 + 2 \cdot (-1) &amp;= 1 \\
+y[2] &amp;= 1 \cdot (-1) + 2 \cdot 3 + 3 \cdot (-1) &amp;= 2 \\
+y[3] &amp;= 1 \cdot 3 + 2 \cdot (-1) + 3 \cdot 3 + 4 \cdot (-1) &amp;= 6 \\
+y[4] &amp;= 2 \cdot 3 + 3 \cdot (-1) + 4 \cdot 3 &amp;= 15\\
+y[5] &amp;= 3 \cdot 3 + 4 \cdot (-1) &amp;= 5 \\
+y[6] &amp;= 4 \cdot 3 &amp;= 12
 \end{split}
 \end{equation*}\]</div>
-<p>Interestingly, the lengths of the signals do not have to match, and the new length of the new signal is equal to the sum of the length of the original signals minus 1.</p>
+<p>Note that in each row, the indices of the two factors add up to the index of the result.
+For example, <span class="math notranslate nohighlight">\(y[4] = y_1[1] \cdot y_2[3] + y_1[2] \cdot y_2[2] + y_1[3] \cdot y_2[1]\)</span>.</p>
+<p>There is a second way to look at it, which I find more musical.
+Think of <span class="math notranslate nohighlight">\(y_1\)</span> as a series of impulses, and of <span class="math notranslate nohighlight">\(y_2\)</span> as the sound (e.g. the echoes) each impulse triggers.
+At time 0, an impulse of strength 1 starts the sound <span class="math notranslate nohighlight">\([-1, 3, -1, 3]\)</span>; at time 1, an impulse of strength 2 starts the same sound twice as loud, and so on.
+All these overlapping sounds are added:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{rrrrrrrr}
+1 \cdot y_2: &amp; -1 &amp; 3 &amp; -1 &amp; 3 &amp; &amp; &amp; \\
+2 \cdot y_2: &amp; &amp; -2 &amp; 6 &amp; -2 &amp; 6 &amp; &amp; \\
+3 \cdot y_2: &amp; &amp; &amp; -3 &amp; 9 &amp; -3 &amp; 9 &amp; \\
+4 \cdot y_2: &amp; &amp; &amp; &amp; -4 &amp; 12 &amp; -4 &amp; 12 \\
+\hline
+y: &amp; -1 &amp; 1 &amp; 2 &amp; 6 &amp; 15 &amp; 5 &amp; 12
+\end{array}
+\end{split}\]</div>
+<p>This is what a reverb does: each sample of the input triggers a whole reverb tail.</p>
+<p>Interestingly, the lengths of the signals do not have to match, and the length of the new signal is equal to the sum of the lengths of the original signals minus 1, here <span class="math notranslate nohighlight">\(4 + 4 - 1 = 7\)</span>.</p>
 <p>The following <code class="docutils literal notranslate"><span class="pre">sclang</span></code> function computes the convolution of two discrete functions:</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="o">~</span><span class="nx">convolve</span> <span class="o">=</span> <span class="p">{</span><span class="kd">arg</span> <span class="nx">a</span><span class="p">,</span> <span class="nx">b</span><span class="p">;</span>
@@ -595,27 +614,27 @@ y[+3] &amp;= +3 \cdot 4 &amp;= 12
 <div class="definition admonition" id="def-discrete-convolution">
 <p class="admonition-title">Convolution of Discrete Signals</p>
 <p>Given two discrete and finite signals <span class="math notranslate nohighlight">\(y_1, y_2 : \mathbb{N} \rightarrow \mathbb{R}\)</span> of length <span class="math notranslate nohighlight">\(N_1\)</span> and <span class="math notranslate nohighlight">\(N_2\)</span> respectively. Then the convolution of those two signals is defined by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-6292a583-90c5-4181-affc-57639ce0e793">
-<span class="eqno">(34)<a class="headerlink" href="#equation-6292a583-90c5-4181-affc-57639ce0e793" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-79da300f-ac68-4bd9-a717-3ba9e3cd9244">
+<span class="eqno">(33)<a class="headerlink" href="#equation-79da300f-ac68-4bd9-a717-3ba9e3cd9244" title="Permalink to this equation">#</a></span>\[\begin{equation}
 (y_1 * y_2)[n] = y[n] = \sum\limits_{k=0, \, 0 \leq n-k &lt; N_2}^{N_1-1} y_1[k] \cdot y_2[n-k],
 \end{equation}\]</div>
 <p>where <span class="math notranslate nohighlight">\(y: \{0, \ldots, N_1 + N_2 - 2\} \rightarrow \mathbb{R}\)</span>.</p>
 </div>
-<p>Since we are most interested in periodic functions, a more useful definition is given by the <em>circular discrete convolution</em>.
+<p>If one of the signals is periodic, we need a slightly different definition: the <em>circular discrete convolution</em>.
 In that case, we take <span class="math notranslate nohighlight">\(y_2\)</span> to be <span class="math notranslate nohighlight">\(N_2\)</span>-periodic.</p>
 <div class="definition admonition" id="def-circular-discrete-convolution">
 <p class="admonition-title">Circular Discrete Convolution</p>
-<p>Given two discrete signals <span class="math notranslate nohighlight">\(y_1, y_2\)</span>, where <span class="math notranslate nohighlight">\(y_1\)</span> is defined for <span class="math notranslate nohighlight">\(0, \ldots N-1\)</span> and <span class="math notranslate nohighlight">\(y_2\)</span> is a periodic function with period equal to <span class="math notranslate nohighlight">\(N_2\)</span>. Then the circular convolution of those two signals is defined by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ad63fda2-38c5-4dd5-aee7-af9c726572d1">
-<span class="eqno">(35)<a class="headerlink" href="#equation-ad63fda2-38c5-4dd5-aee7-af9c726572d1" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<p>Given two discrete signals <span class="math notranslate nohighlight">\(y_1, y_2\)</span>, where <span class="math notranslate nohighlight">\(y_1\)</span> is defined for <span class="math notranslate nohighlight">\(0, \ldots, N-1\)</span> and <span class="math notranslate nohighlight">\(y_2\)</span> is a periodic function with period equal to <span class="math notranslate nohighlight">\(N_2\)</span>, the circular convolution of those two signals is defined by</p>
+<div class="amsmath math notranslate nohighlight" id="equation-969237da-5238-4fe5-a964-35bdc9f9847d">
+<span class="eqno">(34)<a class="headerlink" href="#equation-969237da-5238-4fe5-a964-35bdc9f9847d" title="Permalink to this equation">#</a></span>\[\begin{equation}
 (y_1 * y_2)[n] = y[n] = \sum\limits_{k=0}^{N-1} y_1[k] \cdot y_2[n-k],
 \end{equation}\]</div>
-<p>where <span class="math notranslate nohighlight">\(y : \mathbb{Z} \rightarrow \mathbb{R}\)</span> is periodic.</p>
+<p>where <span class="math notranslate nohighlight">\(y : \mathbb{Z} \rightarrow \mathbb{R}\)</span> is also periodic with period <span class="math notranslate nohighlight">\(N_2\)</span>.</p>
 </div>
 <figure class="align-default" id="fig-array-conv-periodic">
 <a class="reference internal image-reference" href="../../../_images/array_conv_periodic-dark.png"><img alt="../../../_images/array_conv_periodic-dark.png" src="../../../_images/array_conv_periodic-dark.png" style="width: 900px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 26 </span><span class="caption-text">Visualization of the computation of a convolution of two discrete signals (arrays of numbers) where the second is (infinite) and periodic.</span><a class="headerlink" href="#fig-array-conv-periodic" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 26 </span><span class="caption-text">Visualization of the computation of a convolution of two discrete signals (arrays of numbers) where the second is infinite and periodic.</span><a class="headerlink" href="#fig-array-conv-periodic" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The circular convolution of a finite signal with an infinite periodic discrete function is an infinite periodic function.
@@ -635,17 +654,17 @@ Thus in our code we do not construct an <code class="docutils literal notranslat
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">sclang</span></code> code is relatively short.
 <code class="docutils literal notranslate"><span class="pre">cconvolve</span></code> returns the function, i.e., <span class="math notranslate nohighlight">\(y\)</span>, based on the two arrays, but here we assume the second one is circular.
-Since our second array has a period of 2, the resulting signal <span class="math notranslate nohighlight">\(y\)</span> also has a period of 2.</p>
-<p>Note that the convolution is like multiplying two functions, but one is mirrored and shifted.
-<span class="math notranslate nohighlight">\((y_1 \cdot y_2)[n]\)</span> is positive if the two functions are either both positive or both negative at <span class="math notranslate nohighlight">\(n\)</span>.
-Therefore, if <span class="math notranslate nohighlight">\(y_1, y_2\)</span> are periodic functions with DC = 0, <span class="math notranslate nohighlight">\((y_1 \cdot y_2)(t)\)</span> says something about their similarity, see section <a class="reference internal" href="fourier-series.html#sec-similarity-of-functions"><span class="std std-ref">Similarity of Periodic Functions</span></a>.</p>
-<p>Since the convolution is the sum of these similarity measures, it tells us something about the similarity of the two functions too.
-In our example, we can see that <span class="math notranslate nohighlight">\(y_2\)</span> mirrored is most similar if it is not shifted.
-The argument <span class="math notranslate nohighlight">\(n\)</span> of <span class="math notranslate nohighlight">\((y_1 * y_2)[n]\)</span> defines the shift of the second function, which determines the <strong>phase</strong> if we are in the domain of periodic functions!
-Therefore, the biggest value in <span class="math notranslate nohighlight">\((y_1 * y_2)[n]\)</span> indicates the phase for which the mirrored version of <span class="math notranslate nohighlight">\(y_2\)</span> is most similar to <span class="math notranslate nohighlight">\(y_1\)</span>.</p>
+Since our second array repeats after 2 elements, the resulting signal <span class="math notranslate nohighlight">\(y\)</span> also has a period of 2.</p>
+<p>Convolution is closely related to the similarity of functions we discussed in section <a class="reference internal" href="fourier-series.html#sec-similarity-of-functions"><span class="std std-ref">Similarity of Periodic Functions</span></a>.
+There, we multiplied two functions and summed up (integrated) the product.
+Here we do the same, but the second function is mirrored and shifted by <span class="math notranslate nohighlight">\(n\)</span>.
+So <span class="math notranslate nohighlight">\((y_1 * y_2)[n]\)</span> tells us how similar <span class="math notranslate nohighlight">\(y_1\)</span> is to the <em>mirrored</em> version of <span class="math notranslate nohighlight">\(y_2\)</span> shifted by <span class="math notranslate nohighlight">\(n\)</span>.
+In our example, the largest values are at <span class="math notranslate nohighlight">\(n = 0, 2, 4, \ldots\)</span>, i.e., for these shifts the mirrored version of <span class="math notranslate nohighlight">\(y_2\)</span> fits best to <span class="math notranslate nohighlight">\(y_1\)</span>.</p>
+<p>If we leave out the mirroring, we get the <em>cross-correlation</em>, which directly compares <span class="math notranslate nohighlight">\(y_1\)</span> to the shifted <span class="math notranslate nohighlight">\(y_2\)</span>.
+For periodic functions, the shift with the largest value then tells us the <strong>phase</strong> for which both functions match best.</p>
 <p>If both signals are discrete but infinite (and defined on <span class="math notranslate nohighlight">\(\mathbb{Z}\)</span>), the discrete convolution of <span class="math notranslate nohighlight">\(y_1, y_2\)</span> is given by:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3984b3fd-b5b6-46a9-8d13-57bd416e447d">
-<span class="eqno">(36)<a class="headerlink" href="#equation-3984b3fd-b5b6-46a9-8d13-57bd416e447d" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-7a1244f2-f47d-4b82-a8e4-9617c8df743f">
+<span class="eqno">(35)<a class="headerlink" href="#equation-7a1244f2-f47d-4b82-a8e4-9617c8df743f" title="Permalink to this equation">#</a></span>\[\begin{equation}
 (y_1 * y_2)[n] = \sum\limits_{k=-\infty}^{\infty} y_1[k] \cdot y_2[n-k] = \sum\limits_{k=-\infty}^{\infty} y_1[n-k] \cdot y_2[k].
 \end{equation}\]</div>
 </section>
@@ -655,51 +674,49 @@ Therefore, the biggest value in <span class="math notranslate nohighlight">\((y_
 <div class="definition admonition" id="def-convolution">
 <p class="admonition-title">Convolution</p>
 <p>Given two functions <span class="math notranslate nohighlight">\(y_1, y_2 : \mathbb{R} \rightarrow \mathbb{R}\)</span> then the <em>convolution</em> is defined by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a0ed9551-1d75-4e65-a332-0cff32323359">
-<span class="eqno">(37)<a class="headerlink" href="#equation-a0ed9551-1d75-4e65-a332-0cff32323359" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-ffa7a329-2f65-450f-add6-2a54106c0cbd">
+<span class="eqno">(36)<a class="headerlink" href="#equation-ffa7a329-2f65-450f-add6-2a54106c0cbd" title="Permalink to this equation">#</a></span>\[\begin{equation}
 (y_1 * y_2)(t) = y(t) = \int_{-\infty}^{\infty} y_1(\tau) \cdot y_2(t-\tau) d\tau.
 \end{equation}\]</div>
 </div>
 <p>This looks intimidating but there is nothing to fear.
-Instead of a sum over an index <span class="math notranslate nohighlight">\(k\)</span> we have the integration over <span class="math notranslate nohighlight">\(\tau\)</span> and <span class="math notranslate nohighlight">\(t\)</span> represents the shift of our second (mirrored) function.</p>
+Instead of a sum over an index <span class="math notranslate nohighlight">\(k\)</span> we have the integration over <span class="math notranslate nohighlight">\(\tau\)</span>, and <span class="math notranslate nohighlight">\(t\)</span> represents the shift of our second (mirrored) function.
+The order does not matter, i.e., <span class="math notranslate nohighlight">\(y_1 * y_2 = y_2 * y_1\)</span>.</p>
 </section>
 <section id="rules">
 <h2>Rules<a class="headerlink" href="#rules" title="Permalink to this headline">#</a></h2>
 <p>Imagine the function <span class="math notranslate nohighlight">\(y\)</span> which is 1 between 0 and 1 and zero elsewhere.
-<span class="math notranslate nohighlight">\(y\)</span> represents a square.
-Consequently, <span class="math notranslate nohighlight">\((y * y)\)</span> represents the overlapping area of two squares.
-Since the second square is mirrored at the y-axis, <span class="math notranslate nohighlight">\((y * y)(t) = 0\)</span> for <span class="math notranslate nohighlight">\(t=0\)</span>.
-However, if we increase <span class="math notranslate nohighlight">\(t\)</span>, <span class="math notranslate nohighlight">\((y * y)\)</span> increases linearly until it reaches its maximum at <span class="math notranslate nohighlight">\((y * y)(1) = 1\)</span>.
-Then it decreases again.
-Therefore, <span class="math notranslate nohighlight">\((y * y)(t)\)</span> is a triangle!</p>
+Its graph is a square.
+Consequently, <span class="math notranslate nohighlight">\((y * y)(t)\)</span> is the overlapping area of two squares.
+The second square is mirrored at the y-axis, so for <span class="math notranslate nohighlight">\(t=0\)</span> it covers the range from <span class="math notranslate nohighlight">\(-1\)</span> to <span class="math notranslate nohighlight">\(0\)</span>, does not overlap with the first one, and we get <span class="math notranslate nohighlight">\((y * y)(0) = 0\)</span>.
+If we increase <span class="math notranslate nohighlight">\(t\)</span>, the second square moves to the right and the overlapping area increases linearly until both squares match at <span class="math notranslate nohighlight">\((y * y)(1) = 1\)</span>.
+Then it decreases again until it is zero for <span class="math notranslate nohighlight">\(t \geq 2\)</span>.
+Therefore, <span class="math notranslate nohighlight">\((y * y)(t)\)</span> is a triangle, and it is twice as wide as the square!</p>
 <p>Let us illustrate some more examples.
 In the following plot each row represents one convolution.
-In the first and second column you find the functions <span class="math notranslate nohighlight">\(y_1, y_2\)</span> and in the third column the plot shows <span class="math notranslate nohighlight">\(y_1 * y_2\)</span>.</p>
+In the first and second column you find the functions <span class="math notranslate nohighlight">\(y_1, y_2\)</span> and in the third column the plot shows <span class="math notranslate nohighlight">\(y_1 * y_2\)</span>.
+All plots use the same time axis; note that the result is as long as both functions together.</p>
 <div class="cell tag_remove-input docutils container">
 <div class="cell_output docutils container">
 <figure class="align-default" id="fig-convolutions">
-<a class="reference internal image-reference" href="../../../_images/393827ef0286915a1aa01920bfd7a7b97b061d80778eda3c212276dbc5e4bea0.png"><img alt="../../../_images/393827ef0286915a1aa01920bfd7a7b97b061d80778eda3c212276dbc5e4bea0.png" src="../../../_images/393827ef0286915a1aa01920bfd7a7b97b061d80778eda3c212276dbc5e4bea0.png" style="width: 900px;" /></a>
+<a class="reference internal image-reference" href="../../../_images/d632b2cebfcd3d5ac55886e1626b1dca4e237961d5fdca3a218c602beb421760.png"><img alt="../../../_images/d632b2cebfcd3d5ac55886e1626b1dca4e237961d5fdca3a218c602beb421760.png" src="../../../_images/d632b2cebfcd3d5ac55886e1626b1dca4e237961d5fdca3a218c602beb421760.png" style="width: 900px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 27 </span><span class="caption-text">Different continuous convolutions. Functions of the first two columns are convoluted resulting in the third column.</span><a class="headerlink" href="#fig-convolutions" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 27 </span><span class="caption-text">Different continuous convolutions. The functions of the first two columns are convolved, resulting in the third column.</span><a class="headerlink" href="#fig-convolutions" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
 </div>
-<p>The plots show us some effects of the convolution:</p>
+<p>The last row is the most important one for us because an audio signal is nothing else than a series of impulses.
+It shows that</p>
 <ol class="arabic simple">
-<li><p>Convolving a function <span class="math notranslate nohighlight">\(y\)</span> with an impulse function just copies <span class="math notranslate nohighlight">\(y\)</span>.</p></li>
-<li><p>Convolving <span class="math notranslate nohighlight">\(y\)</span> with a shifted impulse function makes a shifted copy of <span class="math notranslate nohighlight">\(y\)</span>.</p></li>
-<li><p>Convolving <span class="math notranslate nohighlight">\(y\)</span> with a scaled impulse function scales <span class="math notranslate nohighlight">\(y\)</span>.</p></li>
-<li><p>Convolving <span class="math notranslate nohighlight">\(y\)</span> with a scaled, shifted impulse function scales and shifts <span class="math notranslate nohighlight">\(y\)</span>.</p></li>
-<li><p>Convolving with an <em>impulse train</em> (last row) adds a shifted original to the output for each impulse.</p></li>
-<li><p>As many copies will be superimposed as there are nonzero impulses.</p></li>
-<li><p>Copies will be shifted (delayed) by the position of the impulse in the <em>impulse train</em> function.</p></li>
-<li><p>Shifted copies will be scaled by the amplitude of the impulses.</p></li>
-<li><p>Shifted, scaled copies of the original are summed, smearing the result.</p></li>
+<li><p>convolving a function <span class="math notranslate nohighlight">\(y\)</span> with a single impulse at <span class="math notranslate nohighlight">\(t=0\)</span> just copies <span class="math notranslate nohighlight">\(y\)</span>,</p></li>
+<li><p>if the impulse is shifted, the copy is shifted (delayed),</p></li>
+<li><p>if the impulse is scaled, the copy is scaled, and</p></li>
+<li><p>if there are many impulses (an <em>impulse train</em>), there is one copy for each impulse, and all the shifted and scaled copies are added, which smears the result.</p></li>
 </ol>
 <div class="theorem admonition" id="theorem-fourier-convolution">
 <p class="admonition-title">Convolution Theorem</p>
-<p>Let <span class="math notranslate nohighlight">\(y_1, y_2\)</span> be two functions for which we can compute the respective <a class="reference internal" href="fourier-transform.html#def-fourier-transform-exp"><span class="std std-ref">Fourier transform</span></a> <span class="math notranslate nohighlight">\(Y_1 = \mathcal{F}\{y_1\}\)</span>, and <span class="math notranslate nohighlight">\(Y_2 = \mathcal{F}\{y_2\}\)</span> respectively.
+<p>Let <span class="math notranslate nohighlight">\(y_1, y_2\)</span> be two functions for which we can compute the <a class="reference internal" href="fourier-transform.html#def-fourier-transform-exp"><span class="std std-ref">Fourier transforms</span></a> <span class="math notranslate nohighlight">\(Y_1 = \mathcal{F}\{y_1\}\)</span> and <span class="math notranslate nohighlight">\(Y_2 = \mathcal{F}\{y_2\}\)</span>.
 Then</p>
 <div class="math notranslate nohighlight">
 \[(y_1 * y_2)(t) = \mathcal{F}^{-1}\{Y_1 \cdot Y_2\}(t)\]</div>
@@ -708,8 +725,18 @@ Then</p>
 \[(y_1 \cdot y_2)(t) = \mathcal{F}^{-1}\{Y_1 * Y_2\}(t)\]</div>
 </div>
 <p>Multiplying in the time domain convolves in the frequency domain and multiplying in the frequency domain convolves in the time domain.
-Therefore, to compute the convolution one can do so by computing the <a class="reference internal" href="fourier-transform.html#def-fourier-transform-exp"><span class="std std-ref">Fourier transform</span></a> beforehand.
-In fact, this is how the unit generators, such as <a class="reference external" href="https://doc.sccode.org/Classes/Convolution.html">Convolution</a>, are implemented.</p>
+This is remarkable: a complicated operation in one domain is a simple multiplication in the other.
+It also tells us what a convolution does to a sound: the spectra are multiplied, i.e., only frequencies that are present in <strong>both</strong> signals survive.</p>
+<p>It is also useful for the computation.
+Computing the convolution of two signals of length <span class="math notranslate nohighlight">\(N\)</span> directly requires about <span class="math notranslate nohighlight">\(N^2\)</span> multiplications.
+It is much faster to transform both signals with the <a class="reference internal" href="dft.html#sec-dft"><span class="std std-ref">FFT</span></a>, multiply the results, and transform the product back.
+In fact, this is how unit generators such as <a class="reference external" href="https://doc.sccode.org/Classes/Convolution.html">Convolution</a> are implemented.</p>
+<div class="attention admonition">
+<p class="admonition-title">Circular or Not?</p>
+<p>The DFT treats its input as periodic.
+Therefore, multiplying two DFTs of length <span class="math notranslate nohighlight">\(N\)</span> gives us the <strong>circular</strong> convolution.
+To get the ordinary convolution, one appends enough zeros to both signals such that the result fits, i.e., at least up to the length <span class="math notranslate nohighlight">\(N_1 + N_2 - 1\)</span>.</p>
+</div>
 </section>
 <section id="the-convolution-unit-generator">
 <h2>The Convolution Unit Generator<a class="headerlink" href="#the-convolution-unit-generator" title="Permalink to this headline">#</a></h2>
@@ -728,7 +755,7 @@ Let’s try to construct a triangle wave by convolving two pulse waves.</p>
 <figure class="align-default" id="fig-sc-convolution-pulse">
 <a class="reference internal image-reference" href="../../../_images/sc-convolution-pulse.png"><img alt="../../../_images/sc-convolution-pulse.png" src="../../../_images/sc-convolution-pulse.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 28 </span><span class="caption-text">Convoluting two pulse waves results in a triangle wave.</span><a class="headerlink" href="#fig-sc-convolution-pulse" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 28 </span><span class="caption-text">Convolving two pulse waves results in a triangle wave.</span><a class="headerlink" href="#fig-sc-convolution-pulse" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>As you can see, we get the expected result!</p>
@@ -746,7 +773,7 @@ Let’s try to construct a triangle wave by convolving two pulse waves.</p>
 <figure class="align-default" id="fig-sc-convolution-saw">
 <a class="reference internal image-reference" href="../../../_images/sc-convolution-saw.png"><img alt="../../../_images/sc-convolution-saw.png" src="../../../_images/sc-convolution-saw.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 29 </span><span class="caption-text">Convoluting two sawtooth waves results in a parabola-like wave.</span><a class="headerlink" href="#fig-sc-convolution-saw" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 29 </span><span class="caption-text">Convolving two sawtooth waves results in a parabola-like wave.</span><a class="headerlink" href="#fig-sc-convolution-saw" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>To compute ‘perfect’ convolution in the time domain, one requires all function values beforehand.
