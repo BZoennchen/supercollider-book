@@ -293,6 +293,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="../../composing/algorithmic-composition/2-markov-chains.html">Markov Chain Music</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/algorithmic-composition/3-fractals.html">Fractal Music</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/algorithmic-composition/4-evolution.html">Evolutionary Music</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../composing/algorithmic-composition/5-machine-learning.html">Machine Learning</a></li>
 </ul>
 </li>
 </ul>
@@ -708,8 +709,8 @@ We get</p>
 <div class="math notranslate nohighlight">
 \[x[n] = \alpha^n \cdot u[n] = \alpha^n \cdot 1 = \alpha^n.\]</div>
 <p>In this case, we get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-938f2b16-84d9-4bbf-978d-f6645619ca8e">
-<span class="eqno">(40)<a class="headerlink" href="#equation-938f2b16-84d9-4bbf-978d-f6645619ca8e" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-ca36f2a4-0707-490c-9211-894b837f8af4">
+<span class="eqno">(40)<a class="headerlink" href="#equation-ca36f2a4-0707-490c-9211-894b837f8af4" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \begin{split}
 X(z) &amp;= \sum\limits_{n = 0}^\infty x[n] z^{-n}
 = \sum\limits_{n = 0}^\infty \alpha^n z^{-n}\\
@@ -955,8 +956,8 @@ Thus we can rewrite <span class="math notranslate nohighlight">\(H(z)\)</span> i
 <p>Until now we worked with examples of a <a class="reference internal" href="lti-filters.html#sec-lti-filters"><span class="std std-ref">LTI filter</span></a>.
 It is now time to generalize to any LTI filter.</p>
 <p>The general form for a difference equation is given by (and representing a linear time-invariant filter)</p>
-<div class="amsmath math notranslate nohighlight" id="equation-5fa58a3a-7848-4f5c-866a-de7605022fa4">
-<span class="eqno">(41)<a class="headerlink" href="#equation-5fa58a3a-7848-4f5c-866a-de7605022fa4" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-de6cac1b-6bc2-4183-b329-574e08f1b66b">
+<span class="eqno">(41)<a class="headerlink" href="#equation-de6cac1b-6bc2-4183-b329-574e08f1b66b" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \sum\limits_{k=0}^N a_k y[n-k] = \sum\limits_{k=0}^M b_k x[n-k], \quad a_0 \neq 0
 \end{equation}\]</div>
 <p>Usually <span class="math notranslate nohighlight">\(a_0 = 1\)</span>.</p>
@@ -976,13 +977,13 @@ Y(z) = \underbrace{\frac{\sum\limits_{k=0}^M b_k z^{-k}}{\sum\limits_{k=0}^N a_k
 <div class="theorem admonition" id="theorem-transfer-function">
 <p class="admonition-title">Transfer Function of LTI Filters</p>
 <p>The <em>transfer function</em> <span class="math notranslate nohighlight">\(H : \mathbb{C} \rightarrow \mathbb{C}\)</span> of a <em>linear filter</em></p>
-<div class="amsmath math notranslate nohighlight" id="equation-0f53ee8b-9975-4ace-8d21-dd9ebd258ea6">
-<span class="eqno">(42)<a class="headerlink" href="#equation-0f53ee8b-9975-4ace-8d21-dd9ebd258ea6" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-05893097-d36c-41a1-a8cf-1b0058c24bda">
+<span class="eqno">(42)<a class="headerlink" href="#equation-05893097-d36c-41a1-a8cf-1b0058c24bda" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \sum\limits_{k=0}^N a_k y[n-k] = \sum\limits_{k=0}^M b_k x[n-k], \quad a_0 \neq 0
 \end{equation}\]</div>
 <p>is defined by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-2ab67a34-170c-40cc-9122-383df0a16fe2">
-<span class="eqno">(43)<a class="headerlink" href="#equation-2ab67a34-170c-40cc-9122-383df0a16fe2" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-5e6e09d0-cb06-414c-bb38-2eac9cbe8fb9">
+<span class="eqno">(43)<a class="headerlink" href="#equation-5e6e09d0-cb06-414c-bb38-2eac9cbe8fb9" title="Permalink to this equation">#</a></span>\[\begin{equation}
 H(z) = \frac{\sum\limits_{k=0}^M b_k z^{-k}}{\sum\limits_{k=0}^N a_k z^{-k}}.
 \end{equation}\]</div>
 </div>
@@ -995,8 +996,8 @@ H(z) = \frac{b_0}{a_0} \frac{\prod\limits_{k=1}^M (1 - c_k z^{-1})}{\prod\limits
 <div class="theorem admonition" id="theorem-transfer-function-impulse-response">
 <p class="admonition-title">Transfer Function and Impulse Response</p>
 <p>The <em>transfer function</em> <span class="math notranslate nohighlight">\(H : \mathbb{C} \rightarrow \mathbb{C}\)</span> of a <em>linear filter</em> is the <span class="math notranslate nohighlight">\(z\)</span>-transform of the impulse response of the filter, i.e.,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-b3beab93-73e0-498d-836f-8b50d8d8f032">
-<span class="eqno">(44)<a class="headerlink" href="#equation-b3beab93-73e0-498d-836f-8b50d8d8f032" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-43c03938-697f-4715-a6f1-3b204305efc7">
+<span class="eqno">(44)<a class="headerlink" href="#equation-43c03938-697f-4715-a6f1-3b204305efc7" title="Permalink to this equation">#</a></span>\[\begin{equation}
 H(z) = \mathcal{Z}\{h[n]\}
 \end{equation}\]</div>
 </div>
@@ -1178,7 +1179,7 @@ By Benedikt Zönnchen
     
   <p class="copyright">
     
-      © Copyright 2022.
+      © Copyright 2022-2026.
       <br/>
     
   </p>

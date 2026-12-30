@@ -293,6 +293,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="../composing/algorithmic-composition/2-markov-chains.html">Markov Chain Music</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../composing/algorithmic-composition/3-fractals.html">Fractal Music</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../composing/algorithmic-composition/4-evolution.html">Evolutionary Music</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../composing/algorithmic-composition/5-machine-learning.html">Machine Learning</a></li>
 </ul>
 </li>
 </ul>
@@ -563,8 +564,8 @@ As a consequence of the success of <em>FM synthesis</em>, the company sold milli
 <section id="theory">
 <h2>Theory<a class="headerlink" href="#theory" title="Permalink to this headline">#</a></h2>
 <p>Let us start with the very basic equation of a sine wave.</p>
-<div class="amsmath math notranslate nohighlight" id="equation-70a0e823-fa5e-44e1-9562-a914a88f12e5">
-<span class="eqno">(90)<a class="headerlink" href="#equation-70a0e823-fa5e-44e1-9562-a914a88f12e5" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-499df0cb-a0b4-405f-a779-abc7aeac0fbb">
+<span class="eqno">(90)<a class="headerlink" href="#equation-499df0cb-a0b4-405f-a779-abc7aeac0fbb" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y(t) = A \cdot \sin\left(2\pi \int_0^t f(\tau) d\tau \right),
 \end{equation}\]</div>
 <p>where <span class="math notranslate nohighlight">\(t\)</span> is the time, <span class="math notranslate nohighlight">\(f(t)\)</span> is the frequency and <span class="math notranslate nohighlight">\(A\)</span> the (maximal) amplitude.
@@ -572,13 +573,13 @@ If the frequency is constant, i.e. <span class="math notranslate nohighlight">\(
 However, if the frequency changes over time, we have to sum up, i.e. integrate, all past frequencies to get the current phase.
 This is exactly what an oscillator such as <a class="reference external" href="https://doc.sccode.org/Classes/SinOsc.html">SinOsc</a> does for us if we modulate its <code class="docutils literal notranslate"><span class="pre">freq</span></code> argument.
 For frequency modulation, <span class="math notranslate nohighlight">\(f(t)\)</span> is not a constant but a function over time which looks like the following</p>
-<div class="amsmath math notranslate nohighlight" id="equation-1aebcecf-c320-4131-9123-64be60a2bc14">
-<span class="eqno">(91)<a class="headerlink" href="#equation-1aebcecf-c320-4131-9123-64be60a2bc14" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-35b14b42-cacd-4342-914f-061a765e02a9">
+<span class="eqno">(91)<a class="headerlink" href="#equation-35b14b42-cacd-4342-914f-061a765e02a9" title="Permalink to this equation">#</a></span>\[\begin{equation}
 f(t) = \left[ f_\text{car} + A_{\text{mod}} \cdot \sin(2\pi f_{\text{mod}} \cdot t) \right].
 \end{equation}\]</div>
 <p>In summary, we get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7fa730ae-fdea-4b72-888a-9bb7d2188817">
-<span class="eqno">(92)<a class="headerlink" href="#equation-7fa730ae-fdea-4b72-888a-9bb7d2188817" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-b06a9039-7684-4c40-a7dd-07f57aa0f253">
+<span class="eqno">(92)<a class="headerlink" href="#equation-b06a9039-7684-4c40-a7dd-07f57aa0f253" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y(t) = A_{\text{car}} \cdot \sin\left(2\pi f_\text{car} \cdot t + \frac{A_{\text{mod}}}{f_{\text{mod}}} \cdot \left[ 1 - \cos(2\pi f_{\text{mod}} \cdot t) \right] \right),
 \end{equation}\]</div>
 <p>which looks very intimidating but don’t worry and just experiment with it!</p>
@@ -791,8 +792,8 @@ The larger the index, the larger the bandwidth.</p>
 <section id="summary">
 <h2>Summary<a class="headerlink" href="#summary" title="Permalink to this headline">#</a></h2>
 <p>Given <span class="math notranslate nohighlight">\(f_\text{car}\)</span>, <span class="math notranslate nohighlight">\(r_\text{mod}\)</span>, <span class="math notranslate nohighlight">\(\beta_\text{max}\)</span> we compute <span class="math notranslate nohighlight">\(f_\text{mod}\)</span> and  <span class="math notranslate nohighlight">\(A_\text{mod}\)</span> by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d2b70375-11e1-4515-8937-c71ea144fa8d">
-<span class="eqno">(93)<a class="headerlink" href="#equation-d2b70375-11e1-4515-8937-c71ea144fa8d" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-1a61e956-439f-4a33-b147-8a81522a61a9">
+<span class="eqno">(93)<a class="headerlink" href="#equation-1a61e956-439f-4a33-b147-8a81522a61a9" title="Permalink to this equation">#</a></span>\[\begin{equation}
 f_\text{mod} = f_\text{car} \cdot r^{-1}_\text{mod} \text{ and } A_\text{mod} = f_\text{mod} \cdot \beta_\text{max}.
 \end{equation}\]</div>
 </section>
@@ -984,7 +985,7 @@ By Benedikt Zönnchen
     
   <p class="copyright">
     
-      © Copyright 2022.
+      © Copyright 2022-2026.
       <br/>
     
   </p>

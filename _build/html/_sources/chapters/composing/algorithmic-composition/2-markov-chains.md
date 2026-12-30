@@ -207,34 +207,39 @@ name: fig-markov-chain-ex2
 The Markov chain of this example. Each node represents a degree and duration. There is a low probability that the transition from the green box to the orange box happens.
 ```
 
-Let's use some custom [SynthDef](https://doc.sccode.org/Classes/SynthDef.html) that produces harmonic tones:
+Let's use some custom [SynthDef](https://doc.sccode.org/Classes/SynthDef.html) that produces bright, plucked tones:
 
 ```isc
 (
 SynthDef(\saw_approx, {
-    var sig, n=20, harmonics;
+    var n = 20, freq = \freq.kr(220), sig;
 
-    harmonics = Array.geom(n, 1, -1) * Array.series(n, 1, 1);
+    sig = (1..n).collect({ |k|
+        // higher partials fade out faster
+        var env = Env.perc(
+            attackTime: \attk.kr(0.004),
+            releaseTime: \rel.kr(2.0) / (k ** \damp.kr(0.5)),
+            curve: \curve.kr(-4)
+        ).ar;
 
-    sig = harmonics.collect({ arg k;
-        var env = EnvGen.ar(Env.perc(
-            attackTime: \attk.kr(0.01) * Rand(0.8,1.2),
-            releaseTime: \rel.kr(5.0) * Rand(0.9,1.1),
-            curve: \curve.kr(-4))
-        );
-
-        var vibrato = 1 + LFNoise1.ar(\detuneFreq.kr(5)!2).bipolar(\detune.kr(0.015));
-        var harmonicFreq = \freq.kr(220) * vibrato * abs(k);
-        (1/pi) * SinOsc.ar(harmonicFreq) / k * env.pow(1+((abs(k)-1)/3));
+        // a slightly different tuning for the left and the right channel
+        var detune = 1 + (\detune.kr(0.0012) * [Rand(-1.0, 1.0), Rand(-1.0, 1.0)]);
+        SinOsc.ar(freq * k * detune) * env / k;
     }).sum;
 
-    sig = LPF.ar(sig, 1500);
-    sig = sig * \amp.kr(0.5);
+    sig = sig * (2/pi) * \amp.kr(0.3);
+    sig = FreeVerb2.ar(sig[0], sig[1], mix: \mix.kr(0.25), room: 0.75, damp: 0.3);
     DetectSilence.ar(sig, doneAction: Done.freeSelf);
     Out.ar(0, sig);
 }).add;
 )
 ```
+
+It adds up the first 20 partials of the [harmonic series](sec-harmonic-series) to approximate a sawtooth wave.
+At the beginning of each note, we hear all of them, which gives us a bright attack.
+Then the higher partials fade out faster than the lower ones, just like on a plucked string.
+Increase ``\damp`` for a darker sound and decrease it for a brighter one.
+The small differences in tuning between the left and the right channel make the sound wider, and the [reverb](sec-reverb) places it in a room.
 
 And let's use a task running on a clock instead of relying on pattern.
 The ``block`` is a special function that breaks from the loop.
@@ -265,9 +270,10 @@ var t = TempoClock(2.0);
         };
 
         Synth(\saw_approx, [
-            \rel: dur.linlin(0.5, 1.5, 0.1, 1.0), 
-            \freq: freq, 
-            \amp: node[\midinote].linexp(60, 72, 0.8, 0.4)]);
+            \rel: dur.linlin(0.5, 1.5, 1.5, 3.0),
+            \freq: freq,
+            \amp: node[\midinote].linexp(60, 72, 0.4, 0.25)
+        ]);
         dur.wait;
     }
 }.fork(t)
@@ -339,7 +345,7 @@ Let's say we have the following piece defined by pairs of midi note and duration
 ```isc
 {
 ~notes.do ({ |pair|
-    Synth(\saw_approx, [freq: pair[0].midicps, rel: 1.1]);
+    Synth(\saw_approx, [freq: pair[0].midicps, rel: 1.8]);
     pair[1].wait;
 });
 }.fork;
@@ -421,7 +427,7 @@ To generate a new melody, we start with some events and repeatedly choose one of
 ~play = { |melody|
     {
         melody.do { |pair|
-            Synth(\saw_approx, [freq: pair[0].midicps, rel: 1.1]);
+            Synth(\saw_approx, [freq: pair[0].midicps, rel: 1.8]);
             pair[1].wait;
         };
     }.fork;
@@ -491,6 +497,178 @@ Also keep in mind what our chain does **not** learn.
 It knows nothing about bars, phrases, or the harmony below the melody.
 Therefore, the generated durations do not necessarily fill complete bars, and the melody might end on any note.
 One way to deal with this is to let the chain control only one aspect, such as the pitch, while we define the rhythm and the form ourselves.
+
+## Chaining Chords and Melody
+
+Let us put this into practice and compose a small piece.
+We divide the work between two chains and ourselves:
+
++ the first chain chooses the **chords**,
++ the second chain chooses the pitches of the **melody**,
++ and we define the rhythm, the accompaniment, and the form.
+
+### A Softer Instrument
+
+The sound matters as much as the notes.
+Therefore, let us first define an instrument that resembles a soft, felted piano and an effect that adds some reverb:
+
+```isc
+(
+SynthDef(\felt, {
+    var freq = \freq.kr(220), rel = \rel.kr(4);
+    var sig = (1..6).collect({ |k|
+        var env = Env.perc(\atk.kr(0.008), rel / k.sqrt, curve: -5).ar;
+        SinOsc.ar(freq * k * [1, 1.0015]) * env / (k ** 1.8);
+    }).sum;
+    var hammer = LPF.ar(PinkNoise.ar(0.15), 900) * Env.perc(0.002, 0.05).ar;
+    sig = LPF.ar(sig + hammer, (freq * 5).clip(200, 5000));
+    sig = Balance2.ar(sig[0], sig[1], \pan.kr(0)) * \amp.kr(0.1);
+    DetectSilence.ar(sig, doneAction: Done.freeSelf);
+    Out.ar(\out.kr(0), sig);
+}).add;
+
+SynthDef(\space, {
+    var dry = In.ar(\out.kr(0), 2);
+    var wet = FreeVerb2.ar(dry[0], dry[1], mix: 1, room: 0.85, damp: 0.6);
+    ReplaceOut.ar(\out.kr(0), dry + (wet * 0.5));
+}).add;
+)
+```
+
+Higher partials decay faster and are quieter, which makes the tone warm.
+The short burst of filtered noise imitates the hammer.
+
+### The Chord Chain
+
+Each state is a [chord](sec-chords) in D major.
+The first note of each chord is the bass; the other notes are close to those of the other chords such that the harmony changes smoothly.
+The transitions follow common practice, for example, V likes to go to I.
+
+```isc
+(
+~chords = (
+    I:   (notes: [38, 57, 61, 64, 66], next: [\IV, \vi, \ii, \iii], weights: [4, 3, 2, 1]),
+    ii:  (notes: [40, 54, 55, 59, 62], next: [\V, \IV],             weights: [4, 1]),
+    iii: (notes: [42, 52, 57, 61, 64], next: [\vi, \IV],            weights: [2, 3]),
+    IV:  (notes: [43, 54, 57, 59, 62], next: [\V, \I, \ii],         weights: [3, 2, 2]),
+    V:   (notes: [45, 55, 59, 62, 64], next: [\I, \vi],             weights: [3, 2]),
+    vi:  (notes: [35, 54, 57, 61, 62], next: [\IV, \ii, \iii],      weights: [4, 2, 1])
+);
+
+~progression = { |start, end, n|
+    var chain;
+    while({ chain.isNil or: { chain.last != end } }, {
+        chain = [start];
+        (n-1).do {
+            var chord = ~chords[chain.last];
+            chain = chain.add(chord[\next].wchoose(chord[\weights].normalizeSum));
+        };
+    });
+    chain;
+};
+)
+```
+
+``~progression`` generates a chain of ``n`` chords.
+It repeats this until the chain ends on the chord we ask for.
+We will always ask for V because it creates the expectation that something follows.
+
+### The Melody Chain
+
+For the melody, we use the pentatonic scale of D major.
+It contains no semitones and, therefore, sounds pleasant over each of our chords.
+Instead of writing down an $8 \times 8$ matrix by hand, we compute it from a simple rule: the further away a note is, the less likely it becomes.
+Steps have a weight of 4, small skips a weight of 2, larger leaps a weight of 0.5, and everything else, including the repetition of a note, is forbidden.
+
+```isc
+(
+~scale = [66, 69, 71, 74, 76, 78, 81, 83]; // D major pentatonic
+
+~matrix = ~scale.collect { |x, i|
+    ~scale.collect { |y, j| [0, 4, 2, 0.5, 0, 0, 0, 0][(i-j).abs] }.normalizeSum;
+};
+
+~walk = { |start, n|
+    var chain = [start];
+    (n-1).do { chain = chain.add((0..7).wchoose(~matrix[chain.last])) };
+    chain;
+};
+)
+```
+
+### The Form
+
+A chain does not remember what it played, but listeners love to recognize something.
+So we generate two parts, A and B, of four bars each, and play them in the order A B A.
+At the end, we add the tonic.
+Both parts end on V, and our chord chain allows V to be followed by I as well as by vi.
+Consequently, A can start on I and B on vi, and the harmony remains connected.
+
+```isc
+(
+~part = { |startChord, startNote, rhythm|
+    (
+        chords: ~progression.(startChord, \V, 4),
+        melody: ~scale[~walk.(startNote, rhythm.size)],
+        rhythm: rhythm
+    );
+};
+
+~compose = { |seed|
+    var a, b, form, chords;
+    thisThread.randSeed = seed ?? { Date.seed };
+    a = ~part.(\I, 5, [1.5, 0.5, 1, 1,  3, 1,  1.5, 0.5, 1, 1,  4]);
+    b = ~part.(\vi, 6, [1, 1, 2,  1.5, 0.5, 2,  1, 1, 1, 1,  4]);
+    form = [a, b, a];
+    chords = form.collect(_[\chords]).flatten ++ [\I];
+
+    Ppar([
+        // the melody ends on the tonic
+        Pbind(
+            \instrument, \felt,
+            \midinote, Pseq(form.collect(_[\melody]).flatten ++ [74]),
+            \dur, Pseq(form.collect(_[\rhythm]).flatten ++ [8]),
+            \amp, Pwhite(0.16, 0.2),
+            \rel, 5,
+            \pan, 0.15
+        ),
+        // each chord is played as an arpeggio, starting with the bass
+        Pbind(
+            \instrument, \felt,
+            \midinote, Pseq(chords.collect { |name|
+                ~chords[name][\notes][[0, 1, 2, 3, 4, 3, 2, 3]];
+            }.flatten),
+            \dur, 0.5,
+            \amp, Pseq([0.17, 0.07, 0.07, 0.08, 0.09, 0.08, 0.07, 0.07], inf) * Pwhite(0.85, 1.15),
+            \rel, 6,
+            \pan, -0.15
+        )
+    ]);
+};
+)
+```
+
+The ``seed`` determines the random choices.
+Thus, the same seed always leads to the same notes, and we can keep a piece we like:
+
+```isc
+(
+TempoClock.default.tempo = 72/60;
+Pfx(~compose.(43), \space).play;
+)
+```
+
+```{code-cell} python3
+:tags: [remove-input]
+audio_path = '../../../sounds/markov-chords-melody.mp3'
+ipd.Audio(audio_path)
+```
+
+For this seed, the chains chose I, vi, IV, V for part A and vi, IV, ii, V for part B.
+Evaluate ``Pfx(~compose.value, \space).play`` to hear a new piece each time.
+
+Compare this to our first examples: the principle is the same, but we no longer expect the chain to do everything.
+It makes small, local decisions, while we take care of the large structure.
 
 ## Summary
 
