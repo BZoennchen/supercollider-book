@@ -274,6 +274,10 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="cookbook/superdirt.html">SuperDirt Synths</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cookbook/drones.html">Drones</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cookbook/percussive-sound.html">Percussive Sound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cookbook/soundscapes.html">Soundscapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cookbook/pads-and-strings.html">Pads and Strings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cookbook/basses-and-leads.html">Basses and Leads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cookbook/voices-and-machines.html">Voices and Machines</a></li>
 </ul>
 </li>
 </ul>
@@ -565,8 +569,8 @@ As a consequence of the success of <em>FM synthesis</em>, the company sold milli
 <section id="theory">
 <h2>Theory<a class="headerlink" href="#theory" title="Permalink to this headline">#</a></h2>
 <p>Let us start with the very basic equation of a sine wave.</p>
-<div class="amsmath math notranslate nohighlight" id="equation-952f2019-f7dc-406d-9c5e-93b56ecaf609">
-<span class="eqno">(91)<a class="headerlink" href="#equation-952f2019-f7dc-406d-9c5e-93b56ecaf609" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-e0768961-cade-4715-bc47-8c851837976b">
+<span class="eqno">(91)<a class="headerlink" href="#equation-e0768961-cade-4715-bc47-8c851837976b" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y(t) = A \cdot \sin\left(2\pi \int_0^t f(\tau) d\tau \right),
 \end{equation}\]</div>
 <p>where <span class="math notranslate nohighlight">\(t\)</span> is the time, <span class="math notranslate nohighlight">\(f(t)\)</span> is the frequency and <span class="math notranslate nohighlight">\(A\)</span> the (maximal) amplitude.
@@ -574,13 +578,13 @@ If the frequency is constant, i.e. <span class="math notranslate nohighlight">\(
 However, if the frequency changes over time, we have to sum up, i.e. integrate, all past frequencies to get the current phase.
 This is exactly what an oscillator such as <a class="reference external" href="https://doc.sccode.org/Classes/SinOsc.html">SinOsc</a> does for us if we modulate its <code class="docutils literal notranslate"><span class="pre">freq</span></code> argument.
 For frequency modulation, <span class="math notranslate nohighlight">\(f(t)\)</span> is not a constant but a function over time which looks like the following</p>
-<div class="amsmath math notranslate nohighlight" id="equation-dde7ae5f-afd0-479a-b2e9-758cc8c7eb91">
-<span class="eqno">(92)<a class="headerlink" href="#equation-dde7ae5f-afd0-479a-b2e9-758cc8c7eb91" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-9c1a6e45-46e7-4d4b-8490-6c735a087b68">
+<span class="eqno">(92)<a class="headerlink" href="#equation-9c1a6e45-46e7-4d4b-8490-6c735a087b68" title="Permalink to this equation">#</a></span>\[\begin{equation}
 f(t) = \left[ f_\text{car} + A_{\text{mod}} \cdot \sin(2\pi f_{\text{mod}} \cdot t) \right].
 \end{equation}\]</div>
 <p>In summary, we get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-abd6341a-ab0f-4ae2-a884-58ccb402940f">
-<span class="eqno">(93)<a class="headerlink" href="#equation-abd6341a-ab0f-4ae2-a884-58ccb402940f" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-054208a3-a198-4275-ad58-d8bbd88bb31c">
+<span class="eqno">(93)<a class="headerlink" href="#equation-054208a3-a198-4275-ad58-d8bbd88bb31c" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y(t) = A_{\text{car}} \cdot \sin\left(2\pi f_\text{car} \cdot t + \frac{A_{\text{mod}}}{f_{\text{mod}}} \cdot \left[ 1 - \cos(2\pi f_{\text{mod}} \cdot t) \right] \right),
 \end{equation}\]</div>
 <p>which looks very intimidating but don’t worry and just experiment with it!</p>
@@ -793,8 +797,8 @@ The larger the index, the larger the bandwidth.</p>
 <section id="summary">
 <h2>Summary<a class="headerlink" href="#summary" title="Permalink to this headline">#</a></h2>
 <p>Given <span class="math notranslate nohighlight">\(f_\text{car}\)</span>, <span class="math notranslate nohighlight">\(r_\text{mod}\)</span>, <span class="math notranslate nohighlight">\(\beta_\text{max}\)</span> we compute <span class="math notranslate nohighlight">\(f_\text{mod}\)</span> and  <span class="math notranslate nohighlight">\(A_\text{mod}\)</span> by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ff9f6c09-81fe-43bf-948f-866515564c53">
-<span class="eqno">(94)<a class="headerlink" href="#equation-ff9f6c09-81fe-43bf-948f-866515564c53" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-cfba839c-82e2-46f1-9e74-8986f6a07dcd">
+<span class="eqno">(94)<a class="headerlink" href="#equation-cfba839c-82e2-46f1-9e74-8986f6a07dcd" title="Permalink to this equation">#</a></span>\[\begin{equation}
 f_\text{mod} = f_\text{car} \cdot r^{-1}_\text{mod} \text{ and } A_\text{mod} = f_\text{mod} \cdot \beta_\text{max}.
 \end{equation}\]</div>
 </section>

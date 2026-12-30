@@ -274,6 +274,10 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="cookbook/superdirt.html">SuperDirt Synths</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cookbook/drones.html">Drones</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cookbook/percussive-sound.html">Percussive Sound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cookbook/soundscapes.html">Soundscapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cookbook/pads-and-strings.html">Pads and Strings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cookbook/basses-and-leads.html">Basses and Leads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cookbook/voices-and-machines.html">Voices and Machines</a></li>
 </ul>
 </li>
 </ul>
@@ -545,29 +549,29 @@ But first, let’s start with some math to understand better what is happening.<
 <h2>Theory<a class="headerlink" href="#theory" title="Permalink to this headline">#</a></h2>
 <p>I use the cosine function in this section instead of the sine because the math becomes a little simpler.
 Our basic waveform might be a simple cosine with an amplitude <span class="math notranslate nohighlight">\(A(t)\)</span> and a frequency <span class="math notranslate nohighlight">\(f\)</span>:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-0357eee8-aaad-4e08-9973-1ca644225dc4">
-<span class="eqno">(82)<a class="headerlink" href="#equation-0357eee8-aaad-4e08-9973-1ca644225dc4" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-3cbaad7d-986b-45f4-b057-e4c328d049fb">
+<span class="eqno">(82)<a class="headerlink" href="#equation-3cbaad7d-986b-45f4-b057-e4c328d049fb" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y(t) = A(t) \cdot \cos(2 \pi f_\text{car} t)
 \end{equation}\]</div>
 <p>In AM the amplitude <span class="math notranslate nohighlight">\(A(t)\)</span> is itself a function over time.
 Let us assume</p>
-<div class="amsmath math notranslate nohighlight" id="equation-6c5572db-6e1d-49d7-bd1e-e05fc6d04720">
-<span class="eqno">(83)<a class="headerlink" href="#equation-6c5572db-6e1d-49d7-bd1e-e05fc6d04720" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-60560f9c-c519-4fbc-b824-f68b76678c3c">
+<span class="eqno">(83)<a class="headerlink" href="#equation-60560f9c-c519-4fbc-b824-f68b76678c3c" title="Permalink to this equation">#</a></span>\[\begin{equation}
 A(t) = A_\text{car} + A_\text{mod} \cdot \cos(2 \pi f_\text{mod} t)
 \end{equation}\]</div>
 <p>then our audio signal is defined by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-08053f63-be9f-46d1-b746-2f0f0ff325e0">
-<span class="eqno">(84)<a class="headerlink" href="#equation-08053f63-be9f-46d1-b746-2f0f0ff325e0" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-04145c33-b5e0-4bf6-8069-ffa0de85d71d">
+<span class="eqno">(84)<a class="headerlink" href="#equation-04145c33-b5e0-4bf6-8069-ffa0de85d71d" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y(t) = \left(A_\text{car} + A_\text{mod} \cdot \cos(2 \pi f_\text{mod} t) \right) \cdot \cos(2 \pi f_\text{car} t)
 \end{equation}\]</div>
 <p>which we can rewrite as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-5edf0322-01c4-412e-9426-a65c1a506e41">
-<span class="eqno">(85)<a class="headerlink" href="#equation-5edf0322-01c4-412e-9426-a65c1a506e41" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-d6056847-2aa2-4640-9864-bc32579a11d0">
+<span class="eqno">(85)<a class="headerlink" href="#equation-d6056847-2aa2-4640-9864-bc32579a11d0" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y(t) = A_\text{car} \cdot \cos(2 \pi f_\text{car} t) + A_\text{mod} \cdot \cos(2 \pi f_\text{mod} t) \cdot \cos(2 \pi f_\text{car} t)
 \end{equation}\]</div>
 <p>We can now use the cosine rule for multiplication, which gives us</p>
-<div class="amsmath math notranslate nohighlight" id="equation-196e3b77-81fa-4815-b0cf-ae2a56664854">
-<span class="eqno">(86)<a class="headerlink" href="#equation-196e3b77-81fa-4815-b0cf-ae2a56664854" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-c0ab7a21-d00c-467f-9829-7d967848e3f6">
+<span class="eqno">(86)<a class="headerlink" href="#equation-c0ab7a21-d00c-467f-9829-7d967848e3f6" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \begin{split}
 y(t) = \ &amp; A_\text{car} \cdot \cos(2 \pi f_\text{car} t) \ + \\
 \ &amp; \frac{1}{2} A_\text{mod} \cdot \cos(2 \pi (f_\text{car} + f_\text{mod}) t) \ + \\
@@ -688,13 +692,13 @@ This inharmonicity results in a distinctly clangorous sound. It can be utilized 
 <section id="harmonic-and-inharmonic-timbres">
 <h3>Harmonic and Inharmonic Timbres<a class="headerlink" href="#harmonic-and-inharmonic-timbres" title="Permalink to this headline">#</a></h3>
 <p>Let us introduce a ratio <span class="math notranslate nohighlight">\(r\)</span> between the carrier frequency and the modulation frequency such that:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3e88682b-b1d2-4801-bb85-e956049ef1dc">
-<span class="eqno">(87)<a class="headerlink" href="#equation-3e88682b-b1d2-4801-bb85-e956049ef1dc" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-2f0d947d-8ba3-415a-b745-23c2a5b6a94e">
+<span class="eqno">(87)<a class="headerlink" href="#equation-2f0d947d-8ba3-415a-b745-23c2a5b6a94e" title="Permalink to this equation">#</a></span>\[\begin{equation}
 f_\text{mod} = r \cdot f_\text{car}.
 \end{equation}\]</div>
 <p>which results in frequencies <span class="math notranslate nohighlight">\(f_\text{car}\)</span> and</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e2dd648e-075c-4327-b69b-dd71527c0169">
-<span class="eqno">(88)<a class="headerlink" href="#equation-e2dd648e-075c-4327-b69b-dd71527c0169" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-dae7e064-8de1-4908-844b-24a135faaf84">
+<span class="eqno">(88)<a class="headerlink" href="#equation-dae7e064-8de1-4908-844b-24a135faaf84" title="Permalink to this equation">#</a></span>\[\begin{equation}
 f_\text{car} \pm f_\text{mod} = f_\text{car} \pm r \cdot f_\text{car} = (1 \pm r) \cdot f_\text{car}.
 \end{equation}\]</div>
 <p>For <span class="math notranslate nohighlight">\(r &gt; 1\)</span> the lower sideband becomes negative and is reflected, i.e., we hear the frequency <span class="math notranslate nohighlight">\(|1 - r| \cdot f_\text{car}\)</span>.</p>
@@ -720,8 +724,8 @@ f_\text{car} \pm f_\text{mod} = f_\text{car} \pm r \cdot f_\text{car} = (1 \pm r
 In general, the relationship is inharmonic, and we increase the inharmonicity if we use a ratio far away from a whole number!</p>
 <p>Remember, the frequencies the signal has are <span class="math notranslate nohighlight">\((1 \pm r) \cdot f_\text{car}\)</span> and <span class="math notranslate nohighlight">\(f_\text{car}\)</span>.
 So the coefficients in order they are:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-bf7bb597-6eab-4685-b3de-3b508c518d60">
-<span class="eqno">(89)<a class="headerlink" href="#equation-bf7bb597-6eab-4685-b3de-3b508c518d60" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-74aff2e3-c1b1-4adf-949d-5ec31ca66c75">
+<span class="eqno">(89)<a class="headerlink" href="#equation-74aff2e3-c1b1-4adf-949d-5ec31ca66c75" title="Permalink to this equation">#</a></span>\[\begin{equation}
 (1 - r), 1, (1 + r).
 \end{equation}\]</div>
 <p>For example, this gives us:</p>
@@ -761,8 +765,8 @@ For example:</p>
 <h3>Complex Amplitude Modulation<a class="headerlink" href="#complex-amplitude-modulation" title="Permalink to this headline">#</a></h3>
 <p>Instead of using sine waves we can also use other signals, for example we could use for one or both of the signals (carrier and modulator) a sawtooth wave.
 If the carrier signal consists of frequencies equal to <span class="math notranslate nohighlight">\(f_{\text{car},1}, \ldots, f_{\text{car},n}\)</span> and the modulator consists of frequencies <span class="math notranslate nohighlight">\(f_{\text{mod},1}, \ldots, f_{\text{mod},m}\)</span>, then the resulting signal will consist of frequencies:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e129ee42-40f3-4492-a6e8-da353012faf0">
-<span class="eqno">(90)<a class="headerlink" href="#equation-e129ee42-40f3-4492-a6e8-da353012faf0" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-8ff7bf59-1c59-454b-9d85-ed7cc889c306">
+<span class="eqno">(90)<a class="headerlink" href="#equation-8ff7bf59-1c59-454b-9d85-ed7cc889c306" title="Permalink to this equation">#</a></span>\[\begin{equation}
 f_{\text{car},1}, \ldots , f_{\text{car},n}, f_{\text{car},1} \pm f_{\text{mod},1}, f_{\text{car},2} \pm f_{\text{mod},1}, \ldots f_{\text{car},n} \pm f_{\text{mod},m}
 \end{equation}\]</div>
 <p>thus it consists of <span class="math notranslate nohighlight">\(n + 2 \cdot n \cdot m\)</span> frequencies (if nothing cancels out).

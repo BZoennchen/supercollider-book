@@ -274,6 +274,10 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/superdirt.html">SuperDirt Synths</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/drones.html">Drones</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/percussive-sound.html">Percussive Sound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/soundscapes.html">Soundscapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/pads-and-strings.html">Pads and Strings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/basses-and-leads.html">Basses and Leads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/voices-and-machines.html">Voices and Machines</a></li>
 </ul>
 </li>
 </ul>
@@ -614,8 +618,8 @@ y: &amp; -1 &amp; 1 &amp; 2 &amp; 6 &amp; 15 &amp; 5 &amp; 12
 <div class="definition admonition" id="def-discrete-convolution">
 <p class="admonition-title">Convolution of Discrete Signals</p>
 <p>Given two discrete and finite signals <span class="math notranslate nohighlight">\(y_1, y_2 : \mathbb{N} \rightarrow \mathbb{R}\)</span> of length <span class="math notranslate nohighlight">\(N_1\)</span> and <span class="math notranslate nohighlight">\(N_2\)</span> respectively. Then the convolution of those two signals is defined by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-79da300f-ac68-4bd9-a717-3ba9e3cd9244">
-<span class="eqno">(33)<a class="headerlink" href="#equation-79da300f-ac68-4bd9-a717-3ba9e3cd9244" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-c0ff3097-17fa-44d7-a8c6-dc7931d8de3e">
+<span class="eqno">(33)<a class="headerlink" href="#equation-c0ff3097-17fa-44d7-a8c6-dc7931d8de3e" title="Permalink to this equation">#</a></span>\[\begin{equation}
 (y_1 * y_2)[n] = y[n] = \sum\limits_{k=0, \, 0 \leq n-k &lt; N_2}^{N_1-1} y_1[k] \cdot y_2[n-k],
 \end{equation}\]</div>
 <p>where <span class="math notranslate nohighlight">\(y: \{0, \ldots, N_1 + N_2 - 2\} \rightarrow \mathbb{R}\)</span>.</p>
@@ -625,8 +629,8 @@ In that case, we take <span class="math notranslate nohighlight">\(y_2\)</span> 
 <div class="definition admonition" id="def-circular-discrete-convolution">
 <p class="admonition-title">Circular Discrete Convolution</p>
 <p>Given two discrete signals <span class="math notranslate nohighlight">\(y_1, y_2\)</span>, where <span class="math notranslate nohighlight">\(y_1\)</span> is defined for <span class="math notranslate nohighlight">\(0, \ldots, N-1\)</span> and <span class="math notranslate nohighlight">\(y_2\)</span> is a periodic function with period equal to <span class="math notranslate nohighlight">\(N_2\)</span>, the circular convolution of those two signals is defined by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-969237da-5238-4fe5-a964-35bdc9f9847d">
-<span class="eqno">(34)<a class="headerlink" href="#equation-969237da-5238-4fe5-a964-35bdc9f9847d" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-c33a22bb-176e-499f-80aa-297ce1f06077">
+<span class="eqno">(34)<a class="headerlink" href="#equation-c33a22bb-176e-499f-80aa-297ce1f06077" title="Permalink to this equation">#</a></span>\[\begin{equation}
 (y_1 * y_2)[n] = y[n] = \sum\limits_{k=0}^{N-1} y_1[k] \cdot y_2[n-k],
 \end{equation}\]</div>
 <p>where <span class="math notranslate nohighlight">\(y : \mathbb{Z} \rightarrow \mathbb{R}\)</span> is also periodic with period <span class="math notranslate nohighlight">\(N_2\)</span>.</p>
@@ -663,8 +667,8 @@ In our example, the largest values are at <span class="math notranslate nohighli
 <p>If we leave out the mirroring, we get the <em>cross-correlation</em>, which directly compares <span class="math notranslate nohighlight">\(y_1\)</span> to the shifted <span class="math notranslate nohighlight">\(y_2\)</span>.
 For periodic functions, the shift with the largest value then tells us the <strong>phase</strong> for which both functions match best.</p>
 <p>If both signals are discrete but infinite (and defined on <span class="math notranslate nohighlight">\(\mathbb{Z}\)</span>), the discrete convolution of <span class="math notranslate nohighlight">\(y_1, y_2\)</span> is given by:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7a1244f2-f47d-4b82-a8e4-9617c8df743f">
-<span class="eqno">(35)<a class="headerlink" href="#equation-7a1244f2-f47d-4b82-a8e4-9617c8df743f" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-7d7ecd51-a736-4d47-becb-d4098aef9e71">
+<span class="eqno">(35)<a class="headerlink" href="#equation-7d7ecd51-a736-4d47-becb-d4098aef9e71" title="Permalink to this equation">#</a></span>\[\begin{equation}
 (y_1 * y_2)[n] = \sum\limits_{k=-\infty}^{\infty} y_1[k] \cdot y_2[n-k] = \sum\limits_{k=-\infty}^{\infty} y_1[n-k] \cdot y_2[k].
 \end{equation}\]</div>
 </section>
@@ -674,8 +678,8 @@ For periodic functions, the shift with the largest value then tells us the <stro
 <div class="definition admonition" id="def-convolution">
 <p class="admonition-title">Convolution</p>
 <p>Given two functions <span class="math notranslate nohighlight">\(y_1, y_2 : \mathbb{R} \rightarrow \mathbb{R}\)</span> then the <em>convolution</em> is defined by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ffa7a329-2f65-450f-add6-2a54106c0cbd">
-<span class="eqno">(36)<a class="headerlink" href="#equation-ffa7a329-2f65-450f-add6-2a54106c0cbd" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-69430ce3-e295-4031-b5a6-c94cce3550f1">
+<span class="eqno">(36)<a class="headerlink" href="#equation-69430ce3-e295-4031-b5a6-c94cce3550f1" title="Permalink to this equation">#</a></span>\[\begin{equation}
 (y_1 * y_2)(t) = y(t) = \int_{-\infty}^{\infty} y_1(\tau) \cdot y_2(t-\tau) d\tau.
 \end{equation}\]</div>
 </div>
