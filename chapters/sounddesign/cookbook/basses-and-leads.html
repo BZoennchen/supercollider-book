@@ -174,6 +174,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">SuperCollider I</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../supercollider/first-sounds.html">First Sounds</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../supercollider/ecosystem.html">The Ecosystem</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../supercollider/basics/basics.html">SCLang Basics</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-1"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../supercollider/basics/1-code-execution.html">Code Execution</a></li>
@@ -190,10 +191,12 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../supercollider/synths/synths.html">Synthesizers</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-2"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../supercollider/synths/1-ugens.html">Unit Generators</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../supercollider/synths/2-sc-synths.html">SC Synthesizers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../supercollider/synths/envelopes.html">Envelopes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../supercollider/synths/3-busses.html">Busses</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../supercollider/sampling/intro.html">Sampling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../supercollider/debugging.html">When Something Goes Wrong</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">SuperCollider II</span></p>
 <ul class="nav bd-sidenav">
@@ -268,6 +271,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="../am.html">Amplitude Modulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../fm.html">Frequency Modulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../wavetable.html">Wavetable Synthesis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../granular.html">Granular Synthesis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../fft.html">FFT Processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../physical-modeling.html">Physical Modeling</a></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="intro.html">Cookbook</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-11"><i class="fa-solid fa-chevron-down"></i></label><ul class="current">
@@ -290,9 +294,12 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="../../composing/music-theory/3-scales.html">Scales &amp; Keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/music-theory/4-chords.html">Chords</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/music-theory/5-tuning.html">Tuning System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../composing/music-theory/rhythm.html">Rhythm</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/music-theory/6-analysis.html">Analysis</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../composing/loop-to-piece.html">From a Loop to a Piece</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../composing/mixing.html">Mixing and Exporting</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../composing/algorithmic-composition/algorithmic-composition.html">Algorithmic Composition</a><input class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-13"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/algorithmic-composition/1-dice-music.html">Dice Music</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/algorithmic-composition/2-markov-chains.html">Markov Chain Music</a></li>
@@ -564,7 +571,13 @@ Since <span class="math notranslate nohighlight">\(\tanh\)</span> is symmetric, 
 If we shift the signal a little bit before we squeeze it, we get the even ones too:</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\sub</span><span class="p">,</span> <span class="p">{</span>
-    <span class="kd">arg</span> <span class="nx">out</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="nx">freq</span> <span class="o">=</span> <span class="mi">55</span><span class="p">,</span> <span class="nx">drive</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="nx">attack</span> <span class="o">=</span> <span class="mf">0.005</span><span class="p">,</span> <span class="nx">release</span> <span class="o">=</span> <span class="mf">0.08</span><span class="p">,</span> <span class="nx">gate</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="nx">amp</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
+    <span class="kd">arg</span> <span class="nx">out</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> 
+        <span class="nx">freq</span> <span class="o">=</span> <span class="mi">55</span><span class="p">,</span> 
+        <span class="nx">drive</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> 
+        <span class="nx">attack</span> <span class="o">=</span> <span class="mf">0.005</span><span class="p">,</span> 
+        <span class="nx">release</span> <span class="o">=</span> <span class="mf">0.08</span><span class="p">,</span> 
+        <span class="nx">gate</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> 
+        <span class="nx">amp</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
     <span class="kd">var</span> <span class="nx">sig</span><span class="p">,</span> <span class="nx">env</span><span class="p">;</span>
     <span class="nx">sig</span> <span class="o">=</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">freq</span><span class="p">);</span>
     <span class="nx">sig</span> <span class="o">=</span> <span class="p">((</span><span class="nx">sig</span> <span class="o">*</span> <span class="nx">drive</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="nx">drive</span> <span class="o">*</span> <span class="mf">0.2</span><span class="p">)).</span><span class="nx">tanh</span><span class="p">;</span> <span class="c1">// the shift creates even harmonics</span>
@@ -603,7 +616,7 @@ Listen to it with headphones <strong>and</strong> with the speakers of your lapt
 <figure class="align-default" id="fig-sub-spectrum">
 <a class="reference internal image-reference" href="../../../_images/a2cbf6e08d9c6023d5dab2c73c768a77d465129df2703ecb195c3a7ede1320a1.png"><img alt="../../../_images/a2cbf6e08d9c6023d5dab2c73c768a77d465129df2703ecb195c3a7ede1320a1.png" src="../../../_images/a2cbf6e08d9c6023d5dab2c73c768a77d465129df2703ecb195c3a7ede1320a1.png" style="width: 800px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 86 </span><span class="caption-text">Spectrum of the sub bass at 55 Hz for three values of drive. Small speakers can hardly reproduce the gray area.</span><a class="headerlink" href="#fig-sub-spectrum" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 90 </span><span class="caption-text">Spectrum of the sub bass at 55 Hz for three values of drive. Small speakers can hardly reproduce the gray area.</span><a class="headerlink" href="#fig-sub-spectrum" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -748,7 +761,7 @@ Note the change between even numbers (2, 4, 8) and multiples of three (3, 6), wh
 <figure class="align-default" id="fig-wobble">
 <a class="reference internal image-reference" href="../../../_images/9b1783ff4b61017483b306ab887246e92caad397030c30e61fcc514524728810.png"><img alt="../../../_images/9b1783ff4b61017483b306ab887246e92caad397030c30e61fcc514524728810.png" src="../../../_images/9b1783ff4b61017483b306ab887246e92caad397030c30e61fcc514524728810.png" style="width: 800px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 87 </span><span class="caption-text">Spectrogram of the first eight notes of the wobble bass. The dashed lines mark the beats, the numbers are the wobbles per beat.</span><a class="headerlink" href="#fig-wobble" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 91 </span><span class="caption-text">Spectrogram of the first eight notes of the wobble bass. The dashed lines mark the beats, the numbers are the wobbles per beat.</span><a class="headerlink" href="#fig-wobble" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -763,11 +776,24 @@ Instead, they use <a class="reference internal" href="../fm.html#sec-fm"><span c
 If we give it a short envelope, the sound starts with a bright knock and immediately turns into a round, almost pure tone, just like a plucked string.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\fmBass</span><span class="p">,</span> <span class="p">{</span>
-    <span class="kd">arg</span> <span class="nx">out</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="nx">freq</span> <span class="o">=</span> <span class="mi">110</span><span class="p">,</span> <span class="nx">ratio</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="nx">index</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> <span class="nx">decay</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">,</span> <span class="nx">release</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span> <span class="nx">gate</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="nx">amp</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">;</span>
+    <span class="kd">arg</span> <span class="nx">out</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> 
+        <span class="nx">freq</span> <span class="o">=</span> <span class="mi">110</span><span class="p">,</span> 
+        <span class="nx">ratio</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> 
+        <span class="nx">index</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> 
+        <span class="nx">decay</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">,</span> 
+        <span class="nx">release</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span> 
+        <span class="nx">gate</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> 
+        <span class="nx">amp</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">;</span>
     <span class="kd">var</span> <span class="nx">mod</span><span class="p">,</span> <span class="nx">sig</span><span class="p">,</span> <span class="nx">env</span><span class="p">;</span>
     <span class="nx">mod</span> <span class="o">=</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">freq</span> <span class="o">*</span> <span class="nx">ratio</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="nc">EnvGen</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nc">Env</span><span class="p">.</span><span class="nx">perc</span><span class="p">(</span><span class="mf">0.001</span><span class="p">,</span> <span class="nx">decay</span><span class="p">))</span> <span class="o">*</span> <span class="nx">index</span> <span class="o">+</span> <span class="mf">0.3</span><span class="p">);</span>
     <span class="nx">sig</span> <span class="o">=</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">freq</span><span class="p">,</span> <span class="nx">mod</span><span class="p">);</span>
-    <span class="nx">env</span> <span class="o">=</span> <span class="nc">EnvGen</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nc">Env</span><span class="p">.</span><span class="nx">adsr</span><span class="p">(</span><span class="mf">0.003</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="nx">release</span><span class="p">),</span> <span class="nx">gate</span><span class="p">,</span> <span class="na">doneAction:</span> <span class="nc">Done</span><span class="p">.</span><span class="nx">freeSelf</span><span class="p">);</span>
+
+    <span class="nx">env</span> <span class="o">=</span> <span class="nc">EnvGen</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span>
+        <span class="nc">Env</span><span class="p">.</span><span class="nx">adsr</span><span class="p">(</span><span class="mf">0.003</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="nx">release</span><span class="p">),</span> 
+        <span class="nx">gate</span><span class="p">,</span> 
+        <span class="na">doneAction:</span> <span class="nc">Done</span><span class="p">.</span><span class="nx">freeSelf</span>
+    <span class="p">);</span>
+
     <span class="nc">Out</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">out</span><span class="p">,</span> <span class="p">(</span><span class="nx">sig</span> <span class="o">*</span> <span class="nx">env</span> <span class="o">*</span> <span class="nx">amp</span><span class="p">)</span><span class="o">!</span><span class="mi">2</span><span class="p">);</span>
 <span class="p">}).</span><span class="nx">add</span><span class="p">;</span>
 <span class="p">)</span>
@@ -817,7 +843,13 @@ For the second one, we use an envelope that waits 0.3 seconds before it fades in
 <a class="reference external" href="https://doc.sccode.org/Classes/Changed.html">Changed</a> sends a trigger whenever the frequency changes, so the vibrato starts anew with each note, even within a slide.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\lead</span><span class="p">,</span> <span class="p">{</span>
-    <span class="kd">arg</span> <span class="nx">out</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="nx">freq</span> <span class="o">=</span> <span class="mi">440</span><span class="p">,</span> <span class="nx">glide</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span> <span class="nx">vibrato</span> <span class="o">=</span> <span class="mf">0.25</span><span class="p">,</span> <span class="nx">bright</span> <span class="o">=</span> <span class="mi">6</span><span class="p">,</span> <span class="nx">gate</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="nx">amp</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">;</span>
+    <span class="kd">arg</span> <span class="nx">out</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> 
+        <span class="nx">freq</span> <span class="o">=</span> <span class="mi">440</span><span class="p">,</span> 
+        <span class="nx">glide</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span> 
+        <span class="nx">vibrato</span> <span class="o">=</span> <span class="mf">0.25</span><span class="p">,</span> 
+        <span class="nx">bright</span> <span class="o">=</span> <span class="mi">6</span><span class="p">,</span> 
+        <span class="nx">gate</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> 
+        <span class="nx">amp</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">;</span>
     <span class="kd">var</span> <span class="nx">pitch</span><span class="p">,</span> <span class="nx">swing</span><span class="p">,</span> <span class="nx">sig</span><span class="p">,</span> <span class="nx">env</span><span class="p">;</span>
 
     <span class="nx">swing</span> <span class="o">=</span> <span class="nc">EnvGen</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nc">Env</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]),</span> <span class="nc">Changed</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nx">freq</span><span class="p">)</span> <span class="o">+</span> <span class="nc">Impulse</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">0</span><span class="p">));</span>
@@ -902,7 +934,7 @@ But each time the leader starts a new period, it forces the follower to start ag
 <figure class="align-default" id="fig-hard-sync">
 <a class="reference internal image-reference" href="../../../_images/c58ae21005bf9d3119d69551a4dd582df19eee04820bf1e576ad85b5a1fdcc73.png"><img alt="../../../_images/c58ae21005bf9d3119d69551a4dd582df19eee04820bf1e576ad85b5a1fdcc73.png" src="../../../_images/c58ae21005bf9d3119d69551a4dd582df19eee04820bf1e576ad85b5a1fdcc73.png" style="width: 800px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 88 </span><span class="caption-text">Two periods of a hard-synced sawtooth wave for three ratios between the frequency of the follower and the leader. The dashed lines mark the restarts.</span><a class="headerlink" href="#fig-hard-sync" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 92 </span><span class="caption-text">Two periods of a hard-synced sawtooth wave for three ratios between the frequency of the follower and the leader. The dashed lines mark the restarts.</span><a class="headerlink" href="#fig-hard-sync" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -958,20 +990,34 @@ How they work is explained in the section about <a class="reference internal" hr
 <span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\kick</span><span class="p">,</span> <span class="p">{</span>
     <span class="kd">arg</span> <span class="nx">out</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="nx">amp</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">;</span>
     <span class="kd">var</span> <span class="nx">sig</span> <span class="o">=</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">EnvGen</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nc">Env</span><span class="p">([</span><span class="mi">400</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="mi">48</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.015</span><span class="p">,</span> <span class="mf">0.12</span><span class="p">],</span> <span class="ss">\exp</span><span class="p">)));</span>
-    <span class="nx">sig</span> <span class="o">=</span> <span class="p">(</span><span class="nx">sig</span> <span class="o">*</span> <span class="mf">1.5</span><span class="p">).</span><span class="nx">tanh</span> <span class="o">*</span> <span class="nc">EnvGen</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nc">Env</span><span class="p">.</span><span class="nx">perc</span><span class="p">(</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">),</span> <span class="na">doneAction:</span> <span class="nc">Done</span><span class="p">.</span><span class="nx">freeSelf</span><span class="p">);</span>
+
+    <span class="nx">sig</span> <span class="o">=</span> <span class="p">(</span><span class="nx">sig</span> <span class="o">*</span> <span class="mf">1.5</span><span class="p">).</span><span class="nx">tanh</span> <span class="o">*</span> <span class="nc">EnvGen</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span>
+        <span class="nc">Env</span><span class="p">.</span><span class="nx">perc</span><span class="p">(</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">),</span> 
+        <span class="na">doneAction:</span> <span class="nc">Done</span><span class="p">.</span><span class="nx">freeSelf</span>
+    <span class="p">);</span>
+
     <span class="nc">Out</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">out</span><span class="p">,</span> <span class="p">(</span><span class="nx">sig</span> <span class="o">*</span> <span class="nx">amp</span><span class="p">)</span><span class="o">!</span><span class="mi">2</span><span class="p">);</span>
 <span class="p">}).</span><span class="nx">add</span><span class="p">;</span>
 
 <span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\hat</span><span class="p">,</span> <span class="p">{</span>
     <span class="kd">arg</span> <span class="nx">out</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="nx">decay</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span> <span class="nx">amp</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">;</span>
     <span class="kd">var</span> <span class="nx">sig</span> <span class="o">=</span> <span class="nc">HPF</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">WhiteNoise</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">1</span><span class="o">!</span><span class="mi">2</span><span class="p">),</span> <span class="mi">8000</span><span class="p">);</span>
-    <span class="nc">Out</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">out</span><span class="p">,</span> <span class="nx">sig</span> <span class="o">*</span> <span class="nc">EnvGen</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nc">Env</span><span class="p">.</span><span class="nx">perc</span><span class="p">(</span><span class="mf">0.001</span><span class="p">,</span> <span class="nx">decay</span><span class="p">),</span> <span class="na">doneAction:</span> <span class="nc">Done</span><span class="p">.</span><span class="nx">freeSelf</span><span class="p">)</span> <span class="o">*</span> <span class="nx">amp</span><span class="p">);</span>
+
+    <span class="nc">Out</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">out</span><span class="p">,</span> <span class="nx">sig</span> <span class="o">*</span> <span class="nc">EnvGen</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span>
+        <span class="nc">Env</span><span class="p">.</span><span class="nx">perc</span><span class="p">(</span><span class="mf">0.001</span><span class="p">,</span> <span class="nx">decay</span><span class="p">),</span> 
+        <span class="na">doneAction:</span> <span class="nc">Done</span><span class="p">.</span><span class="nx">freeSelf</span>
+    <span class="p">)</span> <span class="o">*</span> <span class="nx">amp</span><span class="p">);</span>
+
 <span class="p">}).</span><span class="nx">add</span><span class="p">;</span>
 
 <span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\clap</span><span class="p">,</span> <span class="p">{</span>
     <span class="kd">arg</span> <span class="nx">out</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="nx">amp</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">;</span>
     <span class="c1">// three short bursts and a longer tail</span>
-    <span class="kd">var</span> <span class="nx">env</span> <span class="o">=</span> <span class="nc">Env</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.18</span><span class="p">],</span> <span class="o">-</span><span class="mi">4</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">env</span> <span class="o">=</span> <span class="nc">Env</span><span class="p">(</span>
+        <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> 
+        <span class="p">[</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.18</span><span class="p">],</span>
+    <span class="o">-</span><span class="mi">4</span><span class="p">);</span>
+
     <span class="kd">var</span> <span class="nx">sig</span> <span class="o">=</span> <span class="nc">BPF</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">WhiteNoise</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">1</span><span class="o">!</span><span class="mi">2</span><span class="p">),</span> <span class="mi">1500</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">);</span>
     <span class="nc">Out</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">out</span><span class="p">,</span> <span class="nx">sig</span> <span class="o">*</span> <span class="nc">EnvGen</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nx">env</span><span class="p">,</span> <span class="na">doneAction:</span> <span class="nc">Done</span><span class="p">.</span><span class="nx">freeSelf</span><span class="p">)</span> <span class="o">*</span> <span class="nx">amp</span> <span class="o">*</span> <span class="mi">2</span><span class="p">);</span>
 <span class="p">}).</span><span class="nx">add</span><span class="p">;</span>

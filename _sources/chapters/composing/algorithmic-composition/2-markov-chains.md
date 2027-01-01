@@ -547,12 +547,30 @@ The transitions follow common practice, for example, V likes to go to I.
 ```isc
 (
 ~chords = (
-    I:   (notes: [38, 57, 61, 64, 66], next: [\IV, \vi, \ii, \iii], weights: [4, 3, 2, 1]),
-    ii:  (notes: [40, 54, 55, 59, 62], next: [\V, \IV],             weights: [4, 1]),
-    iii: (notes: [42, 52, 57, 61, 64], next: [\vi, \IV],            weights: [2, 3]),
-    IV:  (notes: [43, 54, 57, 59, 62], next: [\V, \I, \ii],         weights: [3, 2, 2]),
-    V:   (notes: [45, 55, 59, 62, 64], next: [\I, \vi],             weights: [3, 2]),
-    vi:  (notes: [35, 54, 57, 61, 62], next: [\IV, \ii, \iii],      weights: [4, 2, 1])
+    I:   (
+        notes: [38, 57, 61, 64, 66], 
+        next: [\IV, \vi, \ii, \iii], 
+        weights: [4, 3, 2, 1]),
+    ii:  (
+        notes: [40, 54, 55, 59, 62], 
+        next: [\V, \IV],             
+        weights: [4, 1]),
+    iii: (
+        notes: [42, 52, 57, 61, 64], 
+        next: [\vi, \IV],            
+        weights: [2, 3]),
+    IV:  (
+        notes: [43, 54, 57, 59, 62], 
+        next: [\V, \I, \ii],         
+        weights: [3, 2, 2]),
+    V:   (
+        notes: [45, 55, 59, 62, 64], 
+        next: [\I, \vi],             
+        weights: [3, 2]),
+    vi:  (
+        notes: [35, 54, 57, 61, 62], 
+        next: [\IV, \ii, \iii],      
+        weights: [4, 2, 1])
 );
 
 ~progression = { |start, end, n|
@@ -639,7 +657,10 @@ Consequently, A can start on I and B on vi, and the harmony remains connected.
                 ~chords[name][\notes][[0, 1, 2, 3, 4, 3, 2, 3]];
             }.flatten),
             \dur, 0.5,
-            \amp, Pseq([0.17, 0.07, 0.07, 0.08, 0.09, 0.08, 0.07, 0.07], inf) * Pwhite(0.85, 1.15),
+            \amp, Pseq([
+                0.17, 0.07, 0.07, 0.08, 
+                0.09, 0.08, 0.07, 0.07], inf
+            ) * Pwhite(0.85, 1.15),
             \rel, 6,
             \pan, -0.15
         )

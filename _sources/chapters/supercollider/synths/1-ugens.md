@@ -103,7 +103,7 @@ They can be categorized into:
 + reverbs 
 + delays
 + buffers
-+ granular synthesis
++ [granular synthesis](sec-granular)
 + control (envelopes, trigger, counters, gates, lags, decays)
 + spectral
 

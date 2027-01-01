@@ -157,7 +157,9 @@ In addition, we let a second voice play the chords.
             \instrument, \default,
             \scale, Scale.major,
             \octave, 4,
-            \degree, Pseq((~progression ++ [\I]).collect({ |chord| ~chords[chord] })),
+            \degree, Pseq((~progression ++ [\I]).collect({ 
+                |chord| ~chords[chord] 
+            })),
             \dur, 3,
             \stretch, 0.4,
             \amp, 0.06

@@ -73,7 +73,7 @@ const thebe_selector_output = ".output, .cell_output"
     <script>DOCUMENTATION_OPTIONS.pagename = 'chapters/composing/music-theory/5-tuning';</script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="Analysis" href="6-analysis.html" />
+    <link rel="next" title="Rhythm" href="rhythm.html" />
     <link rel="prev" title="Chords" href="4-chords.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -174,6 +174,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">SuperCollider I</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../supercollider/first-sounds.html">First Sounds</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../supercollider/ecosystem.html">The Ecosystem</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../supercollider/basics/basics.html">SCLang Basics</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-1"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../supercollider/basics/1-code-execution.html">Code Execution</a></li>
@@ -190,10 +191,12 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../supercollider/synths/synths.html">Synthesizers</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-2"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../supercollider/synths/1-ugens.html">Unit Generators</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../supercollider/synths/2-sc-synths.html">SC Synthesizers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../supercollider/synths/envelopes.html">Envelopes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../supercollider/synths/3-busses.html">Busses</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../supercollider/sampling/intro.html">Sampling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../supercollider/debugging.html">When Something Goes Wrong</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">SuperCollider II</span></p>
 <ul class="nav bd-sidenav">
@@ -268,6 +271,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="../../sounddesign/am.html">Amplitude Modulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../sounddesign/fm.html">Frequency Modulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../sounddesign/wavetable.html">Wavetable Synthesis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/granular.html">Granular Synthesis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../sounddesign/fft.html">FFT Processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../sounddesign/physical-modeling.html">Physical Modeling</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/cookbook/intro.html">Cookbook</a><input class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-11"><i class="fa-solid fa-chevron-down"></i></label><ul>
@@ -290,9 +294,12 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="3-scales.html">Scales &amp; Keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="4-chords.html">Chords</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Tuning System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rhythm.html">Rhythm</a></li>
 <li class="toctree-l2"><a class="reference internal" href="6-analysis.html">Analysis</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../loop-to-piece.html">From a Loop to a Piece</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mixing.html">Mixing and Exporting</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../algorithmic-composition/algorithmic-composition.html">Algorithmic Composition</a><input class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-13"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../algorithmic-composition/1-dice-music.html">Dice Music</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../algorithmic-composition/2-markov-chains.html">Markov Chain Music</a></li>
@@ -660,14 +667,14 @@ It was first introduced in 1584 by <em>Zhu Zaiyu</em> who achieved an exact calc
 One year later, the Flemish mathematician <em>Simon Stevin</em> was also able to develop this flexible <em>tuning</em>.
 Instead of using <em>simple ratios</em>, <em>equal temperament tunings</em> use real numbers such that an <em>octave</em> is divided into equally tempered steps, i.e., steps that are equally spaced on a logarithmic scale.</p>
 <p>In the case of the <em>twelve-tone</em>, the ratio is equal to the 12th root of 2, i.e.,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-4bb2c91a-0374-469e-bb58-dc426c4a8792">
-<span class="eqno">(100)<a class="headerlink" href="#equation-4bb2c91a-0374-469e-bb58-dc426c4a8792" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-78e6468b-1ade-48d8-861b-f13a8aafad5d">
+<span class="eqno">(100)<a class="headerlink" href="#equation-78e6468b-1ade-48d8-861b-f13a8aafad5d" title="Permalink to this equation">#</a></span>\[\begin{equation}
     \sqrt[12]{2} = 2^{1/12} \approx 1.05946.
 \end{equation}\]</div>
 <p>In modern times, 12-TET is usually tuned relative to a standard pitch of 440 Hz, called A440.
 Note A is tuned to 440 hertz, and all other notes are defined as some multiple of semitones apart from it, either higher or lower in frequency.
 However, the standard pitch has not always been 440 Hz, and there is still a lot of dispute and discussion.
-This development is comparatively recent in the musical community, and the agreement is still fragile among musicians <span id="id1">[<a class="reference internal" href="../../misc/bibliography.html#id30" title="Gareth Loy. Musimathics: the mathematical foundations of music. Volume 1. MIT Press, 2006. ISBN 978-0-262-51655-6.">Loy06</a>]</span>.</p>
+This development is comparatively recent in the musical community, and the agreement is still fragile among musicians <span id="id1">[<a class="reference internal" href="../../misc/bibliography.html#id31" title="Gareth Loy. Musimathics: the mathematical foundations of music. Volume 1. MIT Press, 2006. ISBN 978-0-262-51655-6.">Loy06</a>]</span>.</p>
 <p>The significant advantage of an equal system is that we can change the key of a piece without re-tuning the instrument.
 Furthermore, moving from one key to the next or from one mode to the next is much more musically pleasant.
 The substantial disadvantage is imperfection!
@@ -717,11 +724,11 @@ However, since everyone uses equal temperament, our culturally trained ears got 
       </div>
     </a>
     <a class="right-next"
-       href="6-analysis.html"
+       href="rhythm.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Analysis</p>
+        <p class="prev-next-title">Rhythm</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

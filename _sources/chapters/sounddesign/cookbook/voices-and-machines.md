@@ -47,11 +47,31 @@ For each vowel we have the frequencies of five formants, their volumes in decibe
 ```isc
 (
 ~vowels = [
-    [[350, 600, 2400, 2675, 2950], [0, -20, -32, -28, -36], [40, 80, 100, 120, 120]],  // 0: u
-    [[400, 750, 2400, 2600, 2900], [0, -11, -21, -20, -40], [40, 80, 100, 120, 120]],  // 1: o
-    [[600, 1040, 2250, 2450, 2750], [0, -7, -9, -9, -20], [60, 70, 110, 120, 130]],    // 2: a
-    [[400, 1620, 2400, 2800, 3100], [0, -12, -9, -12, -18], [40, 80, 100, 120, 120]],  // 3: e
-    [[250, 1750, 2600, 3050, 3340], [0, -30, -16, -22, -28], [60, 90, 100, 120, 120]]  // 4: i
+    [
+        [350, 600, 2400, 2675, 2950], 
+        [0, -20, -32, -28, -36], 
+        [40, 80, 100, 120, 120]
+    ],  // 0: u
+    [
+        [400, 750, 2400, 2600, 2900], 
+        [0, -11, -21, -20, -40], 
+        [40, 80, 100, 120, 120]
+    ],  // 1: o
+    [
+        [600, 1040, 2250, 2450, 2750], 
+        [0, -7, -9, -9, -20], 
+        [60, 70, 110, 120, 130]
+    ],    // 2: a
+    [
+        [400, 1620, 2400, 2800, 3100], 
+        [0, -12, -9, -12, -18], 
+        [40, 80, 100, 120, 120]
+    ],  // 3: e
+    [
+        [250, 1750, 2600, 3050, 3340], 
+        [0, -30, -16, -22, -28], 
+        [60, 90, 100, 120, 120]
+    ]  // 4: i
 ];
 )
 ```
@@ -68,7 +88,14 @@ The filter consists of five band-pass filters in parallel, one for each formant:
 ```isc
 (
 SynthDef(\voice, {
-    arg out = 0, freq = 110, vowel = 2, vibrato = 0.25, breath = 0.5, mouth = 1, gate = 1, amp = 0.2;
+    arg out = 0, 
+        freq = 110, 
+        vowel = 2, 
+        vibrato = 0.25, 
+        breath = 0.5, 
+        mouth = 1, 
+        gate = 1, 
+        amp = 0.2;
     var formants, levels, widths, pitch, harmonics, source, sig, env;
 
     vowel = vowel.lag(0.15);
@@ -159,7 +186,14 @@ The choir gets its expression from the mouth: each chord starts with a closed ``
 ```isc
 (
 SynthDef(\choir, {
-    arg out = 0, freq = 220, from = 0, to = 2, attack = 0.8, release = 1.5, gate = 1, amp = 0.1;
+    arg out = 0, 
+        freq = 220, 
+        from = 0, 
+        to = 2, 
+        attack = 0.8, 
+        release = 1.5, 
+        gate = 1, 
+        amp = 0.1;
     var vowel, formants, levels, widths, size, harmonics, sig, env;
 
     vowel = EnvGen.kr(Env([from, to], [2.5], \sine));
@@ -172,13 +206,29 @@ SynthDef(\choir, {
     sig = Array.fill(5, {
         var vibrato = SinOsc.kr(Rand(4.5, 6), Rand(0, 2pi), Rand(0.1, 0.25));
         var drift = LFNoise2.kr(3, 0.12) + Rand(-0.1, 0.1);
-        var pulses = Blip.ar(freq * (vibrato + drift).midiratio, harmonics) * harmonics;
-        var bodies = formants * size * Rand(0.95, 1.06);
-        BPF.ar(pulses + WhiteNoise.ar(1), bodies, widths * 1.3 / formants, levels).sum;
-    });
-    sig = LPF.ar(Splay.ar(sig), 2500) * 0.6;  // soft singing has fewer high partials
 
-    env = EnvGen.kr(Env.asr(attack, 1, release, \sine), gate, doneAction: Done.freeSelf);
+        var pulses = Blip.ar(
+            freq * (vibrato + drift).midiratio, 
+            harmonics) * harmonics;
+
+        var bodies = formants * size * Rand(0.95, 1.06);
+
+        BPF.ar(
+            pulses + WhiteNoise.ar(1), 
+            bodies, widths * 1.3 / formants, 
+            levels
+        ).sum;
+    });
+
+    // soft singing has fewer high partials
+    sig = LPF.ar(Splay.ar(sig), 2500) * 0.6;  
+
+    env = EnvGen.kr(
+        Env.asr(attack, 1, release, \sine), 
+        gate, 
+        doneAction: Done.freeSelf
+    );
+
     Out.ar(out, sig * env * amp);
 }).add;
 )
@@ -385,7 +435,11 @@ SynthDef(\engine, {
     sig = LeakDC.ar(sig);
 
     // the exhaust pipe, slightly different for left and right
-    sig = sig + CombC.ar(sig, 0.05, [0.0083, 0.0089], 0.06) + CombC.ar(sig, 0.05, [0.0031, 0.0034], 0.03);
+    sig = 
+        sig + 
+        CombC.ar(sig, 0.05, [0.0083, 0.0089], 0.06) + 
+        CombC.ar(sig, 0.05, [0.0031, 0.0034], 0.03);
+
     sig = LPF.ar(sig, speed.linlin(600, 6000, 700, 4500));
     sig = (sig * 1.5).tanh * speed.linlin(600, 6000, 0.6, 1);
 
@@ -456,7 +510,12 @@ Again, we have a source and a filter:
 SynthDef(\servo, {
     arg out = 0, freq = 400, time = 0.6, pan = 0, amp = 0.2;
     var speed, pitch, sig;
-    speed = EnvGen.kr(Env([0, 1, 0.95, 0], [0.12, time, 0.18], [-2, 0, 2]), doneAction: Done.freeSelf);
+
+    speed = EnvGen.kr(
+        Env([0, 1, 0.95, 0], [0.12, time, 0.18], [-2, 0, 2]), 
+        doneAction: Done.freeSelf
+    );
+
     pitch = freq * speed.linlin(0, 1, 0.3, 1) * LFNoise1.kr(30).range(0.985, 1.015);
     sig = Pulse.ar(pitch, 0.3) + Saw.ar(pitch * 3.02, 0.4) + PinkNoise.ar(0.3);
     sig = BPF.ar(sig, [900, 1700, 3100], 0.25, [1, 0.8, 0.6]).sum;
@@ -472,7 +531,14 @@ We do not understand a word, but we immediately hear a personality:
 ```isc
 (
 SynthDef(\chirp, {
-    arg out = 0, freq = 1000, target = 2000, modFreq = 30, depth = 0.1, time = 0.15, pan = 0, amp = 0.2;
+    arg out = 0, 
+        freq = 1000, 
+        target = 2000, 
+        modFreq = 30, 
+        depth = 0.1, 
+        time = 0.15, 
+        pan = 0, 
+        amp = 0.2;
     var pitch, sig, env;
     pitch = XLine.kr(freq, target, time);
     pitch = pitch * (1 + SinOsc.ar(modFreq, 0, depth));
@@ -560,7 +626,13 @@ Ptpar([
         \modFreq, Pwrand([1, 30, 150], [0.4, 0.4, 0.2], inf),
         \depth, Pwhite(0.03, 0.2),
         \time, Pexprand(0.04, 0.2),
-        \dur, Pseq([Pwhite(0.08, 0.22, 7), 7.5, Pwhite(0.08, 0.2, 9), 19, Pwhite(0.1, 0.25, 5)]),
+        \dur, Pseq([
+            Pwhite(0.08, 0.22, 7), 
+            7.5, 
+            Pwhite(0.08, 0.2, 9), 
+            19, 
+            Pwhite(0.1, 0.25, 5)
+        ]),
         \pan, -0.6,
         \amp, 0.09
     ),
@@ -586,7 +658,13 @@ Ptpar([
     ),
     19, Pbind(
         \instrument, \choir,
-        \midinote, Pseq([[45, 57, 60, 64], [41, 57, 60, 65], [48, 55, 64, 67], [43, 55, 62, 71], [45, 57, 64, 69]]),
+        \midinote, Pseq([
+            [45, 57, 60, 64], 
+            [41, 57, 60, 65], 
+            [48, 55, 64, 67], 
+            [43, 55, 62, 71], 
+            [45, 57, 64, 69]
+        ]),
         \to, Pseq([2, 1, 2, 2, 1]),
         \dur, Pseq([3.5, 3.5, 3.5, 3.5, 5]),
         \legato, 1,

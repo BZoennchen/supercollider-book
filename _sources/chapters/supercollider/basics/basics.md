@@ -4,6 +4,7 @@
 >Without music, life would be a mistake. -- Friedrich Nietzsche
 
 In this section, I will provide a starting point to allow readers to begin experimenting with SuperCollider.
+If you have not made any sound yet, start with [First Sounds](sec-first-sounds) and come back afterward.
 However, it's important to understand the content of this entire chapter, as it lays the foundation for subsequent discussions. 
 I'm assuming that readers have some experience with a programming language. 
 If this is not the case, you can still enjoy and benefit from the text, but you may also need to consult additional resources.

@@ -54,7 +54,13 @@ If we shift the signal a little bit before we squeeze it, we get the even ones t
 ```isc
 (
 SynthDef(\sub, {
-    arg out = 0, freq = 55, drive = 2, attack = 0.005, release = 0.08, gate = 1, amp = 0.3;
+    arg out = 0, 
+        freq = 55, 
+        drive = 2, 
+        attack = 0.005, 
+        release = 0.08, 
+        gate = 1, 
+        amp = 0.3;
     var sig, env;
     sig = SinOsc.ar(freq);
     sig = ((sig * drive) + (drive * 0.2)).tanh; // the shift creates even harmonics
@@ -292,11 +298,24 @@ If we give it a short envelope, the sound starts with a bright knock and immedia
 ```isc
 (
 SynthDef(\fmBass, {
-    arg out = 0, freq = 110, ratio = 1, index = 5, decay = 0.2, release = 0.1, gate = 1, amp = 0.2;
+    arg out = 0, 
+        freq = 110, 
+        ratio = 1, 
+        index = 5, 
+        decay = 0.2, 
+        release = 0.1, 
+        gate = 1, 
+        amp = 0.2;
     var mod, sig, env;
     mod = SinOsc.ar(freq * ratio) * (EnvGen.kr(Env.perc(0.001, decay)) * index + 0.3);
     sig = SinOsc.ar(freq, mod);
-    env = EnvGen.kr(Env.adsr(0.003, 0.6, 0.4, release), gate, doneAction: Done.freeSelf);
+
+    env = EnvGen.kr(
+        Env.adsr(0.003, 0.6, 0.4, release), 
+        gate, 
+        doneAction: Done.freeSelf
+    );
+
     Out.ar(out, (sig * env * amp)!2);
 }).add;
 )
@@ -345,7 +364,13 @@ For the second one, we use an envelope that waits 0.3 seconds before it fades in
 ```isc
 (
 SynthDef(\lead, {
-    arg out = 0, freq = 440, glide = 0.05, vibrato = 0.25, bright = 6, gate = 1, amp = 0.1;
+    arg out = 0, 
+        freq = 440, 
+        glide = 0.05, 
+        vibrato = 0.25, 
+        bright = 6, 
+        gate = 1, 
+        amp = 0.1;
     var pitch, swing, sig, env;
 
     swing = EnvGen.kr(Env([0, 0, 1], [0.3, 0.5]), Changed.kr(freq) + Impulse.kr(0));
@@ -503,20 +528,34 @@ How they work is explained in the section about [percussive sound](percussive-so
 SynthDef(\kick, {
     arg out = 0, amp = 0.5;
     var sig = SinOsc.ar(EnvGen.kr(Env([400, 110, 48], [0.015, 0.12], \exp)));
-    sig = (sig * 1.5).tanh * EnvGen.kr(Env.perc(0.001, 0.35), doneAction: Done.freeSelf);
+
+    sig = (sig * 1.5).tanh * EnvGen.kr(
+        Env.perc(0.001, 0.35), 
+        doneAction: Done.freeSelf
+    );
+
     Out.ar(out, (sig * amp)!2);
 }).add;
 
 SynthDef(\hat, {
     arg out = 0, decay = 0.1, amp = 0.1;
     var sig = HPF.ar(WhiteNoise.ar(1!2), 8000);
-    Out.ar(out, sig * EnvGen.kr(Env.perc(0.001, decay), doneAction: Done.freeSelf) * amp);
+
+    Out.ar(out, sig * EnvGen.kr(
+        Env.perc(0.001, decay), 
+        doneAction: Done.freeSelf
+    ) * amp);
+
 }).add;
 
 SynthDef(\clap, {
     arg out = 0, amp = 0.2;
     // three short bursts and a longer tail
-    var env = Env([0, 1, 0, 1, 0, 1, 0], [0.001, 0.01, 0.001, 0.01, 0.001, 0.18], -4);
+    var env = Env(
+        [0, 1, 0, 1, 0, 1, 0], 
+        [0.001, 0.01, 0.001, 0.01, 0.001, 0.18],
+    -4);
+
     var sig = BPF.ar(WhiteNoise.ar(1!2), 1500, 0.7);
     Out.ar(out, sig * EnvGen.kr(env, doneAction: Done.freeSelf) * amp * 2);
 }).add;
