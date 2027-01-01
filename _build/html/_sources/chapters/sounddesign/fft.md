@@ -89,7 +89,51 @@ Also note that
 
 $$1.5707963267949 \approx \frac{\pi}{2}.$$
 
-TODO
+How do we get from an index to a frequency?
+The entries are spaced evenly, so entry $k$ of a signal with $N$ values and a sample rate of $f_s$ belongs to
+
+$$f_k = k \cdot \frac{f_s}{N}.$$
+
+In our example, this is $k \cdot 4/8 = k/2$ Hz: the entry with index 2 belongs to 1 Hz and the entry with index 4 to 2 Hz.
+The second half of the array contains the negative frequencies.
+Note that ``fft`` only works if $N$ is a power of 2.
+
+### Changing the Spectrum
+
+The way back is called ``ifft``.
+If we do nothing in between, we get our signal back.
+But we can also change the spectrum before we return.
+Let us remove the sinusoid with 2 Hz, i.e., the entry with index 4:
+
+```isc
+(
+var size = 8, real, imag, cosTable, spectrum, back;
+
+real = Signal[8, 4, 8, 0, 8, 4, 8, 0];
+imag = Signal.newClear(size);
+cosTable = Signal.fftCosTable(size);
+spectrum = fft(real, imag, cosTable);
+
+spectrum.real[4] = 0;
+spectrum.imag[4] = 0;
+
+back = ifft(spectrum.real, spectrum.imag, cosTable);
+back.real.round(0.001).postln;
+)
+```
+
+The output is
+
+```
+[ 5.0, 7.0, 5.0, 3.0, 5.0, 7.0, 5.0, 3.0 ]
+```
+
+This is exactly $5 + 2 \cos(\pi/2 \cdot n - \pi/2)$, the function without its last term.
+We have built a filter, and a perfect one: it removes a single frequency and leaves everything else untouched.
+
+This is the whole idea of this chapter: **transform, change, and transform back**.
+On the client, we do it once for a few numbers.
+On the server, we do it many times per second for a sound that is still playing.
 
 ## Server Side Computation
 
@@ -265,7 +309,101 @@ plt.colorbar(format='%+2.0f dB');
 
 You might notice the repeating frequency pattern.
 
-TODO
+### Some Useful Tools
+
+We rarely have to manipulate the coefficients by hand because SuperCollider has more than thirty of these phase vocoder unit generators.
+Here are some of them:
+
+| Name | What it does |
+|:-----|:-------------|
+| [PV_MagAbove](https://doc.sccode.org/Classes/PV_MagAbove.html) | keeps only the frequencies that are louder than a threshold |
+| [PV_BrickWall](https://doc.sccode.org/Classes/PV_BrickWall.html) | a filter with a vertical edge |
+| [PV_MagSmear](https://doc.sccode.org/Classes/PV_MagSmear.html) | averages each magnitude with its neighbours |
+| [PV_MagFreeze](https://doc.sccode.org/Classes/PV_MagFreeze.html) | holds the magnitudes, see also the [spectral freeze](sec-pads-strings) |
+| [PV_BinShift](https://doc.sccode.org/Classes/PV_BinShift.html) | shifts or stretches the whole spectrum |
+| [PV_CopyPhase](https://doc.sccode.org/Classes/PV_CopyPhase.html) | combines the magnitudes of one sound with the phases of another |
+
+Let us try three of them on the noisy recording of speech that comes with SuperCollider.
+The function ``~spectral`` does the two transformations, and we only pass what happens in between:
+
+```isc
+~voice = Buffer.read(s, Platform.resourceDir ++ "/sounds/a11wlk01.wav");
+
+(
+~spectral = { |change, size = 2048|
+    {
+        var chain = FFT(LocalBuf(size), PlayBuf.ar(1, ~voice));
+        chain = change.(chain);
+        IFFT(chain) * EnvGen.kr(
+            Env.linen(0.02, 4.2, 0.1), 
+            doneAction: Done.freeSelf) * 0.6 ! 2;
+    }.play;
+};
+)
+// unchanged
+~spectral.({ |chain| chain });
+
+// without noise                                    
+~spectral.({ |chain| PV_MagAbove(chain, 25) });
+
+// whispering                
+~spectral.({ |chain| PV_MagSmear(chain, 20) }, 4096);
+
+ // frozen after 0.86 seconds
+~spectral.({ |chain| PV_MagFreeze(chain, Line.kr(0, 1, 1.72) > 0.5) }, 4096); 
+```
+
+```{code-cell} python3
+:tags: [remove-input]
+
+ipd.Audio('../../sounds/fft-tools.mp3')
+```
+
+```{code-cell} python3
+---
+tags: 
+    - remove-input
+mystnb:
+  image:
+    width: 900px
+  figure:
+    name: spec-3
+    caption: The recording unchanged, with only the loud frequencies, smeared, and frozen.
+---
+
+x, sr = librosa.load('../../sounds/fft-tools.mp3', sr=22050)
+S = librosa.amplitude_to_db(abs(librosa.stft(x, n_fft=1024, hop_length=256)), ref=np.max)
+
+plt.figure(figsize=(15, 5))
+librosa.display.specshow(S, sr=sr, hop_length=256, x_axis='time', y_axis='linear', cmap=cmap, vmin=-80);
+plt.ylim(0, 6000)
+plt.colorbar(format='%+2.0f dB');
+```
+
++ **PV_MagAbove** removes the hiss. Between the words, there is now complete silence. If the threshold is too high, it also eats the quiet parts of the voice, and what remains begins to chirp. This is how simple noise reduction programs work, and why they sometimes sound as if someone was speaking under water.
++ **PV_MagSmear** blurs the harmonics until none of them stands out. The pitch disappears, but the vowels are still there.
++ **PV_MagFreeze** holds the magnitudes of a moment, while the phases go on. Compare it with the freezing in [granular synthesis](sec-granular), which reaches nearly the same goal in a completely different way.
+
+### Which Size?
+
+The size of the buffer is the most important decision, and there is no right answer.
+At a sample rate of 44100 Hz, we get:
+
+| Size | Length of a window | Distance between two frequencies | Good for |
+|:-----|:-------------------|:---------------------------------|:---------|
+| 512 | 12 ms | 86 Hz | drums, precise timing |
+| 2048 | 46 ms | 21.5 Hz | speech, most things |
+| 8192 | 186 ms | 5.4 Hz | long, tonal sounds, blurred transitions |
+
+If we want to know the frequencies more precisely, we have to look longer, and then we no longer know exactly when something has happened.
+You already know this trade-off from the [short-time Fourier transform](sec-stft).
+A large size also means that we hear the result later, because the window has to be filled first.
+
+```{admonition} The buffer is overwritten
+:class: attention
+The phase vocoder unit generators change the data within the buffer, they do not make a copy.
+If you want to use the same spectrum for two different things, copy it first with ``PV_Copy(chain, LocalBuf(2048))``.
+```
 
 ## Mel Frequency Cepstral Coefficients
 
@@ -322,11 +460,13 @@ fork {
 ```{code-cell} python3
 :tags: [remove-input]
 
-audio_path = '../../sounds/mel-ex1.mp3'
+audio_path = '../../sounds/fft-mfcc-signal.mp3'
 ipd.Audio(audio_path)
 ```
 
 Then I plot the ``data`` array in ``Python``.
+On the left, you see the first five seconds of the generated signal.
+On the right, I sent the voice from the last section through the same synth ``\mel``:
 
 ```{code-cell} python3
 ---
@@ -337,27 +477,145 @@ mystnb:
     width: 900px
   figure:
     name: mel-example-1
-    caption: MFCCs of the generated signal. 
+    caption: MFCCs of the generated signal and of a voice. Each column shows the 13 coefficients at one moment.
 ---
-import numpy as np
-import matplotlib.pyplot as plt
+# rows: time steps of 0.1 seconds, columns: 13 coefficients (multiplied by 100)
+mfccs_signal = np.array("""
+230 43 10 55 37 4 20 31 15 17 27 13 -2
+230 43 10 55 37 4 20 31 15 16 28 13 -2
+229 42 9 54 36 3 18 30 14 15 27 12 -3
+228 42 8 53 36 2 17 30 14 14 26 12 -4
+230 43 11 55 37 5 20 31 15 17 27 13 -2
+230 43 10 55 38 4 19 31 15 16 28 13 -3
+230 43 9 54 37 4 19 31 15 15 27 13 -3
+228 42 8 53 36 2 17 30 14 14 26 12 -4
+228 42 8 53 36 2 18 30 14 15 26 12 -4
+230 43 9 54 37 4 19 31 15 15 27 13 -3
+230 43 9 54 37 4 19 31 15 15 27 13 -3
+228 42 8 53 36 2 18 30 14 15 26 12 -4
+229 42 8 53 36 3 18 30 14 15 27 12 -4
+230 43 9 54 37 4 19 31 15 16 27 13 -3
+230 43 10 55 38 4 19 31 15 16 28 13 -3
+229 42 10 54 36 4 19 30 15 16 27 13 -2
+228 42 8 53 36 2 17 30 14 14 26 12 -4
+230 43 10 55 37 4 20 31 15 17 27 13 -2
+230 43 10 55 38 4 19 31 15 16 28 13 -2
+230 43 10 55 37 4 20 31 15 16 27 13 -2
+228 42 8 53 36 2 17 30 14 14 26 12 -4
+228 42 8 53 36 2 17 30 14 14 26 12 -4
+230 43 10 55 38 4 19 31 15 16 28 13 -3
+230 43 9 54 37 3 19 31 15 15 27 13 -3
+229 42 8 53 36 3 18 30 14 15 27 12 -4
+228 42 8 53 36 2 18 30 14 15 26 12 -4
+229 42 9 54 37 3 18 30 14 15 27 13 -4
+230 43 9 54 37 4 19 31 15 15 27 13 -3
+230 43 10 55 37 4 19 31 15 16 27 13 -3
+228 42 8 53 36 2 17 30 14 14 26 12 -4
+230 43 9 54 37 4 19 31 15 16 27 13 -3
+230 43 11 55 37 5 20 31 15 17 27 13 -2
+230 42 11 55 36 5 20 30 16 17 27 13 -1
+229 42 8 53 36 3 18 30 14 15 27 12 -4
+228 42 8 53 36 2 17 30 14 14 26 12 -4
+230 43 10 55 38 4 19 31 15 16 28 13 -2
+230 43 9 55 37 4 19 31 15 16 27 13 -3
+229 42 9 54 37 3 18 31 14 15 27 13 -3
+228 42 8 53 36 2 17 30 14 14 26 12 -4
+229 42 8 53 36 3 18 30 14 14 26 12 -4
+230 43 9 54 37 3 19 31 15 15 27 13 -3
+230 43 9 55 37 4 19 31 15 16 28 13 -3
+228 42 8 53 36 2 17 30 14 14 26 12 -4
+229 42 9 54 37 3 18 30 14 15 27 13 -4
+230 43 10 55 38 4 19 31 15 16 28 13 -3
+230 43 10 55 37 4 20 31 15 16 28 13 -2
+229 42 9 54 37 3 19 30 15 15 27 13 -3
+228 42 8 53 36 2 17 30 14 14 26 12 -4
+230 43 11 55 37 5 20 31 15 17 27 13 -2
+""".split(), dtype=float).reshape(-1, 13)/100
 
-# Assuming 'mfccs' is your numpy array with shape (timesteps, 13)
-# For example:
-# mfccs = np.random.rand(100, 13)  # Dummy data
+mfccs_voice = np.array("""
+118 21 39 18 32 39 27 26 26 24 26 24 30
+110 16 43 46 35 23 23 27 40 27 10 28 44
+97 14 49 39 37 26 20 31 39 25 13 22 41
+110 14 38 30 37 23 16 12 26 23 23 20 27
+118 36 26 25 12 22 19 25 19 22 28 13 16
+118 49 41 36 18 18 17 23 14 10 19 16 27
+94 45 25 25 11 30 16 22 15 11 22 15 31
+113 53 27 22 10 18 11 7 14 19 26 25 36
+126 48 35 28 16 24 26 -1 15 12 24 29 38
+124 43 38 26 17 26 22 -1 13 13 18 18 26
+122 41 42 35 32 23 24 22 18 21 22 24 30
+98 43 47 26 19 19 20 16 22 11 28 21 22
+92 44 48 19 22 22 27 11 17 10 24 7 16
+83 50 61 27 9 12 30 19 25 17 29 15 29
+87 33 37 20 -7 21 32 23 33 6 16 15 29
+102 33 43 23 1 17 7 22 35 6 20 29 33
+78 34 68 22 25 26 30 11 31 21 14 35 33
+107 24 45 21 28 34 29 30 30 26 23 22 32
+87 23 59 21 32 37 37 15 36 28 21 21 25
+8 26 73 26 29 26 47 20 30 19 22 18 22
+109 34 50 22 4 -4 20 0 22 15 31 38 40
+107 27 60 26 11 8 22 2 15 23 28 29 39
+19 44 66 25 27 24 29 7 27 29 20 27 37
+23 36 65 17 26 35 42 14 31 27 26 22 28
+39 40 56 20 29 42 36 16 33 28 23 17 29
+111 20 33 44 42 26 26 35 35 29 14 22 30
+124 31 30 35 36 32 37 29 25 28 24 26 27
+120 35 27 37 37 31 33 24 24 27 18 18 26
+105 31 40 26 13 22 28 10 32 15 18 13 38
+122 40 22 16 7 24 30 26 19 30 16 23 26
+114 35 32 35 36 31 33 27 22 25 23 20 30
+106 34 26 38 20 38 33 16 34 25 19 21 36
+123 27 4 6 -2 50 39 5 26 19 27 19 27
+128 35 14 -2 1 47 40 8 32 18 34 14 14
+129 46 33 17 14 24 33 19 22 27 24 23 22
+78 58 37 23 36 21 29 7 19 28 20 20 18
+127 30 24 6 14 42 36 15 12 27 22 14 15
+116 8 21 33 37 33 36 22 19 25 12 6 30
+112 17 31 49 40 24 26 30 37 28 9 19 35
+116 37 34 43 36 27 35 26 23 25 21 22 28
+121 28 27 35 33 32 34 22 22 29 22 22 27
+""".split(), dtype=float).reshape(-1, 13)/100
 
-mfccs = np.array([ [ 0.19543661177158, 0.60864043235779, 0.40062326192856, 0.19973906874657, 0.35547721385956, 0.41562807559967, 0.26596361398697, 0.24172988533974, 0.32264801859856, 0.24569401144981, 0.16687235236168, 0.0, 0.0 ] ])
-
-def plot_mfcc(mfccs):
-    plt.figure(figsize=(15, 5))
-    plt.imshow(mfccs.T, aspect='auto', origin='lower', cmap=cmap)
-    plt.ylabel('MFCC Coefficients')
-    plt.xlabel('Time')
-    plt.title('MFCCs over Time')
-    plt.colorbar(label='Amplitude')
-    plt.show()
-
-plot_mfcc(mfccs)
+fig, axs = plt.subplots(1, 2, figsize=(15, 4.5), sharey=True)
+for ax, mfccs, title in zip(axs, (mfccs_signal, mfccs_voice), ('generated signal', 'voice')):
+    im = ax.imshow(mfccs.T, aspect='auto', origin='lower', cmap=cmap, vmin=-0.5, vmax=2, extent=(0, 0.1*len(mfccs), -0.5, 12.5))
+    ax.set_xlabel('Time (seconds)')
+    ax.set_title(title)
+    ax.grid(False)
+axs[0].set_ylabel('Coefficient')
+fig.colorbar(im, ax=axs, label='Value');
 ```
 
-TODO
+The generated signal is a steady tone, so we see horizontal stripes.
+The voice changes all the time, and each sound of the language has its own pattern.
+
+### What Are They Good For?
+
+We have reduced a window of 1024 samples to only 13 numbers.
+What is left?
+Let us measure some sounds with the synth above and compare each of them to a sawtooth wave with 150 Hz.
+The *distance* is the length of the difference between the two lists of 13 numbers:
+
+| Sound | Distance to the sawtooth wave |
+|:------|:---------|
+| the same, but ten times quieter | 0.00 |
+| the same, but with 170 Hz | 0.10 |
+| a square wave with 150 Hz | 0.40 |
+| white noise | 0.78 |
+| a sine wave with 150 Hz | 1.23 |
+| the sawtooth wave behind a low-pass filter at 500 Hz | 1.40 |
+
+The loudness does not matter at all, and the pitch only a little.
+But as soon as the *timbre* changes, the distance grows.
+So MFCCs answer the question of how something sounds, nearly independent of which note is played and how loud.
+
+This makes them so useful for computers that listen: they are used in speech recognition, to tell instruments apart, or to find similar sounds in a large collection.
+We take up this idea in the section about [machine learning](sec-machine-learning-music).
+
+## Exercises
+
+1. Remove the constant part 5 instead of the 2 Hz sinusoid in the first example. What do you expect to get back?
+2. Play ``PV_MagAbove`` with different thresholds, and then use its counterpart ``PV_MagBelow``. What do you hear if only the *quiet* frequencies are left?
+3. Control the threshold or the number of smeared neighbours with the mouse.
+4. Chain two of the tools. Does the order matter?
+5. Record two vowels, and look at their MFCCs. Can you tell from the numbers which is which?

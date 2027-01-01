@@ -115,7 +115,7 @@ It is an instance of [Function](https://doc.sccode.org/Reference/Functions.html)
 
 Let us explore the ``\sine_beep`` synth defined by *unit generator graph function*:
 We declare two arguments ``freq`` and ``amp`` with default values of ``440`` and ``0.5``, respectively.
-Then we create an [envelope](sec-envelope) which has a percussive shape.
+Then we create an [envelope](sec-envelopes) which has a percussive shape.
 The envelope controls the amplitude of our sine wave over time.
 It goes from 0 to 1 to 0 within 0.41 seconds.
 We use [multichannel expension](sec-mce) to duplicate the signal.

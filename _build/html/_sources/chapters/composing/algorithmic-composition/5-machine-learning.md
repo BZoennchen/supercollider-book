@@ -171,8 +171,13 @@ EMBED, HIDDEN = 12, 96
 def create_network():
     inputs = CONTEXT * EMBED + 16
     return {
-        'E': rng.normal(0, 0.1, (V, EMBED)),                    # one vector per event
-        'P': np.eye(16),                                        # one vector per position
+
+        # one vector per event
+        'E': rng.normal(0, 0.1, (V, EMBED)),
+
+         # one vector per position                    
+        'P': np.eye(16),               
+
         'W': rng.normal(0, 1 / np.sqrt(inputs), (inputs, HIDDEN)),
         'b': np.zeros(HIDDEN),
         'U': np.zeros((HIDDEN, V)),
@@ -180,12 +185,15 @@ def create_network():
     }
 
 def forward(net, contexts, positions):
-    x = net['E'][contexts].reshape(len(contexts), -1)           # look up the vectors
+    # look up the vectors
+    x = net['E'][contexts].reshape(len(contexts), -1)           
     x = np.concatenate([x, net['P'][positions]], axis=1)
-    h = np.tanh(x @ net['W'] + net['b'])                        # hidden layer
+    # hidden layer
+    h = np.tanh(x @ net['W'] + net['b'])                        
     scores = h @ net['U'] + net['c']
     p = np.exp(scores - scores.max(axis=1, keepdims=True))
-    return x, h, p / p.sum(axis=1, keepdims=True)               # probabilities
+    # probabilities
+    return x, h, p / p.sum(axis=1, keepdims=True)               
 ```
 
 ### Training
@@ -200,9 +208,15 @@ But I want to show you that there is no magic involved:
 def gradients(net, contexts, positions, targets):
     n = len(targets)
     x, h, p = forward(net, contexts, positions)
-    p[np.arange(n), targets] -= 1               # the error of the output
-    dh = (p @ net['U'].T) * (1 - h**2)          # the error of the hidden layer
-    dx = dh @ net['W'].T                        # the error of the input
+
+    # the error of the output
+    p[np.arange(n), targets] -= 1
+
+    # the error of the hidden layer               
+    dh = (p @ net['U'].T) * (1 - h**2)  
+
+    # the error of the input
+    dx = dh @ net['W'].T                    
     dE, dP = np.zeros_like(net['E']), np.zeros_like(net['P'])
     np.add.at(dE, contexts, dx[:, :-16].reshape(n, CONTEXT, EMBED))
     np.add.at(dP, positions, dx[:, -16:])
@@ -221,10 +235,15 @@ def fit(net, data, steps, rate=0.002, decay=0.0, watch=None):
     for step in range(1, steps + 1):
         batch = rng.integers(0, len(data[2]), 64)
         grads = gradients(net, *[d[batch] for d in data])
-        for k in net: # the "Adam" method, a refined version of gradient descent
+
+        # the "Adam" method, a refined version of gradient descent
+        for k in net: 
             m[k] = 0.9 * m[k] + 0.1 * grads[k]
             s[k] = 0.999 * s[k] + 0.001 * grads[k]**2
-            update = m[k] / (1 - 0.9**step) / (np.sqrt(s[k] / (1 - 0.999**step)) + 1e-8)
+            update = (
+                m[k] / (1 - 0.9**step) / 
+                (np.sqrt(s[k] / (1 - 0.999**step)) + 1e-8)
+            )
             net[k] = net[k] - rate * (update + decay * net[k])
         if step % 100 == 0 and watch:
             history.append((step, *[loss(net, d) for d in watch]))

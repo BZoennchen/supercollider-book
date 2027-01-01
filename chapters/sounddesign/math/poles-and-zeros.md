@@ -188,7 +188,12 @@ Since the gain at the peak gets very large if the pole approaches the unit circl
 (
 {
   var radius = 0.99; // try 0.9, 0.99, 0.999 but never 1 or more!
-  TwoPole.ar(WhiteNoise.ar(0.3!2), freq: 1000, radius: radius, mul: 0.2 * (1-radius).sqrt);
+  TwoPole.ar(
+    WhiteNoise.ar(0.3!2), 
+    freq: 1000, 
+    radius: radius, 
+    mul: 0.2 * (1-radius).sqrt
+  );
 }.play;
 )
 ```
@@ -506,7 +511,11 @@ Its argument ``decaytime`` is the $T_{60}$ from the last section, and a negative
 {
   var trig, freq, dry, wet, delay = 0.4, g = 0.6;
   trig = Impulse.ar(4);
-  freq = Demand.ar(trig, 0, Dseq([440, 523.25, 659.25, 783.99, 659.25, 523.25, 587.33, 493.88], inf));
+  freq = Demand.ar(
+    trig, 
+    0, 
+    Dseq([440, 523.25, 659.25, 783.99, 659.25, 523.25, 587.33, 493.88], inf)
+  );
   dry = LFTri.ar(freq) * Decay2.ar(trig, 0.003, 0.15) * 0.2;
 
   // add an echo
@@ -740,7 +749,10 @@ The advantage over echoes made by comb filters: the gain is constant, so in the 
 ```isc
 (
 {
-  var sig = BPF.ar(WhiteNoise.ar, 1800, 0.4) * Decay2.ar(Impulse.ar(1), 0.0005, 0.03) * 1.5;
+  var sig = 
+    BPF.ar(WhiteNoise.ar, 1800, 0.4) 
+    * Decay2.ar(Impulse.ar(1), 0.0005, 0.03) 
+    * 1.5;
   [0.0437, 0.0317, 0.0191, 0.0113, 0.0053].do { |delay|
     sig = AllpassN.ar(sig, 0.05, delay, 1.2);
   };

@@ -172,6 +172,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">SuperCollider I</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../supercollider/first-sounds.html">First Sounds</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../supercollider/ecosystem.html">The Ecosystem</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../supercollider/basics/basics.html">SCLang Basics</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-1"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../supercollider/basics/1-code-execution.html">Code Execution</a></li>
@@ -188,10 +189,12 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1 has-children"><a class="reference internal" href="../supercollider/synths/synths.html">Synthesizers</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-2"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../supercollider/synths/1-ugens.html">Unit Generators</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../supercollider/synths/2-sc-synths.html">SC Synthesizers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../supercollider/synths/envelopes.html">Envelopes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../supercollider/synths/3-busses.html">Busses</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../supercollider/sampling/intro.html">Sampling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supercollider/debugging.html">When Something Goes Wrong</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">SuperCollider II</span></p>
 <ul class="nav bd-sidenav">
@@ -266,6 +269,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="am.html">Amplitude Modulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="fm.html">Frequency Modulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="wavetable.html">Wavetable Synthesis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="granular.html">Granular Synthesis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="fft.html">FFT Processing</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Physical Modeling</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="cookbook/intro.html">Cookbook</a><input class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-11"><i class="fa-solid fa-chevron-down"></i></label><ul>
@@ -288,9 +292,12 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="../composing/music-theory/3-scales.html">Scales &amp; Keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../composing/music-theory/4-chords.html">Chords</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../composing/music-theory/5-tuning.html">Tuning System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../composing/music-theory/rhythm.html">Rhythm</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../composing/music-theory/6-analysis.html">Analysis</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../composing/loop-to-piece.html">From a Loop to a Piece</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../composing/mixing.html">Mixing and Exporting</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../composing/algorithmic-composition/algorithmic-composition.html">Algorithmic Composition</a><input class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-13"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../composing/algorithmic-composition/1-dice-music.html">Dice Music</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../composing/algorithmic-composition/2-markov-chains.html">Markov Chain Music</a></li>
@@ -519,7 +526,7 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="physical-modeling">
 <span id="sec-pm"></span><h1>Physical Modeling<a class="headerlink" href="#physical-modeling" title="Permalink to this headline">#</a></h1>
 <p>To achieve a sound synthesis method that authentically replicates the characteristics of real musical instruments, it’s imperative to consider the underlying physics governing these instruments.
-<strong>Physical modeling</strong> synthesis relies on mathematical equations derived from the field of acoustics, which, although challenging to construct and control, offer the closest approximation to the genuine sound of instruments, second only to the less expressive method of sampling <span id="id1">[<a class="reference internal" href="../misc/bibliography.html#id33" title="Nick Collins. SuperCollider Tutorial. Accessed: 2021-08-23. URL: https://composerprogrammer.com/teaching/supercollider/sctutorial/tutorial.html.">Col</a>]</span>.</p>
+<strong>Physical modeling</strong> synthesis relies on mathematical equations derived from the field of acoustics, which, although challenging to construct and control, offer the closest approximation to the genuine sound of instruments, second only to the less expressive method of sampling <span id="id1">[<a class="reference internal" href="../misc/bibliography.html#id34" title="Nick Collins. SuperCollider Tutorial. Accessed: 2021-08-23. URL: https://composerprogrammer.com/teaching/supercollider/sctutorial/tutorial.html.">Col</a>]</span>.</p>
 <p>Physical modeling in sound design refers to a technique used to synthesize or replicate sound by simulating the physical properties and behaviors of real-world acoustic and mechanical systems.
 Instead of using traditional methods like sample playback or subtractive synthesis, physical modeling aims to recreate sounds by mimicking the way sound is generated in the real world.</p>
 <p>Sound designers and engineers create mathematical models that describe the physical characteristics of a sound-producing system.
@@ -535,13 +542,13 @@ It’s particularly useful in virtual instrument plugins and digital synthesizer
 Solving differential equations is costly.
 Therefore, easy to use real time models are in many cases still out of reach.
 There are however an increasing number of successful designs, and certainly bound to be more to come.</p>
-<p>According to Collins <span id="id2">[<a class="reference internal" href="../misc/bibliography.html#id33" title="Nick Collins. SuperCollider Tutorial. Accessed: 2021-08-23. URL: https://composerprogrammer.com/teaching/supercollider/sctutorial/tutorial.html.">Col</a>]</span> there are a number of techniques in physical modeling, including:</p>
+<p>According to Collins <span id="id2">[<a class="reference internal" href="../misc/bibliography.html#id34" title="Nick Collins. SuperCollider Tutorial. Accessed: 2021-08-23. URL: https://composerprogrammer.com/teaching/supercollider/sctutorial/tutorial.html.">Col</a>]</span> there are a number of techniques in physical modeling, including:</p>
 <ul class="simple">
 <li><p><strong>modal synthesis:</strong> being a study of the exact modes of vibration of acoustic systems: related to analysis + additive synthesis</p></li>
 <li><p><strong>delay line (waveguide) models:</strong> (building physical models out of combinations of simple units like delays and filters, which model the propagation of sound waves in a medium)</p></li>
 <li><p><strong>mass-spring models:</strong> based on dynamical equations; elementary masses and springs can be combined into larger models of strings, membranes, acoustic chambers, instrument bodies…</p></li>
 </ul>
-<p>Collins offers us the following example adapted from <span id="id3">[<a class="reference internal" href="../misc/bibliography.html#id32" title="Thomas D. Rossing and Neville H. Fletcher. Principles of Vibration and Sound. Springer New York, 1995. ISBN 978-0-387-40556-8. doi:10.1007/978-1-4757-3822-3.">RF95</a>]</span>:</p>
+<p>Collins offers us the following example adapted from <span id="id3">[<a class="reference internal" href="../misc/bibliography.html#id33" title="Thomas D. Rossing and Neville H. Fletcher. Principles of Vibration and Sound. Springer New York, 1995. ISBN 978-0-387-40556-8. doi:10.1007/978-1-4757-3822-3.">RF95</a>]</span>:</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="kd">var</span> <span class="nx">modes</span><span class="p">,</span><span class="nx">modefreqs</span><span class="p">,</span><span class="nx">modeamps</span><span class="p">;</span>
 <span class="kd">var</span> <span class="nx">mu</span><span class="p">,</span><span class="nx">t</span><span class="p">,</span><span class="nx">e</span><span class="p">,</span><span class="nx">s</span><span class="p">,</span><span class="nx">k</span><span class="p">,</span><span class="nx">f1</span><span class="p">,</span><span class="nx">l</span><span class="p">,</span><span class="nx">c</span><span class="p">,</span><span class="nx">a</span><span class="p">,</span><span class="nx">beta</span><span class="p">,</span><span class="nx">beta2</span><span class="p">,</span><span class="nx">density</span><span class="p">;</span>
@@ -655,7 +662,7 @@ This technique is used to simulate the behavior of acoustic instruments, such as
 <figure class="align-default" id="fig-exitor-resonator">
 <a class="reference internal image-reference" href="../../_images/exitor-resonator-1.png"><img alt="../../_images/exitor-resonator-1.png" src="../../_images/exitor-resonator-1.png" style="width: 600px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 77 </span><span class="caption-text">Plot of the three generated signals. A very simple exciter as an impulse, the decay of the impulse combined with noise representing the resonator.</span><a class="headerlink" href="#fig-exitor-resonator" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 81 </span><span class="caption-text">Plot of the three generated signals. A very simple exciter as an impulse, the decay of the impulse combined with noise representing the resonator.</span><a class="headerlink" href="#fig-exitor-resonator" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Instead of using <a class="reference external" href="https://doc.sccode.org/Classes/LFNoise2.html">LFNoise2</a> we could have also used some other noise generator such as <a class="reference external" href="https://doc.sccode.org/Classes/WhiteNoise.html">WhiteNoise</a>.

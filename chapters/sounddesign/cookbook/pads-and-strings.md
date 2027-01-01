@@ -49,7 +49,15 @@ We no longer hear individual beats but a rich, shimmering sound.
 ```isc
 (
 SynthDef(\supersaw, {
-    arg out = 0, freq = 220, detune = 0.2, cutoff = 7000, attack = 0.02, release = 0.5, gate = 1, amp = 0.1;
+    arg out = 0, 
+        freq = 220, 
+        detune = 0.2, 
+        cutoff = 7000, 
+        attack = 0.02, 
+        release = 0.5, 
+        gate = 1,
+        amp = 0.1;
+
     var offsets, sig, env;
 
     // seven voices, detune is the maximal deviation in semitones
@@ -161,7 +169,14 @@ We keep the idea of detuned voices but change three things:
 ```isc
 (
 SynthDef(\warmPad, {
-    arg out = 0, freq = 220, cutoff = 1400, attack = 2, release = 3, gate = 1, amp = 0.1;
+    arg out = 0, 
+        freq = 220, 
+        cutoff = 1400, 
+        attack = 2, 
+        release = 3, 
+        gate = 1, 
+        amp = 0.1;
+
     var drift, sig, bloom, breathe, env;
 
     drift = { LFNoise1.kr(Rand(0.1, 0.4)).range(-0.1, 0.1) }!4;
@@ -173,7 +188,13 @@ SynthDef(\warmPad, {
     sig = RLPF.ar(sig, (bloom * breathe * cutoff + 200).clip(100, 12000), 0.7);
 
     sig = Splay.ar(sig, 0.8);
-    env = EnvGen.kr(Env.asr(attack, 1, release, \sine), gate, doneAction: Done.freeSelf);
+
+    env = EnvGen.kr(
+        Env.asr(attack, 1, release, \sine), 
+        gate, 
+        doneAction: Done.freeSelf
+    );
+
     Out.ar(out, sig * env * amp);
 }).add;
 )
@@ -226,7 +247,14 @@ The three delay lines are shifted by a third of a period relative to each other 
 ```isc
 (
 SynthDef(\strings, {
-    arg out = 0, freq = 440, ensemble = 1, attack = 0.4, release = 0.9, gate = 1, amp = 0.1;
+    arg out = 0, 
+        freq = 440, 
+        ensemble = 1, 
+        attack = 0.4, 
+        release = 0.9, 
+        gate = 1, 
+        amp = 0.1;
+
     var dry, wet, sig, env;
 
     dry = Saw.ar(freq) + (Saw.ar(freq * 2) * 0.4);  // a note and its octave
@@ -242,7 +270,13 @@ SynthDef(\strings, {
     wet = Splay.ar(wet, 0.9) * 1.4;
 
     sig = XFade2.ar(dry!2, wet, ensemble * 2 - 1);
-    env = EnvGen.kr(Env.asr(attack, 1, release, \sine), gate, doneAction: Done.freeSelf);
+
+    env = EnvGen.kr(
+        Env.asr(attack, 1, release, \sine), 
+        gate, 
+        doneAction: Done.freeSelf
+    );
+
     Out.ar(out, sig * env * amp);
 }).add;
 )
@@ -278,7 +312,13 @@ The sound never repeats itself: one moment the third partial glows, the next it 
 ```isc
 (
 SynthDef(\partials, {
-    arg out = 0, freq = 110, speed = 0.3, attack = 3, release = 4, gate = 1, amp = 0.1;
+    arg out = 0, 
+        freq = 110, 
+        speed = 0.3, 
+        attack = 3, 
+        release = 4, 
+        gate = 1, 
+        amp = 0.1;
     var sig, env;
     sig = Mix.fill(16, { |i|
         var n = i + 1;
@@ -287,7 +327,13 @@ SynthDef(\partials, {
         var volume = LFNoise1.kr(speed * Rand(0.6, 1.6)).range(0, 1).squared;
         Pan2.ar(partial, LFNoise1.kr(0.1), volume / (n ** 0.6));
     });
-    env = EnvGen.kr(Env.asr(attack, 1, release, \sine), gate, doneAction: Done.freeSelf);
+
+    env = EnvGen.kr(
+        Env.asr(attack, 1, release, \sine), 
+        gate, 
+        doneAction: Done.freeSelf
+    );
+
     Out.ar(out, sig * env * amp);
 }).add;
 )
@@ -336,7 +382,12 @@ We do everything twice with independent noise, one time for each speaker, which 
 ```isc
 (
 SynthDef(\frozen, {
-    arg out = 0, freq = 440, hold = 1, release = 3, gate = 1, amp = 0.1;
+    arg out = 0, 
+        freq = 440, 
+        hold = 1, 
+        release = 3, 
+        gate = 1, 
+        amp = 0.1;
     var pluck, frozen, env, rise;
 
     pluck = Pluck.ar(PinkNoise.ar, Impulse.kr(0), 0.05, freq.reciprocal, 5, 0.3);
@@ -351,7 +402,13 @@ SynthDef(\frozen, {
     }!2;
 
     rise = EnvGen.kr(Env([0, 0, 1], [0.4, 1.5], \sine));
-    env = EnvGen.kr(Env.asr(0.001, 1, release, \sine), gate, doneAction: Done.freeSelf);
+
+    env = EnvGen.kr(
+        Env.asr(0.001, 1, release, \sine), 
+        gate, 
+        doneAction: Done.freeSelf
+    );
+    
     Out.ar(out, (pluck + (frozen * rise * hold)) * env * amp * 3);
 }).add;
 )

@@ -71,7 +71,7 @@ const thebe_selector_output = ".output, .cell_output"
     <script>DOCUMENTATION_OPTIONS.pagename = 'chapters/supercollider/sampling/intro';</script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="Playing Patterns" href="../pattern/pattern.html" />
+    <link rel="next" title="When Something Goes Wrong" href="../debugging.html" />
     <link rel="prev" title="Busses" href="../synths/3-busses.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -172,6 +172,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">SuperCollider I</span></p>
 <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../first-sounds.html">First Sounds</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../ecosystem.html">The Ecosystem</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../basics/basics.html">SCLang Basics</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-1"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../basics/1-code-execution.html">Code Execution</a></li>
@@ -188,10 +189,12 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1 has-children"><a class="reference internal" href="../synths/synths.html">Synthesizers</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-2"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../synths/1-ugens.html">Unit Generators</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../synths/2-sc-synths.html">SC Synthesizers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../synths/envelopes.html">Envelopes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../synths/3-busses.html">Busses</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Sampling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging.html">When Something Goes Wrong</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">SuperCollider II</span></p>
 <ul class="nav bd-sidenav">
@@ -266,6 +269,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="../../sounddesign/am.html">Amplitude Modulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../sounddesign/fm.html">Frequency Modulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../sounddesign/wavetable.html">Wavetable Synthesis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/granular.html">Granular Synthesis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../sounddesign/fft.html">FFT Processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../sounddesign/physical-modeling.html">Physical Modeling</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/cookbook/intro.html">Cookbook</a><input class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-11"><i class="fa-solid fa-chevron-down"></i></label><ul>
@@ -288,9 +292,12 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="../../composing/music-theory/3-scales.html">Scales &amp; Keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/music-theory/4-chords.html">Chords</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/music-theory/5-tuning.html">Tuning System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../composing/music-theory/rhythm.html">Rhythm</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/music-theory/6-analysis.html">Analysis</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../composing/loop-to-piece.html">From a Loop to a Piece</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../composing/mixing.html">Mixing and Exporting</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../composing/algorithmic-composition/algorithmic-composition.html">Algorithmic Composition</a><input class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-13"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/algorithmic-composition/1-dice-music.html">Dice Music</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/algorithmic-composition/2-markov-chains.html">Markov Chain Music</a></li>
@@ -689,7 +696,8 @@ In the attack, body, and decline of a complex sound, thousands of pure sounds ap
                 </audio>
               </div></div>
 </div>
-<p>We play in roughly seven seconds 300 <em>grains</em>.</p>
+<p>We play in roughly seven seconds 300 <em>grains</em>.
+The section <a class="reference internal" href="../../sounddesign/granular.html#sec-granular"><span class="std std-ref">Granular Synthesis</span></a> shows how to play thousands of them with a single synth, and how to stretch or freeze a recording.</p>
 <p>Another unit generator useful to play buffers is <a class="reference external" href="https://doc.sccode.org/Classes/BufRd.html">BufRd</a>.
 Instead of playing the buffer with a specific rate (that can be modulated), we give the <code class="docutils literal notranslate"><span class="pre">phase</span></code> (index of the frame) directly via another unit generator.
 For instance, we can use the x-coordinate of the mouse using <a class="reference external" href="https://doc.sccode.org/Classes/MouseX.html">MouseX</a> to sweep through the buffer.</p>
@@ -846,11 +854,11 @@ If <code class="docutils literal notranslate"><span class="pre">loop</span></cod
       </div>
     </a>
     <a class="right-next"
-       href="../pattern/pattern.html"
+       href="../debugging.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Playing Patterns</p>
+        <p class="prev-next-title">When Something Goes Wrong</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

@@ -190,6 +190,7 @@ ipd.Audio(audio_path)
 ```
 
 We play in roughly seven seconds 300 *grains*.
+The section [Granular Synthesis](sec-granular) shows how to play thousands of them with a single synth, and how to stretch or freeze a recording.
 
 Another unit generator useful to play buffers is [BufRd](https://doc.sccode.org/Classes/BufRd.html).
 Instead of playing the buffer with a specific rate (that can be modulated), we give the ``phase`` (index of the frame) directly via another unit generator.

@@ -312,7 +312,9 @@ With these durations, all generations have the same total length, and each note 
         \scale, Scale.minorPentatonic,
         \root, 2,
         \octave, octave,
-        \dur, Pseq(~grow.(n).collect({ |symbol| (L: long, S: short)[symbol] })) * 0.25,
+        \dur, Pseq(~grow.(n).collect({ |symbol| 
+            (L: long, S: short)[symbol]
+        })) * 0.25,
         \degree, Pseq(degrees, inf),
         \rel, 2.5,
         \amp, amp * Pwhite(0.85, 1.1)

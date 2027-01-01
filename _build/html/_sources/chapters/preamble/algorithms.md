@@ -391,6 +391,8 @@ audio_path = '../../sounds/hh-5-13-shifted.mp3'
 ipd.Audio(audio_path)
 ```
 
+How to make music with these rhythms is shown in the section [Euclidean Rhythms](sec-euclidean-rhythms).
+
 Isn't it fascinating that an algorithm discovered thousands of years ago not only remains relevant today, but is also adapted for novel purposes?
 And isn't it even more fascinating, that you constructed time by *indicating* and *drawing a distinction* between the *marked* (1) and *unmarked* state (0) observing the algorithms (recorded) execution.
 

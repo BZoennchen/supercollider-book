@@ -239,6 +239,7 @@ name: fig-trandom-lag-plot
 Sometimes we want to know what stream or flow of numbers we generate.
 To post the numbers a unit generator produces to the post window you can use ``poll``.
 For patterns and other language/client side functions you can use ``trace`` instead.
+How to read errors and how to find mistakes is explained in the section [When Something Goes Wrong](sec-debugging).
 
 ## Examples
 

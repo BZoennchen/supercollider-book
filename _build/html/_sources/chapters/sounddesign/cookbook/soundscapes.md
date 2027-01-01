@@ -56,7 +56,11 @@ Ndef(\wind, {
     speed = speed.clip(0.05, 1);
 
     body = BPF.ar(PinkNoise.ar(1!2), speed.linexp(0.05, 1, 150, 900), 0.9) * speed * 1.5;
-    whistle = BPF.ar(PinkNoise.ar(1!2), speed.linexp(0.05, 1, [300, 380], [1100, 1400]), 0.03);
+    whistle = BPF.ar(
+        PinkNoise.ar(1!2), 
+        speed.linexp(0.05, 1, [300, 380], [1100, 1400]), 
+        0.03
+    );
     whistle = whistle * speed.squared * 6;
 
     (body + whistle) * 2;
@@ -235,8 +239,19 @@ Ndef(\ocean, {
     var waves, deep;
     waves = [9, 11, 13].collect({ |period, i|
         var trig = Impulse.kr(period.reciprocal, i / 3);
-        var env = EnvGen.kr(Env([0, 1, 0.5, 0], [2.5, 1.2, 5.5], [3, -2, -2]), trig);
-        var wave = LPF.ar(HPF.ar(PinkNoise.ar(1!2), 120), env.linexp(0, 1, 300, 8000));
+        var env = EnvGen.kr(
+            Env(
+                [0, 1, 0.5, 0], 
+                [2.5, 1.2, 5.5], 
+                [3, -2, -2]
+            ), 
+        trig);
+
+        var wave = LPF.ar(
+            HPF.ar(PinkNoise.ar(1!2), 120), 
+            env.linexp(0, 1, 300, 8000)
+        );
+
         Balance2.ar(wave[0], wave[1], [-0.4, 0.4, 0][i]) * env;
     }).sum;
     deep = LPF.ar(BrownNoise.ar(1!2), 120) * 0.015;
@@ -263,15 +278,22 @@ Each of them is easy to build, and none of them sounds like fire on its own:
 (
 Ndef(\fire, {
     var flames, hiss, crackle;
-    flames = BPF.ar(BrownNoise.ar(1!2), 90, 1.5) * LFNoise1.kr(6!2).range(0.3, 1) * 0.1;
+    flames = 
+        BPF.ar(BrownNoise.ar(1!2), 90, 1.5) * 
+        LFNoise1.kr(6!2).range(0.3, 1) * 0.1;
 
     // the power of 4 makes loud moments rare
-    hiss = HPF.ar(WhiteNoise.ar(1!2), 3500) * (LFNoise1.kr(2!2).range(0, 1) ** 4) * 0.08;
+    hiss = 
+        HPF.ar(WhiteNoise.ar(1!2), 3500) * 
+        (LFNoise1.kr(2!2).range(0, 1) ** 4) * 0.08;
 
     crackle = Mix.fill(6, {
         var trig = Dust.ar(LFNoise1.kr(0.5).exprange(0.3, 5));
         var pop = WhiteNoise.ar * Decay2.ar(trig > 0, 0.0003, 0.012);
-        pop = BPF.ar(pop, TExpRand.ar(700, 6000, trig), 0.6) * TExpRand.ar(0.2, 2.5, trig);
+        pop = 
+            BPF.ar(pop, TExpRand.ar(700, 6000, trig), 0.6) * 
+            TExpRand.ar(0.2, 2.5, trig);
+
         Pan2.ar(pop, Rand(-0.7, 0.7));
     });
 
@@ -332,10 +354,21 @@ A single syllable is a sine wave that glides up or down, sometimes with a fast t
 ```isc
 (
 SynthDef(\bird, {
-    arg out = 0, freq = 3000, sweep = 1.5, trill = 30, sustain = 0.1, pan = 0, amp = 0.3;
+    arg out = 0, 
+        freq = 3000, 
+        sweep = 1.5, 
+        trill = 30, 
+        sustain = 0.1, 
+        pan = 0, 
+        amp = 0.3;
     var env, pitch, sig;
     env = EnvGen.kr(Env.sine(sustain));
-    pitch = freq * XLine.kr(1, sweep, sustain) * SinOsc.kr(trill).range(0.94, 1.06);
+
+    pitch = 
+        freq * 
+        XLine.kr(1, sweep, sustain) * 
+        SinOsc.kr(trill).range(0.94, 1.06);
+
     sig = SinOsc.ar(pitch) * env * amp;
     sig = Pan2.ar(sig, pan);
     sig = FreeVerb2.ar(sig[0], sig[1], 0.15, 0.6, 0.5);
@@ -354,9 +387,19 @@ This is easy to imitate with a [Routine](sec-routines-tasks):
 ~birds = fork {
     loop {
         var freq = exprand(2200, 5000), sweep = [0.6, 0.8, 1.3, 1.6].choose;
-        var trill = [0, 0, 30, 60].choose, dur = exprand(0.07, 0.25), pan = rrand(-0.8, 0.8);
+        var trill = [0, 0, 30, 60].choose, 
+            dur = exprand(0.07, 0.25), 
+            pan = rrand(-0.8, 0.8);
+
         rrand(2, 9).do {
-            Synth(\bird, [freq: freq, sweep: sweep, trill: trill, sustain: dur * 0.8, pan: pan]);
+            Synth(\bird, [
+                    freq: freq, 
+                    sweep: sweep, 
+                    trill: trill, 
+                    sustain: dur * 0.8, 
+                    pan: pan
+                ]
+            );
             dur.wait;
         };
         rrand(0.3, 1.2).wait;

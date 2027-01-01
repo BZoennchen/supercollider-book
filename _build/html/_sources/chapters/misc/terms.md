@@ -227,7 +227,7 @@ If there is only one envelope that controls the amplitude of every involved part
 
 The envelope greatly influences the resulting sound.
 If we want to recreate the sound of a real instrument we have to match at least its global envelope.
-A piano has a very short attack (like a sixth of a second), a short decay followed by a varying sustain (depending on the pianist) and a rather short release.
+A piano has a very short attack (only a few milliseconds), a short decay followed by a varying sustain (depending on the pianist) and a rather short release.
 
 The following code models the sound of a piano combining a [sawtooth wave](sec-sawtooth-wave), a low pass filter to eliminate the harshness and an envelope with three stages (attack, decay, release).
 There is no sustain because we assume the pianist does not use the sustain pedal after hitting midi note 69.
@@ -250,6 +250,8 @@ Env(levels: [0, 1, 0.5, 0], times: [0.01, 0.07, 0.3]).plot
 ```
 
 Compared to that, a violin has a long attack -- the sound ramps up if the violinist accelerates the motion of his or her arm.
+
+How to use envelopes in a synth, i.e., gates, curves, ``doneAction``, and envelopes for filter and pitch, is explained in the section [Envelopes](sec-envelopes).
 
 (sec-legato)=
 ### Legato

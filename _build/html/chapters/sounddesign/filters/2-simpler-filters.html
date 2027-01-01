@@ -174,6 +174,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">SuperCollider I</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../supercollider/first-sounds.html">First Sounds</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../supercollider/ecosystem.html">The Ecosystem</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../supercollider/basics/basics.html">SCLang Basics</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-1"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../supercollider/basics/1-code-execution.html">Code Execution</a></li>
@@ -190,10 +191,12 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../supercollider/synths/synths.html">Synthesizers</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-2"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../supercollider/synths/1-ugens.html">Unit Generators</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../supercollider/synths/2-sc-synths.html">SC Synthesizers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../supercollider/synths/envelopes.html">Envelopes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../supercollider/synths/3-busses.html">Busses</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../supercollider/sampling/intro.html">Sampling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../supercollider/debugging.html">When Something Goes Wrong</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">SuperCollider II</span></p>
 <ul class="nav bd-sidenav">
@@ -268,6 +271,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="../am.html">Amplitude Modulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../fm.html">Frequency Modulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../wavetable.html">Wavetable Synthesis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../granular.html">Granular Synthesis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../fft.html">FFT Processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../physical-modeling.html">Physical Modeling</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../cookbook/intro.html">Cookbook</a><input class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-11"><i class="fa-solid fa-chevron-down"></i></label><ul>
@@ -290,9 +294,12 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="../../composing/music-theory/3-scales.html">Scales &amp; Keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/music-theory/4-chords.html">Chords</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/music-theory/5-tuning.html">Tuning System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../composing/music-theory/rhythm.html">Rhythm</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/music-theory/6-analysis.html">Analysis</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../composing/loop-to-piece.html">From a Loop to a Piece</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../composing/mixing.html">Mixing and Exporting</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../composing/algorithmic-composition/algorithmic-composition.html">Algorithmic Composition</a><input class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-13"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/algorithmic-composition/1-dice-music.html">Dice Music</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/algorithmic-composition/2-markov-chains.html">Markov Chain Music</a></li>
@@ -558,7 +565,7 @@ We can use the <a class="reference internal" href="#sec-onezero"><span class="st
 <figure class="align-default" id="fig-canceled-saw-onezero-filter">
 <a class="reference internal image-reference" href="../../../_images/canceled-saw-onezero-filter.png"><img alt="../../../_images/canceled-saw-onezero-filter.png" src="../../../_images/canceled-saw-onezero-filter.png" style="width: 600px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 55 </span><span class="caption-text">Canceling a sawtooth wave by applying a <a class="reference external" href="https://doc.sccode.org/Classes/OneZero.html">OneZero</a>-filter.
+<p><span class="caption-number">Fig. 57 </span><span class="caption-text">Canceling a sawtooth wave by applying a <a class="reference external" href="https://doc.sccode.org/Classes/OneZero.html">OneZero</a>-filter.
 You can see peaks at values where the sawtooth is not differentiable.</span><a class="headerlink" href="#fig-canceled-saw-onezero-filter" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
@@ -571,16 +578,16 @@ Using <span class="math notranslate nohighlight">\(\alpha = -0.5\)</span> gives 
 <div class="math notranslate nohighlight">
 \[y[n] = 0.5 \cdot x[n] - 0.5 \cdot x[n-1].\]</div>
 <p>In other words, we get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-6ef522a4-3832-42c5-9efe-1bcf7f2d6ebe">
-<span class="eqno">(72)<a class="headerlink" href="#equation-6ef522a4-3832-42c5-9efe-1bcf7f2d6ebe" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-f239bbe3-ca76-484c-9de7-ec7128290570">
+<span class="eqno">(72)<a class="headerlink" href="#equation-f239bbe3-ca76-484c-9de7-ec7128290570" title="Permalink to this equation">#</a></span>\[\begin{equation}
     \frac{x(t) - x(t - \Delta t)}{2\Delta t},
 \end{equation}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\Delta t\)</span> is <span class="math notranslate nohighlight">\(f_s^{-1}\)</span> seconds.
 To get the <em>difference quotient</em>, we have to multiply by a factor of two.</p>
 <p>To test this result, let us compute the cosine using <a class="reference external" href="https://doc.sccode.org/Classes/SinOsc.html">SinOsc</a> and a <a class="reference external" href="https://doc.sccode.org/Classes/OneZero.html">OneZero</a>.
 Remember</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7124295e-1597-4ba2-adc0-47e28fed6756">
-<span class="eqno">(73)<a class="headerlink" href="#equation-7124295e-1597-4ba2-adc0-47e28fed6756" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-e2951331-9c20-4f84-907c-ce84f7789867">
+<span class="eqno">(73)<a class="headerlink" href="#equation-e2951331-9c20-4f84-907c-ce84f7789867" title="Permalink to this equation">#</a></span>\[\begin{equation}
     \frac{d\sin(2\pi \cdot \omega \cdot t)}{dt} = 2 \pi \cdot \omega \cdot \cos(2\pi \cdot \omega \cdot t) 
 \end{equation}\]</div>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">({</span>
@@ -600,7 +607,7 @@ Remember</p>
 <figure class="align-default" id="fig-all-sin-deviation">
 <a class="reference internal image-reference" href="../../../_images/sin_deviation.png"><img alt="../../../_images/sin_deviation.png" src="../../../_images/sin_deviation.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 56 </span><span class="caption-text">At the top, the cosine is generated by the bottom signal and a <a class="reference external" href="https://doc.sccode.org/Classes/OneZero.html">OneZero</a> <a class="reference internal" href="../../supercollider/synths/1-ugens.html#sec-ugens"><span class="std std-ref">unit generator</span></a>.</span><a class="headerlink" href="#fig-all-sin-deviation" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 58 </span><span class="caption-text">At the top, the cosine is generated by the bottom signal and a <a class="reference external" href="https://doc.sccode.org/Classes/OneZero.html">OneZero</a> <a class="reference internal" href="../../supercollider/synths/1-ugens.html#sec-ugens"><span class="std std-ref">unit generator</span></a>.</span><a class="headerlink" href="#fig-all-sin-deviation" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="sc admonition">
@@ -623,8 +630,8 @@ Again let us try our best to understand what is going on without using the <a cl
 <span class="eqno">(74)<a class="headerlink" href="#equation-eq-onepole" title="Permalink to this equation">#</a></span>\[y[n] = (1 - |\alpha|) \cdot x[n] + \alpha \cdot y[n-1]\]</div>
 <p>with <span class="math notranslate nohighlight">\(-1 \leq \alpha \leq 1\)</span>.
 I assume</p>
-<div class="amsmath math notranslate nohighlight" id="equation-5160f9e6-3799-4a6f-b4cf-561c1cbaf6b0">
-<span class="eqno">(75)<a class="headerlink" href="#equation-5160f9e6-3799-4a6f-b4cf-561c1cbaf6b0" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-01984977-1856-4264-a0f2-99c4b8e54085">
+<span class="eqno">(75)<a class="headerlink" href="#equation-01984977-1856-4264-a0f2-99c4b8e54085" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y[0] = (1 - |\alpha|) \cdot x[0]
 \end{equation}\]</div>
 <p>holds. <span class="math notranslate nohighlight">\(y\)</span> is the resulting signal and <span class="math notranslate nohighlight">\(x\)</span> the input signal of <a class="reference external" href="https://doc.sccode.org/Classes/OnePole.html">OnePole</a>.
@@ -636,8 +643,8 @@ Let us assume <span class="math notranslate nohighlight">\(1 \geq \alpha \geq 0\
 <span class="eqno">(77)<a class="headerlink" href="#equation-eq-onepole3" title="Permalink to this equation">#</a></span>\[    y[i] = y[i-1] + \beta \cdot (x[i] - y[i-1])\]</div>
 <p>with <span class="math notranslate nohighlight">\(\beta = 1-\alpha\)</span>.
 If <span class="math notranslate nohighlight">\(\beta\)</span> is small, (<span class="math notranslate nohighlight">\(\alpha\)</span> is large respectively), then output samples <span class="math notranslate nohighlight">\(y[0], \ldots y[n]\)</span> respond more slowly to a change in the input samples <span class="math notranslate nohighlight">\(x[0], \ldots x[n]\)</span>. For example,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-fefc0b45-1a1d-4384-8087-3ccb48249a58">
-<span class="eqno">(78)<a class="headerlink" href="#equation-fefc0b45-1a1d-4384-8087-3ccb48249a58" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-6a97bbaf-8eb7-4135-9189-9861a19d4f4c">
+<span class="eqno">(78)<a class="headerlink" href="#equation-6a97bbaf-8eb7-4135-9189-9861a19d4f4c" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \begin{split}
 y[2] &amp; = y[1] + \beta \cdot (x[2] - y[1]) \\
   &amp; = x[2] \cdot \beta + x[1] \cdot (\beta - \beta^2) + x[0] \cdot (\beta - 2\beta^2 + \beta^3)\\
@@ -646,8 +653,8 @@ y[2] &amp; = y[1] + \beta \cdot (x[2] - y[1]) \\
 \end{split}
 \end{equation}\]</div>
 <p>and in general we get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ed94ed73-4edb-43ac-b3f3-f5eece4b3978">
-<span class="eqno">(79)<a class="headerlink" href="#equation-ed94ed73-4edb-43ac-b3f3-f5eece4b3978" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-c7612b78-699e-40af-9481-6ca3c81ba46a">
+<span class="eqno">(79)<a class="headerlink" href="#equation-c7612b78-699e-40af-9481-6ca3c81ba46a" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \begin{split}
 y[i] = (1-\alpha) \cdot \sum\limits_{k=0}^{i} \alpha^{i-k} \cdot x[k].
 \end{split}

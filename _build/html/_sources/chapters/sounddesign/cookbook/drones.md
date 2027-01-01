@@ -116,12 +116,18 @@ SynthDef(\space, {
 
     // smear the sound before it enters the hall
     wet = HPF.ar(dry, 50);
-    [0.0137, 0.0211, 0.0329].do({ |time| wet = AllpassN.ar(wet, 0.05, time * [1, 1.09], 0.4) });
+    [0.0137, 0.0211, 0.0329].do({ 
+        |time| wet = AllpassN.ar(wet, 0.05, time * [1, 1.09], 0.4)
+     });
 
     // eight walls, moving a tiny bit
     times = [0.0531, 0.0619, 0.0737, 0.0797, 0.0893, 0.0971, 0.1087, 0.1193];
     tank = LocalIn.ar(8) + (wet ! 4).flat;
-    tank = DelayC.ar(tank, 0.2, times + SinOsc.kr({ Rand(0.1, 0.4) } ! 8, 0, 0.0003) - ControlDur.ir);
+    tank = DelayC.ar(
+        tank, 
+        0.2, 
+        times + SinOsc.kr({ Rand(0.1, 0.4) } ! 8, 0, 0.0003) - ControlDur.ir);
+    
     tank = LPF.ar(tank, bright) * (0.001 ** (times / decay));
     LocalOut.ar(tank - (tank.sum / 4));
 
@@ -242,18 +248,31 @@ It is the same technique as in overtone singing: the pitch stays, but a melody o
 ```isc
 (
 SynthDef(\droneSaws, {
-    arg out = 0, freq = 55, bright = 1, attack = 6, release = 8, gate = 1, amp = 0.2;
+    arg out = 0, 
+        freq = 55, 
+        bright = 1,
+        attack = 6, 
+        release = 8, 
+        gate = 1, 
+        amp = 0.2;
     var sig, env;
     sig = [1/2, 1, 1, 3/2, 2, 3, 4].collect({ |ratio|
         var pitch = freq * ratio * LFNoise2.kr(Rand(0.05, 0.2), 0.07).midiratio;
         var voice = Saw.ar(pitch * [1, 1.003]).sum;
         var harmonic = LFNoise2.kr(Rand(0.06, 0.2)).exprange(1.5, 12) * bright;
         voice = RLPF.ar(voice, (pitch * harmonic).clip(40, 9000), 0.15);
-        voice = voice * LFNoise1.kr(Rand(0.05, 0.15)).range(0.2, 1) / ratio.max(1).sqrt;
+        voice = 
+            voice * 
+            LFNoise1.kr(Rand(0.05, 0.15)).range(0.2, 1) / 
+            ratio.max(1).sqrt;
         Pan2.ar(voice, LFNoise1.kr(0.1, 0.8));
     }).sum;
     sig = (sig * 0.4).tanh;
-    env = EnvGen.kr(Env.asr(attack, 1, release, \sine), gate, doneAction: Done.freeSelf);
+    env = EnvGen.kr(
+        Env.asr(attack, 1, release, \sine), 
+        gate, 
+        doneAction: Done.freeSelf
+    );
     Out.ar(out, sig * env * amp);
 }).add;
 )
@@ -353,7 +372,13 @@ Each of the 16 filters has its own noise, its own place, and its own slow breath
 ```isc
 (
 SynthDef(\breath, {
-    arg out = 0, freq = 55, width = 0.004, attack = 6, release = 8, gate = 1, amp = 0.2;
+    arg out = 0, 
+        freq = 55, 
+        width = 0.004, 
+        attack = 6, 
+        release = 8, 
+        gate = 1, 
+        amp = 0.2;
     var ratios, sig, env;
     ratios = [1, 2, 2.997, 3, 4, 4.01, 5, 6, 7, 8, 9, 10.02, 12, 14, 16, 18];
     sig = ratios.collect({ |ratio|
@@ -361,7 +386,13 @@ SynthDef(\breath, {
         var breath = LFNoise2.kr(Rand(0.08, 0.25)).range(0, 1).squared;
         Pan2.ar(pipe, Rand(-0.9, 0.9), breath / (ratio ** 0.3));
     }).sum * 7;
-    env = EnvGen.kr(Env.asr(attack, 1, release, \sine), gate, doneAction: Done.freeSelf);
+
+    env = EnvGen.kr(
+        Env.asr(attack, 1, release, \sine), 
+        gate, 
+        doneAction: Done.freeSelf
+    );
+
     Out.ar(out, sig * env * amp);
 }).add;
 )
@@ -395,7 +426,14 @@ If you want to know why this does not explode: the $\tanh$ function never return
 ```isc
 (
 SynthDef(\wall, {
-    arg out = 0, freq = 55, drive = 5, feedback = 0.3, attack = 0.05, release = 6, gate = 1, amp = 0.2;
+    arg out = 0, 
+        freq = 55, 
+        drive = 5, 
+        feedback = 0.3, 
+        attack = 0.05, 
+        release = 6, 
+        gate = 1, 
+        amp = 0.2;
     var strings, howl, amplifier, sig, env;
 
     strings = [1, 3/2, 2].collect({ |ratio|
@@ -404,8 +442,19 @@ SynthDef(\wall, {
     strings = strings * EnvGen.kr(Env([0, 1, 0.5], [0.01, 10], -2));
 
     // the howling changes to another harmonic from time to time
-    howl = DelayC.ar(LocalIn.ar(2), 0.05, LFNoise1.kr([0.05, 0.07]).range(0.006, 0.009));
-    howl = BPF.ar(howl, freq * TChoose.kr(Dust.kr(0.25), [4, 6, 8, 9, 12]).lag(0.5), 0.05);
+    howl = DelayC.ar(
+        LocalIn.ar(2), 
+        0.05, 
+        LFNoise1.kr([0.05, 0.07]).range(0.006, 0.009)
+    );
+    howl = BPF.ar(
+        howl, 
+        freq * TChoose.kr(
+            Dust.kr(0.25),
+            [4, 6, 8, 9, 12]
+        ).lag(0.5),
+        0.05
+    );
 
     amplifier = ((strings * 0.5) + (howl * feedback)) * drive;
     amplifier = LeakDC.ar((amplifier + 0.2).tanh);
@@ -413,7 +462,13 @@ SynthDef(\wall, {
 
     // the loudspeaker does not reproduce very low and very high frequencies
     sig = LPF.ar(LPF.ar(HPF.ar(amplifier, 60), 3500), 5000);
-    env = EnvGen.kr(Env.asr(attack, 1, release, \sine), gate, doneAction: Done.freeSelf);
+
+    env = EnvGen.kr(
+        Env.asr(attack, 1, release, \sine), 
+        gate, 
+        doneAction: Done.freeSelf
+    );
+
     Out.ar(out, sig * env * amp);
 }).add;
 )
@@ -444,7 +499,13 @@ You can regard it as the acoustic version of the endless staircases of M. C. Esc
 ```isc
 (
 SynthDef(\rise, {
-    arg out = 0, seconds = 12, direction = 1, attack = 6, release = 8, gate = 1, amp = 0.2;
+    arg out = 0, 
+        seconds = 12, 
+        direction = 1, 
+        attack = 6, 
+        release = 8, 
+        gate = 1, 
+        amp = 0.2;
     var num = 9, position, sig, env;
 
     // each voice travels from 0 to 1, "seconds" is the time per octave
@@ -457,7 +518,12 @@ SynthDef(\rise, {
         SinOsc.ar(freq * [1, 3/2] * [0.999, 1.001]) * volume;
     }).sum;
     sig = [sig[0] + (sig[1] * 0.5), sig[0] * 0.5 + sig[1]] * 0.3;
-    env = EnvGen.kr(Env.asr(attack, 1, release, \sine), gate, doneAction: Done.freeSelf);
+
+    env = EnvGen.kr(
+        Env.asr(attack, 1, release, \sine), 
+        gate, 
+        doneAction: Done.freeSelf
+    );
     Out.ar(out, sig * env * amp);
 }).add;
 )
@@ -523,7 +589,13 @@ Since there is a lot of duplicated code we can simplify its implementation:
 ({
     h={|f| 1-LFTri.ar(f)};
     l={|s,e| Line.ar(s,e,1200,1,0,2)};
-    FreeVerb.ar(h.(l.(147,5147))*h.(l.(1117,17))*h.(100)*h.([55,55.1])*0.05,0.7,1);
+    FreeVerb.ar(
+        h.(l.(147,5147)) *
+        h.(l.(1117,17)) *
+        h.(100) *
+        h.([55,55.1]) *
+        0.05,0.7
+    ,1);
 }.play;
 )
 ```
@@ -622,7 +694,12 @@ Their frequencies are multiples of 55 Hz, so they form a pure chord again:
 fork {
     s.sync;
     [1, 3/2, 2, 3, 5].do {|ratio|
-        Synth(\vosc, [\freq, 55 * ratio, \buf, ~buffers[0].bufnum, \numBufs, n, \amp, 0.2 / ratio.sqrt]);
+        Synth(\vosc, [
+            \freq, 55 * ratio, 
+            \buf, ~buffers[0].bufnum, 
+            \numBufs, n, 
+            \amp, 0.2 / ratio.sqrt]
+        );
         3.wait;
     }
 }
@@ -644,8 +721,25 @@ The form is a single arch of a little more than a minute: wind, warmth, strings,
 (
 var d = 36.7;  // D1
 Ptpar([
-    0, Pbind(\instrument, \breath, \freq, d * 2, \dur, Pseq([62]), \legato, 1, \attack, 8, \release, 10, \amp, 0.2),
-    8, Pbind(\instrument, \droneSaws, \freq, d * 2, \dur, Pseq([48]), \legato, 1, \attack, 14, \release, 12, \bright, 0.7, \amp, 0.2),
+    0, Pbind(
+        \instrument, \breath, 
+        \freq, d * 2, 
+        \dur, Pseq([62]), 
+        \legato, 1, 
+        \attack, 8, 
+        \release, 10, 
+        \amp, 0.2
+    ),
+    8, Pbind(
+        \instrument, \droneSaws, 
+        \freq, d * 2, 
+        \dur, Pseq([48]), 
+        \legato, 1, 
+        \attack, 14, 
+        \release, 12, 
+        \bright, 0.7, 
+        \amp, 0.2
+    ),
     18, Pbind(
         \instrument, \tanpura,
         \freq, d * 4 * Pseq([3/4, 1, 1, 1/2], 8),
@@ -653,8 +747,25 @@ Ptpar([
         \dur, Pseq([1.3, 1.1, 1.1, 2], inf) * Pwhite(0.97, 1.03),
         \amp, Pseg([0.05, 0.22, 0.22, 0.05], [12, 18, 14])
     ),
-    30, Pbind(\instrument, \wall, \freq, d, \dur, Pseq([16]), \legato, 1, \attack, 10, \release, 12, \feedback, 0.4, \amp, 0.09),
-    34, Pbind(\instrument, \rise, \seconds, 14, \dur, Pseq([14]), \legato, 1, \attack, 8, \release, 10, \amp, 0.08)
+    30, Pbind(
+        \instrument, \wall, 
+        \freq, d, 
+        \dur, Pseq([16]), 
+        \legato, 1, 
+        \attack, 10, 
+        \release, 12, 
+        \feedback, 0.4, 
+        \amp, 0.09
+    ),
+    34, Pbind(
+        \instrument, \rise, 
+        \seconds, 14, 
+        \dur, Pseq([14]), 
+        \legato, 1, 
+        \attack, 8, 
+        \release, 10, 
+        \amp, 0.08
+    )
 ]).play(TempoClock(1));
 )
 ```

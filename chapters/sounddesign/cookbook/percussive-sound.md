@@ -114,7 +114,10 @@ Let's start with a ``WhiteNoise`` and let us control the release and a low pass 
 (fork{
     loop{
     {
-        var env = Env.perc(0.00001, MouseY.kr(1, 0.1, 1)).ar(doneAction:Done.freeSelf);
+        var env = Env.perc(
+            0.00001, 
+            MouseY.kr(1, 0.1, 1)
+        ).ar(doneAction:Done.freeSelf);
         var sig = LPF.ar(WhiteNoise.ar(1), MouseX.kr(200,20000, 1));
         (sig * env * 0.5)!2;
     }.play;
@@ -242,7 +245,12 @@ Ndef(\bell_physical, {
     var chime, freqSpecs, sig, sigBurst, totalHarm = 10;
     var envBurst, burstLength = 0.0001;
 
-    envBurst = EnvGen.kr(Env.perc(attackTime: 0, releaseTime: burstLength), gate: Impulse.kr(1));
+    envBurst = EnvGen.kr(
+        Env.perc(
+            attackTime: 0, 
+            releaseTime: burstLength), 
+        gate: Impulse.kr(1)
+    );
     sigBurst = PinkNoise.ar() * envBurst; // scale factor multiplied by all frequencies at init time
 
     freqSpecs = `[
@@ -297,7 +305,10 @@ SynthDef(\tom, {
         SinOsc.ar(freq * ratio * tension) * env * (vel ** (i * 0.3)) / (i + 1);
     }).sum;
 
-    stick = LPF.ar(PinkNoise.ar(1), 1000 + (4000 * vel)) * EnvGen.ar(Env.perc(0.001, 0.03));
+    stick = 
+        LPF.ar(PinkNoise.ar(1), 1000 + (4000 * vel)) * 
+        EnvGen.ar(Env.perc(0.001, 0.03));
+
     sig = (body + (stick * vel)) * vel * 0.6;
 
     DetectSilence.ar(sig, doneAction: Done.freeSelf);
@@ -341,7 +352,11 @@ SynthDef(\bd, {
     var pitch, body, noise, sig;
     pitch = tune * (1 + (sweep * EnvGen.ar(Env.perc(0, 0.09, curve: -7))));
     body = SinOsc.ar(pitch) * EnvGen.ar(Env.perc(0.001, decay, curve: -3));
-    noise = HPF.ar(WhiteNoise.ar(1), 1500) * EnvGen.ar(Env.perc(0.0005, 0.012)) * click * 0.4;
+    noise = 
+        HPF.ar(WhiteNoise.ar(1), 1500) * 
+        EnvGen.ar(Env.perc(0.0005, 0.012)) * 
+        click * 0.4;
+
     sig = ((body * 1.8) + noise).tanh * vel;
     DetectSilence.ar(sig, doneAction: Done.freeSelf);
     Out.ar(out, (sig * amp)!2);
@@ -496,9 +511,16 @@ A band-pass filter around 1200 Hz gives us the typical sound of hollow hands:
 SynthDef(\cp, {
     arg out = 0, vel = 1, decay = 0.2, amp = 0.5;
     var hands, room, sig;
-    hands = EnvGen.ar(Env([0, 1, 0, 0.8, 0, 0.9, 0], [0.001, 0.01, 0.001, 0.012, 0.001, 0.02], -3));
+    hands = EnvGen.ar(Env(
+        [0, 1, 0, 0.8, 0, 0.9, 0],
+        [0.001, 0.01, 0.001, 0.012, 0.001, 0.02], 
+    -3));
     room = EnvGen.ar(Env([0, 0, 0.5, 0], [0.024, 0.001, decay], -4));
-    sig = BPF.ar(WhiteNoise.ar(1!2), 1200, 0.6) + BPF.ar(WhiteNoise.ar(0.4!2), 3500, 0.5);
+
+    sig = 
+        BPF.ar(WhiteNoise.ar(1!2), 1200, 0.6) + 
+        BPF.ar(WhiteNoise.ar(0.4!2), 3500, 0.5);
+
     sig = sig * (hands + room) * vel * 1.4;
     DetectSilence.ar(sig.sum + Impulse.ar(0), doneAction: Done.freeSelf);
     Out.ar(out, sig * amp);
@@ -573,14 +595,46 @@ Two changes bring it to life:
 (
 var swing = 0.04;
 Ppar([
-    ~beat.(\hh, "8363836383638363" ++ "83638363836383.." ++ "8363836383638363" ++ "83638363........", 0.6, swing),
-    ~beat.(\hh, "................" ++ "..............8." ++ "................" ++ "................", 0.6, swing,
+    ~beat.(\hh, 
+        "8363836383638363" ++ 
+        "83638363836383.." ++ 
+        "8363836383638363" ++ 
+        "83638363........", 0.6, swing),
+   
+    ~beat.(\hh, 
+        "................" ++ 
+        "..............8." ++ 
+        "................" ++ 
+        "................", 0.6, swing,
         [\decay, 0.8, \legato, 2]),
-    ~beat.(\sd, "....9..2.2..9..." ++ "....9..2.2..9..2" ++ "....9..2.2..9..." ++ "....9..2........", 0.45, swing),
-    ~beat.(\cp, "................" ++ "............7..." ++ "................" ++ "....7...........", 0.3, swing),
-    ~beat.(\bd, "9......6..9....." ++ "9......6..9..5.." ++ "9......6..9....." ++ "9......6..9...9.", 0.6, swing),
-    ~beat.(\tom, "................" ++ "................" ++ "................" ++ "........8.67.859", 0.45, swing,
-        [\freq, Pseries(330, -4, 64), \pan, Pseg([-0.5, -0.5, 0.5], [12, 4])])
+
+    ~beat.(\sd, 
+        "....9..2.2..9..." ++ 
+        "....9..2.2..9..2" ++ 
+        "....9..2.2..9..." ++ 
+        "....9..2........", 0.45, swing),
+
+    ~beat.(\cp, 
+        "................" ++ 
+        "............7..." ++ 
+        "................" ++ 
+        "....7...........", 0.3, swing),
+
+    ~beat.(\bd, 
+        "9......6..9....." ++ 
+        "9......6..9..5.." ++ 
+        "9......6..9....." ++ 
+        "9......6..9...9.", 0.6, swing),
+    
+    ~beat.(\tom, 
+        "................" ++ 
+        "................" ++ 
+        "................" ++ 
+        "........8.67.859", 0.45, swing,
+        [
+            \freq, Pseries(330, -4, 64), 
+            \pan, Pseg([-0.5, -0.5, 0.5], [12, 4])]
+    )
 ], 2).play(TempoClock(92/60));
 )
 ```
@@ -601,6 +655,7 @@ house           hh  "..9...9...9...9."      drum and bass   hh  "8.6.8.6.8.6.8.6
 
 Some ideas to go on:
 
++ Read about meter, syncopation, swing, and Euclidean rhythms in the section [Rhythm](sec-rhythm), which plays this drum kit.
 + Let chance decide about the ghost notes: replace some digits by random numbers, or generate the whole grid by a [Markov chain](../../composing/algorithmic-composition/2-markov-chains.md).
 + Put a [bass line](sec-basses-leads) on top. Bass and kick are friends if they do not play the same frequencies at the same time.
 + Tune the drums to the key of your piece. Especially the kick and the toms profit from it.

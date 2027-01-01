@@ -472,11 +472,24 @@ Since a mandolin has *pairs* of strings, the two delay lines are slightly detune
 ```isc
 (
 SynthDef(\supermandolin, {
-    var freq = \freq.kr(440), sustain = \sustain.kr(1), spread = \spread.kr(0.2) / 100;
+    var freq = \freq.kr(440), 
+        sustain = \sustain.kr(1), 
+        spread = \spread.kr(0.2) / 100;
     var env, pluck, sound;
-    env = EnvGen.ar(Env.linen(0.002, 0.996, 0.002, 1, -3), timeScale: sustain, doneAction: 2);
-    pluck = Decay.ar(Impulse.ar(0, 0, 0.1), 0.1 * freq.cpsmidi / 69) * WhiteNoise.ar;
-    sound = CombL.ar(pluck, 0.05, freq.reciprocal * [1 - spread, 1 + spread], sustain).sum;
+    env = EnvGen.ar(
+        Env.linen(0.002, 0.996, 0.002, 1, -3), 
+        timeScale: sustain, 
+        doneAction: 2
+    );
+    pluck = Decay.ar(
+        Impulse.ar(0, 0, 0.1), 
+        0.1 * freq.cpsmidi / 69
+    ) * WhiteNoise.ar;
+    sound = CombL.ar(
+        pluck, 
+        0.05, 
+        freq.reciprocal * [1 - spread, 1 + spread], sustain
+    ).sum;
     Out.ar(\out.kr(0), Pan2.ar(sound, \pan.kr(0), env * \amp.kr(1)));
 }).add;
 )
@@ -486,7 +499,13 @@ SynthDef(\supermandolin, {
 (
 Pbind(
     \instrument, \supermandolin,
-    \midinote, Pseq([[45, 57], 64, 69, 72, 71, 69, 64, 60, [43, 55], 62, 67, 71, 69, 67, 62, 59, [45, 52, 57, 60, 64]]),
+    \midinote, Pseq([
+        [45, 57], 
+        64, 69, 72, 71, 69, 64, 60, 
+        [43, 55], 
+        62, 67, 71, 69, 67, 62, 59, 
+        [45, 52, 57, 60, 64]]
+    ),
     \dur, Pseq([Pseq([0.22], 16), 2]),
     \sustain, 1.5,
     \strum, 0.02,
@@ -510,15 +529,30 @@ So the timbre stays the same for all notes, but high notes wobble faster than lo
 ```isc
 (
 SynthDef(\supersquare, {
-    var freq = \freq.kr(440), sustain = \sustain.kr(1), decay = \decay.kr(0), voice = \voice.kr(0.5);
+    var freq = \freq.kr(440), 
+        sustain = \sustain.kr(1), 
+        decay = \decay.kr(0), 
+        voice = \voice.kr(0.5);
     var env, low, high, sound;
     env = EnvGen.ar(
-        Env.pairs([[0, 0], [0.05, 1], [0.2, 1 - decay], [0.95, 1 - decay], [1, 0]], -3),
+        Env.pairs([
+            [0, 0], 
+            [0.05, 1], 
+            [0.2, 1 - decay], 
+            [0.95, 1 - decay], 
+            [1, 0]
+        ], -3),
         timeScale: sustain, doneAction: 2);
     low = min(freq * 10 * \pitch1.kr(1), 18000);
     high = min(low * (\lfo.kr(1) + 1), 18000);
-    sound = (0.7 * Pulse.ar(freq, voice)) + (0.3 * Pulse.ar(freq / (2 ** (\semitone.kr(12) / 12)), voice));
-    sound = MoogFF.ar(sound, SinOsc.ar(freq / 64 * \rate.kr(1)).range(low, high), \resonance.kr(0.2) * 4);
+    sound = 
+        (0.7 * Pulse.ar(freq, voice)) + 
+        (0.3 * Pulse.ar(freq / (2 ** (\semitone.kr(12) / 12)), voice));
+    sound = MoogFF.ar(
+        sound, 
+        SinOsc.ar(freq / 64 * \rate.kr(1)).range(low, high), 
+        \resonance.kr(0.2) * 4
+    );
     sound = sound.tanh * 2;
     Out.ar(\out.kr(0), Pan2.ar(sound, \pan.kr(0), env * \amp.kr(1)));
 }).add;
@@ -557,14 +591,37 @@ A higher ``\velocity`` makes the sound mainly brighter, not louder.
 ```isc
 (
 SynthDef(\supervibe, {
-    var freq = \freq.kr(440), sustain = \sustain.kr(1), velocity = \velocity.kr(1), damp = exp(\decay.kr(0).neg);
+    var freq = \freq.kr(440), 
+        sustain = \sustain.kr(1), 
+        velocity = \velocity.kr(1), 
+        damp = exp(\decay.kr(0).neg);
     var env, tremolo, decays, sound, mallet;
-    env = EnvGen.ar(Env.linen(0.001, 0.998, 0.001), timeScale: sustain, doneAction: 2);
-    tremolo = SinOsc.kr(\modfreq.kr(7), Rand(0, 2pi)).range(1 - ([0.5, 0.3, 0.3, 0.5] * \modamp.kr(1)), 1);
+    env = EnvGen.ar(
+        Env.linen(0.001, 0.998, 0.001), 
+        timeScale: sustain, 
+        doneAction: 2
+    );
+    tremolo = SinOsc.kr(
+        \modfreq.kr(7), 
+        Rand(0, 2pi)).range(1 - ([0.5, 0.3, 0.3, 0.5] * \modamp.kr(1)), 
+        1
+    );
     decays = [1, 0.7 * damp, 0.5 * damp, 0.4 * damp];
-    sound = SinOsc.ar(freq * [1, 4, 10, 13.75]) * [1, 1.1 * velocity, 0.6 * velocity.squared, 0.5 * velocity] * 0.3;
-    sound = sound * XLine.ar(1e-6, 1, 1 / (freq * [1, 4, 10, 13.75])) * XLine.ar(1, 1e-6, decays * 4 * sustain) * tremolo;
-    mallet = SinOsc.ar(freq * [19.2, 20, 21.2]) * XLine.ar(0.3 * (velocity + 1e-6), 1e-6, 0.02);
+
+    sound = 
+        SinOsc.ar(freq * [1, 4, 10, 13.75]) * 
+        [1, 1.1 * velocity, 0.6 * velocity.squared, 0.5 * velocity] * 
+        0.3;
+
+    sound = 
+        sound * 
+        XLine.ar(1e-6, 1, 1 / (freq * [1, 4, 10, 13.75])) * 
+        XLine.ar(1, 1e-6, decays * 4 * sustain) * tremolo;
+
+    mallet = 
+        SinOsc.ar(freq * [19.2, 20, 21.2]) * 
+        XLine.ar(0.3 * (velocity + 1e-6), 1e-6, 0.02);
+
     sound = sound.sum + mallet.sum;
     Out.ar(\out.kr(0), Pan2.ar(sound, \pan.kr(0), env * \amp.kr(1)));
 }).add;
@@ -575,7 +632,15 @@ SynthDef(\supervibe, {
 (
 Pbind(
     \instrument, \supervibe,
-    \midinote, Pseq([[57, 64, 67, 72], 76, 74, 72, [55, 62, 65, 71], 74, 71, 67, [53, 60, 64, 69], 72, 69, 64, [52, 59, 62, 67, 72]]),
+    \midinote, Pseq([
+        [57, 64, 67, 72], 
+        76, 74, 72, 
+        [55, 62, 65, 71], 
+        74, 71, 67, 
+        [53, 60, 64, 69], 
+        72, 69, 64, 
+        [52, 59, 62, 67, 72]
+    ]),
     \dur, Pseq([Pseq([0.6, 0.3, 0.3, 0.6], 3), 3]),
     \sustain, 3,
     \velocity, Pwhite(0.4, 0.9),
@@ -626,8 +691,20 @@ SynthDef(\superhammond, {
     amps = 2 ** (amps - [0, 0, 0, 0, 0, 0, 0.5, 1, 1.5] - 8);
 
     click = WhiteNoise.ar(1) * XLine.ar(1, 1e-6, 0.1);
-    sound = 0.5 * SinOsc.ar(freqs * (2 * click + 1), { Rand(0, 2pi) } ! 9, amps / amps.sum).sum;
-    sound = sound + BAllPass.ar(sound, 1000 * LFTri.kr(\vrate.kr(7), 0, \vibrato.kr(0.5) / 2, 1));
+    sound = 0.5 * SinOsc.ar(
+        freqs * (2 * click + 1), 
+        { Rand(0, 2pi) } ! 9, amps / amps.sum
+    ).sum;
+    
+    sound = 
+        sound + 
+        BAllPass.ar(
+            sound,
+            1000 * LFTri.kr(
+                \vrate.kr(7), 
+                0, 
+                \vibrato.kr(0.5) / 2, 1)
+            );
     Out.ar(\out.kr(0), Pan2.ar(sound, \pan.kr(0), env * \amp.kr(1)));
 }).add;
 )
@@ -639,7 +716,11 @@ The same three chords with the settings 1 (tibia), 6 (jazz), and 7 (full shout):
 (
 Pbind(
     \instrument, \superhammond,
-    \midinote, Pseq([[45, 60, 64, 67], [50, 60, 65, 69], [40, 59, 62, 68]], 3),
+    \midinote, Pseq([
+        [45, 60, 64, 67], 
+        [50, 60, 65, 69], 
+        [40, 59, 62, 68]], 3
+    ),
     \voice, Pdup(3, Pseq([1, 6, 7])),
     \dur, Pseq([0.6, 0.6, 1.2], 3),
     \legato, 0.9,
@@ -666,13 +747,24 @@ At the end, two equalizers emphasize the high frequencies, and two moving delay 
 ```isc
 (
 SynthDef(\superhoover, {
-    var freq = \freq.kr(440), sustain = \sustain.kr(1), decay = \decay.kr(0);
+    var freq = \freq.kr(440), 
+        sustain = \sustain.kr(1), 
+        decay = \decay.kr(0);
     var env, glide, width, sound;
     env = EnvGen.ar(
-        Env.pairs([[0, 0], [0.03, 1], [0.2, 1 - decay], [0.95, 1 - decay], [1, 0]], -1),
+        Env.pairs([
+            [0, 0], 
+            [0.03, 1], 
+            [0.2, 1 - decay], 
+            [0.95, 1 - decay], 
+            [1, 0]],
+         -1),
         timeScale: sustain, doneAction: 2);
     glide = EnvGen.ar(Env.perc(0.05, 0.3, 1, \lin), timeScale: sustain) * (\slide.kr(0) / -4) + 1;
-    freq = freq * glide * SinOsc.kr([2.94, 3.0, 3.07], [3.0, 5.5, 1.2]).exprange(0.995, 1.005);
+    freq = 
+        freq * 
+        glide * 
+        SinOsc.kr([2.94, 3.0, 3.07], [3.0, 5.5, 1.2]).exprange(0.995, 1.005);
 
     width = SinOsc.kr([1.3, 2.9, 4.4]).range(1/8, 7/8);
     sound = LFSaw.ar(freq * [0.25, 0.5, 1], [1, 1.01, 1.02]).range(0, 1);
@@ -682,7 +774,14 @@ SynthDef(\superhoover, {
 
     sound = BPeakEQ.ar(sound, 6000, 1, 3);
     sound = BPeakEQ.ar(sound, 3500, 1, 6);
-    sound = sound.dup + CombC.ar(sound.dup, 1/200, SinOsc.kr(3, [0.5pi, 1.5pi]).range(1/300, 1/200), 0);
+    sound = 
+        sound.dup + 
+        CombC.ar(
+            sound.dup, 
+            1/200, 
+            SinOsc.kr(3, [0.5pi, 1.5pi]).range(1/300, 1/200),
+            0
+        );
     sound = LeakDC.ar(sound) * 1.4;
     Out.ar(\out.kr(0), Balance2.ar(sound[0], sound[1], \pan.kr(0), env * \amp.kr(1)));
 }).add;
@@ -719,10 +818,19 @@ For higher values of ``\voice`` the comparison waves get faster, and the sound b
 ```isc
 (
 SynthDef(\supercomparator, {
-    var freq = \freq.kr(440), sustain = \sustain.kr(1), decay = \decay.kr(0), lfo = \lfo.kr(1);
+    var freq = \freq.kr(440), 
+        sustain = \sustain.kr(1), 
+        decay = \decay.kr(0), 
+        lfo = \lfo.kr(1);
     var env, wave, speeds, sound, cutoff;
     env = EnvGen.ar(
-        Env.pairs([[0, 0], [0.05, 1], [0.2, 1 - decay], [0.95, 1 - decay], [1, 0]], -3),
+        Env.pairs([
+            [0, 0], 
+            [0.05, 1], 
+            [0.2, 1 - decay], 
+            [0.95, 1 - decay], 
+            [1, 0]], 
+        -3),
         timeScale: sustain, doneAction: 2);
     wave = VarSaw.ar(freq, 0, Line.ar(0, 1, sustain));
     speeds = [
@@ -730,9 +838,25 @@ SynthDef(\supercomparator, {
         19.462, 22.003, 24.888, 25.991, 26.085, 30.509, 33.608, 35.081
     ] ** (\voice.kr(0.5) / 5);
     sound = Splay.ar(wave > LFTri.ar(speeds));
-    cutoff = (\pitch1.kr(1) * 4 * freq) + SinOsc.ar(freq / 64 * \rate.kr(1), 0, lfo * freq / 2) + LFNoise2.ar(1, lfo * freq);
-    sound = MoogFF.ar(LeakDC.ar(sound), cutoff.clip(20, 18000), \resonance.kr(0.5) * 4) * 0.5;
-    Out.ar(\out.kr(0), Balance2.ar(sound[0], sound[1], \pan.kr(0), env * \amp.kr(1)));
+
+    cutoff = 
+        (\pitch1.kr(1) * 4 * freq) + 
+        SinOsc.ar(freq / 64 * \rate.kr(1), 0, lfo * freq / 2) + 
+        LFNoise2.ar(1, lfo * freq);
+
+    sound = MoogFF.ar(
+        LeakDC.ar(sound), 
+        cutoff.clip(20, 18000), 
+        \resonance.kr(0.5) * 4
+    ) * 0.5;
+
+    Out.ar(
+        \out.kr(0), 
+        Balance2.ar(sound[0], 
+        sound[1], 
+        \pan.kr(0), 
+        env * \amp.kr(1))
+    );
 }).add;
 )
 ```
@@ -741,7 +865,12 @@ SynthDef(\supercomparator, {
 (
 Pbind(
     \instrument, \supercomparator,
-    \midinote, Pseq([[45, 57, 60, 64], [41, 57, 60, 65], [48, 55, 64, 67], [43, 55, 59, 62]]),
+    \midinote, Pseq([
+        [45, 57, 60, 64], 
+        [41, 57, 60, 65], 
+        [48, 55, 64, 67], 
+        [43, 55, 59, 62]
+    ]),
     \voice, Pseq([0.5, 0.5, 4, 8]),
     \dur, 2,
     \legato, 1,
@@ -765,11 +894,19 @@ So the waves slowly drift apart, some partials cancel each other out, others ret
 ```isc
 (
 SynthDef(\superzow, {
-    var freq = \freq.kr(440), sustain = \sustain.kr(1), decay = \decay.kr(0);
+    var freq = \freq.kr(440), 
+        sustain = \sustain.kr(1), 
+        decay = \decay.kr(0);
     var slide = \slide.kr(1), spread = \spread.kr(1) / 100;
     var env, width, waves, sound;
     env = EnvGen.ar(
-        Env.pairs([[0, 0], [0.07, 1], [0.2, 1 - decay], [0.95, 1 - decay], [1, 0]], -1),
+        Env.pairs([
+            [0, 0], 
+            [0.07, 1], 
+            [0.2, 1 - decay], 
+            [0.95, 1 - decay], 
+            [1, 0]], 
+        -1),
         timeScale: sustain, doneAction: 2);
     width = Line.ar(0, 0.5, sustain * 20 / slide);
     waves = VarSaw.ar(freq * [1, 1 + spread, 1 - spread], 0, width);
@@ -807,18 +944,41 @@ Here are six of them in eight bars:
 ```isc
 (
 Ppar([
-    Pbind(\instrument, \superkick, \n, 60, \dur, Pseq([1], 32), \sustain, 0.6, \amp, 0.5),
-    Pbind(\instrument, \superclap, \n, 0, \dur, Pseq([Rest(1), 1], 16), \sustain, 0.5, \amp, 0.5),
-    Pbind(\instrument, \superhat, \n, 5, \dur, Pseq([Rest(0.5), 0.25, 0.25], 32), \sustain, Pseq([0.1, 0.8, 0.3], inf), \amp, 0.2),
+    Pbind(
+        \instrument, \superkick, \n, 60, 
+        \dur, Pseq([1], 32), \sustain, 0.6, \amp, 0.5
+    ),
+    
+    Pbind(
+        \instrument, \superclap, \n, 0, 
+        \dur, Pseq([Rest(1), 1], 16), \sustain, 0.5, \amp, 0.5
+    ),
+    
+    Pbind(
+        \instrument, \superhat, \n, 5, 
+        \dur, Pseq([Rest(0.5), 0.25, 0.25], 32), 
+        \sustain, Pseq([0.1, 0.8, 0.3], inf), 
+        \amp, 0.2
+    ),
+
     Pbind(
         \instrument, \supersquare,
-        \midinote, Pseq([Pseq([33, 33, 45, 33, 43], 4), Pseq([29, 29, 41, 29, 40], 2), Pseq([31, 31, 43, 31, 35], 2)]),
+        \midinote, Pseq(
+            [Pseq([33, 33, 45, 33, 43], 4), 
+            Pseq([29, 29, 41, 29, 40], 2), 
+            Pseq([31, 31, 43, 31, 35], 2)]
+        ),
         \dur, Pseq([0.75, 0.75, 0.5, 1, 1], inf),
         \pitch1, 0.35, \resonance, 0.4, \decay, 0.5, \legato, 0.7, \amp, 0.5
     ),
     Pbind(
         \instrument, \superhammond,
-        \midinote, Pdup(4, Pseq([[57, 60, 64, 67], [57, 60, 64, 67], [57, 60, 65, 69], [55, 59, 62, 69]])),
+        \midinote, Pdup(4, Pseq([
+            [57, 60, 64, 67], 
+            [57, 60, 64, 67], 
+            [57, 60, 65, 69], 
+            [55, 59, 62, 69]
+        ])),
         \dur, Pseq([Rest(0.5), 1.5, 1.75, 4.25], inf),
         \voice, 6, \sustain, 0.2, \amp, 0.22
     ),

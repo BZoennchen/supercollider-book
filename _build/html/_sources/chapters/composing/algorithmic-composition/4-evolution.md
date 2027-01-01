@@ -93,7 +93,9 @@ The closer the notes are to the original, the higher the fitness:
 ~history = ~evolve.(
     population: { { 11.rand } ! 16 } ! 100,
     fitness: { |melody| (melody - ~target).abs.sum.neg },
-    mutate: { |melody| melody.collect({ |note| if(0.03.coin, { 11.rand }, { note }) }) },
+    mutate: { |melody| 
+        melody.collect({ |note| if(0.03.coin, { 11.rand }, { note }) }) 
+    },
     generations: 60
 );
 )

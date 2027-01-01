@@ -71,7 +71,7 @@ const thebe_selector_output = ".output, .cell_output"
     <script>DOCUMENTATION_OPTIONS.pagename = 'chapters/supercollider/synths/2-sc-synths';</script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="Busses" href="3-busses.html" />
+    <link rel="next" title="Envelopes" href="envelopes.html" />
     <link rel="prev" title="Unit Generators" href="1-ugens.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -172,6 +172,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">SuperCollider I</span></p>
 <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../first-sounds.html">First Sounds</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../ecosystem.html">The Ecosystem</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../basics/basics.html">SCLang Basics</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-1"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../basics/1-code-execution.html">Code Execution</a></li>
@@ -188,10 +189,12 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="synths.html">Synthesizers</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-2"><i class="fa-solid fa-chevron-down"></i></label><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="1-ugens.html">Unit Generators</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">SC Synthesizers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="envelopes.html">Envelopes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="3-busses.html">Busses</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../sampling/intro.html">Sampling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging.html">When Something Goes Wrong</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">SuperCollider II</span></p>
 <ul class="nav bd-sidenav">
@@ -266,6 +269,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="../../sounddesign/am.html">Amplitude Modulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../sounddesign/fm.html">Frequency Modulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../sounddesign/wavetable.html">Wavetable Synthesis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/granular.html">Granular Synthesis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../sounddesign/fft.html">FFT Processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../sounddesign/physical-modeling.html">Physical Modeling</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/cookbook/intro.html">Cookbook</a><input class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-11"><i class="fa-solid fa-chevron-down"></i></label><ul>
@@ -288,9 +292,12 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="../../composing/music-theory/3-scales.html">Scales &amp; Keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/music-theory/4-chords.html">Chords</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/music-theory/5-tuning.html">Tuning System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../composing/music-theory/rhythm.html">Rhythm</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/music-theory/6-analysis.html">Analysis</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../composing/loop-to-piece.html">From a Loop to a Piece</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../composing/mixing.html">Mixing and Exporting</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../composing/algorithmic-composition/algorithmic-composition.html">Algorithmic Composition</a><input class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-13"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/algorithmic-composition/1-dice-music.html">Dice Music</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../composing/algorithmic-composition/2-markov-chains.html">Markov Chain Music</a></li>
@@ -620,7 +627,7 @@ Note that if we terminate the server, the <a class="reference external" href="ht
 It is an instance of <a class="reference external" href="https://doc.sccode.org/Reference/Functions.html">Function</a> which details how the unit generators are interconnected, their inputs and outputs, and what parameters are available for external control.</p>
 <p>Let us explore the <code class="docutils literal notranslate"><span class="pre">\sine_beep</span></code> synth defined by <em>unit generator graph function</em>:
 We declare two arguments <code class="docutils literal notranslate"><span class="pre">freq</span></code> and <code class="docutils literal notranslate"><span class="pre">amp</span></code> with default values of <code class="docutils literal notranslate"><span class="pre">440</span></code> and <code class="docutils literal notranslate"><span class="pre">0.5</span></code>, respectively.
-Then we create an <a class="reference internal" href="../../misc/terms.html#sec-envelope"><span class="std std-ref">envelope</span></a> which has a percussive shape.
+Then we create an <a class="reference internal" href="envelopes.html#sec-envelopes"><span class="std std-ref">envelope</span></a> which has a percussive shape.
 The envelope controls the amplitude of our sine wave over time.
 It goes from 0 to 1 to 0 within 0.41 seconds.
 We use <a class="reference internal" href="1-ugens.html#sec-mce"><span class="std std-ref">multichannel expension</span></a> to duplicate the signal.
@@ -821,11 +828,11 @@ Pressing “play” initializes all required ingredients. Pressing “send” wi
       </div>
     </a>
     <a class="right-next"
-       href="3-busses.html"
+       href="envelopes.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Busses</p>
+        <p class="prev-next-title">Envelopes</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
