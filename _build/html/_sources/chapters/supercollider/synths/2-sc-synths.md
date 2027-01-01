@@ -119,7 +119,7 @@ Then we create an [envelope](sec-envelopes) which has a percussive shape.
 The envelope controls the amplitude of our sine wave over time.
 It goes from 0 to 1 to 0 within 0.41 seconds.
 We use [multichannel expension](sec-mce) to duplicate the signal.
-Finally, we send the audio signal ``sig`` to the output bus at channel ``0``.
+Finally, we send the audio signal ``sig`` to the output {term}`bus <Bus>` at channel ``0``.
 Note that ``Out`` will automatically put the second signal to the second output bus, i.e. ``sig[1]``.
 
 In the last executable line, the server **scsynth** executes a ``Synth`` defined by a [SynthDef](https://doc.sccode.org/Classes/SynthDef.html) identified by its name ``\sine_beep`` or ``"sine_beep"``.
@@ -299,3 +299,110 @@ name: fig-ndef-gui
 After executing the code on the left, the popup window on the right will show up.
 Pressing "play" initializes all required ingredients. Pressing "send" will actually create the sound.
 ```
+
+## Exercises
+
+Exercises 1 and 2 use ``\sine_beep`` from the beginning of this page.
+
+1. Play a chord with ``\sine_beep``: three synths at the same time with the midi notes 60, 64, and 67. Choose an amplitude such that the sum does not get too loud.
+2. Copy ``\sine_beep``, call it ``\sine_leak``, and remove the ``doneAction``. Then play it ten times and watch the number of synths at the bottom of the IDE. What happens, and why is it a problem even if you hear nothing?
+3. The following block should define an instrument and play it at once. When you evaluate it for the first time, you will most likely get the error ``SynthDef not found``. When you evaluate it again, it works. Why?
+
+   ```isc
+   (
+   SynthDef(\ping, {
+       var env = Env.perc(0.01, 1).ar(doneAction: Done.freeSelf);
+       Out.ar(0, SinOsc.ar(880) * env * 0.2!2);
+   }).add;
+   Synth(\ping);
+   )
+   ```
+
+4. Design your own instrument ``\bell`` with the arguments ``freq``, ``amp``, and ``rel`` for the length. It should consist of at least two sine waves with different frequencies. Play a low, long note and a high, short one.
+5. Write an instrument ``\drop`` that sounds a little different each time it is played: another pitch and another length. You are not allowed to give it any arguments. Then replace your random unit generators by ``rrand``. What changes?
+6. Write an instrument ``\hum`` that never ends by itself. Use the named controls ``\freq`` and ``\cutoff``, and change both while it sounds. Can you make the pitch glide slowly to its new value?
+
+````{admonition} Solutions
+:class: dropdown
+**1.** Each synth is a process of its own, so we can start as many as we like.
+
+```isc
+(
+[60, 64, 67].do { |note|
+    Synth(\sine_beep, [freq: note.midicps, amp: 0.15]);
+};
+)
+```
+
+**2.** The number grows with each note and never shrinks. The envelope is at 0, so the synths are silent, but the server still calculates all of them. After some hundreds or thousands of notes, the sound begins to crackle. Press ``CMD`` + ``.`` to remove them.
+
+**3.** ``add`` sends the definition to the server, but ``sclang`` does not wait until it has arrived. So ``Synth(\ping)`` comes too early. The second time, the definition of the first time is already there.
+The simplest solution is to evaluate the two steps separately. You can also tell ``sclang`` to wait:
+
+```isc
+(
+fork {
+    SynthDef(\ping, {
+        var env = Env.perc(0.01, 1).ar(doneAction: Done.freeSelf);
+        Out.ar(0, SinOsc.ar(880) * env * 0.2!2);
+    }).add;
+    s.sync;         // wait for the server
+    Synth(\ping);
+};
+)
+```
+
+Be careful when you change the definition in the first version: without waiting, you might hear the *old* sound.
+
+**4.** The factors are no whole numbers, and that makes it sound like metal. The higher sine waves are softer.
+
+```isc
+(
+SynthDef(\bell, {
+    arg freq = 440, amp = 0.2, rel = 2;
+    var sig, env;
+    env = Env.perc(0.005, rel).ar(doneAction: Done.freeSelf);
+    sig = SinOsc.ar(freq) + (SinOsc.ar(freq * 2.76) * 0.5) + (SinOsc.ar(freq * 5.4) * 0.25);
+    Out.ar(0, sig * env * amp!2);
+}).add;
+)
+
+Synth(\bell, [freq: 220, rel: 5]);
+Synth(\bell, [freq: 880, rel: 0.5]);
+```
+
+**5.** ``Rand`` works on the server and chooses a new number for each synth.
+
+```isc
+(
+SynthDef(\drop, {
+    var freq = Rand(70, 90).round.midicps;
+    var env = Env.perc(0.005, Rand(0.1, 1.5)).ar(doneAction: Done.freeSelf);
+    Out.ar(0, SinOsc.ar(freq) * env * 0.2!2);
+}).add;
+)
+
+Synth(\drop);   // evaluate this line several times
+```
+
+With ``rrand(70, 90)`` all notes are the same, because ``sclang`` chooses the number only once, when the definition is created. Another number needs a new definition.
+
+**6.** The second argument of a named control is the lag time in seconds. It makes the pitch glide.
+
+```isc
+(
+SynthDef(\hum, {
+    var sig = Saw.ar(\freq.kr(110, 2) * [1, 1.005]);
+    sig = LPF.ar(sig, \cutoff.kr(400, 0.5));
+    Out.ar(0, sig * 0.2);
+}).add;
+)
+
+~hum = Synth(\hum);
+~hum.set(\freq, 165);
+~hum.set(\cutoff, 2000);
+~hum.free;
+```
+
+At the end you might hear a click, because ``free`` stops the sound in the middle of the wave. How to end a sound softly is explained in the section [Envelopes](sec-envelopes).
+````

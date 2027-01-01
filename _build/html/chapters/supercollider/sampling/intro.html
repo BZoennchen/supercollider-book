@@ -237,6 +237,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -524,6 +525,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#buffers">Buffers</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#playing-buffers">Playing Buffers</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recording">Recording</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
             </nav>
         </div>
@@ -701,11 +703,11 @@ The section <a class="reference internal" href="../../sounddesign/granular.html#
 <p>Another unit generator useful to play buffers is <a class="reference external" href="https://doc.sccode.org/Classes/BufRd.html">BufRd</a>.
 Instead of playing the buffer with a specific rate (that can be modulated), we give the <code class="docutils literal notranslate"><span class="pre">phase</span></code> (index of the frame) directly via another unit generator.
 For instance, we can use the x-coordinate of the mouse using <a class="reference external" href="https://doc.sccode.org/Classes/MouseX.html">MouseX</a> to sweep through the buffer.</p>
-<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nc">BufRd</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nx">b</span><span class="p">.</span><span class="nx">bufnum</span><span class="p">,</span> <span class="nc">K2A</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">MouseX</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="o">*</span><span class="mf">48000.0</span><span class="p">)))}.</span><span class="nx">play</span>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nc">BufRd</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nx">b</span><span class="p">.</span><span class="nx">bufnum</span><span class="p">,</span> <span class="nc">K2A</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">MouseX</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="o">*</span><span class="mf">48000.0</span><span class="p">)))}.</span><span class="nx">play</span>
 </pre></div>
 </div>
 <p><a class="reference external" href="https://doc.sccode.org/Classes/K2A.html">K2A</a> transforms a signal from <em>control</em> to <em>audio rate</em>.
-Other helpful unit generators are <a class="reference external" href="https://doc.sccode.org/Classes/BufFrames.html">BufFrames</a> which returns the numbers of frames (in my case 8645952) and <a class="reference external" href="https://doc.sccode.org/Classes/BufDur.html">BufDur</a> which gives you the duration of the sound file</p>
+Other helpful unit generators are <a class="reference external" href="https://doc.sccode.org/Classes/BufFrames.html">BufFrames</a> which returns the numbers of frames (in my case 8645952) and <a class="reference external" href="https://doc.sccode.org/Classes/BufDur.html">BufDur</a> which gives you the duration of the sound file in seconds.</p>
 <p>The following code plays the buffer as if we would call <code class="docutils literal notranslate"><span class="pre">b.play</span></code>.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="p">{</span>
@@ -794,9 +796,10 @@ For each cycle of the saw wave this is repeated.</p>
 <p>Recording can be done via the graphical user interface of the SuperCollider IDE.
 However, by utilizing the <a class="reference external" href="https://doc.sccode.org/Classes/RecordBuf.html">RecordBuf</a> <a class="reference internal" href="../synths/1-ugens.html#sec-ugens"><span class="std std-ref">unit generator</span></a> you can record into a <a class="reference external" href="https://doc.sccode.org/Classes/Buffer.html">Buffer</a>.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="c1">// a four second 1 channel Buffer</span>
-<span class="nx">d</span> <span class="o">=</span> <span class="nc">Buffer</span><span class="p">.</span><span class="nx">alloc</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="mi">44100</span> <span class="o">*</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span> 
+<span class="nx">d</span> <span class="o">=</span> <span class="nc">Buffer</span><span class="p">.</span><span class="nx">alloc</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="nx">s</span><span class="p">.</span><span class="nb">sampleRate</span> <span class="o">*</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span> 
 
-<span class="p">{</span><span class="nc">RecordBuf</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">In</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="nx">d</span><span class="p">.</span><span class="nx">bufnum</span><span class="p">,</span> <span class="k">loop</span><span class="o">:</span> <span class="mi">0</span><span class="p">)}.</span><span class="nx">play</span><span class="p">;</span>
+<span class="c1">// record the first input, e.g. the microphone</span>
+<span class="p">{</span><span class="nc">RecordBuf</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">SoundIn</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="nx">d</span><span class="p">.</span><span class="nx">bufnum</span><span class="p">,</span> <span class="k">loop</span><span class="o">:</span> <span class="mi">0</span><span class="p">,</span> <span class="na">doneAction:</span> <span class="nc">Done</span><span class="p">.</span><span class="nx">freeSelf</span><span class="p">)}.</span><span class="nx">play</span><span class="p">;</span>
 
 <span class="p">{</span><span class="nc">PlayBuf</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nx">d</span><span class="p">.</span><span class="nx">bufnum</span><span class="p">)}.</span><span class="nx">play</span><span class="p">(</span><span class="nx">s</span><span class="p">);</span>
 </pre></div>
@@ -809,7 +812,169 @@ The <em>space of possibilities</em> is almost limitless.</p>
 <p><a class="reference external" href="https://doc.sccode.org/Classes/PlayBuf.html">PlayBuf</a> and <a class="reference external" href="https://doc.sccode.org/Classes/RecordBuf.html">RecordBuf</a> have a <code class="docutils literal notranslate"><span class="pre">loop</span></code> argument, set to 0 (no loop) by default.
 To loop playback, set this value to 1.
 In that case, a loop is applied to playback and record.
-If <code class="docutils literal notranslate"><span class="pre">loop</span></code> is equal 1 and <code class="docutils literal notranslate"><span class="pre">preLevel</span></code> is set to 0.5 and we continue to keep recording than the existing loop (pre-recorded material) will slowly fade away.</p>
+If <code class="docutils literal notranslate"><span class="pre">loop</span></code> is equal 1 and <code class="docutils literal notranslate"><span class="pre">preLevel</span></code> is set to 0.5 and we continue to keep recording, then the existing loop (pre-recorded material) will slowly fade away.</p>
+</section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<p>All exercises use a short radio message that comes with SuperCollider, so you don’t need a recording of your own.
+Load it first:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">c</span> <span class="o">=</span> <span class="nc">Buffer</span><span class="p">.</span><span class="nx">read</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="nc">Platform</span><span class="p">.</span><span class="nx">resourceDir</span> <span class="o">++</span> <span class="s2">&quot;/sounds/a11wlk01.wav&quot;</span><span class="p">);</span>
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">c.query</span></code> and calculate how many seconds the recording lasts.
+Then compare your result with <code class="docutils literal notranslate"><span class="pre">c.duration</span></code>.</p></li>
+<li><p>Play the buffer <code class="docutils literal notranslate"><span class="pre">c</span></code> with the synth <code class="docutils literal notranslate"><span class="pre">\playbuff</span></code> from above.
+Why do you hear it only on the left side?
+Write a synth <code class="docutils literal notranslate"><span class="pre">\playmono</span></code> that plays a mono buffer and has an argument <code class="docutils literal notranslate"><span class="pre">pan</span></code> for the position between left and right.
+Leave out the envelope: with <code class="docutils literal notranslate"><span class="pre">doneAction:</span> <span class="pre">Done.freeSelf</span></code>, <code class="docutils literal notranslate"><span class="pre">PlayBuf</span></code> ends the synth when the recording is over.</p></li>
+<li><p>How long does the message last with a rate of 2, and how long with a rate of 0.5?
+How does the pitch change?
+Then play it a fifth (7 semitones) higher.
+Hint: <code class="docutils literal notranslate"><span class="pre">7.midiratio</span></code> gives you the right rate.</p></li>
+<li><p>Play the message backwards.
+Why do you hear nothing if you only set <code class="docutils literal notranslate"><span class="pre">rate</span></code> to -1?</p></li>
+<li><p>Cut the message into 8 slices of equal length.
+Write a synth <code class="docutils literal notranslate"><span class="pre">\slice</span></code> that plays only one of them, with a very short fade at both ends so that it doesn’t click.
+Play the slices in the right order first, then in a random order.</p></li>
+<li><p>Imitate a record player that is switched off: the message gets slower and lower until it stands still.
+Hint: the rate does not have to be a fixed number.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">BufRd</span></code> and <code class="docutils literal notranslate"><span class="pre">LFTri</span></code> to play the message forwards, then backwards, then forwards again, and so on, at the original speed.
+What is the right frequency for <code class="docutils literal notranslate"><span class="pre">LFTri</span></code>?</p></li>
+<li><p>Record a sound that you make with SuperCollider: write a short, high bell and record it into a buffer of one second.
+Then play the buffer with a rate of 0.25.</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> The query shows 188893 frames and a sample rate of 44100.
+So the recording lasts about 4.28 seconds.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">c</span><span class="p">.</span><span class="nx">query</span><span class="p">;</span>
+<span class="mi">188893</span> <span class="o">/</span> <span class="mi">44100</span><span class="p">;</span> <span class="c1">// 4.2832879818594</span>
+<span class="nx">c</span><span class="p">.</span><span class="nx">duration</span><span class="p">;</span>     <span class="c1">// the same</span>
+</pre></div>
+</div>
+<p><strong>2.</strong> The synth <code class="docutils literal notranslate"><span class="pre">\playbuff</span></code> expects two channels, but this recording has only one.
+SuperCollider puts this channel on the left and leaves the right side silent.
+It also prints a warning: <code class="docutils literal notranslate"><span class="pre">Buffer</span> <span class="pre">UGen</span> <span class="pre">channel</span> <span class="pre">mismatch:</span> <span class="pre">expected</span> <span class="pre">2,</span> <span class="pre">yet</span> <span class="pre">buffer</span> <span class="pre">has</span> <span class="pre">1</span> <span class="pre">channels</span></code>.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\playmono</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">sig</span> <span class="o">=</span> <span class="nc">PlayBuf</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span>
+        <span class="na">numChannels:</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="na">bufnum:</span> <span class="ss">\buf</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+        <span class="na">rate:</span> <span class="nc">BufRateScale</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="ss">\buf</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span> <span class="o">*</span> <span class="ss">\rate</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span>
+        <span class="na">startPos:</span> <span class="ss">\pos</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+        <span class="na">doneAction:</span> <span class="nc">Done</span><span class="p">.</span><span class="nx">freeSelf</span>
+    <span class="p">);</span>
+    <span class="nc">Out</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="ss">\out</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="nc">Pan2</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">sig</span><span class="p">,</span> <span class="ss">\pan</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="ss">\amp</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mf">0.7</span><span class="p">)));</span>
+<span class="p">}).</span><span class="nx">add</span><span class="p">;</span>
+<span class="p">)</span>
+
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\playmono</span><span class="p">,</span> <span class="p">[</span><span class="na">buf:</span> <span class="nx">c</span><span class="p">]);</span>            <span class="c1">// in the middle</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\playmono</span><span class="p">,</span> <span class="p">[</span><span class="na">buf:</span> <span class="nx">c</span><span class="p">,</span> <span class="na">pan:</span> <span class="o">-</span><span class="mf">0.7</span><span class="p">]);</span> <span class="c1">// on the left</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\playmono</span><span class="p">,</span> <span class="p">[</span><span class="na">buf:</span> <span class="nx">c</span><span class="p">,</span> <span class="na">pan:</span> <span class="mf">0.7</span><span class="p">]);</span>  <span class="c1">// on the right</span>
+</pre></div>
+</div>
+<p><strong>3.</strong> With a rate of 2 the message lasts half as long, about 2.14 seconds, and sounds an octave higher.
+With a rate of 0.5 it lasts twice as long, about 8.57 seconds, and sounds an octave lower.
+Speed and pitch always change together.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nc">Synth</span><span class="p">(</span><span class="ss">\playmono</span><span class="p">,</span> <span class="p">[</span><span class="na">buf:</span> <span class="nx">c</span><span class="p">,</span> <span class="na">rate:</span> <span class="mi">2</span><span class="p">]);</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\playmono</span><span class="p">,</span> <span class="p">[</span><span class="na">buf:</span> <span class="nx">c</span><span class="p">,</span> <span class="na">rate:</span> <span class="mf">0.5</span><span class="p">]);</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\playmono</span><span class="p">,</span> <span class="p">[</span><span class="na">buf:</span> <span class="nx">c</span><span class="p">,</span> <span class="na">rate:</span> <span class="mi">7</span><span class="p">.</span><span class="nx">midiratio</span><span class="p">]);</span> <span class="c1">// about 1.5</span>
+</pre></div>
+</div>
+<p><strong>4.</strong> The synth starts at the first frame.
+If it goes backwards from there, the recording is over at once.
+So we have to start at the end.
+<code class="docutils literal notranslate"><span class="pre">PlayBuf</span></code> counts the very last frame as “already over”, so we start one frame before it.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nc">Synth</span><span class="p">(</span><span class="ss">\playmono</span><span class="p">,</span> <span class="p">[</span><span class="na">buf:</span> <span class="nx">c</span><span class="p">,</span> <span class="na">rate:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="na">pos:</span> <span class="nx">c</span><span class="p">.</span><span class="nx">numFrames</span> <span class="o">-</span> <span class="mi">2</span><span class="p">]);</span>
+</pre></div>
+</div>
+<p><strong>5.</strong> The envelope ends the synth after <code class="docutils literal notranslate"><span class="pre">dur</span></code> seconds.
+Each slice starts at a multiple of <code class="docutils literal notranslate"><span class="pre">c.numFrames</span> <span class="pre">/</span> <span class="pre">8</span></code>.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\slice</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">sig</span><span class="p">,</span> <span class="nx">env</span><span class="p">,</span> <span class="nx">dur</span> <span class="o">=</span> <span class="ss">\dur</span><span class="p">.</span><span class="k">ir</span><span class="p">(</span><span class="mf">0.5</span><span class="p">);</span>
+    <span class="nx">sig</span> <span class="o">=</span> <span class="nc">PlayBuf</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span>
+        <span class="na">numChannels:</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="na">bufnum:</span> <span class="ss">\buf</span><span class="p">.</span><span class="k">ir</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+        <span class="na">rate:</span> <span class="nc">BufRateScale</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="ss">\buf</span><span class="p">.</span><span class="k">ir</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span> <span class="o">*</span> <span class="ss">\rate</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span>
+        <span class="na">startPos:</span> <span class="ss">\pos</span><span class="p">.</span><span class="k">ir</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="p">);</span>
+    <span class="nx">env</span> <span class="o">=</span> <span class="nc">EnvGen</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span>
+        <span class="nc">Env</span><span class="p">.</span><span class="nx">linen</span><span class="p">(</span><span class="mf">0.005</span><span class="p">,</span> <span class="nx">dur</span> <span class="o">-</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.005</span><span class="p">),</span>
+        <span class="na">doneAction:</span> <span class="nc">Done</span><span class="p">.</span><span class="nx">freeSelf</span>
+    <span class="p">);</span>
+    <span class="nc">Out</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="ss">\out</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="nc">Pan2</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">sig</span> <span class="o">*</span> <span class="nx">env</span><span class="p">,</span> <span class="ss">\pan</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="ss">\amp</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mf">0.7</span><span class="p">)));</span>
+<span class="p">}).</span><span class="nx">add</span><span class="p">;</span>
+<span class="p">)</span>
+
+<span class="c1">// in the right order</span>
+<span class="p">(</span>
+<span class="k">fork</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">n</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span> <span class="nx">dur</span> <span class="o">=</span> <span class="nx">c</span><span class="p">.</span><span class="nx">duration</span> <span class="o">/</span> <span class="nx">n</span><span class="p">;</span>
+    <span class="nx">n</span><span class="p">.</span><span class="k">do</span> <span class="p">{</span> <span class="o">|</span><span class="nx">i</span><span class="o">|</span>
+        <span class="nc">Synth</span><span class="p">(</span><span class="ss">\slice</span><span class="p">,</span> <span class="p">[</span><span class="na">buf:</span> <span class="nx">c</span><span class="p">,</span> <span class="na">pos:</span> <span class="nx">i</span> <span class="o">*</span> <span class="nx">c</span><span class="p">.</span><span class="nx">numFrames</span> <span class="o">/</span> <span class="nx">n</span><span class="p">,</span> <span class="na">dur:</span> <span class="nx">dur</span><span class="p">]);</span>
+        <span class="nx">dur</span><span class="p">.</span><span class="nb">wait</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">};</span>
+<span class="p">)</span>
+
+<span class="c1">// in a random order</span>
+<span class="p">(</span>
+<span class="k">fork</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">n</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span> <span class="nx">dur</span> <span class="o">=</span> <span class="nx">c</span><span class="p">.</span><span class="nx">duration</span> <span class="o">/</span> <span class="nx">n</span><span class="p">;</span>
+    <span class="p">(</span><span class="mi">0</span><span class="p">..</span><span class="nx">n</span><span class="o">-</span><span class="mi">1</span><span class="p">).</span><span class="nx">scramble</span><span class="p">.</span><span class="k">do</span> <span class="p">{</span> <span class="o">|</span><span class="nx">i</span><span class="o">|</span>
+        <span class="nc">Synth</span><span class="p">(</span><span class="ss">\slice</span><span class="p">,</span> <span class="p">[</span><span class="na">buf:</span> <span class="nx">c</span><span class="p">,</span> <span class="na">pos:</span> <span class="nx">i</span> <span class="o">*</span> <span class="nx">c</span><span class="p">.</span><span class="nx">numFrames</span> <span class="o">/</span> <span class="nx">n</span><span class="p">,</span> <span class="na">dur:</span> <span class="nx">dur</span><span class="p">]);</span>
+        <span class="nx">dur</span><span class="p">.</span><span class="nb">wait</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">};</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Try more slices, e.g. <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">32</span></code>, and the message turns into a rhythm.</p>
+<p><strong>6.</strong> <code class="docutils literal notranslate"><span class="pre">Line</span></code> moves the rate from 1 to 0 in three seconds and then ends the synth.
+We also multiply the sound by <code class="docutils literal notranslate"><span class="pre">rate</span></code>, so it fades out and doesn’t click at the end.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">rate</span> <span class="o">=</span> <span class="nc">Line</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="na">doneAction:</span> <span class="nc">Done</span><span class="p">.</span><span class="nx">freeSelf</span><span class="p">);</span>
+    <span class="nc">PlayBuf</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nx">c</span><span class="p">,</span> <span class="nc">BufRateScale</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nx">c</span><span class="p">)</span> <span class="o">*</span> <span class="nx">rate</span><span class="p">)</span> <span class="o">*</span> <span class="nx">rate</span> <span class="o">*</span> <span class="mf">0.7</span> <span class="o">!</span> <span class="mi">2</span>
+<span class="p">}.</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>7.</strong> One cycle of <code class="docutils literal notranslate"><span class="pre">LFTri</span></code> goes up and down again, so it plays the message twice.
+It has to last <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">c.duration</span></code> seconds, and the frequency is one divided by this number.
+With <code class="docutils literal notranslate"><span class="pre">iphase:</span> <span class="pre">3</span></code> the wave begins at its lowest point, which is the beginning of the recording.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">freq</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="nx">c</span><span class="p">.</span><span class="nx">duration</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">phase</span> <span class="o">=</span> <span class="nc">LFTri</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">freq</span><span class="p">,</span> <span class="na">iphase:</span> <span class="mi">3</span><span class="p">).</span><span class="nx">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nx">c</span><span class="p">.</span><span class="nx">numFrames</span> <span class="o">-</span> <span class="mi">1</span><span class="p">);</span>
+    <span class="nc">BufRd</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nx">c</span><span class="p">,</span> <span class="nx">phase</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.7</span> <span class="o">!</span> <span class="mi">2</span>
+<span class="p">}.</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>8.</strong> With a rate of 0.25 the bell sounds two octaves lower and lasts four times as long.
+It turns into a large gong.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="c1">// one second, one channel</span>
+<span class="nx">e</span> <span class="o">=</span> <span class="nc">Buffer</span><span class="p">.</span><span class="nx">alloc</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="nx">s</span><span class="p">.</span><span class="nb">sampleRate</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+
+<span class="c1">// record (you also hear the bell)</span>
+<span class="p">(</span>
+<span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">freqs</span> <span class="o">=</span> <span class="mi">880</span> <span class="o">*</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">2.76</span><span class="p">,</span> <span class="mf">5.4</span><span class="p">,</span> <span class="mf">8.93</span><span class="p">];</span>
+    <span class="kd">var</span> <span class="nx">sig</span> <span class="o">=</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">freqs</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">]).</span><span class="nx">sum</span><span class="p">;</span>
+    <span class="nx">sig</span> <span class="o">=</span> <span class="nx">sig</span> <span class="o">*</span> <span class="nc">EnvGen</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nc">Env</span><span class="p">.</span><span class="nx">perc</span><span class="p">(</span><span class="mf">0.002</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">));</span>
+    <span class="nc">RecordBuf</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">sig</span><span class="p">,</span> <span class="nx">e</span><span class="p">,</span> <span class="k">loop</span><span class="o">:</span> <span class="mi">0</span><span class="p">,</span> <span class="na">doneAction:</span> <span class="nc">Done</span><span class="p">.</span><span class="nx">freeSelf</span><span class="p">);</span>
+    <span class="nx">sig</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">!</span> <span class="mi">2</span>
+<span class="p">}.</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+
+<span class="c1">// play it slowly</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\playmono</span><span class="p">,</span> <span class="p">[</span><span class="na">buf:</span> <span class="nx">e</span><span class="p">,</span> <span class="na">rate:</span> <span class="mf">0.25</span><span class="p">]);</span>
+</pre></div>
+</div>
+</div>
 </section>
 </section>
 
@@ -883,6 +1048,7 @@ If <code class="docutils literal notranslate"><span class="pre">loop</span></cod
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#buffers">Buffers</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#playing-buffers">Playing Buffers</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recording">Recording</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
   </nav></div>
 

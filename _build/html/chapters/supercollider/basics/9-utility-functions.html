@@ -239,6 +239,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -530,6 +531,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#signal-lagging">Signal Lagging</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#debugging">Debugging</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
             </nav>
         </div>
@@ -545,8 +547,8 @@ document.write(`
 <span id="sec-utility-functions"></span><h1>Utility Functions<a class="headerlink" href="#utility-functions" title="Permalink to this headline">#</a></h1>
 <p>Since SuperCollider is used to generate sound and music, it has built-in functions that are special to the field of audio processing.
 I will introduce some of these functions which I think are most important and useful.</p>
-<p>We perceive the frequency and the loudness of sound on a logarithmic scale.
-For example, doubling the frequency pushes the pitch, one, not two, octaves higher.
+<p>We perceive the frequency and the <a class="reference internal" href="../../misc/terms.html#term-Loudness"><span class="xref std std-term">loudness</span></a> of sound on a logarithmic scale.
+For example, doubling the frequency pushes the <a class="reference internal" href="../../misc/terms.html#term-Pitch"><span class="xref std std-term">pitch</span></a>, one, not two, octaves higher.
 However, we often want to deal with linear measures since humans are certainly imperfect at grasping non-linear relationships intellectually.
 Therefore, musicians use semitones instead of frequencies, see section <a class="reference internal" href="../../composing/music-theory/1-midinotes.html#sec-notes"><span class="std std-ref">Notes &amp; Midi Notes</span></a>.</p>
 <section id="frequency-and-semitones">
@@ -573,7 +575,7 @@ To be able to still use measures in frequency we use, for example, <code class="
 </section>
 <section id="amplitude-and-decibel">
 <h2>Amplitude and Decibel<a class="headerlink" href="#amplitude-and-decibel" title="Permalink to this headline">#</a></h2>
-<p>To use decibels instead of amplitude, where 0 decibels is equivalent to 1.0 amplitude, we can make use of the built-in functions <code class="docutils literal notranslate"><span class="pre">x.ampdb</span></code> and <code class="docutils literal notranslate"><span class="pre">y.dbamp</span></code>.
+<p>To use <a class="reference internal" href="../../misc/terms.html#term-Decibel-dB"><span class="xref std std-term">decibels</span></a> instead of amplitude, where 0 decibels is equivalent to 1.0 amplitude, we can make use of the built-in functions <code class="docutils literal notranslate"><span class="pre">x.ampdb</span></code> and <code class="docutils literal notranslate"><span class="pre">y.dbamp</span></code>.
 <code class="docutils literal notranslate"><span class="pre">x.ampdb</span></code> converts a loudness value in amplitude into decibels.
 <code class="docutils literal notranslate"><span class="pre">y.dbamp</span></code> is the inverse operation.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="mi">3</span><span class="p">.</span><span class="nx">dbamp</span>        <span class="c1">// 0.70794578438414</span>
@@ -647,7 +649,7 @@ A positive <code class="docutils literal notranslate"><span class="pre">curve</s
 </figcaption>
 </figure>
 <p>Two functions which are very helpful to change the range of a unit generator are <code class="docutils literal notranslate"><span class="pre">range</span></code> and <code class="docutils literal notranslate"><span class="pre">bipolar</span></code>.
-<code class="docutils literal notranslate"><span class="pre">range</span></code> expects two values min and max while <code class="docutils literal notranslate"><span class="pre">bipolar</span></code> is a shorthand for <code class="docutils literal notranslate"><span class="pre">range(a,</span> <span class="pre">-a)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">range</span></code> expects two values min and max while <code class="docutils literal notranslate"><span class="pre">bipolar</span></code> is a shorthand for <code class="docutils literal notranslate"><span class="pre">range(-a,</span> <span class="pre">a)</span></code>.
 For example, the following code posts values in <span class="math notranslate nohighlight">\([100;400]\)</span> to the post window.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">1</span><span class="p">).</span><span class="nx">range</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">400</span><span class="p">).</span><span class="nx">poll</span><span class="p">}.</span><span class="nx">play</span>
 </pre></div>
@@ -741,7 +743,7 @@ How to read errors and how to find mistakes is explained in the section <a class
 <p>In the following example we use frequency for <code class="docutils literal notranslate"><span class="pre">\freq</span></code>, amplitude for <code class="docutils literal notranslate"><span class="pre">\amp</span></code> and semitones for <code class="docutils literal notranslate"><span class="pre">\detune</span></code>.
 Furthermore, we convert -7 decibels into amplitude and make use of <code class="docutils literal notranslate"><span class="pre">k.reciprocal</span></code> which computes <code class="docutils literal notranslate"><span class="pre">1/k</span></code>.</p>
 <p>The sound is generated by three sine waves at frequency <code class="docutils literal notranslate"><span class="pre">\freq</span></code>, <code class="docutils literal notranslate"><span class="pre">\freq</span></code> + 0.01 semitones and <code class="docutils literal notranslate"><span class="pre">\freq</span></code> - 0.01 semitones.
-Since the detuning is very small we can hear the sine wave going in and out of phase.</p>
+Since the <a class="reference internal" href="../../misc/terms.html#term-Detuning"><span class="xref std std-term">detuning</span></a> is very small we can hear the sine wave going in and out of phase.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\detune_sines</span><span class="p">,</span> <span class="p">{</span>
     <span class="kd">arg</span> <span class="nx">freq</span><span class="o">=</span><span class="mi">440</span><span class="p">,</span> <span class="nx">detune</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="nx">amp</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">;</span>
@@ -825,6 +827,48 @@ To achieve the rate of change we use the <a class="reference external" href="htt
               </div></div>
 </div>
 </section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<p>You can solve the first three exercises without sound.</p>
+<ol class="arabic simple">
+<li><p>Calculate the frequencies of the chord <code class="docutils literal notranslate"><span class="pre">[60,</span> <span class="pre">64,</span> <span class="pre">67]</span></code>. Then find out how many semitones you have to go up if you multiply a frequency by 1.5. Is this exactly the 7 semitones of a fifth?</p></li>
+<li><p>By how many decibels does a sound become softer if you halve its amplitude? And which amplitude has a sound with -20 dB?</p></li>
+<li><p>The knobs of a midi controller send values from 0 to 127. Map them to a frequency between 200 and 8000 Hz, once with <code class="docutils literal notranslate"><span class="pre">linlin</span></code> and once with <code class="docutils literal notranslate"><span class="pre">linexp</span></code>. Compare the two results for the value 64. Which mapping would you use for a frequency, and why?</p></li>
+<li><p>Create 16 random notes between 48 and 84 that belong to the scale <code class="docutils literal notranslate"><span class="pre">Scale.minorPentatonic</span></code>. Do it once with <code class="docutils literal notranslate"><span class="pre">rrand</span></code> and once with <code class="docutils literal notranslate"><span class="pre">exprand</span></code>, and listen to both.</p></li>
+<li><p>Take the last example of this page, the two sine waves, and change the lag time to 0, to 0.05, and to 2. What do you hear?</p></li>
+<li><p>Create a random rhythm of 16 steps, where each step is a note with a probability of 40 percent. Use <code class="docutils literal notranslate"><span class="pre">1</span></code> for a note and <code class="docutils literal notranslate"><span class="pre">0</span></code> for a pause.</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> The factor 1.5 is a little more than 7 semitones. Our usual tuning is a compromise, see the section <a class="reference internal" href="../../composing/music-theory/5-tuning.html#sec-tuning"><span class="std std-ref">Tuning</span></a>.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="mi">60</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">67</span><span class="p">].</span><span class="nx">midicps</span><span class="p">;</span>   <span class="c1">// [ 261.6255653006, 329.62755691287, 391.99543598175 ]</span>
+<span class="mf">1.5</span><span class="p">.</span><span class="nx">ratiomidi</span><span class="p">;</span>          <span class="c1">// 7.0195500086539</span>
+</pre></div>
+</div>
+<p><strong>2.</strong> Half the amplitude means about 6 dB less, and -20 dB is a tenth of the full amplitude.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="mf">0.5</span><span class="p">.</span><span class="nx">ampdb</span><span class="p">;</span>    <span class="c1">// -6.0205999132796</span>
+<span class="o">-</span><span class="mi">20</span><span class="p">.</span><span class="nx">dbamp</span><span class="p">;</span>    <span class="c1">// 0.1</span>
+</pre></div>
+</div>
+<p><strong>3.</strong> We hear frequencies on a logarithmic scale, so <code class="docutils literal notranslate"><span class="pre">linexp</span></code> feels even. With <code class="docutils literal notranslate"><span class="pre">linlin</span></code> the middle of the knob is already at about 4100 Hz, and the whole lower range is squeezed into the first few millimeters.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="mi">64</span><span class="p">.</span><span class="nx">linlin</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">127</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">8000</span><span class="p">);</span>   <span class="c1">// 4130.7086614173</span>
+<span class="mi">64</span><span class="p">.</span><span class="nx">linexp</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">127</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">8000</span><span class="p">);</span>   <span class="c1">// 1283.4156007789</span>
+</pre></div>
+</div>
+<p><strong>4.</strong> With <code class="docutils literal notranslate"><span class="pre">exprand</span></code> you get more low notes.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">a</span> <span class="o">=</span> <span class="p">{</span><span class="nx">rrand</span><span class="p">(</span><span class="mi">48</span><span class="p">,</span> <span class="mi">84</span><span class="p">).</span><span class="nx">nearestInScale</span><span class="p">(</span><span class="nc">Scale</span><span class="p">.</span><span class="nx">minorPentatonic</span><span class="p">)}</span><span class="o">!</span><span class="mi">16</span><span class="p">;</span>
+<span class="nx">a</span> <span class="o">=</span> <span class="p">{</span><span class="nx">exprand</span><span class="p">(</span><span class="mi">48</span><span class="p">,</span> <span class="mi">84</span><span class="p">).</span><span class="nx">nearestInScale</span><span class="p">(</span><span class="nc">Scale</span><span class="p">.</span><span class="nx">minorPentatonic</span><span class="p">)}</span><span class="o">!</span><span class="mi">16</span><span class="p">;</span>
+
+<span class="nc">Pbind</span><span class="p">(</span><span class="ss">\midinote</span><span class="p">,</span> <span class="nc">Pseq</span><span class="p">(</span><span class="nx">a</span><span class="p">),</span> <span class="ss">\dur</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">).</span><span class="nx">play</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>5.</strong> With 0 the tones jump from one frequency to the next. With 0.05 they glide quickly, and you still recognize single tones. With 2 they never arrive: a new target comes every 0.2 seconds, when they have only gone about half of the way. So both tones glide around without ever resting.</p>
+<p><strong>6.</strong> <code class="docutils literal notranslate"><span class="pre">coin</span></code> decides for each step anew, since we duplicate a function.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">{</span> <span class="k">if</span><span class="p">(</span><span class="mf">0.4</span><span class="p">.</span><span class="nx">coin</span><span class="p">,</span> <span class="p">{</span><span class="mi">1</span><span class="p">},</span> <span class="p">{</span><span class="mi">0</span><span class="p">})</span> <span class="p">}</span><span class="o">!</span><span class="mi">16</span><span class="p">;</span>
+</pre></div>
+</div>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -901,6 +945,7 @@ To achieve the rate of change we use the <a class="reference external" href="htt
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#signal-lagging">Signal Lagging</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#debugging">Debugging</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
   </nav></div>
 

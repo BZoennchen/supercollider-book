@@ -237,6 +237,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -498,7 +499,9 @@ document.write(`
   </button>
 `);
 </script>
-
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
 </div></div>
       
     </div>
@@ -514,6 +517,14 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -648,6 +659,124 @@ Interestingly, he prefers to stay away from them.</p>
 <blockquote>
 <div><p>I haven’t used Patterns in years. If they don’t appeal to you for whatever reason then you can always use Routine and Synth. – Nathan Ho</p>
 </div></blockquote>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<ol class="arabic">
+<li><p>What does the last line of each pair return?
+Think first, then try it out.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">r</span> <span class="o">=</span> <span class="nc">Routine</span><span class="p">({</span> <span class="mi">3</span><span class="p">.</span><span class="k">do</span> <span class="p">{</span> <span class="o">|</span><span class="nx">i</span><span class="o">|</span> <span class="p">(</span><span class="nx">i</span> <span class="o">*</span> <span class="mi">10</span><span class="p">).</span><span class="nb">yield</span> <span class="p">};</span> <span class="s2">&quot;end&quot;</span><span class="p">.</span><span class="nb">yield</span> <span class="p">});</span>
+<span class="mi">5</span><span class="p">.</span><span class="nx">collect</span> <span class="p">{</span> <span class="nx">r</span><span class="p">.</span><span class="nx">next</span> <span class="p">};</span>
+
+<span class="nx">r</span><span class="p">.</span><span class="nx">reset</span><span class="p">;</span>
+<span class="nx">r</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Why does the line <code class="docutils literal notranslate"><span class="pre">1.wait;</span> <span class="pre">&quot;Hello&quot;.postln;</span></code> cause an error?
+Repair it.</p></li>
+<li><p>Write a routine that returns an endless melody: each note is one step higher or lower than the one before, but always between 0 and 7.
+Play the melody with a second routine.</p></li>
+<li><p>Play a melody and a bass line at the same time.
+What happens if you write both into one routine, one after the other?</p></li>
+<li><p>Start a <code class="docutils literal notranslate"><span class="pre">Task</span></code> that plays a scale, and call <code class="docutils literal notranslate"><span class="pre">pause</span></code> in the middle.
+What do you hear after <code class="docutils literal notranslate"><span class="pre">resume</span></code>?
+How do you begin again with the first note?</p></li>
+<li><p>In the examples above, the variable <code class="docutils literal notranslate"><span class="pre">x</span></code> always holds only one synth.
+Play a broken chord in which a new note starts every quarter beat, but each note is held for 2 beats.
+Why is <code class="docutils literal notranslate"><span class="pre">x</span></code> not enough any more?</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> The first line returns <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">10,</span> <span class="pre">20,</span> <span class="pre">end,</span> <span class="pre">nil]</span></code>: after the last <code class="docutils literal notranslate"><span class="pre">yield</span></code> the routine is finished and only returns <code class="docutils literal notranslate"><span class="pre">nil</span></code>.
+<code class="docutils literal notranslate"><span class="pre">reset</span></code> takes it back to the beginning, so the next value is <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p>
+<p><strong>2.</strong> <code class="docutils literal notranslate"><span class="pre">wait</span></code> pauses a routine, but here there is no routine that could be paused.
+So SuperCollider complains: <code class="docutils literal notranslate"><span class="pre">yield</span> <span class="pre">was</span> <span class="pre">called</span> <span class="pre">outside</span> <span class="pre">of</span> <span class="pre">a</span> <span class="pre">Routine</span></code>.
+With <code class="docutils literal notranslate"><span class="pre">fork</span></code> there is one.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="k">fork</span> <span class="p">{</span> <span class="mi">1</span><span class="p">.</span><span class="nb">wait</span><span class="p">;</span> <span class="s2">&quot;Hello&quot;</span><span class="p">.</span><span class="nx">postln</span><span class="p">;</span> <span class="p">};</span>
+</pre></div>
+</div>
+<p><strong>3.</strong> <code class="docutils literal notranslate"><span class="pre">clip</span></code> keeps the value between 0 and 7.
+Because of it, the melody sometimes repeats a note at the edges.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="o">~</span><span class="nx">walk</span> <span class="o">=</span> <span class="nc">Routine</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">degree</span> <span class="o">=</span> <span class="mi">4</span><span class="p">;</span>
+    <span class="k">loop</span> <span class="p">{</span>
+        <span class="nx">degree</span><span class="p">.</span><span class="nb">yield</span><span class="p">;</span>
+        <span class="nx">degree</span> <span class="o">=</span> <span class="p">(</span><span class="nx">degree</span> <span class="o">+</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">].</span><span class="nx">choose</span><span class="p">).</span><span class="nx">clip</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">7</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">};</span>
+
+<span class="o">~</span><span class="nx">player</span> <span class="o">=</span> <span class="k">fork</span> <span class="p">{</span>
+    <span class="k">loop</span> <span class="p">{</span>
+        <span class="p">(</span><span class="na">degree:</span> <span class="o">~</span><span class="nx">walk</span><span class="p">.</span><span class="nx">next</span><span class="p">,</span> <span class="na">dur:</span> <span class="mf">0.25</span><span class="p">).</span><span class="nx">play</span><span class="p">;</span>
+        <span class="mf">0.25</span><span class="p">.</span><span class="nb">wait</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">};</span>
+<span class="p">)</span>
+
+<span class="o">~</span><span class="nx">player</span><span class="p">.</span><span class="nx">stop</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>4.</strong> In one routine, the bass would begin when the melody is over, because a routine does one thing after another.
+For two things at the same time you need two routines.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nx">t</span> <span class="o">=</span> <span class="nc">TempoClock</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+
+<span class="k">fork</span><span class="p">({</span>
+    <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">].</span><span class="k">do</span> <span class="p">{</span> <span class="o">|</span><span class="nx">degree</span><span class="o">|</span>
+        <span class="p">(</span><span class="na">degree:</span> <span class="nx">degree</span><span class="p">,</span> <span class="na">dur:</span> <span class="mf">0.5</span><span class="p">).</span><span class="nx">play</span><span class="p">;</span>
+        <span class="mf">0.5</span><span class="p">.</span><span class="nb">wait</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">},</span> <span class="nx">t</span><span class="p">);</span>
+
+<span class="k">fork</span><span class="p">({</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">].</span><span class="k">do</span> <span class="p">{</span> <span class="o">|</span><span class="nx">degree</span><span class="o">|</span>
+        <span class="p">(</span><span class="na">degree:</span> <span class="nx">degree</span><span class="p">,</span> <span class="na">octave:</span> <span class="mi">3</span><span class="p">,</span> <span class="na">dur:</span> <span class="mi">2</span><span class="p">).</span><span class="nx">play</span><span class="p">;</span>
+        <span class="mi">2</span><span class="p">.</span><span class="nb">wait</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">},</span> <span class="nx">t</span><span class="p">);</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>5.</strong> After <code class="docutils literal notranslate"><span class="pre">resume</span></code> the scale goes on where it stopped.
+<code class="docutils literal notranslate"><span class="pre">reset</span></code> takes the task back to the first note.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="o">~</span><span class="nx">scale</span> <span class="o">=</span> <span class="nc">Task</span> <span class="p">{</span>
+    <span class="p">(</span><span class="mi">0</span><span class="p">..</span><span class="mi">14</span><span class="p">).</span><span class="k">do</span> <span class="p">{</span> <span class="o">|</span><span class="nx">degree</span><span class="o">|</span>
+        <span class="p">(</span><span class="na">degree:</span> <span class="nx">degree</span><span class="p">,</span> <span class="na">dur:</span> <span class="mf">0.25</span><span class="p">).</span><span class="nx">play</span><span class="p">;</span>
+        <span class="mf">0.25</span><span class="p">.</span><span class="nb">wait</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">};</span>
+<span class="p">)</span>
+
+<span class="o">~</span><span class="nx">scale</span><span class="p">.</span><span class="nx">play</span><span class="p">;</span>
+<span class="o">~</span><span class="nx">scale</span><span class="p">.</span><span class="nx">pause</span><span class="p">;</span>
+<span class="o">~</span><span class="nx">scale</span><span class="p">.</span><span class="nx">resume</span><span class="p">;</span>
+
+<span class="o">~</span><span class="nx">scale</span><span class="p">.</span><span class="nx">reset</span><span class="p">;</span> <span class="c1">// again from the first note</span>
+<span class="o">~</span><span class="nx">scale</span><span class="p">.</span><span class="nx">stop</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>6.</strong> The notes overlap, so several synths are playing at the same time.
+<code class="docutils literal notranslate"><span class="pre">x</span></code> only knows the newest one, and the older ones would never end.
+Here each note gets its own routine with its own variable <code class="docutils literal notranslate"><span class="pre">synth</span></code>.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="k">fork</span> <span class="p">{</span>
+    <span class="p">[</span><span class="mi">48</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">67</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">67</span><span class="p">,</span> <span class="mi">64</span><span class="p">].</span><span class="k">do</span> <span class="p">{</span> <span class="o">|</span><span class="nx">midi</span><span class="o">|</span>
+        <span class="k">fork</span> <span class="p">{</span>
+            <span class="kd">var</span> <span class="nx">synth</span><span class="p">;</span>
+            <span class="nx">s</span><span class="p">.</span><span class="nx">bind</span> <span class="p">{</span> <span class="nx">synth</span> <span class="o">=</span> <span class="nc">Synth</span><span class="p">(</span><span class="ss">\default</span><span class="p">,</span> <span class="p">[</span><span class="ss">\freq</span><span class="o">:</span> <span class="nx">midi</span><span class="p">.</span><span class="nx">midicps</span><span class="p">])</span> <span class="p">};</span>
+            <span class="mi">2</span><span class="p">.</span><span class="nb">wait</span><span class="p">;</span>
+            <span class="nx">s</span><span class="p">.</span><span class="nx">bind</span> <span class="p">{</span> <span class="nx">synth</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="ss">\gate</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="p">};</span>
+        <span class="p">};</span>
+        <span class="mf">0.25</span><span class="p">.</span><span class="nb">wait</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">};</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -708,6 +837,20 @@ Interestingly, he prefers to stay away from them.</p>
             </div>
             
             
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

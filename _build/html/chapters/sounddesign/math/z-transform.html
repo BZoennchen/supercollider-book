@@ -239,6 +239,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="intro.html">Mathematical Foundation</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="complex.html">Complex Numbers</a></li>
@@ -611,7 +612,7 @@ We do not hear such a short delay as an echo; instead, it changes the tone color
 (For a real echo, we would use <span class="math notranslate nohighlight">\(y[n-D]\)</span> with a large <span class="math notranslate nohighlight">\(D\)</span>, e.g., <span class="math notranslate nohighlight">\(D = 22050\)</span> for half a second at 44100 Hz.)</p>
 <p>Taking the <span class="math notranslate nohighlight">\(z\)</span>-transform gives us:</p>
 <div class="math notranslate nohighlight" id="equation-eq-ztransform-ex1">
-<span class="eqno">(37)<a class="headerlink" href="#equation-eq-ztransform-ex1" title="Permalink to this equation">#</a></span>\[\begin{split}\mathcal{Z}\{y[n]\} &amp;= \mathcal{Z}\{x[n]\} + 0.7 \cdot \mathcal{Z}\{y[n-1]\} \\
+<span class="eqno">(41)<a class="headerlink" href="#equation-eq-ztransform-ex1" title="Permalink to this equation">#</a></span>\[\begin{split}\mathcal{Z}\{y[n]\} &amp;= \mathcal{Z}\{x[n]\} + 0.7 \cdot \mathcal{Z}\{y[n-1]\} \\
 Y(z) &amp;= X(z) + 0.7 \cdot z^{-1} Y(z).\end{split}\]</div>
 <p>Here, we make use of the following property (for causal signals, i.e., <span class="math notranslate nohighlight">\(y[n] = 0\)</span> for <span class="math notranslate nohighlight">\(n &lt; 0\)</span>)</p>
 <div class="math notranslate nohighlight">
@@ -627,12 +628,12 @@ Y(z) &amp;= X(z) + 0.7 \cdot z^{-1} Y(z).\end{split}\]</div>
 <p class="admonition-title"><span class="math notranslate nohighlight">\(z\)</span>-transform of Delayed Signal</p>
 <p>Let <span class="math notranslate nohighlight">\(y\)</span> be a discrete-time signal with <span class="math notranslate nohighlight">\(y[n] = 0\)</span> for <span class="math notranslate nohighlight">\(n &lt; 0\)</span>, then</p>
 <div class="math notranslate nohighlight" id="equation-eq-ztransfer-decay">
-<span class="eqno">(38)<a class="headerlink" href="#equation-eq-ztransfer-decay" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<span class="eqno">(42)<a class="headerlink" href="#equation-eq-ztransfer-decay" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \mathcal{Z}\{y[n-k]\} = z^{-k}\mathcal{Z}\{y[n]\}
 \end{equation}\]</div>
 <p>holds.</p>
 </div>
-<p>Now we can rearrange Eq. <a class="reference internal" href="#equation-eq-ztransform-ex1">(37)</a> to get</p>
+<p>Now we can rearrange Eq. <a class="reference internal" href="#equation-eq-ztransform-ex1">(41)</a> to get</p>
 <div class="math notranslate nohighlight">
 \[H(z) = \frac{Y(z)}{X(z)} = \frac{1}{1-0.7z^{-1}}.\]</div>
 <ul class="simple">
@@ -731,8 +732,8 @@ We get</p>
 <p>Here <span class="math notranslate nohighlight">\(u[n]\)</span> is the <em>unit step</em>, i.e., <span class="math notranslate nohighlight">\(u[n] = 1\)</span> for <span class="math notranslate nohighlight">\(n \geq 0\)</span> and <span class="math notranslate nohighlight">\(u[n] = 0\)</span> for <span class="math notranslate nohighlight">\(n &lt; 0\)</span>.
 It just says that the signal starts at <span class="math notranslate nohighlight">\(n = 0\)</span>.</p>
 <p>In this case, we get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-38b20916-db1a-4cb8-b3c3-0beb6d93d937">
-<span class="eqno">(39)<a class="headerlink" href="#equation-38b20916-db1a-4cb8-b3c3-0beb6d93d937" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-9e41a27a-7b75-4405-976d-0e12e2b4c0d6">
+<span class="eqno">(43)<a class="headerlink" href="#equation-9e41a27a-7b75-4405-976d-0e12e2b4c0d6" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \begin{split}
 X(z) &amp;= \sum\limits_{n = 0}^\infty x[n] z^{-n}
 = \sum\limits_{n = 0}^\infty \alpha^n z^{-n}\\
@@ -1001,8 +1002,8 @@ If we moved the poles a little bit inside the unit circle, the oscillation would
 <p>Until now we worked with examples.
 It is now time to generalize to a whole class of <a class="reference internal" href="lti-filters.html#sec-lti-filters"><span class="std std-ref">LTI filters</span></a>.</p>
 <p>The general form of the difference equation of such a filter is given by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3ad3b49a-c7ec-4783-9617-d6b90ef9f205">
-<span class="eqno">(40)<a class="headerlink" href="#equation-3ad3b49a-c7ec-4783-9617-d6b90ef9f205" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-61c2a212-6466-4189-9fa3-c78184991048">
+<span class="eqno">(44)<a class="headerlink" href="#equation-61c2a212-6466-4189-9fa3-c78184991048" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \sum\limits_{k=0}^N a_k y[n-k] = \sum\limits_{k=0}^M b_k x[n-k], \quad a_0 \neq 0
 \end{equation}\]</div>
 <p>The left-hand side contains the feedback (old outputs), the right-hand side the feedforward part (current and old inputs).
@@ -1014,7 +1015,7 @@ Usually <span class="math notranslate nohighlight">\(a_0 = 1\)</span>.</p>
 \[\begin{equation*}
 \sum\limits_{k=0}^N a_k z^{-k}Y(z) = \sum\limits_{k=0}^M b_k z^{-k} X(z) \iff Y(z) \sum\limits_{k=0}^N a_k z^{-k}= X(z) \sum\limits_{k=0}^M b_k z^{-k}.
 \end{equation*}\]</div>
-<p>In this step we use Eq. <a class="reference internal" href="#equation-eq-ztransfer-decay">(38)</a>. Solving for <span class="math notranslate nohighlight">\(Y(z)\)</span> gives us</p>
+<p>In this step we use Eq. <a class="reference internal" href="#equation-eq-ztransfer-decay">(42)</a>. Solving for <span class="math notranslate nohighlight">\(Y(z)\)</span> gives us</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 Y(z) = \underbrace{\frac{\sum\limits_{k=0}^M b_k z^{-k}}{\sum\limits_{k=0}^N a_k z^{-k}}}_{H(z)} X(z) = H(z) X(z)
@@ -1023,13 +1024,13 @@ Y(z) = \underbrace{\frac{\sum\limits_{k=0}^M b_k z^{-k}}{\sum\limits_{k=0}^N a_k
 <div class="theorem admonition" id="theorem-transfer-function">
 <p class="admonition-title">Transfer Function of LTI Filters</p>
 <p>The <em>transfer function</em> <span class="math notranslate nohighlight">\(H : \mathbb{C} \rightarrow \mathbb{C}\)</span> of a <em>linear filter</em></p>
-<div class="amsmath math notranslate nohighlight" id="equation-e9eb1e05-8134-451a-86e7-3d5810143fb4">
-<span class="eqno">(41)<a class="headerlink" href="#equation-e9eb1e05-8134-451a-86e7-3d5810143fb4" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-b2da0609-cc32-4aa7-b408-650d843f9be8">
+<span class="eqno">(45)<a class="headerlink" href="#equation-b2da0609-cc32-4aa7-b408-650d843f9be8" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \sum\limits_{k=0}^N a_k y[n-k] = \sum\limits_{k=0}^M b_k x[n-k], \quad a_0 \neq 0
 \end{equation}\]</div>
 <p>is defined by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-746f1079-9190-4d69-94ce-ea85af9528ec">
-<span class="eqno">(42)<a class="headerlink" href="#equation-746f1079-9190-4d69-94ce-ea85af9528ec" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-e519092e-ca54-4bd4-9212-bb564c182f2f">
+<span class="eqno">(46)<a class="headerlink" href="#equation-e519092e-ca54-4bd4-9212-bb564c182f2f" title="Permalink to this equation">#</a></span>\[\begin{equation}
 H(z) = \frac{\sum\limits_{k=0}^M b_k z^{-k}}{\sum\limits_{k=0}^N a_k z^{-k}}.
 \end{equation}\]</div>
 </div>
@@ -1042,8 +1043,8 @@ H(z) = \frac{b_0}{a_0} \frac{\prod\limits_{k=1}^M (1 - c_k z^{-1})}{\prod\limits
 <div class="theorem admonition" id="theorem-transfer-function-impulse-response">
 <p class="admonition-title">Transfer Function and Impulse Response</p>
 <p>The <em>transfer function</em> <span class="math notranslate nohighlight">\(H : \mathbb{C} \rightarrow \mathbb{C}\)</span> of a <em>linear filter</em> is the <span class="math notranslate nohighlight">\(z\)</span>-transform of the impulse response of the filter, i.e.,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-4e6a3c17-f1ec-4fcf-9d59-458304557bb1">
-<span class="eqno">(43)<a class="headerlink" href="#equation-4e6a3c17-f1ec-4fcf-9d59-458304557bb1" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-86d024c5-7a1d-430c-b5f5-f72f7b5d5ee1">
+<span class="eqno">(47)<a class="headerlink" href="#equation-86d024c5-7a1d-430c-b5f5-f72f7b5d5ee1" title="Permalink to this equation">#</a></span>\[\begin{equation}
 H(z) = \mathcal{Z}\{h[n]\}
 \end{equation}\]</div>
 </div>

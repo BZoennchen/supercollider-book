@@ -225,7 +225,7 @@ ipd.Audio(audio_path)
 
 Musically this could be better.
 We can notice clashes of notes that lead to strong dissonance, but the concept is established, and it is interesting how a bunch of simple fragments can lead to a complex musical texture.
-You can easily introduce more fragments, constrains, instruments, and musicians and redefine fragments or play around with probabilities.
+You can easily introduce more fragments, constraints, instruments, and musicians and redefine fragments or play around with probabilities.
 
 Let me explain the code above:
 Instead of using the sequence pattern for the pitches (in degree) and durations, I use two-dimensional [arrays](sec-array), ``degrees`` and ``durs`` respectively, where the first dimension is the melodic fragment and the second dimension is the pitch or duration of a specific element within the fragment.
@@ -249,3 +249,109 @@ If you are used to *imperative* programming, routines can be picked up easily, e
 I don't know what the best way here is.
 It depends on your taste, experience, and background.
 For this example, plain routines worked better for me.
+
+## Exercises
+
+Exercises 2 to 4 belong together: each of them changes the program from above a bit more.
+
+1. How many beats does each of the six fragments last?
+   Let SuperCollider calculate it.
+   Which fragment shifts a musician against the others?
+2. In the program above, a musician can leave a fragment in the middle.
+   Change the code so that every fragment is played to its end before the next one begins.
+   The piece is over when everyone has played the last fragment.
+3. Riley wants the musicians to stay within 2 or 3 patterns of each other.
+   Add this rule: nobody may be more than 2 fragments ahead of the slowest musician.
+4. In many performances of *In C*, one musician plays a steady pulse on the note C.
+   Add a pulse that ends together with the piece.
+5. Some notes clash strongly.
+   Which intervals are responsible for this, and which scale avoids them?
+
+````{admonition} Solutions
+:class: dropdown
+
+**1.** Add up the durations of each fragment.
+
+```isc
+(
+[
+    [0.25, 0.25, 0.5, 0.5],
+    [0.5, 0.5],
+    0.25!4,
+    [0.25, 0.25, 0.5],
+    [1.0],
+    [1.0]
+].collect { |durs| durs.sum };
+)
+// [1.5, 1.0, 1.0, 1.0, 1.0, 1.0]
+```
+
+The first fragment lasts one and a half beats.
+Whoever plays it an odd number of times is half a beat away from the main beat afterwards.
+
+**2. to 4.** Each fragment is now a pair of degrees and durations, so both parts always stay together.
+The decision to move on is made only after the whole fragment.
+``bars.minItem`` is the position of the slowest musician.
+For a longer piece, use a smaller number than 0.3.
+
+```isc
+(
+var tempo = TempoClock(1.5);
+var n = 4;
+var bars = Array.fill(n, 0);
+var octaves = [5, 5, 6, 6];
+var finished = 0;
+
+var fragments = [
+    [[2, 2, 2, 2], [0.25, 0.25, 0.5, 0.5]],
+    [[0, 0], [0.5, 0.5]],
+    [[6, 6, 7, 7], [0.25, 0.25, 0.25, 0.25]],
+    [[-6, -4, -6], [0.25, 0.25, 0.5]],
+    [[3], [1.0]],
+    [[1], [1.0]]
+];
+
+// the musicians
+n.do { |j|
+    {
+        (j * 4).wait; // one after another
+        while { bars[j] < fragments.size } {
+            var degrees = fragments[bars[j]][0];
+            var durs = fragments[bars[j]][1];
+
+            degrees.do { |degree, i|
+                (
+                    instrument: \glockenspiel,
+                    scale: Scale.minor,
+                    octave: octaves[j],
+                    pan: rrand(-0.5, 0.5),
+                    degree: degree,
+                    amp: rrand(0.3, 0.7)
+                ).play;
+                durs[i].wait;
+            };
+
+            // go on, but not too far ahead
+            if(0.3.coin and: { bars[j] < (bars.minItem + 2) }) {
+                bars[j] = bars[j] + 1;
+            };
+        };
+        finished = finished + 1;
+    }.fork(tempo);
+};
+
+// the pulse
+{
+    while { finished < n } {
+        (instrument: \glockenspiel, degree: 0, octave: 7, amp: 0.2).play;
+        0.5.wait;
+    };
+}.fork(tempo);
+)
+```
+
+**5.** The strongest clashes come from notes that are only one semitone apart, e.g. the degrees 1 and 2 of the minor scale.
+A pentatonic scale has no semitones at all.
+Write ``scale: Scale.minorPentatonic`` in the event.
+The degrees then stand for other notes, because this scale has only 5 notes per octave, so the melodies change as well.
+````

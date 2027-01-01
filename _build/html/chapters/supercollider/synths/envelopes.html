@@ -239,6 +239,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -525,7 +526,10 @@ document.write(`
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-wave-five-sounds">One Wave, Five Sounds</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#env-and-envgen">Env and EnvGen</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ready-made-shapes">Ready-made Shapes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ready-made-shapes">Ready-made Shapes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#imitating-an-instrument">Imitating an Instrument</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#curves">Curves</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-long-is-a-note">How Long Is a Note?</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cleaning-up-doneaction">Cleaning Up: doneAction</a></li>
@@ -548,7 +552,7 @@ document.write(`
                 <article class="bd-article" role="main">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="envelopes">
-<span id="sec-envelopes"></span><h1>Envelopes<a class="headerlink" href="#envelopes" title="Permalink to this headline">#</a></h1>
+<span id="sec-envelopes"></span><span id="sec-envelope"></span><h1>Envelopes<a class="headerlink" href="#envelopes" title="Permalink to this headline">#</a></h1>
 <div class="cell tag_remove-input docutils container">
 </div>
 <p>What is the difference between a piano and an organ?
@@ -657,6 +661,19 @@ Use <code class="docutils literal notranslate"><span class="pre">ar</span></code
 </figure>
 </div>
 </div>
+<p>The most common envelope has four stages, and its name <code class="docutils literal notranslate"><span class="pre">adsr</span></code> consists of their first letters:</p>
+<ol class="arabic simple">
+<li><p><strong>Attack</strong> is the <strong>time</strong> it takes to rise from zero to the peak. It begins when the key is pressed.</p></li>
+<li><p><strong>Decay</strong> is the <strong>time</strong> it takes to fall from the peak to the sustain level.</p></li>
+<li><p><strong>Sustain</strong> is the <strong>level</strong> that is held until the key is released.</p></li>
+<li><p><strong>Release</strong> is the <strong>time</strong> it takes to fall from there to zero after the key is released.</p></li>
+</ol>
+<figure class="align-default" id="fig-adrs-env">
+<a class="reference internal image-reference" href="../../../_images/adsr-env.png"><img alt="../../../_images/adsr-env.png" src="../../../_images/adsr-env.png" style="width: 400px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 10 </span><span class="caption-text">ADSR envelope with an attack of 1 second, a decay of 2 seconds, a sustain level of 0.6, and a release of 4 seconds.</span><a class="headerlink" href="#fig-adrs-env" title="Permalink to this image">#</a></p>
+</figcaption>
+</figure>
 <p>Be careful with the word <em>sustain</em>.
 For <code class="docutils literal notranslate"><span class="pre">linen</span></code> it is a <strong>time</strong>, for <code class="docutils literal notranslate"><span class="pre">asr</span></code> and <code class="docutils literal notranslate"><span class="pre">adsr</span></code> it is a <strong>level</strong>.</p>
 <p>If none of the shapes fits, draw your own.
@@ -683,6 +700,26 @@ This one hits the note again and again, a little softer each time:</p>
                 </audio>
               </div></div>
 </div>
+<section id="imitating-an-instrument">
+<h3>Imitating an Instrument<a class="headerlink" href="#imitating-an-instrument" title="Permalink to this headline">#</a></h3>
+<p>If we want to recreate the sound of a real instrument, we have to match at least its envelope.
+A violin has a long attack: the sound grows while the bow gets faster.
+A piano has a very short attack (only a few milliseconds).
+After that, the sound fades away, first quickly and then slowly, and it ends soon after the key is released.</p>
+<p>The following code is a first sketch of a piano.
+It combines a <a class="reference internal" href="../../sounddesign/additive-synthesis/1-waveforms.html#sec-sawtooth-wave"><span class="std std-ref">sawtooth wave</span></a>, a <a class="reference internal" href="../../sounddesign/filters/3-frequency-filters.html#sec-lowpass-filter"><span class="std std-ref">low-pass filter</span></a> to eliminate the harshness, and an envelope with three stages.
+There is no sustain because the key is only struck briefly.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">sig</span><span class="p">,</span> <span class="nx">attack</span><span class="p">,</span> <span class="nx">decay</span><span class="p">,</span> <span class="nx">release</span><span class="p">;</span>
+    <span class="nx">attack</span> <span class="o">=</span> <span class="mf">0.01</span><span class="p">;</span>
+    <span class="nx">decay</span> <span class="o">=</span> <span class="mf">0.07</span><span class="p">;</span>
+    <span class="nx">release</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
+    <span class="nx">sig</span> <span class="o">=</span> <span class="nc">LPF</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">LFSaw</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">69</span><span class="p">.</span><span class="nx">midicps</span><span class="p">),</span> <span class="mi">2</span> <span class="o">*</span> <span class="mi">69</span><span class="p">.</span><span class="nx">midicps</span><span class="p">)</span> <span class="o">!</span> <span class="mi">2</span><span class="p">;</span>
+    <span class="nx">sig</span> <span class="o">*</span> <span class="nc">EnvGen</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nc">Env</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="nx">attack</span><span class="p">,</span> <span class="nx">decay</span><span class="p">,</span> <span class="nx">release</span><span class="p">]),</span> <span class="na">doneAction:</span> <span class="nc">Done</span><span class="p">.</span><span class="nx">freeSelf</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">;</span>
+<span class="p">}.</span><span class="nx">play</span><span class="p">(</span><span class="na">fadeTime:</span> <span class="mi">0</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
 </section>
 <section id="curves">
 <h2>Curves<a class="headerlink" href="#curves" title="Permalink to this headline">#</a></h2>
@@ -701,7 +738,7 @@ The third argument of <code class="docutils literal notranslate"><span class="pr
 <figure class="align-default" id="fig-env-curves">
 <a class="reference internal image-reference" href="../../../_images/fab3315fc28ca478aded4c850bad8d955f98c9dad40bade12c3dd25be75cc5c8.png"><img alt="../../../_images/fab3315fc28ca478aded4c850bad8d955f98c9dad40bade12c3dd25be75cc5c8.png" src="../../../_images/fab3315fc28ca478aded4c850bad8d955f98c9dad40bade12c3dd25be75cc5c8.png" style="width: 800px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 10 </span><span class="caption-text">Left, a decay with different curves. Right, the same decays in decibels, which is closer to what we hear.</span><a class="headerlink" href="#fig-env-curves" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 11 </span><span class="caption-text">Left, a decay with different curves. Right, the same decays in decibels, which is closer to what we hear.</span><a class="headerlink" href="#fig-env-curves" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -733,7 +770,7 @@ The third argument of <code class="docutils literal notranslate"><span class="pr
 <p>The straight line does not sound straight at all.
 The tone seems to stay for a long time, and then it is suddenly gone.
 The reason is that we hear <em>ratios</em>: going from 1 to 0.5 is as big a step for us as going from 0.02 to 0.01.
-The right side of <a class="reference internal" href="#fig-env-curves"><span class="std std-numref">Fig. 10</span></a> shows it, the straight line falls off a cliff at its end.</p>
+The right side of <a class="reference internal" href="#fig-env-curves"><span class="std std-numref">Fig. 11</span></a> shows it, the straight line falls off a cliff at its end.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">\exp</span></code> curve is the opposite, in decibels it is a straight line.
 Strings, bells, and drums decay roughly like this.
 The value <code class="docutils literal notranslate"><span class="pre">-4</span></code>, which <code class="docutils literal notranslate"><span class="pre">perc</span></code>, <code class="docutils literal notranslate"><span class="pre">asr</span></code>, and <code class="docutils literal notranslate"><span class="pre">adsr</span></code> use if you do not say otherwise, is a compromise between the two.</p>
@@ -940,7 +977,7 @@ But we hear frequencies as ratios, just like loudness, so multiplying sounds mor
 <section id="an-envelope-for-the-pitch">
 <h2>An Envelope for the Pitch<a class="headerlink" href="#an-envelope-for-the-pitch" title="Permalink to this headline">#</a></h2>
 <p>If the envelope moves the frequency, tiny changes are enough to give a sound a new identity.
-Here, <code class="docutils literal notranslate"><span class="pre">bend</span></code> tells how many semitones above the actual note the pitch starts, or below if the number is negative:</p>
+Here, <code class="docutils literal notranslate"><span class="pre">bend</span></code> tells how many <a class="reference internal" href="../../misc/terms.html#term-Semitone"><span class="xref std std-term">semitones</span></a> above the actual note the pitch starts, or below if the number is negative:</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\bend</span><span class="p">,</span> <span class="p">{</span>
     <span class="kd">arg</span> <span class="nx">freq</span> <span class="o">=</span> <span class="mi">440</span><span class="p">,</span> <span class="nx">bend</span> <span class="o">=</span> <span class="mi">12</span><span class="p">,</span> <span class="nx">time</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span> <span class="nx">length</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span> <span class="nx">amp</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
@@ -1197,7 +1234,10 @@ A preset is nothing but a list of numbers, and many of them describe envelopes.<
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-wave-five-sounds">One Wave, Five Sounds</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#env-and-envgen">Env and EnvGen</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ready-made-shapes">Ready-made Shapes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ready-made-shapes">Ready-made Shapes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#imitating-an-instrument">Imitating an Instrument</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#curves">Curves</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-long-is-a-note">How Long Is a Note?</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cleaning-up-doneaction">Cleaning Up: doneAction</a></li>

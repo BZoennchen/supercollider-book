@@ -239,6 +239,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -500,7 +501,9 @@ document.write(`
   </button>
 `);
 </script>
-
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
 </div></div>
       
     </div>
@@ -516,6 +519,14 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -603,6 +614,94 @@ This number acts as an <em>index</em> <code class="docutils literal notranslate"
 </div>
 <p>There are many more <em>demand unit generators</em> to explore.
 Given that these are quite similar to existing client-side control structures and patterns, I won’t delve into further details here.</p>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<ol class="arabic">
+<li><p>Change the first example into an arpeggio that always plays the notes of a C major chord from low to high.</p></li>
+<li><p>Play a melody with a rhythm and with an envelope for each note, all in a single synth.
+Take 3 different durations and 4 different notes.
+After how many notes does everything repeat?
+Hint: <code class="docutils literal notranslate"><span class="pre">TDuty</span></code> turns durations into triggers.</p></li>
+<li><p>Make the speed of your arpeggio an argument, and change it while the synth is playing.
+Then let each note slide into the next one.</p></li>
+<li><p>Build a drum machine with 8 steps: a hi-hat on every step, and a kick drum that follows a list of zeros and ones.</p></li>
+<li><p>Translate this pattern into demand unit generators:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nc">Pseq</span><span class="p">([</span><span class="nc">Pseq</span><span class="p">([</span><span class="mi">60</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">67</span><span class="p">],</span> <span class="mi">2</span><span class="p">),</span> <span class="nc">Prand</span><span class="p">([</span><span class="mi">72</span><span class="p">,</span> <span class="mi">74</span><span class="p">],</span> <span class="mi">1</span><span class="p">)],</span> <span class="kc">inf</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>With a <code class="docutils literal notranslate"><span class="pre">Pbind</span></code>, long notes can overlap.
+Why can’t they do this in the examples above?</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> <code class="docutils literal notranslate"><span class="pre">Dseq</span></code> is the server version of <code class="docutils literal notranslate"><span class="pre">Pseq</span></code>.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">trig</span> <span class="o">=</span> <span class="nc">Impulse</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">8</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">freq</span> <span class="o">=</span> <span class="nc">Demand</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nx">trig</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nc">Dseq</span><span class="p">([</span><span class="mi">60</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">67</span><span class="p">,</span> <span class="mi">72</span><span class="p">].</span><span class="nx">midicps</span><span class="p">,</span> <span class="kc">inf</span><span class="p">));</span>
+    <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">freq</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.3</span> <span class="o">!</span> <span class="mi">2</span>
+<span class="p">}.</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>2.</strong> <code class="docutils literal notranslate"><span class="pre">TDuty</span></code> sends one trigger per note.
+The same trigger asks for the next frequency and restarts the envelope.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">trig</span> <span class="o">=</span> <span class="nc">TDuty</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nc">Dseq</span><span class="p">([</span><span class="mf">0.375</span><span class="p">,</span> <span class="mf">0.375</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">],</span> <span class="kc">inf</span><span class="p">));</span>
+    <span class="kd">var</span> <span class="nx">freq</span> <span class="o">=</span> <span class="nc">Demand</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nx">trig</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nc">Dseq</span><span class="p">([</span><span class="mi">60</span><span class="p">,</span> <span class="mi">63</span><span class="p">,</span> <span class="mi">67</span><span class="p">,</span> <span class="mi">70</span><span class="p">].</span><span class="nx">midicps</span><span class="p">,</span> <span class="kc">inf</span><span class="p">));</span>
+    <span class="kd">var</span> <span class="nx">env</span> <span class="o">=</span> <span class="nc">EnvGen</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nc">Env</span><span class="p">.</span><span class="nx">perc</span><span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">),</span> <span class="nx">trig</span><span class="p">);</span>
+    <span class="nc">LFTri</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">freq</span><span class="p">)</span> <span class="o">*</span> <span class="nx">env</span> <span class="o">*</span> <span class="mf">0.3</span> <span class="o">!</span> <span class="mi">2</span>
+<span class="p">}.</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The rhythm repeats after 3 notes and the melody after 4.
+Both start together again after 12 notes, here after 4 seconds.</p>
+<p><strong>3.</strong> <code class="docutils literal notranslate"><span class="pre">Lag</span></code> needs 0.1 seconds to get to each new frequency.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nx">x</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">trig</span> <span class="o">=</span> <span class="nc">Impulse</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="ss">\rate</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">4</span><span class="p">));</span>
+    <span class="kd">var</span> <span class="nx">freq</span> <span class="o">=</span> <span class="nc">Demand</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nx">trig</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nc">Dseq</span><span class="p">([</span><span class="mi">60</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">67</span><span class="p">,</span> <span class="mi">72</span><span class="p">].</span><span class="nx">midicps</span><span class="p">,</span> <span class="kc">inf</span><span class="p">));</span>
+    <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">Lag</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nx">freq</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">))</span> <span class="o">*</span> <span class="mf">0.3</span> <span class="o">!</span> <span class="mi">2</span>
+<span class="p">}.</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+
+<span class="nx">x</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="ss">\rate</span><span class="p">,</span> <span class="mi">7</span><span class="p">);</span>
+<span class="nx">x</span><span class="p">.</span><span class="nx">free</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>4.</strong> <code class="docutils literal notranslate"><span class="pre">Demand</span></code> reads the list.
+A trigger multiplied by 0 is no trigger any more, so the kick is silent on these steps.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">trig</span> <span class="o">=</span> <span class="nc">Impulse</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">6</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">steps</span> <span class="o">=</span> <span class="nc">Demand</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nx">trig</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nc">Dseq</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="kc">inf</span><span class="p">));</span>
+    <span class="kd">var</span> <span class="nx">hat</span> <span class="o">=</span> <span class="nc">HPF</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">WhiteNoise</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mf">0.2</span><span class="p">),</span> <span class="mi">7000</span><span class="p">)</span> <span class="o">*</span> <span class="nc">Decay</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nx">trig</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">kick</span> <span class="o">=</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">55</span><span class="p">)</span> <span class="o">*</span> <span class="nc">Decay</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nx">trig</span> <span class="o">*</span> <span class="nx">steps</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.6</span><span class="p">;</span>
+    <span class="nx">hat</span> <span class="o">+</span> <span class="nx">kick</span> <span class="o">!</span> <span class="mi">2</span>
+<span class="p">}.</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>5.</strong> You only have to replace the first letter: <code class="docutils literal notranslate"><span class="pre">P</span></code> becomes <code class="docutils literal notranslate"><span class="pre">D</span></code>.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">notes</span> <span class="o">=</span> <span class="nc">Dseq</span><span class="p">([</span><span class="nc">Dseq</span><span class="p">([</span><span class="mi">60</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">67</span><span class="p">],</span> <span class="mi">2</span><span class="p">),</span> <span class="nc">Drand</span><span class="p">([</span><span class="mi">72</span><span class="p">,</span> <span class="mi">74</span><span class="p">],</span> <span class="mi">1</span><span class="p">)],</span> <span class="kc">inf</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">trig</span> <span class="o">=</span> <span class="nc">Impulse</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">6</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">freq</span> <span class="o">=</span> <span class="nc">Demand</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nx">trig</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nx">notes</span><span class="p">).</span><span class="nx">midicps</span><span class="p">;</span>
+    <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">freq</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.3</span> <span class="o">!</span> <span class="mi">2</span>
+<span class="p">}.</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>6.</strong> A <code class="docutils literal notranslate"><span class="pre">Pbind</span></code> creates a new synth for every note, and each synth has its own oscillator and its own envelope.
+Here a single synth plays all notes with only one oscillator.
+When the next note comes, this oscillator changes its frequency, and the old note is gone.
+For a chord or for overlapping notes you need several oscillators, or you go back to a <code class="docutils literal notranslate"><span class="pre">Pbind</span></code>.</p>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -663,6 +762,20 @@ Given that these are quite similar to existing client-side control structures an
             </div>
             
             
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

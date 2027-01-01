@@ -239,6 +239,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -538,6 +539,7 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#others">Others</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
             </nav>
         </div>
@@ -919,6 +921,80 @@ If <code class="docutils literal notranslate"><span class="pre">connected</span>
 </ul>
 </section>
 </section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<p>You will often find more than one solution. That is normal: with patterns, many ways lead to the same music.</p>
+<ol class="arabic">
+<li><p>Which pattern creates which list? Write a pattern for each line, without typing all the numbers.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">[</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span> <span class="p">]</span>
+<span class="p">[</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span> <span class="p">]</span>
+<span class="p">[</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span> <span class="p">]</span>
+<span class="p">[</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span> <span class="p">]</span>
+</pre></div>
+</div>
+</li>
+<li><p>Play the degrees 0, 2, 4, and 7 in a random order, first with <code class="docutils literal notranslate"><span class="pre">Prand</span></code>, then with <code class="docutils literal notranslate"><span class="pre">Pxrand</span></code>, and then with <code class="docutils literal notranslate"><span class="pre">Pshuf</span></code>. Can you hear the difference? Which one sounds most like a melody?</p></li>
+<li><p>Compare two random melodies with degrees between 0 and 14: one with <code class="docutils literal notranslate"><span class="pre">Pwhite</span></code>, one with <code class="docutils literal notranslate"><span class="pre">Pbrown</span></code> and a step of 2. Which one could you sing?</p></li>
+<li><p>Write down the first nine values of this pattern before you run the code. Then use it as <code class="docutils literal notranslate"><span class="pre">\degree</span></code> of an arpeggio.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nc">Place</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">]],</span> <span class="kc">inf</span><span class="p">).</span><span class="nb">asStream</span><span class="p">.</span><span class="nx">nextN</span><span class="p">(</span><span class="mi">9</span><span class="p">);</span>
+</pre></div>
+</div>
+</li>
+<li><p>Create a hi-hat that plays steps of 0.25 beats most of the time, but sometimes divides a step into 2 or 4 fast hits. Use the <code class="docutils literal notranslate"><span class="pre">\snare</span></code> from the section <a class="reference internal" href="5-event-player.html#sec-event-player"><span class="std std-ref">Event Player</span></a>, and make it short and bright with a high <code class="docutils literal notranslate"><span class="pre">\lcutoff</span></code>.</p></li>
+<li><p>A ball falls on the floor and bounces faster and faster, until it lies still. Play this with the durations of a single pattern. The sound should also become softer.</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> Always check your result with <code class="docutils literal notranslate"><span class="pre">asStream.all</span></code>.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nc">Pseries</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">).</span><span class="nb">asStream</span><span class="p">.</span><span class="nx">all</span><span class="p">;</span>
+<span class="nc">Pgeom</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">).</span><span class="nb">asStream</span><span class="p">.</span><span class="nx">all</span><span class="p">;</span>
+<span class="nc">Pdup</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])).</span><span class="nb">asStream</span><span class="p">.</span><span class="nx">all</span><span class="p">;</span>
+<span class="nc">Pslide</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="na">repeats:</span> <span class="mi">3</span><span class="p">,</span> <span class="na">len:</span> <span class="mi">3</span><span class="p">,</span> <span class="na">step:</span> <span class="mi">1</span><span class="p">).</span><span class="nb">asStream</span><span class="p">.</span><span class="nx">all</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>2.</strong> <code class="docutils literal notranslate"><span class="pre">Prand</span></code> sometimes repeats a note, and <code class="docutils literal notranslate"><span class="pre">Pxrand</span></code> never does. <code class="docutils literal notranslate"><span class="pre">Pshuf</span></code> chooses one order and keeps it. Our ears recognize the repetition, and so it becomes a melody.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nc">Pbind</span><span class="p">(</span><span class="ss">\degree</span><span class="p">,</span> <span class="nc">Prand</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span> <span class="mi">24</span><span class="p">),</span> <span class="ss">\dur</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">).</span><span class="nx">play</span><span class="p">;</span>
+<span class="nc">Pbind</span><span class="p">(</span><span class="ss">\degree</span><span class="p">,</span> <span class="nc">Pxrand</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span> <span class="mi">24</span><span class="p">),</span> <span class="ss">\dur</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">).</span><span class="nx">play</span><span class="p">;</span>
+<span class="nc">Pbind</span><span class="p">(</span><span class="ss">\degree</span><span class="p">,</span> <span class="nc">Pshuf</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span> <span class="mi">6</span><span class="p">),</span> <span class="ss">\dur</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">).</span><span class="nx">play</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>3.</strong> <code class="docutils literal notranslate"><span class="pre">Pbrown</span></code> moves in small steps, like most melodies that people sing. <code class="docutils literal notranslate"><span class="pre">Pwhite</span></code> jumps wildly.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nc">Pbind</span><span class="p">(</span><span class="ss">\degree</span><span class="p">,</span> <span class="nc">Pwhite</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">32</span><span class="p">),</span> <span class="ss">\dur</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">).</span><span class="nx">play</span><span class="p">;</span>
+<span class="nc">Pbind</span><span class="p">(</span><span class="ss">\degree</span><span class="p">,</span> <span class="nc">Pbrown</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">32</span><span class="p">),</span> <span class="ss">\dur</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">).</span><span class="nx">play</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>4.</strong> The first value is always the same, the second one changes between two values, and the third one between three. So the pattern repeats itself only after 18 notes.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="c1">// [ 0, 2, 4, 0, 3, 5, 0, 2, 7 ]</span>
+<span class="nc">Pbind</span><span class="p">(</span><span class="ss">\degree</span><span class="p">,</span> <span class="nc">Place</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">]],</span> <span class="kc">inf</span><span class="p">),</span> <span class="ss">\dur</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">).</span><span class="nx">play</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>5.</strong> <code class="docutils literal notranslate"><span class="pre">Pwrand</span></code> decides into how many parts a step is divided. The whole step always keeps its length, so the hi-hat stays in time.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nc">Pbind</span><span class="p">(</span>
+    <span class="ss">\instrument</span><span class="p">,</span> <span class="ss">\snare</span><span class="p">,</span>
+    <span class="ss">\dur</span><span class="p">,</span> <span class="nc">Psubdivide</span><span class="p">(</span>
+        <span class="na">n:</span> <span class="nc">Pwrand</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">],</span> <span class="kc">inf</span><span class="p">),</span>
+        <span class="na">pattern:</span> <span class="mf">0.25</span><span class="p">),</span>
+    <span class="ss">\lcutoff</span><span class="p">,</span> <span class="mi">12000</span><span class="p">,</span>
+    <span class="ss">\hcutoff</span><span class="p">,</span> <span class="mi">16000</span><span class="p">,</span>
+    <span class="ss">\amp</span><span class="p">,</span> <span class="mf">0.3</span>
+<span class="p">).</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>6.</strong> Each bounce takes 85 percent of the time of the one before. <code class="docutils literal notranslate"><span class="pre">Pkey</span></code> makes the short ones softer.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nc">Pbind</span><span class="p">(</span>
+    <span class="ss">\midinote</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span>
+    <span class="ss">\dur</span><span class="p">,</span> <span class="nc">Pgeom</span><span class="p">(</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.85</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span>
+    <span class="ss">\legato</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span>
+    <span class="ss">\amp</span><span class="p">,</span> <span class="nc">Pkey</span><span class="p">(</span><span class="ss">\dur</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.4</span>
+<span class="p">).</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -1003,6 +1079,7 @@ If <code class="docutils literal notranslate"><span class="pre">connected</span>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#others">Others</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
   </nav></div>
 

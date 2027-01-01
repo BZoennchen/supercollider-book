@@ -1,3 +1,4 @@
+(sec-classes)=
 # Classes and Objects
 
 **Disclaimer**: The book is not about programming in general. Therefore, this section contains only a short description of the topic and assumes that the reader is familiar with one or more object-orientated programming (OOP) languages.
@@ -192,3 +193,67 @@ Therefore, ``+`` is a *pure function*.
 
 I may come back to object-oriented programming with ``sclang`` but for now we do not really need it.
 The best way to learn more about it is to look into the source code pressing ``i + CMD``.
+
+## Exercises
+
+The first three exercises do not need a class file. For the last one, you have to write your own.
+
+1. Each class knows its ancestors. Evaluate ``Array.superclasses;`` and ``SinOsc.superclasses;``. Which class do both have in common?
+2. Look at the first version of ``MyClass``. What does ``MyClass(1, 2, 3).add;`` return? And why does ``MyClass(1, 2, 3).a;`` lead to an error?
+3. Create the complex numbers $1 + 2i$ and $3 + 4i$, and add them. Then set the real part of the result to 10.
+4. Write a class ``MyNote`` with a midi note and an amplitude. It should have a method ``freq`` that returns the frequency, and a method ``transpose`` that returns a *new* note a few semitones higher. *Hint:* ``60.midicps`` converts a midi note into a frequency.
+
+````{admonition} Solutions
+:class: dropdown
+**1.** Only the class ``Object``. Everything in ``sclang`` is an object.
+
+**2.** It returns ``6``. The second line fails because there is no getter for ``a``. If the class started with ``var <a, b, c;``, we could read ``a``, and with ``var <>a, b, c;`` we could also change it.
+
+**3.** Both parts have a getter and a setter.
+
+```isc
+c = Complex(1, 2) + Complex(3, 4);
+c.real;        // 4
+c.real = 10;
+c.real;        // 10
+c.imag;        // 6
+```
+
+**4.** Save this code in a file ``MyNote.sc``:
+
+```isc
+MyNote {
+    var <midinote, <amp;
+
+    *new { arg midinote = 60, amp = 0.1;
+        ^super.newCopyArgs(midinote, amp);
+    }
+
+    freq {
+        ^midinote.midicps;
+    }
+
+    transpose { arg semitones;
+        ^MyNote(midinote + semitones, amp);
+    }
+}
+```
+
+The file belongs into your extension directory. This line opens it:
+
+```isc
+Platform.userExtensionDir.openOS;
+```
+
+If nothing opens, the directory does not exist yet. Then create it first with ``File.mkdir(Platform.userExtensionDir);``.
+Now recompile the class library (menu *Language*, *Recompile Class Library*) and try your class:
+
+```isc
+n = MyNote(69);
+n.freq;                  // 440.0
+n.transpose(12).freq;    // 880.0
+n.midinote;              // 69, the old note has not changed
+```
+
+Did you forget a ``^``? Then the method returns the note itself instead of the result.
+````

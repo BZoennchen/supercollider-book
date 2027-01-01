@@ -237,6 +237,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -525,6 +526,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scheduling-synths">Scheduling Synths</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scheduling-pbinds">Scheduling Pbinds</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quantizing-pbinds">Quantizing Pbinds</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
             </nav>
         </div>
@@ -548,7 +550,8 @@ There are three different types of clocks:</p>
 <li><p><a class="reference external" href="https://doc.sccode.org/Classes/TempoClock.html">TempoClock</a>.</p></li>
 </ul>
 <p>A <a class="reference external" href="https://doc.sccode.org/Classes/SystemClock.html">SystemClock</a> is more accurate than <a class="reference external" href="https://doc.sccode.org/Classes/AppClock.html">AppClock</a>, but it cannot call GUI primitives.
-<a class="reference external" href="https://doc.sccode.org/Classes/TempoClock.html">TempoClock</a>, on the other hand, does not work in seconds but in beats per second (bps).
+<a class="reference external" href="https://doc.sccode.org/Classes/TempoClock.html">TempoClock</a>, on the other hand, does not count seconds but beats.
+Its tempo is given in beats per second.
 It is the clock that is supposed to be used to schedule musical events.</p>
 <section id="basics">
 <h2>Basics<a class="headerlink" href="#basics" title="Permalink to this headline">#</a></h2>
@@ -563,7 +566,7 @@ It is the clock that is supposed to be used to schedule musical events.</p>
 </div>
 <p><a class="reference external" href="https://doc.sccode.org/Classes/TempoClock.html">TempoClock</a> keeps track of time and allows tasks to be scheduled at some point in time in the future (<code class="docutils literal notranslate"><span class="pre">sched</span></code>, <code class="docutils literal notranslate"><span class="pre">schedAbs</span></code> or <code class="docutils literal notranslate"><span class="pre">play</span></code>).
 <code class="docutils literal notranslate"><span class="pre">sched</span></code> schedules relative to the time of calling while <code class="docutils literal notranslate"><span class="pre">schedAbs</span></code> schedules at an absolute time.
-We can get its current beat by calling <code class="docutils literal notranslate"><span class="pre">t.beats</span></code> and its next bar by calling <code class="docutils literal notranslate"><span class="pre">t.nextBar</span></code>.
+We can get its current beat by calling <code class="docutils literal notranslate"><span class="pre">t.beats</span></code> and its next <a class="reference internal" href="../../misc/terms.html#term-Bar"><span class="xref std std-term">bar</span></a> by calling <code class="docutils literal notranslate"><span class="pre">t.nextBar</span></code>.
 By default a clock uses 4 beats per bar.
 When the time at which a task was scheduled is up, the task is awoken, i.e., its <code class="docutils literal notranslate"><span class="pre">awake</span></code> method is evaluated.
 In case of a <a class="reference internal" href="../basics/4-functions.html#sec-functions"><span class="std std-ref">Function</span></a>, <code class="docutils literal notranslate"><span class="pre">awake</span></code> calls <code class="docutils literal notranslate"><span class="pre">value</span></code> and in case of a <a class="reference external" href="https://doc.sccode.org/Classes/Routine.html">Routine</a> it calls <code class="docutils literal notranslate"><span class="pre">next</span></code>.
@@ -737,14 +740,15 @@ This anticipatory calculation ensures smooth and coordinated pattern execution.<
 </pre></div>
 </div>
 <p>If one wants to change the beats per bar during a performance, we can do it also via the scheduling:</p>
-<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">t</span><span class="p">.</span><span class="nx">sched</span><span class="p">(</span><span class="nx">t</span><span class="p">.</span><span class="nx">nextBar</span><span class="p">,</span> <span class="p">{</span> <span class="nx">t</span><span class="p">.</span><span class="nx">beatsPerBar_</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="p">});</span>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">t</span><span class="p">.</span><span class="nx">schedAbs</span><span class="p">(</span><span class="nx">t</span><span class="p">.</span><span class="nx">nextBar</span><span class="p">,</span> <span class="p">{</span> <span class="nx">t</span><span class="p">.</span><span class="nx">beatsPerBar_</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="p">});</span>
 </pre></div>
 </div>
+<p>We need <code class="docutils literal notranslate"><span class="pre">schedAbs</span></code> here because <code class="docutils literal notranslate"><span class="pre">t.nextBar</span></code> is an absolute beat, not a distance from now.</p>
 <p>Remember, the <code class="docutils literal notranslate"><span class="pre">\dur</span></code> parameter in this context is defined in terms of beats, not seconds.
 Additionally, it’s possible to manipulate the clock while a pattern is playing.
 For example, if we want to increase the tempo during a performance, we can achieve this by using a function.
 This function takes a few arguments: a clock, a new tempo, and the number of beats over which the change should occur.
-In this particular scenario, I’m opting to use <code class="docutils literal notranslate"><span class="pre">schedAbs</span></code>  instead of <code class="docutils literal notranslate"><span class="pre">sched</span></code>.
+In this particular scenario, I’m using <code class="docutils literal notranslate"><span class="pre">schedAbs</span></code> again.
 Therefore, I have to provide the beats of the next bar, allowing for a more precise and timely adjustment of the tempo.
 This technique is an effective way to dynamically alter the pace of the music, adding an element of flexibility and responsiveness to the performance.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">t</span> <span class="o">=</span> <span class="nc">TempoClock</span><span class="p">(</span><span class="mi">120</span><span class="o">/</span><span class="mi">60</span><span class="p">).</span><span class="nx">permanent_</span><span class="p">(</span><span class="kc">true</span><span class="p">).</span><span class="nx">schedAbs</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">{</span><span class="nx">t</span><span class="p">.</span><span class="nx">beatsPerBar_</span><span class="p">(</span><span class="mi">3</span><span class="p">)}</span> <span class="p">);</span>
@@ -779,6 +783,99 @@ This technique is an effective way to dynamically alter the pace of the music, a
                     Your browser does not support the audio element.
                 </audio>
               </div></div>
+</div>
+</section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<p>The exercises use the synth <code class="docutils literal notranslate"><span class="pre">\beep</span></code> from above.
+Stop a clock with <code class="docutils literal notranslate"><span class="pre">t.stop</span></code> or <code class="docutils literal notranslate"><span class="pre">CMD</span> <span class="pre">+</span> <span class="pre">.</span></code> before you start the next one.</p>
+<ol class="arabic">
+<li><p>Create a clock that runs at 90 bpm.
+How long is one beat in seconds, and how long is a bar of 4 beats?
+Check your answer with <code class="docutils literal notranslate"><span class="pre">t.beatDur</span></code>.</p></li>
+<li><p>How often does each of these functions post something?</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">t</span> <span class="o">=</span> <span class="nc">TempoClock</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+<span class="nx">t</span><span class="p">.</span><span class="nx">sched</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">{</span> <span class="s2">&quot;a&quot;</span><span class="p">.</span><span class="nx">postln</span><span class="p">;</span> <span class="mi">1</span> <span class="p">});</span>
+<span class="nx">t</span><span class="p">.</span><span class="nx">sched</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">{</span> <span class="s2">&quot;b&quot;</span><span class="p">.</span><span class="nx">postln</span><span class="p">;</span> <span class="kc">nil</span> <span class="p">});</span>
+<span class="nx">t</span><span class="p">.</span><span class="nx">sched</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">{</span> <span class="s2">&quot;c&quot;</span><span class="p">.</span><span class="nx">postln</span> <span class="p">});</span>
+<span class="nx">t</span><span class="p">.</span><span class="nx">sched</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">{</span> <span class="mi">3</span><span class="p">.</span><span class="nx">postln</span> <span class="p">});</span>
+</pre></div>
+</div>
+</li>
+<li><p>Build a metronome for bars of 4 beats: a high tone on the first beat and a lower tone on the other three.
+Hint: <code class="docutils literal notranslate"><span class="pre">t.beatInBar</span></code> tells you where in the bar you are.</p></li>
+<li><p>Play 3 notes against 4: one pattern divides the bar into 3 equal parts, the other one into 4.
+Both have to start together.</p></li>
+<li><p>Above, the clock has 3 beats per bar, but the patterns use a <code class="docutils literal notranslate"><span class="pre">quant</span></code> of 4.
+On which beats can a pattern start with <code class="docutils literal notranslate"><span class="pre">quant:</span> <span class="pre">4</span></code>, and where do the bars begin?
+Which value makes a pattern always start at the beginning of a bar?</p></li>
+<li><p>The composer Steve Reich lets two players repeat the same melody, one of them slightly faster.
+Imitate this with two clocks at 120 and 122 bpm and a melody of 12 notes with a <code class="docutils literal notranslate"><span class="pre">\dur</span></code> of 0.25.
+After how many seconds is the faster player one note ahead?
+And when are they together again?</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> 90 beats per minute are 1.5 beats per second.
+One beat lasts 1 / 1.5 = 0.667 seconds, and a bar lasts four times as long, 2.667 seconds.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">t</span> <span class="o">=</span> <span class="nc">TempoClock</span><span class="p">(</span><span class="mi">90</span><span class="o">/</span><span class="mi">60</span><span class="p">);</span>
+<span class="nx">t</span><span class="p">.</span><span class="nx">beatDur</span><span class="p">;</span>                  <span class="c1">// 0.66666666666667</span>
+<span class="nx">t</span><span class="p">.</span><span class="nx">beatDur</span> <span class="o">*</span> <span class="nx">t</span><span class="p">.</span><span class="nx">beatsPerBar</span><span class="p">;</span>  <span class="c1">// 2.6666666666667</span>
+<span class="nx">t</span><span class="p">.</span><span class="nx">stop</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>2.</strong> What counts is the last value of the function.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">a</span></code> is posted on every beat, because the function returns 1.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">b</span></code> is posted once, because <code class="docutils literal notranslate"><span class="pre">nil</span></code> is not a number.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">c</span></code> is posted once, because <code class="docutils literal notranslate"><span class="pre">postln</span></code> returns the text itself, and this is not a number.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">3</span></code> is posted every 3 beats! Here <code class="docutils literal notranslate"><span class="pre">postln</span></code> returns the number 3, and the clock takes it as a waiting time.</p></li>
+</ul>
+<p>If a function should run only once, it is a good habit to end it with <code class="docutils literal notranslate"><span class="pre">nil</span></code>.</p>
+<p><strong>3.</strong> <code class="docutils literal notranslate"><span class="pre">schedAbs</span></code> with <code class="docutils literal notranslate"><span class="pre">t.nextBar</span></code> makes the metronome start on a first beat.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nx">t</span> <span class="o">=</span> <span class="nc">TempoClock</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+<span class="nx">t</span><span class="p">.</span><span class="nx">schedAbs</span><span class="p">(</span><span class="nx">t</span><span class="p">.</span><span class="nx">nextBar</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">freq</span> <span class="o">=</span> <span class="k">if</span><span class="p">(</span><span class="nx">t</span><span class="p">.</span><span class="nx">beatInBar</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span> <span class="mi">1500</span> <span class="p">}</span> <span class="p">{</span> <span class="mi">1000</span> <span class="p">};</span>
+    <span class="nc">Synth</span><span class="p">(</span><span class="ss">\beep</span><span class="p">,</span> <span class="p">[</span><span class="ss">\freq</span><span class="o">:</span> <span class="nx">freq</span><span class="p">,</span> <span class="ss">\amp</span><span class="o">:</span> <span class="mf">0.3</span><span class="p">]);</span>
+    <span class="mi">1</span>
+<span class="p">});</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>4.</strong> A bar has 4 beats, so the three equal parts are <code class="docutils literal notranslate"><span class="pre">4/3</span></code> beats long.
+<code class="docutils literal notranslate"><span class="pre">quant:</span> <span class="pre">4</span></code> lets both patterns start on the same beat.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nx">t</span> <span class="o">=</span> <span class="nc">TempoClock</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+<span class="nc">Pbind</span><span class="p">(</span><span class="ss">\degree</span><span class="p">,</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="kc">inf</span><span class="p">),</span> <span class="ss">\dur</span><span class="p">,</span> <span class="mi">4</span><span class="o">/</span><span class="mi">3</span><span class="p">).</span><span class="nx">play</span><span class="p">(</span><span class="nx">t</span><span class="p">,</span> <span class="na">quant:</span> <span class="mi">4</span><span class="p">);</span>
+<span class="nc">Pbind</span><span class="p">(</span><span class="ss">\degree</span><span class="p">,</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">11</span><span class="p">],</span> <span class="kc">inf</span><span class="p">),</span> <span class="ss">\dur</span><span class="p">,</span> <span class="mi">1</span><span class="p">).</span><span class="nx">play</span><span class="p">(</span><span class="nx">t</span><span class="p">,</span> <span class="na">quant:</span> <span class="mi">4</span><span class="p">);</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>5.</strong> With <code class="docutils literal notranslate"><span class="pre">quant:</span> <span class="pre">4</span></code> a pattern starts on the beats 0, 4, 8, 12 and so on.
+The bars begin on the beats 0, 3, 6, 9, 12, so most of the time the start is in the middle of a bar.
+A negative number counts bars: <code class="docutils literal notranslate"><span class="pre">quant:</span> <span class="pre">-1</span></code> waits for the next bar, no matter how long the bars are.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">t</span> <span class="o">=</span> <span class="nc">TempoClock</span><span class="p">(</span><span class="mi">120</span><span class="o">/</span><span class="mi">60</span><span class="p">).</span><span class="nx">schedAbs</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">{</span> <span class="nx">t</span><span class="p">.</span><span class="nx">beatsPerBar_</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="p">});</span>
+
+<span class="nc">Pbind</span><span class="p">(</span><span class="ss">\degree</span><span class="p">,</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="kc">inf</span><span class="p">),</span> <span class="ss">\octave</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="ss">\dur</span><span class="p">,</span> <span class="mi">1</span><span class="p">).</span><span class="nx">play</span><span class="p">(</span><span class="nx">t</span><span class="p">,</span> <span class="na">quant:</span> <span class="o">-</span><span class="mi">1</span><span class="p">);</span>
+<span class="nc">Pbind</span><span class="p">(</span><span class="ss">\degree</span><span class="p">,</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="kc">inf</span><span class="p">),</span> <span class="ss">\dur</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">).</span><span class="nx">play</span><span class="p">(</span><span class="nx">t</span><span class="p">,</span> <span class="na">quant:</span> <span class="o">-</span><span class="mi">1</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>6.</strong> The faster player gains 2 beats per minute, which is 1/30 of a beat per second.
+One note is a quarter of a beat, so after 7.5 seconds this player is one note ahead.
+The whole melody lasts 3 beats, so after 90 seconds both play the same notes together again.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="kd">var</span> <span class="nx">melody</span> <span class="o">=</span> <span class="nc">Pbind</span><span class="p">(</span>
+    <span class="ss">\instrument</span><span class="p">,</span> <span class="ss">\beep</span><span class="p">,</span>
+    <span class="ss">\degree</span><span class="p">,</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="kc">inf</span><span class="p">),</span>
+    <span class="ss">\amp</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span>
+    <span class="ss">\dur</span><span class="p">,</span> <span class="mf">0.25</span>
+<span class="p">);</span>
+<span class="nx">melody</span><span class="p">.</span><span class="nx">play</span><span class="p">(</span><span class="nc">TempoClock</span><span class="p">(</span><span class="mi">120</span><span class="o">/</span><span class="mi">60</span><span class="p">));</span>
+<span class="nx">melody</span><span class="p">.</span><span class="nx">play</span><span class="p">(</span><span class="nc">TempoClock</span><span class="p">(</span><span class="mi">122</span><span class="o">/</span><span class="mi">60</span><span class="p">));</span>
+<span class="p">)</span>
+</pre></div>
+</div>
 </div>
 </section>
 </section>
@@ -854,6 +951,7 @@ This technique is an effective way to dynamically alter the pace of the music, a
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scheduling-synths">Scheduling Synths</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scheduling-pbinds">Scheduling Pbinds</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quantizing-pbinds">Quantizing Pbinds</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
   </nav></div>
 

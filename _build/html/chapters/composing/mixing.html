@@ -237,6 +237,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -566,7 +567,7 @@ Mixing means giving each of them a place of its own, so that we can hear everyth
 <p>At the end of this page, we export the result to a file that you can give to a friend.</p>
 <section id="a-mixing-desk">
 <h2>A Mixing Desk<a class="headerlink" href="#a-mixing-desk" title="Permalink to this headline">#</a></h2>
-<p>In a studio, each instrument arrives at its own <em>channel strip</em> of a mixing desk, with knobs for loudness, equalizer, compressor, and so on.
+<p>In a studio, each instrument arrives at its own <em>channel strip</em> of a mixing desk, with knobs for loudness, <a class="reference internal" href="../misc/terms.html#term-Equalizer-EQ"><span class="xref std std-term">equalizer</span></a>, <a class="reference internal" href="../misc/terms.html#term-Compressor"><span class="xref std std-term">compressor</span></a>, and so on.
 All strips flow together in the <em>master</em>.
 We build the same with <a class="reference internal" href="../supercollider/synths/3-busses.html"><span class="doc std std-doc">busses</span></a>: the instruments no longer play to the loudspeakers but to a bus, where a strip picks up their sound.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">instruments</span> <span class="o">--&gt;</span> <span class="n">strip</span> <span class="o">--+-------------&gt;</span> <span class="n">master</span> <span class="o">--&gt;</span> <span class="n">loudspeakers</span>
@@ -694,10 +695,10 @@ We start the desk without any settings, i.e., <code class="docutils literal notr
 </div>
 </section>
 <section id="loudness">
-<h2>Loudness<a class="headerlink" href="#loudness" title="Permalink to this headline">#</a></h2>
+<span id="sec-mix-loudness"></span><h2>Loudness<a class="headerlink" href="#loudness" title="Permalink to this headline">#</a></h2>
 <p>Most of a good mix is the right balance.
 Do this first, before you touch any other knob, and take your time.</p>
-<p>We measure the level in <a class="reference internal" href="../misc/terms.html"><span class="doc std std-doc">decibels</span></a>.
+<p>We measure the level in <a class="reference internal" href="../sounddesign/sound.html#sec-intensity"><span class="std std-ref">decibels</span></a>.
 In a computer, 0 dB is the largest possible value, i.e., an amplitude of 1, and everything else is negative:</p>
 <table class="colwidths-auto table">
 <thead>
@@ -764,7 +765,7 @@ Let us see where our layers live:</p>
 <figure class="align-default" id="fig-mix-spectra">
 <a class="reference internal image-reference" href="../../_images/32445fa519b17cc6a6dbbcca5248b3224feadb0eed15bd399c878731bbe51527.png"><img alt="../../_images/32445fa519b17cc6a6dbbcca5248b3224feadb0eed15bd399c878731bbe51527.png" src="../../_images/32445fa519b17cc6a6dbbcca5248b3224feadb0eed15bd399c878731bbe51527.png" style="width: 800px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 105 </span><span class="caption-text">Where the energy of each strip lies, measured from the recording above. Darker means louder, each row is scaled to its own maximum.</span><a class="headerlink" href="#fig-mix-spectra" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 107 </span><span class="caption-text">Where the energy of each strip lies, measured from the recording above. Darker means louder, each row is scaled to its own maximum.</span><a class="headerlink" href="#fig-mix-spectra" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -800,7 +801,7 @@ The pad alone would now sound thin, but nobody hears it alone.
 <strong>Do not judge a layer by itself.</strong> What counts is the sum.</p>
 </section>
 <section id="compression">
-<h2>Compression<a class="headerlink" href="#compression" title="Permalink to this headline">#</a></h2>
+<span id="sec-compression"></span><h2>Compression<a class="headerlink" href="#compression" title="Permalink to this headline">#</a></h2>
 <p>A <strong>compressor</strong> is a hand on the volume knob that is faster than any human.
 Whenever the signal gets louder than a <em>threshold</em>, it turns it down.
 The <em>ratio</em> tells by how much: with a ratio of 4, a signal that is 8 dB above the threshold ends up only 2 dB above it.</p>
@@ -809,7 +810,7 @@ The <em>ratio</em> tells by how much: with a ratio of 4, a signal that is 8 dB a
 <figure class="align-default" id="fig-compressor">
 <a class="reference internal image-reference" href="../../_images/2c0af098a69089bb59cf530c8986c8047ae1781d5c69ada40c111408b6c339dc.png"><img alt="../../_images/2c0af098a69089bb59cf530c8986c8047ae1781d5c69ada40c111408b6c339dc.png" src="../../_images/2c0af098a69089bb59cf530c8986c8047ae1781d5c69ada40c111408b6c339dc.png" style="width: 800px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 106 </span><span class="caption-text">Left, the output level of a compressor with a threshold of -20 dB. Right, a tone that suddenly gets louder and quieter again (gray), and what a compressor with a ratio of 4 makes out of it (blue).</span><a class="headerlink" href="#fig-compressor" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 108 </span><span class="caption-text">Left, the output level of a compressor with a threshold of -20 dB. Right, a tone that suddenly gets louder and quieter again (gray), and what a compressor with a ratio of 4 makes out of it (blue).</span><a class="headerlink" href="#fig-compressor" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -868,7 +869,7 @@ If you use a lot, the whole piece begins to pump, the trademark of French house.
 </section>
 </section>
 <section id="space">
-<h2>Space<a class="headerlink" href="#space" title="Permalink to this headline">#</a></h2>
+<span id="sec-mix-space"></span><h2>Space<a class="headerlink" href="#space" title="Permalink to this headline">#</a></h2>
 <p><strong>Left and right.</strong> Things that carry the piece belong in the middle: kick, bass, and the most important melody.
 Low frequencies in particular should stay there, because they take a lot of energy, and two loudspeakers can carry it better than one.
 Everything else can move to the sides.

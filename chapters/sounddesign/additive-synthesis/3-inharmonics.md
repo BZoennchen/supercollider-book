@@ -10,6 +10,7 @@ kernelspec:
   name: python3
 ---
 
+(sec-inharmonics)=
 # Inharmonic Series
 
 In [Harmonic Series](sec-harmonic-series), we build a sound consisting only of specific harmonics, i.e., a sound wave consisting of many frequencies which are whole-number multiples of the fundamental.

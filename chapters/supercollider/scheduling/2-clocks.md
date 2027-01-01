@@ -23,7 +23,8 @@ There are three different types of clocks:
 + [TempoClock](https://doc.sccode.org/Classes/TempoClock.html).
 
 A [SystemClock](https://doc.sccode.org/Classes/SystemClock.html) is more accurate than [AppClock](https://doc.sccode.org/Classes/AppClock.html), but it cannot call GUI primitives.
-[TempoClock](https://doc.sccode.org/Classes/TempoClock.html), on the other hand, does not work in seconds but in beats per second (bps).
+[TempoClock](https://doc.sccode.org/Classes/TempoClock.html), on the other hand, does not count seconds but beats.
+Its tempo is given in beats per second.
 It is the clock that is supposed to be used to schedule musical events.
 
 ## Basics
@@ -41,7 +42,7 @@ t.sched(0, {'Hello'.postln; 1});
 
 [TempoClock](https://doc.sccode.org/Classes/TempoClock.html) keeps track of time and allows tasks to be scheduled at some point in time in the future (``sched``, ``schedAbs`` or ``play``).
 ``sched`` schedules relative to the time of calling while ``schedAbs`` schedules at an absolute time.
-We can get its current beat by calling ``t.beats`` and its next bar by calling ``t.nextBar``.
+We can get its current beat by calling ``t.beats`` and its next {term}`bar <Bar>` by calling ``t.nextBar``.
 By default a clock uses 4 beats per bar.
 When the time at which a task was scheduled is up, the task is awoken, i.e., its ``awake`` method is evaluated.
 In case of a [Function](sec-functions), ``awake`` calls ``value`` and in case of a [Routine](https://doc.sccode.org/Classes/Routine.html) it calls ``next``.
@@ -219,14 +220,16 @@ quant: [4, 1.5]
 If one wants to change the beats per bar during a performance, we can do it also via the scheduling:
 
 ```isc
-t.sched(t.nextBar, { t.beatsPerBar_(4) });
+t.schedAbs(t.nextBar, { t.beatsPerBar_(4) });
 ```
+
+We need ``schedAbs`` here because ``t.nextBar`` is an absolute beat, not a distance from now.
 
 Remember, the ``\dur`` parameter in this context is defined in terms of beats, not seconds. 
 Additionally, it's possible to manipulate the clock while a pattern is playing. 
 For example, if we want to increase the tempo during a performance, we can achieve this by using a function. 
 This function takes a few arguments: a clock, a new tempo, and the number of beats over which the change should occur.
-In this particular scenario, I'm opting to use ``schedAbs``  instead of ``sched``. 
+In this particular scenario, I'm using ``schedAbs`` again. 
 Therefore, I have to provide the beats of the next bar, allowing for a more precise and timely adjustment of the tempo. 
 This technique is an effective way to dynamically alter the pace of the music, adding an element of flexibility and responsiveness to the performance.
 
@@ -261,3 +264,106 @@ audio_path = '../../../sounds/sched-dynamic-bpm.mp3'
 ipd.Audio(audio_path)
 ```
 
+## Exercises
+
+The exercises use the synth ``\beep`` from above.
+Stop a clock with ``t.stop`` or ``CMD + .`` before you start the next one.
+
+1. Create a clock that runs at 90 bpm.
+   How long is one beat in seconds, and how long is a bar of 4 beats?
+   Check your answer with ``t.beatDur``.
+2. How often does each of these functions post something?
+
+   ```isc
+   t = TempoClock(2);
+   t.sched(0, { "a".postln; 1 });
+   t.sched(0, { "b".postln; nil });
+   t.sched(0, { "c".postln });
+   t.sched(0, { 3.postln });
+   ```
+3. Build a metronome for bars of 4 beats: a high tone on the first beat and a lower tone on the other three.
+   Hint: ``t.beatInBar`` tells you where in the bar you are.
+4. Play 3 notes against 4: one pattern divides the bar into 3 equal parts, the other one into 4.
+   Both have to start together.
+5. Above, the clock has 3 beats per bar, but the patterns use a ``quant`` of 4.
+   On which beats can a pattern start with ``quant: 4``, and where do the bars begin?
+   Which value makes a pattern always start at the beginning of a bar?
+6. The composer Steve Reich lets two players repeat the same melody, one of them slightly faster.
+   Imitate this with two clocks at 120 and 122 bpm and a melody of 12 notes with a ``\dur`` of 0.25.
+   After how many seconds is the faster player one note ahead?
+   And when are they together again?
+
+````{admonition} Solutions
+:class: dropdown
+
+**1.** 90 beats per minute are 1.5 beats per second.
+One beat lasts 1 / 1.5 = 0.667 seconds, and a bar lasts four times as long, 2.667 seconds.
+
+```isc
+t = TempoClock(90/60);
+t.beatDur;                  // 0.66666666666667
+t.beatDur * t.beatsPerBar;  // 2.6666666666667
+t.stop;
+```
+
+**2.** What counts is the last value of the function.
+
++ ``a`` is posted on every beat, because the function returns 1.
++ ``b`` is posted once, because ``nil`` is not a number.
++ ``c`` is posted once, because ``postln`` returns the text itself, and this is not a number.
++ ``3`` is posted every 3 beats! Here ``postln`` returns the number 3, and the clock takes it as a waiting time.
+
+If a function should run only once, it is a good habit to end it with ``nil``.
+
+**3.** ``schedAbs`` with ``t.nextBar`` makes the metronome start on a first beat.
+
+```isc
+(
+t = TempoClock(2);
+t.schedAbs(t.nextBar, {
+    var freq = if(t.beatInBar == 0) { 1500 } { 1000 };
+    Synth(\beep, [\freq: freq, \amp: 0.3]);
+    1
+});
+)
+```
+
+**4.** A bar has 4 beats, so the three equal parts are ``4/3`` beats long.
+``quant: 4`` lets both patterns start on the same beat.
+
+```isc
+(
+t = TempoClock(2);
+Pbind(\degree, Pseq([0, 2, 4], inf), \dur, 4/3).play(t, quant: 4);
+Pbind(\degree, Pseq([7, 9, 8, 11], inf), \dur, 1).play(t, quant: 4);
+)
+```
+
+**5.** With ``quant: 4`` a pattern starts on the beats 0, 4, 8, 12 and so on.
+The bars begin on the beats 0, 3, 6, 9, 12, so most of the time the start is in the middle of a bar.
+A negative number counts bars: ``quant: -1`` waits for the next bar, no matter how long the bars are.
+
+```isc
+t = TempoClock(120/60).schedAbs(0, { t.beatsPerBar_(3) });
+
+Pbind(\degree, Pseq([0, 4, 4], inf), \octave, 4, \dur, 1).play(t, quant: -1);
+Pbind(\degree, Pseq([7, 8, 9, 7, 4, 2], inf), \dur, 0.5).play(t, quant: -1);
+```
+
+**6.** The faster player gains 2 beats per minute, which is 1/30 of a beat per second.
+One note is a quarter of a beat, so after 7.5 seconds this player is one note ahead.
+The whole melody lasts 3 beats, so after 90 seconds both play the same notes together again.
+
+```isc
+(
+var melody = Pbind(
+    \instrument, \beep,
+    \degree, Pseq([0, 1, 4, 5, 6, 1, 0, 5, 4, 1, 6, 5], inf),
+    \amp, 0.2,
+    \dur, 0.25
+);
+melody.play(TempoClock(120/60));
+melody.play(TempoClock(122/60));
+)
+```
+````

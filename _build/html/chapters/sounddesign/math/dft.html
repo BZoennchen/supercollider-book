@@ -239,6 +239,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="intro.html">Mathematical Foundation</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="complex.html">Complex Numbers</a></li>
@@ -621,7 +622,7 @@ The coefficients above <span class="math notranslate nohighlight">\(f_s/2\)</spa
 A longer observation leads to better frequency resolution, but poorer time localization (this is the <strong>time-frequency tradeoff</strong>).</p>
 <p>The DFT also implicitly assumes that the <span class="math notranslate nohighlight">\(N\)</span> samples form <strong>one period</strong> of a periodic signal and if the signal is not periodic with period <span class="math notranslate nohighlight">\(N\)</span>, <em>spectral leakage</em> occurs.
 So <span class="math notranslate nohighlight">\(N\)</span> also determines the “artificial” period the DFT wraps the signal around.</p>
-<p>Therefore, we expect limitations when dealing with inharmonic content: any frequency that lies between two bins has to be expressed by the harmonics of <span class="math notranslate nohighlight">\(f_s/N\)</span>, and its energy is spread over many of them.
+<p>Therefore, we expect limitations when dealing with <a class="reference internal" href="../../misc/terms.html#term-Inharmonic"><span class="xref std std-term">inharmonic</span></a> content: any frequency that lies between two bins has to be expressed by the harmonics of <span class="math notranslate nohighlight">\(f_s/N\)</span>, and its energy is spread over many of them.
 We will see an example <a class="reference internal" href="#sec-dft-limitation"><span class="std std-ref">below</span></a>.</p>
 <p>Similar to the <em><a class="reference internal" href="fourier-transform.html#def-fourier-transform-exp"><span class="std std-ref">Fourier transform</span></a></em> there is an inverse transformation.</p>
 <div class="definition admonition" id="def-inverse-discrete-fourier-transform">
@@ -919,13 +920,13 @@ A <em>spectrogram</em> is simply the squared magnitude of the STFT:</p>
 <div class="math notranslate nohighlight">
 \[\mathbf{S}[m,k] = |\mathbf{C}[m,k]|^2\]</div>
 <p>The human perception of sound intensity is logarithmic in nature.
-Therefore, we often display it in <a class="reference internal" href="../../misc/terms.html#sec-intensity"><span class="std std-ref">decibels</span></a>, i.e., on a logarithmic scale:</p>
+Therefore, we often display it in <a class="reference internal" href="../sound.html#sec-intensity"><span class="std std-ref">decibels</span></a>, i.e., on a logarithmic scale:</p>
 <div class="cell tag_remove-input docutils container">
 <div class="cell_output docutils container">
 <figure class="align-default" id="fig-spectrogram">
 <a class="reference internal image-reference" href="../../../_images/b7d711fae7c18114866cbcf5ef9cc84979d34ce6978ffeec7cbb0f02af84365d.png"><img alt="../../../_images/b7d711fae7c18114866cbcf5ef9cc84979d34ce6978ffeec7cbb0f02af84365d.png" src="../../../_images/b7d711fae7c18114866cbcf5ef9cc84979d34ce6978ffeec7cbb0f02af84365d.png" style="width: 900px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 24 </span><span class="caption-text">Spectrogram of the Nutcracker suite.</span><a class="headerlink" href="#fig-spectrogram" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 26 </span><span class="caption-text">Spectrogram of the Nutcracker suite.</span><a class="headerlink" href="#fig-spectrogram" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -953,7 +954,7 @@ This is the concept behind the <em>Mel scale</em>, which is a <em>perceptual sca
 <figure class="align-default" id="fig-mfcc-alg">
 <a class="reference internal image-reference" href="../../../_images/mfcc-alg-dark.png"><img alt="../../../_images/mfcc-alg-dark.png" src="../../../_images/mfcc-alg-dark.png" style="width: 250px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 25 </span><span class="caption-text">Process to create MFCC features.</span><a class="headerlink" href="#fig-mfcc-alg" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 27 </span><span class="caption-text">Process to create MFCC features.</span><a class="headerlink" href="#fig-mfcc-alg" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The <em>Mel filter bank</em> is a collection of overlapping triangular filters that are applied to this spectrum. These filters are not linearly spaced, because they’re designed to mimic the nonlinear frequency resolution of the human auditory system, which is more fine-grained at lower frequencies and coarser at higher frequencies.</p>
@@ -973,7 +974,7 @@ I use only 13 <em>Mel bands</em> to show the effect.</p>
 <figure class="align-default" id="fig-mfcc">
 <a class="reference internal image-reference" href="../../../_images/adb2a757054ffc510fbbb1327ed9030e77856d2e407f8c6214ca93873855fe69.png"><img alt="../../../_images/adb2a757054ffc510fbbb1327ed9030e77856d2e407f8c6214ca93873855fe69.png" src="../../../_images/adb2a757054ffc510fbbb1327ed9030e77856d2e407f8c6214ca93873855fe69.png" style="width: 900px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 26 </span><span class="caption-text">Mel-spectrogram of the Nutcracker suite using only 13 Mel bands.</span><a class="headerlink" href="#fig-mfcc" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 28 </span><span class="caption-text">Mel-spectrogram of the Nutcracker suite using only 13 Mel bands.</span><a class="headerlink" href="#fig-mfcc" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>

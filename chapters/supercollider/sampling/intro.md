@@ -197,11 +197,11 @@ Instead of playing the buffer with a specific rate (that can be modulated), we g
 For instance, we can use the x-coordinate of the mouse using [MouseX](https://doc.sccode.org/Classes/MouseX.html) to sweep through the buffer.
 
 ```isc
-{BufRd.ar(1, b.bufnum, K2A.ar(MouseX.kr(0, 40*48000.0)))}.play
+{BufRd.ar(2, b.bufnum, K2A.ar(MouseX.kr(0, 40*48000.0)))}.play
 ```
 
 [K2A](https://doc.sccode.org/Classes/K2A.html) transforms a signal from *control* to *audio rate*.
-Other helpful unit generators are [BufFrames](https://doc.sccode.org/Classes/BufFrames.html) which returns the numbers of frames (in my case 8645952) and [BufDur](https://doc.sccode.org/Classes/BufDur.html) which gives you the duration of the sound file
+Other helpful unit generators are [BufFrames](https://doc.sccode.org/Classes/BufFrames.html) which returns the numbers of frames (in my case 8645952) and [BufDur](https://doc.sccode.org/Classes/BufDur.html) which gives you the duration of the sound file in seconds.
 
 The following code plays the buffer as if we would call ``b.play``.
 
@@ -294,9 +294,10 @@ However, by utilizing the [RecordBuf](https://doc.sccode.org/Classes/RecordBuf.h
 
 ```isc
 // a four second 1 channel Buffer
-d = Buffer.alloc(s, 44100 * 4.0, 1); 
+d = Buffer.alloc(s, s.sampleRate * 4.0, 1); 
 
-{RecordBuf.ar(In.ar(2), d.bufnum, loop: 0)}.play;
+// record the first input, e.g. the microphone
+{RecordBuf.ar(SoundIn.ar(0), d.bufnum, loop: 0, doneAction: Done.freeSelf)}.play;
 
 {PlayBuf.ar(1, d.bufnum)}.play(s);
 ```
@@ -311,4 +312,184 @@ The *space of possibilities* is almost limitless.
 [PlayBuf](https://doc.sccode.org/Classes/PlayBuf.html) and [RecordBuf](https://doc.sccode.org/Classes/RecordBuf.html) have a ``loop`` argument, set to 0 (no loop) by default. 
 To loop playback, set this value to 1. 
 In that case, a loop is applied to playback and record.
-If ``loop`` is equal 1 and ``preLevel`` is set to 0.5 and we continue to keep recording than the existing loop (pre-recorded material) will slowly fade away.
+If ``loop`` is equal 1 and ``preLevel`` is set to 0.5 and we continue to keep recording, then the existing loop (pre-recorded material) will slowly fade away.
+
+## Exercises
+
+All exercises use a short radio message that comes with SuperCollider, so you don't need a recording of your own.
+Load it first:
+
+```isc
+c = Buffer.read(s, Platform.resourceDir ++ "/sounds/a11wlk01.wav");
+```
+
+1. Call ``c.query`` and calculate how many seconds the recording lasts.
+   Then compare your result with ``c.duration``.
+2. Play the buffer ``c`` with the synth ``\playbuff`` from above.
+   Why do you hear it only on the left side?
+   Write a synth ``\playmono`` that plays a mono buffer and has an argument ``pan`` for the position between left and right.
+   Leave out the envelope: with ``doneAction: Done.freeSelf``, ``PlayBuf`` ends the synth when the recording is over.
+3. How long does the message last with a rate of 2, and how long with a rate of 0.5?
+   How does the pitch change?
+   Then play it a fifth (7 semitones) higher.
+   Hint: ``7.midiratio`` gives you the right rate.
+4. Play the message backwards.
+   Why do you hear nothing if you only set ``rate`` to -1?
+5. Cut the message into 8 slices of equal length.
+   Write a synth ``\slice`` that plays only one of them, with a very short fade at both ends so that it doesn't click.
+   Play the slices in the right order first, then in a random order.
+6. Imitate a record player that is switched off: the message gets slower and lower until it stands still.
+   Hint: the rate does not have to be a fixed number.
+7. Use ``BufRd`` and ``LFTri`` to play the message forwards, then backwards, then forwards again, and so on, at the original speed.
+   What is the right frequency for ``LFTri``?
+8. Record a sound that you make with SuperCollider: write a short, high bell and record it into a buffer of one second.
+   Then play the buffer with a rate of 0.25.
+
+````{admonition} Solutions
+:class: dropdown
+
+**1.** The query shows 188893 frames and a sample rate of 44100.
+So the recording lasts about 4.28 seconds.
+
+```isc
+c.query;
+188893 / 44100; // 4.2832879818594
+c.duration;     // the same
+```
+
+**2.** The synth ``\playbuff`` expects two channels, but this recording has only one.
+SuperCollider puts this channel on the left and leaves the right side silent.
+It also prints a warning: ``Buffer UGen channel mismatch: expected 2, yet buffer has 1 channels``.
+
+```isc
+(
+SynthDef(\playmono, {
+    var sig = PlayBuf.ar(
+        numChannels: 1,
+        bufnum: \buf.kr(0),
+        rate: BufRateScale.kr(\buf.kr(0)) * \rate.kr(1.0),
+        startPos: \pos.kr(0.0),
+        doneAction: Done.freeSelf
+    );
+    Out.ar(\out.kr(0), Pan2.ar(sig, \pan.kr(0), \amp.kr(0.7)));
+}).add;
+)
+
+Synth(\playmono, [buf: c]);            // in the middle
+Synth(\playmono, [buf: c, pan: -0.7]); // on the left
+Synth(\playmono, [buf: c, pan: 0.7]);  // on the right
+```
+
+**3.** With a rate of 2 the message lasts half as long, about 2.14 seconds, and sounds an octave higher.
+With a rate of 0.5 it lasts twice as long, about 8.57 seconds, and sounds an octave lower.
+Speed and pitch always change together.
+
+```isc
+Synth(\playmono, [buf: c, rate: 2]);
+Synth(\playmono, [buf: c, rate: 0.5]);
+Synth(\playmono, [buf: c, rate: 7.midiratio]); // about 1.5
+```
+
+**4.** The synth starts at the first frame.
+If it goes backwards from there, the recording is over at once.
+So we have to start at the end.
+``PlayBuf`` counts the very last frame as "already over", so we start one frame before it.
+
+```isc
+Synth(\playmono, [buf: c, rate: -1, pos: c.numFrames - 2]);
+```
+
+**5.** The envelope ends the synth after ``dur`` seconds.
+Each slice starts at a multiple of ``c.numFrames / 8``.
+
+```isc
+(
+SynthDef(\slice, {
+    var sig, env, dur = \dur.ir(0.5);
+    sig = PlayBuf.ar(
+        numChannels: 1,
+        bufnum: \buf.ir(0),
+        rate: BufRateScale.kr(\buf.ir(0)) * \rate.kr(1.0),
+        startPos: \pos.ir(0)
+    );
+    env = EnvGen.kr(
+        Env.linen(0.005, dur - 0.01, 0.005),
+        doneAction: Done.freeSelf
+    );
+    Out.ar(\out.kr(0), Pan2.ar(sig * env, \pan.kr(0), \amp.kr(0.7)));
+}).add;
+)
+
+// in the right order
+(
+fork {
+    var n = 8, dur = c.duration / n;
+    n.do { |i|
+        Synth(\slice, [buf: c, pos: i * c.numFrames / n, dur: dur]);
+        dur.wait;
+    }
+};
+)
+
+// in a random order
+(
+fork {
+    var n = 8, dur = c.duration / n;
+    (0..n-1).scramble.do { |i|
+        Synth(\slice, [buf: c, pos: i * c.numFrames / n, dur: dur]);
+        dur.wait;
+    }
+};
+)
+```
+
+Try more slices, e.g. ``n = 32``, and the message turns into a rhythm.
+
+**6.** ``Line`` moves the rate from 1 to 0 in three seconds and then ends the synth.
+We also multiply the sound by ``rate``, so it fades out and doesn't click at the end.
+
+```isc
+(
+{
+    var rate = Line.kr(1, 0, 3, doneAction: Done.freeSelf);
+    PlayBuf.ar(1, c, BufRateScale.kr(c) * rate) * rate * 0.7 ! 2
+}.play;
+)
+```
+
+**7.** One cycle of ``LFTri`` goes up and down again, so it plays the message twice.
+It has to last ``2 * c.duration`` seconds, and the frequency is one divided by this number.
+With ``iphase: 3`` the wave begins at its lowest point, which is the beginning of the recording.
+
+```isc
+(
+{
+    var freq = 1 / (2 * c.duration);
+    var phase = LFTri.ar(freq, iphase: 3).range(0, c.numFrames - 1);
+    BufRd.ar(1, c, phase) * 0.7 ! 2
+}.play;
+)
+```
+
+**8.** With a rate of 0.25 the bell sounds two octaves lower and lasts four times as long.
+It turns into a large gong.
+
+```isc
+// one second, one channel
+e = Buffer.alloc(s, s.sampleRate, 1);
+
+// record (you also hear the bell)
+(
+{
+    var freqs = 880 * [1, 2.76, 5.4, 8.93];
+    var sig = SinOsc.ar(freqs, 0, [0.4, 0.25, 0.15, 0.1]).sum;
+    sig = sig * EnvGen.kr(Env.perc(0.002, 0.95));
+    RecordBuf.ar(sig, e, loop: 0, doneAction: Done.freeSelf);
+    sig * 0.5 ! 2
+}.play;
+)
+
+// play it slowly
+Synth(\playmono, [buf: e, rate: 0.25]);
+```
+````

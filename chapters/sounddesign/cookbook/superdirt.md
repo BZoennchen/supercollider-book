@@ -521,7 +521,7 @@ ipd.Audio('../../../sounds/supermandolin.mp3')
 
 ### supersquare
 
-``\supersquare`` is inspired by Moog synthesizers: two [square waves](sec-square-wave), the second one an octave below, go through a resonant [low-pass filter](sec-lowpass-filter) whose cutoff frequency is moved by an LFO.
+``\supersquare`` is inspired by Moog synthesizers: two [square waves](sec-square-wave), the second one an octave below, go through a resonant [low-pass filter](sec-lowpass-filter) whose cutoff frequency is moved by an {term}`LFO <Low frequency oscillator (LFO)>`.
 ``\voice`` is the pulse width.
 Note that all frequencies are derived from the pitch: the cutoff frequency is 10 times the fundamental, and the LFO runs at 1/64 of it.
 So the timbre stays the same for all notes, but high notes wobble faster than low ones.
@@ -585,7 +585,7 @@ ipd.Audio('../../../sounds/supersquare.mp3')
 ``\supervibe`` simulates a vibraphone by [additive synthesis](sec-additive-synthesis).
 The bars of a vibraphone are carved such that their second partial is exactly two octaves above the fundamental, i.e., 4 times its frequency, and the next one about 10 times.
 Three very high partials exist only for the first 20 milliseconds: they are the mallet.
-The motor-driven discs of the instrument are imitated by a *tremolo* with 7 Hz.
+The motor-driven discs of the instrument are imitated by a {term}`tremolo <Tremolo>` with 7 Hz.
 A higher ``\velocity`` makes the sound mainly brighter, not louder.
 
 ```isc

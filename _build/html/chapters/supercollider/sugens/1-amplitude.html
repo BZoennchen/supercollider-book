@@ -239,6 +239,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -500,7 +501,9 @@ document.write(`
   </button>
 `);
 </script>
-
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
 </div></div>
       
     </div>
@@ -516,6 +519,14 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -526,7 +537,7 @@ document.write(`
                 <article class="bd-article" role="main">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="amplitude">
-<h1>Amplitude<a class="headerlink" href="#amplitude" title="Permalink to this headline">#</a></h1>
+<span id="sec-amplitude"></span><h1>Amplitude<a class="headerlink" href="#amplitude" title="Permalink to this headline">#</a></h1>
 <p>In the description of the <a class="reference external" href="https://doc.sccode.org/Classes/UGen.html">UGen</a> called <a class="reference external" href="https://doc.sccode.org/Classes/Amplitude.html">Amplitude</a> we find the following statement:</p>
 <blockquote>
 <div><p>Tracks the peak amplitude of a signal.</p>
@@ -552,12 +563,12 @@ For example, we say that the following signal</p>
 <figure class="align-default" id="fig-amplitude-sine">
 <a class="reference internal image-reference" href="../../../_images/amplitude-sine.png"><img alt="../../../_images/amplitude-sine.png" src="../../../_images/amplitude-sine.png" style="width: 800px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 13 </span><span class="caption-text">A modulated amplitude of a sine wave. We say that this signal has an amplitude of 1.0.</span><a class="headerlink" href="#fig-amplitude-sine" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 14 </span><span class="caption-text">A modulated amplitude of a sine wave. We say that this signal has an amplitude of 1.0.</span><a class="headerlink" href="#fig-amplitude-sine" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>What we actually mean is the <strong>maximum amplitude of the signal</strong>:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ae661427-9278-4517-a87c-5cb3747b0bd1">
-<span class="eqno">(1)<a class="headerlink" href="#equation-ae661427-9278-4517-a87c-5cb3747b0bd1" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-bc805e84-f12b-40fb-9d21-280d20650860">
+<span class="eqno">(1)<a class="headerlink" href="#equation-bc805e84-f12b-40fb-9d21-280d20650860" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \max\limits_{t \in ]-\infty; +\infty[ } |y(t)|.
 \end{equation}\]</div>
 <p>Ok, but there is more.
@@ -581,28 +592,151 @@ It computes the perceived loudness, i.e., local amplitude of a signal!</p>
 <figure class="align-default" id="fig-all-amplitude-sine">
 <a class="reference internal image-reference" href="../../../_images/all-amplitude-sine.png"><img alt="../../../_images/all-amplitude-sine.png" src="../../../_images/all-amplitude-sine.png" style="width: 800px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 14 </span><span class="caption-text">A modulated amplitude of a sine wave. At the top the measured perceived loudness using <a class="reference external" href="https://doc.sccode.org/Classes/Amplitude.html">Amplitude</a>. In the middle the actual signal <span class="math notranslate nohighlight">\(y(t)\)</span> and at the bottom <span class="math notranslate nohighlight">\(|y(t)|\)</span>.</span><a class="headerlink" href="#fig-all-amplitude-sine" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 15 </span><span class="caption-text">A modulated amplitude of a sine wave. At the top the measured perceived loudness using <a class="reference external" href="https://doc.sccode.org/Classes/Amplitude.html">Amplitude</a>. In the middle the actual signal <span class="math notranslate nohighlight">\(y(t)\)</span> and at the bottom <span class="math notranslate nohighlight">\(|y(t)|\)</span>.</span><a class="headerlink" href="#fig-all-amplitude-sine" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
-<p>Somehow <a class="reference external" href="https://doc.sccode.org/Classes/Amplitude.html">Amplitude</a> underestimates the perceived loudness quite a bit.</p>
-<p>Furthermore, we have to tell <a class="reference external" href="https://doc.sccode.org/Classes/Amplitude.html">Amplitude</a> the time period the signal loudness increases <code class="docutils literal notranslate"><span class="pre">attackTime</span></code> and the time period the amplitude decreases <code class="docutils literal notranslate"><span class="pre">releaseTime</span></code>.
-If we don’t know these values or we are looking at a signal without an envelope, we have to choose a decently short time period.
-<a class="reference external" href="https://doc.sccode.org/Classes/Amplitude.html">Amplitude</a> seems to analyse each chunk of the signal of size <code class="docutils literal notranslate"><span class="pre">attackTime</span></code> + <code class="docutils literal notranslate"><span class="pre">releaseTime</span></code> and computes an amplitude value for this time period.
-Therefore, if we choose <code class="docutils literal notranslate"><span class="pre">attackTime</span></code> + <code class="docutils literal notranslate"><span class="pre">releaseTime</span></code> <span class="math notranslate nohighlight">\(\approx 1/(c \cdot f)\)</span>, where <span class="math notranslate nohighlight">\(f\)</span> is the frequency of the signal and <span class="math notranslate nohighlight">\(c &gt; 1\)</span>, we almost get <span class="math notranslate nohighlight">\(|y(t)|\)</span>.
-I conclude that these values should be greater than <span class="math notranslate nohighlight">\(1/f\)</span>.</p>
+<p>Why is the measured curve lower than the peaks?
+<a class="reference external" href="https://doc.sccode.org/Classes/Amplitude.html">Amplitude</a> follows <span class="math notranslate nohighlight">\(|y(t)|\)</span> with a delay.
+If <span class="math notranslate nohighlight">\(|y(t)|\)</span> is higher than the current value, the value rises, and <code class="docutils literal notranslate"><span class="pre">attackTime</span></code> says how fast.
+If <span class="math notranslate nohighlight">\(|y(t)|\)</span> is lower, the value falls, and <code class="docutils literal notranslate"><span class="pre">releaseTime</span></code> says how fast.
+So these two arguments describe the speed of the measurement, not the envelope of the sound.</p>
+<p>A sine wave reaches its peak only for a very short moment.
+With a slow attack, the value has no time to get there.
+This is what <a class="reference external" href="https://doc.sccode.org/Classes/Amplitude.html">Amplitude</a> returns for a steady sine wave of 440 Hz with a maximum amplitude of 1.0:</p>
+<table class="colwidths-auto table">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">attackTime</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">releaseTime</span></code></p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0.01</p></td>
+<td><p>0.01</p></td>
+<td><p>about 0.64</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.1</p></td>
+<td><p>0.2</p></td>
+<td><p>about 0.72</p></td>
+</tr>
+<tr class="row-even"><td><p>0.001</p></td>
+<td><p>0.2</p></td>
+<td><p>about 0.98</p></td>
+</tr>
+</tbody>
+</table>
+<p>To measure the peaks, choose a short <code class="docutils literal notranslate"><span class="pre">attackTime</span></code> and a <code class="docutils literal notranslate"><span class="pre">releaseTime</span></code> that is clearly longer than one period <span class="math notranslate nohighlight">\(1/f\)</span> of the signal.
+If both times are equal, as in the first row, you get the average of <span class="math notranslate nohighlight">\(|y(t)|\)</span>.
+This is also what the default values do, because both are 0.01.
+And if both times are much shorter than one period, the result is almost <span class="math notranslate nohighlight">\(|y(t)|\)</span> itself.</p>
+<div class="attention admonition" id="attention-amplitude-kr">
+<p class="admonition-title">Amplitude.kr is faster</p>
+<p>These values are for <code class="docutils literal notranslate"><span class="pre">Amplitude.ar</span></code>.
+In SuperCollider 3.13, <code class="docutils literal notranslate"><span class="pre">Amplitude.kr</span></code> reacts 64 times faster than its arguments say.
+With the default values, its result jumps up and down with the wave instead of staying at 0.64.
+For this reason I use <code class="docutils literal notranslate"><span class="pre">Amplitude.ar</span></code> on this page.</p>
+</div>
 <p><strong>Note</strong> that we are talking about a discrete signal even if we write <span class="math notranslate nohighlight">\(y(t)\)</span>.</p>
-<p>The default values are <code class="docutils literal notranslate"><span class="pre">attackTime:</span> <span class="pre">0.01</span></code> and <code class="docutils literal notranslate"><span class="pre">releaseTime:</span> <span class="pre">0.01</span></code>, so for a signal with a frequency close to <span class="math notranslate nohighlight">\(100\)</span> Hz, we should increase these values.</p>
 <p>Let’s end with an example.
-Here we cut the noisy sound if its amplitude measured by <a class="reference external" href="https://doc.sccode.org/Classes/Amplitude.html">Amplitude</a> is below 0.2.</p>
+Here we cut the noisy sound if its amplitude measured by <a class="reference external" href="https://doc.sccode.org/Classes/Amplitude.html">Amplitude</a> is below 0.1.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">({</span> 
     <span class="kd">var</span> <span class="nx">sig</span> <span class="o">=</span> <span class="nc">WhiteNoise</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mf">0.5</span><span class="o">!</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
-    <span class="nx">sig</span> <span class="o">*</span> <span class="p">(</span><span class="nc">Amplitude</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">sig</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.2</span><span class="p">);</span>
+    <span class="nx">sig</span> <span class="o">*</span> <span class="p">(</span><span class="nc">Amplitude</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">sig</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.1</span><span class="p">);</span>
 <span class="p">}.</span><span class="nx">play</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<p>As long as <code class="docutils literal notranslate"><span class="pre">Amplitude.ar(sig)</span> <span class="pre">&gt;</span> <span class="pre">0.2</span></code> is true, it returns (on the server-side) not true but 1.
+<p>As long as <code class="docutils literal notranslate"><span class="pre">Amplitude.ar(sig)</span> <span class="pre">&gt;</span> <span class="pre">0.1</span></code> is true, it returns (on the server-side) not true but 1.
 Otherwise the expression is evaluated to 0.</p>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<p>Exercises 2, 3 and 6 use the voice that comes with SuperCollider:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">b</span> <span class="o">=</span> <span class="nc">Buffer</span><span class="p">.</span><span class="nx">read</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="nc">Platform</span><span class="p">.</span><span class="nx">resourceDir</span> <span class="o">++</span> <span class="s2">&quot;/sounds/a11wlk01.wav&quot;</span><span class="p">);</span>
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>Which value does <code class="docutils literal notranslate"><span class="pre">Amplitude.ar(SinOsc.ar(440)</span> <span class="pre">*</span> <span class="pre">0.5)</span></code> return?
+And which one with an <code class="docutils literal notranslate"><span class="pre">attackTime</span></code> of 0.001 and a <code class="docutils literal notranslate"><span class="pre">releaseTime</span></code> of 0.2?
+Check your answer with <code class="docutils literal notranslate"><span class="pre">poll</span></code>.</p></li>
+<li><p>Let the voice control the loudness of a chord, so that the chord seems to speak.</p></li>
+<li><p>Build a noise gate: it mutes the recording in the pauses between the words.
+Make sure that it doesn’t click when it opens and closes.</p></li>
+<li><p>In a lot of dance music, the pad gets quieter whenever the kick drum plays.
+Build this effect.</p></li>
+<li><p>Play a saw wave with soft and loud notes, and let the loud ones sound brighter.</p></li>
+<li><p>Let a bell ring each time the voice starts again after a short pause.</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> With the default values you get the average of <span class="math notranslate nohighlight">\(|y(t)|\)</span>, about 0.32.
+With a short attack and a long release you get almost the peak, about 0.49.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">{</span> <span class="nc">Amplitude</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">440</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">).</span><span class="nx">poll</span><span class="p">;</span> <span class="nc">Silent</span><span class="p">.</span><span class="k">ar</span> <span class="p">}.</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">{</span> <span class="nc">Amplitude</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">440</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">).</span><span class="nx">poll</span><span class="p">;</span> <span class="nc">Silent</span><span class="p">.</span><span class="k">ar</span> <span class="p">}.</span><span class="nx">play</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>2.</strong> You only hear the chord, but it has the rhythm of the words.
+With a longer <code class="docutils literal notranslate"><span class="pre">releaseTime</span></code> the words get blurred.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">voice</span> <span class="o">=</span> <span class="nc">PlayBuf</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nx">b</span><span class="p">,</span> <span class="nc">BufRateScale</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nx">b</span><span class="p">),</span> <span class="k">loop</span><span class="o">:</span> <span class="mi">1</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">amp</span> <span class="o">=</span> <span class="nc">Amplitude</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">voice</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">chord</span> <span class="o">=</span> <span class="nc">Saw</span><span class="p">.</span><span class="k">ar</span><span class="p">([</span><span class="mi">110</span><span class="p">,</span> <span class="mi">165</span><span class="p">,</span> <span class="mi">220</span><span class="p">,</span> <span class="mf">277.2</span><span class="p">]).</span><span class="nx">sum</span><span class="p">;</span>
+    <span class="nc">LPF</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">chord</span><span class="p">,</span> <span class="mi">3000</span><span class="p">)</span> <span class="o">*</span> <span class="nx">amp</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">!</span> <span class="mi">2</span>
+<span class="p">}.</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>3.</strong> The comparison jumps between 0 and 1, and such a jump is a click.
+<code class="docutils literal notranslate"><span class="pre">Lag</span></code> turns the jump into a short fade.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">voice</span> <span class="o">=</span> <span class="nc">PlayBuf</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nx">b</span><span class="p">,</span> <span class="nc">BufRateScale</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nx">b</span><span class="p">),</span> <span class="k">loop</span><span class="o">:</span> <span class="mi">1</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">isOpen</span> <span class="o">=</span> <span class="nc">Amplitude</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">voice</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.1</span><span class="p">;</span>
+    <span class="nx">voice</span> <span class="o">*</span> <span class="nc">Lag</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">isOpen</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.7</span> <span class="o">!</span> <span class="mi">2</span>
+<span class="p">}.</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>4.</strong> The louder the kick, the smaller the number with which the pad is multiplied.
+<code class="docutils literal notranslate"><span class="pre">releaseTime</span></code> says how slowly the pad comes back.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">kick</span> <span class="o">=</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span> <span class="o">*</span> <span class="nc">Decay</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nc">Impulse</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="mf">0.2</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.6</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">pad</span> <span class="o">=</span> <span class="nc">LPF</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">Saw</span><span class="p">.</span><span class="k">ar</span><span class="p">([</span><span class="mi">110</span><span class="p">,</span> <span class="mf">110.7</span><span class="p">,</span> <span class="mf">164.8</span><span class="p">,</span> <span class="mi">220</span><span class="p">]).</span><span class="nx">sum</span><span class="p">,</span> <span class="mi">1500</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.15</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">duck</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="nc">Amplitude</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">kick</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">)</span> <span class="o">*</span> <span class="mi">3</span><span class="p">).</span><span class="nx">clip</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+    <span class="nx">kick</span> <span class="o">+</span> <span class="p">(</span><span class="nx">pad</span> <span class="o">*</span> <span class="nx">duck</span><span class="p">)</span> <span class="o">!</span> <span class="mi">2</span>
+<span class="p">}.</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>5.</strong> The measured amplitude decides how far the filter opens.
+Acoustic instruments behave in a similar way.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">trig</span> <span class="o">=</span> <span class="nc">Impulse</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">level</span> <span class="o">=</span> <span class="nc">TExpRand</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="nx">trig</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">sig</span> <span class="o">=</span> <span class="nc">Saw</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">110</span><span class="p">)</span> <span class="o">*</span> <span class="nc">Decay</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nx">trig</span> <span class="o">*</span> <span class="nx">level</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">amp</span> <span class="o">=</span> <span class="nc">Amplitude</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">sig</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">);</span>
+    <span class="nc">RLPF</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">sig</span><span class="p">,</span> <span class="nx">amp</span><span class="p">.</span><span class="nx">linexp</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">6000</span><span class="p">),</span> <span class="mf">0.3</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.7</span> <span class="o">!</span> <span class="mi">2</span>
+<span class="p">}.</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>6.</strong> When the amplitude rises above the limit, the comparison changes from 0 to 1, and this change triggers the envelope.
+The long <code class="docutils literal notranslate"><span class="pre">releaseTime</span></code> prevents the bell from ringing on every syllable.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">voice</span> <span class="o">=</span> <span class="nc">PlayBuf</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nx">b</span><span class="p">,</span> <span class="nc">BufRateScale</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nx">b</span><span class="p">),</span> <span class="k">loop</span><span class="o">:</span> <span class="mi">1</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">trig</span> <span class="o">=</span> <span class="nc">Amplitude</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">voice</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.08</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">env</span> <span class="o">=</span> <span class="nc">EnvGen</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">Env</span><span class="p">.</span><span class="nx">perc</span><span class="p">(</span><span class="mf">0.005</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="nx">trig</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">bell</span> <span class="o">=</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">TExpRand</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">1500</span><span class="p">,</span> <span class="nx">trig</span><span class="p">))</span> <span class="o">*</span> <span class="nx">env</span><span class="p">;</span>
+    <span class="p">(</span><span class="nx">voice</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="nx">bell</span> <span class="o">*</span> <span class="mf">0.2</span><span class="p">)</span> <span class="o">!</span> <span class="mi">2</span>
+<span class="p">}.</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -663,6 +797,20 @@ Otherwise the expression is evaluated to 0.</p>
             </div>
             
             
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

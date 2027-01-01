@@ -48,3 +48,90 @@ SinOsc().next // SinOsc
 :class: remark
 In Supercollider's ``sclang`` everything is a stream.
 ```
+
+## Exercises
+
+Try to answer each question before you run the code.
+
+1. What do these two lines return? What do they return when you evaluate them again?
+
+   ```isc
+   7.next;
+   (1..3).next;
+   ```
+
+2. Create a stream that rolls a die: each call of ``next`` returns a random number from 1 to 6.
+3. Create a stream that returns the numbers 1, 2, 4, 8, 16, and so on.
+4. Create a stream that counts down 3, 2, 1 and is over after that.
+5. Evaluate this block, and then ``x.next`` twice and ``y.next`` once. Why does ``y`` not begin with 1? Repair it, so that both streams count on their own.
+
+   ```isc
+   (
+   ~val = 0;
+   f = {~val = ~val + 1; ~val;};
+   x = FuncStream(f);
+   y = FuncStream(f);
+   )
+   ```
+
+````{admonition} Solutions
+:class: dropdown
+**1.** The first line returns ``7`` and the second one ``[ 1, 2, 3 ]``, each time again. Numbers and arrays return themselves. An array is *not* a stream of its elements.
+
+**2.** ``6.rand`` is a number from 0 to 5, so we add 1.
+
+```isc
+x = FuncStream({6.rand + 1});
+x.next;
+```
+
+**3.** We remember the next value, and return the current one.
+
+```isc
+(
+~power = 1;
+x = FuncStream({
+    var current = ~power;
+    ~power = ~power * 2;
+    current;
+});
+)
+x.next;   // 1
+x.next;   // 2
+x.next;   // 4
+```
+
+**4.** A stream is over when it returns ``nil``. An ``if`` without a second function does exactly this if its condition is false.
+
+```isc
+(
+~count = 4;
+x = FuncStream({
+    ~count = ~count - 1;
+    if(~count > 0, {~count});
+});
+)
+x.next;   // 3
+x.next;   // 2
+x.next;   // 1
+x.next;   // nil
+```
+
+**5.** ``y.next`` returns 3, because both streams change the same variable ``~val``. Each stream needs its own variable, and a [closure](sec-closures) gives it one:
+
+```isc
+(
+~makeStream = {
+    var val = 0;
+    FuncStream({val = val + 1; val;});
+};
+x = ~makeStream.();
+y = ~makeStream.();
+)
+x.next;   // 1
+x.next;   // 2
+y.next;   // 1
+```
+
+This problem is one reason why patterns exist, as you will see in the next section.
+````

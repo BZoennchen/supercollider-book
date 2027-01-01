@@ -10,6 +10,7 @@ kernelspec:
   name: python3
 ---
 
+(sec-envelope)=
 (sec-envelopes)=
 # Envelopes
 
@@ -159,6 +160,21 @@ for ax in axs[:, 0]:
 fig.tight_layout();
 ```
 
+The most common envelope has four stages, and its name ``adsr`` consists of their first letters:
+
+1. **Attack** is the **time** it takes to rise from zero to the peak. It begins when the key is pressed.
+2. **Decay** is the **time** it takes to fall from the peak to the sustain level.
+3. **Sustain** is the **level** that is held until the key is released.
+4. **Release** is the **time** it takes to fall from there to zero after the key is released.
+
+```{figure} ../../../figs/sounddesign/terms/adsr-env.png
+---
+width: 400px
+name: fig-adrs-env
+---
+ADSR envelope with an attack of 1 second, a decay of 2 seconds, a sustain level of 0.6, and a release of 4 seconds.
+```
+
 Be careful with the word *sustain*.
 For ``linen`` it is a **time**, for ``asr`` and ``adsr`` it is a **level**.
 
@@ -182,6 +198,28 @@ This one hits the note again and again, a little softer each time:
 ```{code-cell} python3
 :tags: [remove-input]
 ipd.Audio('../../../sounds/env-own-shape.mp3')
+```
+
+### Imitating an Instrument
+
+If we want to recreate the sound of a real instrument, we have to match at least its envelope.
+A violin has a long attack: the sound grows while the bow gets faster.
+A piano has a very short attack (only a few milliseconds).
+After that, the sound fades away, first quickly and then slowly, and it ends soon after the key is released.
+
+The following code is a first sketch of a piano.
+It combines a [sawtooth wave](sec-sawtooth-wave), a [low-pass filter](sec-lowpass-filter) to eliminate the harshness, and an envelope with three stages.
+There is no sustain because the key is only struck briefly.
+
+```isc
+{
+    var sig, attack, decay, release;
+    attack = 0.01;
+    decay = 0.07;
+    release = 0.3;
+    sig = LPF.ar(LFSaw.ar(69.midicps), 2 * 69.midicps) ! 2;
+    sig * EnvGen.kr(Env([0, 1, 0.5, 0], [attack, decay, release]), doneAction: Done.freeSelf) * 0.5;
+}.play(fadeTime: 0);
 ```
 
 ## Curves
@@ -445,7 +483,7 @@ But we hear frequencies as ratios, just like loudness, so multiplying sounds mor
 ## An Envelope for the Pitch
 
 If the envelope moves the frequency, tiny changes are enough to give a sound a new identity.
-Here, ``bend`` tells how many semitones above the actual note the pitch starts, or below if the number is negative:
+Here, ``bend`` tells how many {term}`semitones <Semitone>` above the actual note the pitch starts, or below if the number is negative:
 
 ```isc
 (

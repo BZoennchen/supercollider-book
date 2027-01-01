@@ -239,6 +239,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="math/complex.html">Complex Numbers</a></li>
@@ -524,12 +525,16 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#theory">Theory</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#effect">Effect</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#effect">Effect</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#low-frequency-oscillators">Low Frequency Oscillators</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#techniques">Techniques</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#direct-current">Direct Current</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clangorous-sound">Clangorous Sound</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#harmonic-and-inharmonic-timbres">Harmonic and Inharmonic Timbres</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#unipolar-amplitude-modulation">Unipolar Amplitude Modulation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ring-modulation">Ring Modulation</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#complex-amplitude-modulation">Complex Amplitude Modulation</a></li>
 </ul>
 </li>
@@ -547,38 +552,38 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="amplitude-modulation">
 <span id="sec-am"></span><h1>Amplitude Modulation<a class="headerlink" href="#amplitude-modulation" title="Permalink to this headline">#</a></h1>
 <p>If we modulate (change a value over time) the amplitude of an audible signal, we call this <em>amplitude modulation</em> (AM).
-We often speak of <em>amplitude modulation</em> when we modulate the amplitude within a value between 0 and 1 and use the term <em>ring modulation</em> if the modulator can also be negative.
-I put <em>amplitude</em> and <a class="reference internal" href="../misc/terms.html#sec-rm"><span class="std std-ref">ring modulation</span></a> in the same basket.</p>
+We often speak of <em>amplitude modulation</em> when we modulate the amplitude within a value between 0 and 1 and use the term <em>ring modulation</em> if the <a class="reference internal" href="../misc/terms.html#term-Modulator"><span class="xref std std-term">modulator</span></a> can also be negative.
+I put <em>amplitude</em> and <a class="reference internal" href="#sec-rm"><span class="std std-ref">ring modulation</span></a> in the same basket.</p>
 <p>As we will see, the frequency range of the modulation has a significant effect on the result.
-If it is low, e.g., in the range of 20 Hz, we call it <a class="reference internal" href="../misc/terms.html#sec-lfo"><span class="std std-ref">low-frequency modulation</span></a>.
+If it is low, e.g., in the range of 20 Hz, we call it <a class="reference internal" href="#sec-lfo"><span class="std std-ref">low-frequency modulation</span></a>.
 But first, let’s start with some math to understand better what is happening.</p>
 <section id="theory">
 <h2>Theory<a class="headerlink" href="#theory" title="Permalink to this headline">#</a></h2>
 <p>I use the cosine function in this section instead of the sine because the math becomes a little simpler.
 Our basic waveform might be a simple cosine with an amplitude <span class="math notranslate nohighlight">\(A(t)\)</span> and a frequency <span class="math notranslate nohighlight">\(f\)</span>:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-6508e227-852f-42a1-b698-41fc16d483b3">
-<span class="eqno">(82)<a class="headerlink" href="#equation-6508e227-852f-42a1-b698-41fc16d483b3" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-ac191d9c-73ab-4977-a557-f3c64b82bd56">
+<span class="eqno">(86)<a class="headerlink" href="#equation-ac191d9c-73ab-4977-a557-f3c64b82bd56" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y(t) = A(t) \cdot \cos(2 \pi f_\text{car} t)
 \end{equation}\]</div>
 <p>In AM the amplitude <span class="math notranslate nohighlight">\(A(t)\)</span> is itself a function over time.
 Let us assume</p>
-<div class="amsmath math notranslate nohighlight" id="equation-86bd3467-c3fe-4e31-a9c8-a82be6c4a0f8">
-<span class="eqno">(83)<a class="headerlink" href="#equation-86bd3467-c3fe-4e31-a9c8-a82be6c4a0f8" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-eeb6bb0c-a6aa-476c-a097-811b14820d13">
+<span class="eqno">(87)<a class="headerlink" href="#equation-eeb6bb0c-a6aa-476c-a097-811b14820d13" title="Permalink to this equation">#</a></span>\[\begin{equation}
 A(t) = A_\text{car} + A_\text{mod} \cdot \cos(2 \pi f_\text{mod} t)
 \end{equation}\]</div>
 <p>then our audio signal is defined by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-def2212f-7303-44f4-b574-c37e87eec595">
-<span class="eqno">(84)<a class="headerlink" href="#equation-def2212f-7303-44f4-b574-c37e87eec595" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-905faff3-57cc-4299-8f5c-69634c4f16c9">
+<span class="eqno">(88)<a class="headerlink" href="#equation-905faff3-57cc-4299-8f5c-69634c4f16c9" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y(t) = \left(A_\text{car} + A_\text{mod} \cdot \cos(2 \pi f_\text{mod} t) \right) \cdot \cos(2 \pi f_\text{car} t)
 \end{equation}\]</div>
 <p>which we can rewrite as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e1095d58-fcab-4ec7-bdd8-17176b149bfa">
-<span class="eqno">(85)<a class="headerlink" href="#equation-e1095d58-fcab-4ec7-bdd8-17176b149bfa" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-4f769a9d-67fd-49e9-9438-e8c94da3448a">
+<span class="eqno">(89)<a class="headerlink" href="#equation-4f769a9d-67fd-49e9-9438-e8c94da3448a" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y(t) = A_\text{car} \cdot \cos(2 \pi f_\text{car} t) + A_\text{mod} \cdot \cos(2 \pi f_\text{mod} t) \cdot \cos(2 \pi f_\text{car} t)
 \end{equation}\]</div>
 <p>We can now use the cosine rule for multiplication, which gives us</p>
-<div class="amsmath math notranslate nohighlight" id="equation-0d0d9ff7-dc03-4097-8287-c762baad1399">
-<span class="eqno">(86)<a class="headerlink" href="#equation-0d0d9ff7-dc03-4097-8287-c762baad1399" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-8aff9902-7c8e-4383-be40-6018d39e93aa">
+<span class="eqno">(90)<a class="headerlink" href="#equation-8aff9902-7c8e-4383-be40-6018d39e93aa" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \begin{split}
 y(t) = \ &amp; A_\text{car} \cdot \cos(2 \pi f_\text{car} t) \ + \\
 \ &amp; \frac{1}{2} A_\text{mod} \cdot \cos(2 \pi (f_\text{car} + f_\text{mod}) t) \ + \\
@@ -600,7 +605,7 @@ However, if we choose a modulation frequency in the range of audible frequencies
 <ol class="arabic simple">
 <li><p><span class="math notranslate nohighlight">\(400\)</span> Hz (center)</p></li>
 <li><p><span class="math notranslate nohighlight">\(400 + 250 = 650\)</span> Hz (sum) and</p></li>
-<li><p><span class="math notranslate nohighlight">\(400 - 250 = 150\)</span> Hz (difference), compare <a class="reference internal" href="#fig-am-frequencies"><span class="std std-numref">Fig. 70</span></a>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(400 - 250 = 150\)</span> Hz (difference), compare <a class="reference internal" href="#fig-am-frequencies"><span class="std std-numref">Fig. 72</span></a>.</p></li>
 </ol>
 <p>We can listen to this effect using the following code:</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
@@ -636,10 +641,23 @@ However, if we choose a modulation frequency in the range of audible frequencies
 <figure class="align-default" id="fig-am-frequencies">
 <a class="reference internal image-reference" href="../../_images/am-frequencies.png"><img alt="../../_images/am-frequencies.png" src="../../_images/am-frequencies.png" style="width: 200px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 70 </span><span class="caption-text">Snapshot of the stethoscope using a logarithmic frequency scale (<span class="math notranslate nohighlight">\(x\)</span>-axis).
+<p><span class="caption-number">Fig. 72 </span><span class="caption-text">Snapshot of the stethoscope using a logarithmic frequency scale (<span class="math notranslate nohighlight">\(x\)</span>-axis).
 I use <span class="math notranslate nohighlight">\(A_\text{car} = A_\text{mod} = 1\)</span> and <span class="math notranslate nohighlight">\(f_\text{car} = 400\)</span> Hz, <span class="math notranslate nohighlight">\(f_\text{mod} = 250\)</span> Hz.</span><a class="headerlink" href="#fig-am-frequencies" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
+<section id="low-frequency-oscillators">
+<span id="sec-lfo"></span><h3>Low Frequency Oscillators<a class="headerlink" href="#low-frequency-oscillators" title="Permalink to this headline">#</a></h3>
+<p>An oscillator with a frequency below the hearing range is called a <em>low frequency oscillator</em> (LFO).
+We do not listen to it.
+Instead, it controls an argument of something else, like a hand that slowly turns a knob.</p>
+<p>If an LFO moves the amplitude, we get a <em>tremolo</em>.
+If it moves the frequency, we get a <em>vibrato</em>, see <a class="reference internal" href="fm.html#sec-fm"><span class="std std-ref">Frequency Modulation</span></a>.
+It can also open and close a filter or move a sound from left to right.
+Since an LFO is slow, the control rate <code class="docutils literal notranslate"><span class="pre">kr</span></code> is good enough:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">{</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">)</span> <span class="o">*</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">5</span><span class="p">).</span><span class="nx">range</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">!</span> <span class="mi">2</span> <span class="p">}.</span><span class="nx">play</span><span class="p">;</span> <span class="c1">// tremolo</span>
+</pre></div>
+</div>
+</section>
 </section>
 <section id="techniques">
 <h2>Techniques<a class="headerlink" href="#techniques" title="Permalink to this headline">#</a></h2>
@@ -660,12 +678,12 @@ We call this a DC (direct current).</p>
 <span class="p">}.</span><span class="nx">plot</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">100</span><span class="p">))</span>
 </pre></div>
 </div>
-<p>The result is depicted in <a class="reference internal" href="#fig-am-dc-effect"><span class="std std-numref">Fig. 71</span></a>.
+<p>The result is depicted in <a class="reference internal" href="#fig-am-dc-effect"><span class="std std-numref">Fig. 73</span></a>.
 All values <span class="math notranslate nohighlight">\(y(t)\)</span> are shifted up, that is, in positive <span class="math notranslate nohighlight">\(y\)</span>-direction.</p>
 <figure class="align-default" id="fig-am-dc-effect">
 <a class="reference internal image-reference" href="../../_images/am-dc-effect.png"><img alt="../../_images/am-dc-effect.png" src="../../_images/am-dc-effect.png" style="width: 600px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 71 </span><span class="caption-text">DC (direct current) results in an offset of the signal.</span><a class="headerlink" href="#fig-am-dc-effect" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 73 </span><span class="caption-text">DC (direct current) results in an offset of the signal.</span><a class="headerlink" href="#fig-am-dc-effect" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>This effect can be avoided by using the <a class="reference external" href="https://doc.sccode.org/Classes/LeakDC.html">LeakDC</a> <em>unit generator</em> which tries to center a signal on the amplitude-axis.</p>
@@ -684,7 +702,7 @@ All values <span class="math notranslate nohighlight">\(y(t)\)</span> are shifte
 <figure class="align-default" id="fig-am-avoided-dc-effect">
 <a class="reference internal image-reference" href="../../_images/am-avoided-dc-effect.png"><img alt="../../_images/am-avoided-dc-effect.png" src="../../_images/am-avoided-dc-effect.png" style="width: 600px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 72 </span><span class="caption-text">We can avoid DC (direct current) by using <a class="reference external" href="https://doc.sccode.org/Classes/LeakDC.html">LeakDC</a>.</span><a class="headerlink" href="#fig-am-avoided-dc-effect" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 74 </span><span class="caption-text">We can avoid DC (direct current) by using <a class="reference external" href="https://doc.sccode.org/Classes/LeakDC.html">LeakDC</a>.</span><a class="headerlink" href="#fig-am-avoided-dc-effect" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -699,16 +717,16 @@ This inharmonicity results in a distinctly clangorous sound. It can be utilized 
 <section id="harmonic-and-inharmonic-timbres">
 <h3>Harmonic and Inharmonic Timbres<a class="headerlink" href="#harmonic-and-inharmonic-timbres" title="Permalink to this headline">#</a></h3>
 <p>Let us introduce a ratio <span class="math notranslate nohighlight">\(r\)</span> between the carrier frequency and the modulation frequency such that:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3705f195-fa24-491d-9508-38385bb3f648">
-<span class="eqno">(87)<a class="headerlink" href="#equation-3705f195-fa24-491d-9508-38385bb3f648" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-4ea4d7a1-c9e7-4fd7-8ecf-d8c72c42a465">
+<span class="eqno">(91)<a class="headerlink" href="#equation-4ea4d7a1-c9e7-4fd7-8ecf-d8c72c42a465" title="Permalink to this equation">#</a></span>\[\begin{equation}
 f_\text{mod} = r \cdot f_\text{car}.
 \end{equation}\]</div>
 <p>which results in frequencies <span class="math notranslate nohighlight">\(f_\text{car}\)</span> and</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7952d9d6-b669-46de-a901-f96f21972f53">
-<span class="eqno">(88)<a class="headerlink" href="#equation-7952d9d6-b669-46de-a901-f96f21972f53" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-7874449c-48b9-40fe-8e24-6ca5f7ebc10d">
+<span class="eqno">(92)<a class="headerlink" href="#equation-7874449c-48b9-40fe-8e24-6ca5f7ebc10d" title="Permalink to this equation">#</a></span>\[\begin{equation}
 f_\text{car} \pm f_\text{mod} = f_\text{car} \pm r \cdot f_\text{car} = (1 \pm r) \cdot f_\text{car}.
 \end{equation}\]</div>
-<p>For <span class="math notranslate nohighlight">\(r &gt; 1\)</span> the lower sideband becomes negative and is reflected, i.e., we hear the frequency <span class="math notranslate nohighlight">\(|1 - r| \cdot f_\text{car}\)</span>.</p>
+<p>For <span class="math notranslate nohighlight">\(r &gt; 1\)</span> the lower <a class="reference internal" href="../misc/terms.html#term-Sideband"><span class="xref std std-term">sideband</span></a> becomes negative and is reflected, i.e., we hear the frequency <span class="math notranslate nohighlight">\(|1 - r| \cdot f_\text{car}\)</span>.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="nc">Spec</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="ss">\freq</span><span class="p">,</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">600</span><span class="p">]);</span>
 <span class="nc">Spec</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="ss">\ratio</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">10</span><span class="p">]);</span>
@@ -731,8 +749,8 @@ f_\text{car} \pm f_\text{mod} = f_\text{car} \pm r \cdot f_\text{car} = (1 \pm r
 In general, the relationship is inharmonic, and we increase the inharmonicity if we use a ratio far away from a whole number!</p>
 <p>Remember, the frequencies the signal has are <span class="math notranslate nohighlight">\((1 \pm r) \cdot f_\text{car}\)</span> and <span class="math notranslate nohighlight">\(f_\text{car}\)</span>.
 So the coefficients in order they are:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a0da6893-1c85-449f-b362-9f07a7f77947">
-<span class="eqno">(89)<a class="headerlink" href="#equation-a0da6893-1c85-449f-b362-9f07a7f77947" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-914e352f-eab5-4efc-94fa-aba405f4b7c6">
+<span class="eqno">(93)<a class="headerlink" href="#equation-914e352f-eab5-4efc-94fa-aba405f4b7c6" title="Permalink to this equation">#</a></span>\[\begin{equation}
 (1 - r), 1, (1 + r).
 \end{equation}\]</div>
 <p>For example, this gives us:</p>
@@ -768,12 +786,23 @@ For example:</p>
 </div>
 <p>The effect is very similar.</p>
 </section>
+<section id="ring-modulation">
+<span id="sec-rm"></span><h3>Ring Modulation<a class="headerlink" href="#ring-modulation" title="Permalink to this headline">#</a></h3>
+<p>If the modulator is <em>bipolar</em>, i.e., if it takes positive and negative values with the same strength, we speak of <em>ring modulation</em> (RM).
+In our formula, this means <span class="math notranslate nohighlight">\(A_\text{car} = 0\)</span>.
+Therefore, the carrier frequency vanishes, and only the sum and the difference remain:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">{</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">400</span><span class="p">)</span> <span class="o">*</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">250</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.3</span> <span class="o">!</span> <span class="mi">2</span> <span class="p">}.</span><span class="nx">play</span><span class="p">;</span> <span class="c1">// 150 Hz and 650 Hz</span>
+</pre></div>
+</div>
+<p>Often, both terms are used for the same thing.
+I also stick to the term <em>amplitude modulation</em> for both, unless the difference matters.</p>
+</section>
 <section id="complex-amplitude-modulation">
 <h3>Complex Amplitude Modulation<a class="headerlink" href="#complex-amplitude-modulation" title="Permalink to this headline">#</a></h3>
 <p>Instead of using sine waves we can also use other signals, for example we could use for one or both of the signals (carrier and modulator) a sawtooth wave.
 If the carrier signal consists of frequencies equal to <span class="math notranslate nohighlight">\(f_{\text{car},1}, \ldots, f_{\text{car},n}\)</span> and the modulator consists of frequencies <span class="math notranslate nohighlight">\(f_{\text{mod},1}, \ldots, f_{\text{mod},m}\)</span>, then the resulting signal will consist of frequencies:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-0f20830b-5e03-4609-9f29-c054d14d0efb">
-<span class="eqno">(90)<a class="headerlink" href="#equation-0f20830b-5e03-4609-9f29-c054d14d0efb" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-e41263a4-b094-4758-b7b1-08115b02ce4b">
+<span class="eqno">(94)<a class="headerlink" href="#equation-e41263a4-b094-4758-b7b1-08115b02ce4b" title="Permalink to this equation">#</a></span>\[\begin{equation}
 f_{\text{car},1}, \ldots , f_{\text{car},n}, f_{\text{car},1} \pm f_{\text{mod},1}, f_{\text{car},2} \pm f_{\text{mod},1}, \ldots f_{\text{car},n} \pm f_{\text{mod},m}
 \end{equation}\]</div>
 <p>thus it consists of <span class="math notranslate nohighlight">\(n + 2 \cdot n \cdot m\)</span> frequencies (if nothing cancels out).
@@ -909,12 +938,16 @@ The following sounds a bit like the sound of a helicopter.</p>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#theory">Theory</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#effect">Effect</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#effect">Effect</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#low-frequency-oscillators">Low Frequency Oscillators</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#techniques">Techniques</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#direct-current">Direct Current</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clangorous-sound">Clangorous Sound</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#harmonic-and-inharmonic-timbres">Harmonic and Inharmonic Timbres</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#unipolar-amplitude-modulation">Unipolar Amplitude Modulation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ring-modulation">Ring Modulation</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#complex-amplitude-modulation">Complex Amplitude Modulation</a></li>
 </ul>
 </li>

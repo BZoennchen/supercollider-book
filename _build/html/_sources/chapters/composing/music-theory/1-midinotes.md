@@ -27,7 +27,7 @@ Notes written down on a musical sheet with a *treble staff*.
 ```
 
 Black keys are sharps and flats of the white keys: C#/Db-D#/Eb-F#/Gb-G#/Ab-A#/Bb.
-To arrive at a black key we either raise a white key by a semitone, e.g. C to C#.
+To arrive at a black key we either raise a white key by a {term}`semitone <Semitone>`, e.g. C to C#.
 Or we lower a white key by a semitone, e.g. E to Eb.
 All these letters represent a *note*.
 Often we notate sharps when we play in ascending order, e.g., C-D# and flats if we play in descending order, e.g., E-Db (instead of E-C#).

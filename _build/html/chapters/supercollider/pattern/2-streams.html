@@ -237,6 +237,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -498,7 +499,9 @@ document.write(`
   </button>
 `);
 </script>
-
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
 </div></div>
       
     </div>
@@ -514,6 +517,14 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -565,6 +576,83 @@ Calling <code class="docutils literal notranslate"><span class="pre">next</span>
 <p class="admonition-title">Everything is a Stream</p>
 <p>In Supercollider’s <code class="docutils literal notranslate"><span class="pre">sclang</span></code> everything is a stream.</p>
 </div>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<p>Try to answer each question before you run the code.</p>
+<ol class="arabic">
+<li><p>What do these two lines return? What do they return when you evaluate them again?</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="mi">7</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>
+<span class="p">(</span><span class="mi">1</span><span class="p">..</span><span class="mi">3</span><span class="p">).</span><span class="nx">next</span><span class="p">;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Create a stream that rolls a die: each call of <code class="docutils literal notranslate"><span class="pre">next</span></code> returns a random number from 1 to 6.</p></li>
+<li><p>Create a stream that returns the numbers 1, 2, 4, 8, 16, and so on.</p></li>
+<li><p>Create a stream that counts down 3, 2, 1 and is over after that.</p></li>
+<li><p>Evaluate this block, and then <code class="docutils literal notranslate"><span class="pre">x.next</span></code> twice and <code class="docutils literal notranslate"><span class="pre">y.next</span></code> once. Why does <code class="docutils literal notranslate"><span class="pre">y</span></code> not begin with 1? Repair it, so that both streams count on their own.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="o">~</span><span class="nx">val</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+<span class="nx">f</span> <span class="o">=</span> <span class="p">{</span><span class="o">~</span><span class="nx">val</span> <span class="o">=</span> <span class="o">~</span><span class="nx">val</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span> <span class="o">~</span><span class="nx">val</span><span class="p">;};</span>
+<span class="nx">x</span> <span class="o">=</span> <span class="nc">FuncStream</span><span class="p">(</span><span class="nx">f</span><span class="p">);</span>
+<span class="nx">y</span> <span class="o">=</span> <span class="nc">FuncStream</span><span class="p">(</span><span class="nx">f</span><span class="p">);</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> The first line returns <code class="docutils literal notranslate"><span class="pre">7</span></code> and the second one <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">1,</span> <span class="pre">2,</span> <span class="pre">3</span> <span class="pre">]</span></code>, each time again. Numbers and arrays return themselves. An array is <em>not</em> a stream of its elements.</p>
+<p><strong>2.</strong> <code class="docutils literal notranslate"><span class="pre">6.rand</span></code> is a number from 0 to 5, so we add 1.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">x</span> <span class="o">=</span> <span class="nc">FuncStream</span><span class="p">({</span><span class="mi">6</span><span class="p">.</span><span class="nx">rand</span> <span class="o">+</span> <span class="mi">1</span><span class="p">});</span>
+<span class="nx">x</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>3.</strong> We remember the next value, and return the current one.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="o">~</span><span class="nx">power</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+<span class="nx">x</span> <span class="o">=</span> <span class="nc">FuncStream</span><span class="p">({</span>
+    <span class="kd">var</span> <span class="nx">current</span> <span class="o">=</span> <span class="o">~</span><span class="nx">power</span><span class="p">;</span>
+    <span class="o">~</span><span class="nx">power</span> <span class="o">=</span> <span class="o">~</span><span class="nx">power</span> <span class="o">*</span> <span class="mi">2</span><span class="p">;</span>
+    <span class="nx">current</span><span class="p">;</span>
+<span class="p">});</span>
+<span class="p">)</span>
+<span class="nx">x</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>   <span class="c1">// 1</span>
+<span class="nx">x</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>   <span class="c1">// 2</span>
+<span class="nx">x</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>   <span class="c1">// 4</span>
+</pre></div>
+</div>
+<p><strong>4.</strong> A stream is over when it returns <code class="docutils literal notranslate"><span class="pre">nil</span></code>. An <code class="docutils literal notranslate"><span class="pre">if</span></code> without a second function does exactly this if its condition is false.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="o">~</span><span class="nx">count</span> <span class="o">=</span> <span class="mi">4</span><span class="p">;</span>
+<span class="nx">x</span> <span class="o">=</span> <span class="nc">FuncStream</span><span class="p">({</span>
+    <span class="o">~</span><span class="nx">count</span> <span class="o">=</span> <span class="o">~</span><span class="nx">count</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span>
+    <span class="k">if</span><span class="p">(</span><span class="o">~</span><span class="nx">count</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="p">{</span><span class="o">~</span><span class="nx">count</span><span class="p">});</span>
+<span class="p">});</span>
+<span class="p">)</span>
+<span class="nx">x</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>   <span class="c1">// 3</span>
+<span class="nx">x</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>   <span class="c1">// 2</span>
+<span class="nx">x</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>   <span class="c1">// 1</span>
+<span class="nx">x</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>   <span class="c1">// nil</span>
+</pre></div>
+</div>
+<p><strong>5.</strong> <code class="docutils literal notranslate"><span class="pre">y.next</span></code> returns 3, because both streams change the same variable <code class="docutils literal notranslate"><span class="pre">~val</span></code>. Each stream needs its own variable, and a <a class="reference internal" href="../basics/4-functions.html#sec-closures"><span class="std std-ref">closure</span></a> gives it one:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="o">~</span><span class="nx">makeStream</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">val</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="nc">FuncStream</span><span class="p">({</span><span class="nx">val</span> <span class="o">=</span> <span class="nx">val</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span> <span class="nx">val</span><span class="p">;});</span>
+<span class="p">};</span>
+<span class="nx">x</span> <span class="o">=</span> <span class="o">~</span><span class="nx">makeStream</span><span class="p">.();</span>
+<span class="nx">y</span> <span class="o">=</span> <span class="o">~</span><span class="nx">makeStream</span><span class="p">.();</span>
+<span class="p">)</span>
+<span class="nx">x</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>   <span class="c1">// 1</span>
+<span class="nx">x</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>   <span class="c1">// 2</span>
+<span class="nx">y</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>   <span class="c1">// 1</span>
+</pre></div>
+</div>
+<p>This problem is one reason why patterns exist, as you will see in the next section.</p>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -625,6 +713,20 @@ Calling <code class="docutils literal notranslate"><span class="pre">next</span>
             </div>
             
             
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

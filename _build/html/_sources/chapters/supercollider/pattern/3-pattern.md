@@ -146,3 +146,76 @@ q = z.asStream;
 Array.fill(8, {q.next}); // gives us [ 1, 1, 1, 0, 0, 0, 0, nil ]
 )
 ```
+
+## Exercises
+
+With ``nextN`` you get several values of a stream at once, for example ``Pseq([1, 2, 3]).asStream.nextN(3);``.
+
+1. Write down the values of this stream before you run the code:
+
+   ```isc
+   Pseq([1, Pseq([2, 3], 2), 4]).asStream.nextN(7);
+   ```
+
+2. Evaluate the first line, and then the others one after another. What do they return, and what does this tell you about patterns and streams?
+
+   ```isc
+   p = Pseq([1, 2, 3]); q = p.asStream; r = p.asStream;
+   q.next;
+   q.next;
+   r.next;
+   p.next;
+   ```
+
+3. Write a pattern that plays the midi notes 60, 62, and 64, followed by a random note out of 65, 67, and 69. It should do this four times. How many values does the stream have?
+4. Take the melody ``Pseq([60, 62, 64, 65])``. Move all notes one octave up. Then move only every second note one octave up.
+5. The example with the synth ``\beep`` waits 0.25 seconds after each note. Change it, so that the time between the notes comes from a second pattern. Invent your own melodies, too.
+
+````{admonition} Solutions
+:class: dropdown
+**1.** The inner pattern is played completely before the outer one goes on. After the last value, the stream returns ``nil``.
+
+```isc
+[ 1, 2, 3, 2, 3, 4, nil ]
+```
+
+**2.** They return ``1``, ``2``, ``1``, and the pattern ``p`` itself. Each stream remembers its own position. The pattern has no position: it is only the description, like a score that two musicians read at their own speed.
+
+**3.** There are 16 values, and each fourth value is random.
+
+```isc
+p = Pseq([60, 62, 64, Prand([65, 67, 69])], 4);
+p.asStream.nextN(16);
+```
+
+**4.** We can add a number, but also another pattern. The result ends with the shorter one.
+
+```isc
+p = Pseq([60, 62, 64, 65]);
+(p + 12).asStream.nextN(4);                  // [ 72, 74, 76, 77 ]
+(p + Pseq([0, 12], inf)).asStream.nextN(4);  // [ 60, 74, 64, 77 ]
+```
+
+**5.** The second stream delivers the waiting times. The ``\beep`` of the section has to be defined.
+
+```isc
+(
+var mel1 = Pseq([60, 62, 65]);
+var mel2 = Pseq([67, 65, 72, 70]);
+var notes = Prand([mel1, mel2], inf).midicps.asStream;
+var times = Pseq([0.25, 0.25, 0.5, 0.125, 0.375], inf).asStream;
+
+t = Task({
+    loop{
+        Synth(\beep, [\freq, notes.next]);
+        times.next.wait;
+    }
+});
+t.play;
+)
+
+t.stop;
+```
+
+The melodies have three or four notes, the rhythm has five. So they meet differently each time.
+````

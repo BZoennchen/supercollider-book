@@ -239,6 +239,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -529,6 +530,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#duplicating">Duplicating</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compositions">Compositions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-common-pitfall">A Common Pitfall</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
             </nav>
         </div>
@@ -595,7 +597,7 @@ In my personal opinion, an additional keyword can make the code more readable.</
 Again, we can either write <code class="docutils literal notranslate"><span class="pre">rand(20);</span></code> or <code class="docutils literal notranslate"><span class="pre">20.rand;</span></code>.</p>
 </section>
 <section id="closures">
-<h2>Closures<a class="headerlink" href="#closures" title="Permalink to this headline">#</a></h2>
+<span id="sec-closures"></span><h2>Closures<a class="headerlink" href="#closures" title="Permalink to this headline">#</a></h2>
 <p>If we want the <code class="docutils literal notranslate"><span class="pre">func</span></code> to return the same randomly chosen value each time it is called, we can use a <a class="reference external" href="https://en.wikipedia.org/wiki/Closure_(computer_programming)">Closure</a>.
 In short, a <a class="reference external" href="https://en.wikipedia.org/wiki/Closure_(computer_programming)">Closure</a> is a function combined with a set of variables that are neither defined within the function nor are arguments of the functions.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
@@ -738,6 +740,68 @@ To fix both problems, we have to use a function instead:</p>
 </pre></div>
 </div>
 </section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<p>Write the functions yourself before you look at the solutions.</p>
+<ol class="arabic">
+<li><p>Write a function <code class="docutils literal notranslate"><span class="pre">~beat</span></code> that gets a tempo in beats per minute and returns the length of one beat in seconds. Without an argument, it should use 120 beats per minute.</p></li>
+<li><p>Write a function <code class="docutils literal notranslate"><span class="pre">~chord</span></code> that gets a root and returns a major chord, for example <code class="docutils literal notranslate"><span class="pre">[60,</span> <span class="pre">64,</span> <span class="pre">67]</span></code> for 60. Then add a second argument, so that <code class="docutils literal notranslate"><span class="pre">~chord.(60,</span> <span class="pre">3)</span></code> returns a minor chord, <code class="docutils literal notranslate"><span class="pre">[60,</span> <span class="pre">63,</span> <span class="pre">67]</span></code>.</p></li>
+<li><p>In which of these lines can the four numbers be different?</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nc">Array</span><span class="p">.</span><span class="nx">fill</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">100</span><span class="p">.</span><span class="nx">rand</span><span class="p">)</span>
+<span class="p">{</span><span class="mi">100</span><span class="p">.</span><span class="nx">rand</span><span class="p">}</span><span class="o">!</span><span class="mi">4</span>
+<span class="mi">100</span><span class="p">.</span><span class="nx">rand</span><span class="o">!</span><span class="mi">4</span>
+</pre></div>
+</div>
+</li>
+<li><p>Write a function <code class="docutils literal notranslate"><span class="pre">~makeCounter</span></code> that returns another function. Each call of the returned function counts one further: 1, 2, 3, and so on. Two counters should not disturb each other. <em>Hint:</em> use a closure.</p></li>
+<li><p>The function <code class="docutils literal notranslate"><span class="pre">f</span></code> moves a midi note one octave up. The function <code class="docutils literal notranslate"><span class="pre">g</span></code> mirrors a note at the middle C:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">f</span> <span class="o">=</span> <span class="p">{</span><span class="o">|</span><span class="nx">note</span><span class="o">|</span> <span class="nx">note</span> <span class="o">+</span> <span class="mi">12</span><span class="p">};</span>
+<span class="nx">g</span> <span class="o">=</span> <span class="p">{</span><span class="o">|</span><span class="nx">note</span><span class="o">|</span> <span class="mi">120</span> <span class="o">-</span> <span class="nx">note</span><span class="p">};</span>
+</pre></div>
+</div>
+<p>Does it matter in which order we compose them? Calculate <code class="docutils literal notranslate"><span class="pre">(f</span> <span class="pre">&lt;&gt;</span> <span class="pre">g).(60)</span></code> and <code class="docutils literal notranslate"><span class="pre">(g</span> <span class="pre">&lt;&gt;</span> <span class="pre">f).(60)</span></code> by hand, and then check your result.</p>
+</li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> A minute has 60 seconds.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="o">~</span><span class="nx">beat</span> <span class="o">=</span> <span class="p">{</span><span class="o">|</span><span class="nx">bpm</span> <span class="o">=</span> <span class="mi">120</span><span class="o">|</span> <span class="mi">60</span> <span class="o">/</span> <span class="nx">bpm</span><span class="p">};</span>
+<span class="o">~</span><span class="nx">beat</span><span class="p">.();</span>     <span class="c1">// 0.5</span>
+<span class="o">~</span><span class="nx">beat</span><span class="p">.(</span><span class="mi">90</span><span class="p">);</span>   <span class="c1">// 0.66666666666667</span>
+</pre></div>
+</div>
+<p><strong>2.</strong> Only the note in the middle changes. Its default value gives us the major chord.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="o">~</span><span class="nx">chord</span> <span class="o">=</span> <span class="p">{</span><span class="o">|</span><span class="nx">root</span> <span class="o">=</span> <span class="mi">60</span><span class="p">,</span> <span class="nx">third</span> <span class="o">=</span> <span class="mi">4</span><span class="o">|</span> <span class="nx">root</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="nx">third</span><span class="p">,</span> <span class="mi">7</span><span class="p">]};</span>
+<span class="o">~</span><span class="nx">chord</span><span class="p">.(</span><span class="mi">60</span><span class="p">);</span>      <span class="c1">// [ 60, 64, 67 ]</span>
+<span class="o">~</span><span class="nx">chord</span><span class="p">.(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">3</span><span class="p">);</span>   <span class="c1">// [ 60, 63, 67 ]</span>
+</pre></div>
+</div>
+<p><strong>3.</strong> Only in the second line. There, the function is evaluated four times. In the other two lines, one random number is chosen first and then copied.</p>
+<p><strong>4.</strong> Each call of <code class="docutils literal notranslate"><span class="pre">~makeCounter</span></code> creates a new variable <code class="docutils literal notranslate"><span class="pre">count</span></code>. The returned function keeps it alive.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="o">~</span><span class="nx">makeCounter</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">count</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="p">{</span>
+        <span class="nx">count</span> <span class="o">=</span> <span class="nx">count</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="nx">count</span><span class="p">;</span>
+    <span class="p">};</span>
+<span class="p">};</span>
+<span class="o">~</span><span class="nx">first</span> <span class="o">=</span> <span class="o">~</span><span class="nx">makeCounter</span><span class="p">.();</span>
+<span class="o">~</span><span class="nx">second</span> <span class="o">=</span> <span class="o">~</span><span class="nx">makeCounter</span><span class="p">.();</span>
+<span class="p">)</span>
+
+<span class="o">~</span><span class="nx">first</span><span class="p">.();</span>    <span class="c1">// 1</span>
+<span class="o">~</span><span class="nx">first</span><span class="p">.();</span>    <span class="c1">// 2</span>
+<span class="o">~</span><span class="nx">second</span><span class="p">.();</span>   <span class="c1">// 1</span>
+</pre></div>
+</div>
+<p><strong>5.</strong> Yes, it matters. The function on the right side is evaluated first.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="nx">f</span> <span class="o">&lt;&gt;</span> <span class="nx">g</span><span class="p">).(</span><span class="mi">60</span><span class="p">);</span>   <span class="c1">// mirror first, then up: 120 - 60 + 12 = 72</span>
+<span class="p">(</span><span class="nx">g</span> <span class="o">&lt;&gt;</span> <span class="nx">f</span><span class="p">).(</span><span class="mi">60</span><span class="p">);</span>   <span class="c1">// up first, then mirror: 120 - 72 = 48</span>
+</pre></div>
+</div>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -813,6 +877,7 @@ To fix both problems, we have to use a function instead:</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#duplicating">Duplicating</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compositions">Compositions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-common-pitfall">A Common Pitfall</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
   </nav></div>
 

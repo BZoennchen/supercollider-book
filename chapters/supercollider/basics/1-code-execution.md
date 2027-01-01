@@ -1,3 +1,4 @@
+(sec-code-execution)=
 # Code Execution
 
 The [SuperCollider IDE](sec-scide) is designed for interactivity.
@@ -169,3 +170,56 @@ a = 5; b = 7; c = 12;
 a * (b+c);
 b + c * a;
 ```
+
+## Exercises
+
+Try to answer each question before you run the code.
+The solutions are hidden at the end.
+
+1. Print your name in both ways: with ``"...".postln`` and with ``postln("...")``.
+2. What do these three lines return? Write down your guess first. Then add brackets so that you get the results you would expect from school.
+
+   ```isc
+   2 + 3 * 4
+   10 - 4 / 2
+   2 * 3 + 4 * 5
+   ```
+
+3. A piece has a tempo of 120 beats per minute, and each bar has 4 beats. Calculate in one line how many seconds 8 bars last.
+4. Open the documentation of ``String`` and look up ``post`` and ``postcln``. How do they differ from ``postln``?
+5. Write a block that prints three lines, and let ``3 + 4`` be its last statement. What appears in the post window at the very end, and why?
+
+````{admonition} Solutions
+:class: dropdown
+**1.** Both lines do the same. ``postln`` is called on the string, or gets the string as its first argument.
+
+**2.** ``sclang`` works from left to right, so the lines return ``20``, ``3.0``, and ``50``.
+With brackets we get the results from school:
+
+```isc
+2 + (3 * 4);        // 14
+10 - (4 / 2);       // 8.0
+(2 * 3) + (4 * 5);  // 26
+```
+
+The first pair of brackets in the last line is not necessary, but it makes the line easier to read.
+
+**3.** One beat lasts ``60 / 120`` seconds. This time the order from left to right is just what we need:
+
+```isc
+60 / 120 * 4 * 8;   // 16.0
+```
+
+**4.** ``post`` does not begin a new line afterward. ``postcln`` writes ``//`` in front of the text, so that it looks like a comment.
+
+**5.** The last line is ``-> 7``, because the post window always shows the value of the last statement.
+
+```isc
+(
+"one".postln;
+"two".postln;
+"three".postln;
+3 + 4;
+)
+```
+````

@@ -33,6 +33,7 @@ sns.set_theme('paper')
 sns.set_style("whitegrid")
 ```
 
+(sec-fft)=
 # FFT Processing
 
 Before we start I highly recommend that you read section [Discrete Fourier Transform](sec-dft) since this section depends on it.

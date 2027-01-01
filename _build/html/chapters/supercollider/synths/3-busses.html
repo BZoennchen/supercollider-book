@@ -237,6 +237,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -498,7 +499,9 @@ document.write(`
   </button>
 `);
 </script>
-
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
 </div></div>
       
     </div>
@@ -514,6 +517,14 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -524,7 +535,7 @@ document.write(`
                 <article class="bd-article" role="main">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="busses">
-<h1>Busses<a class="headerlink" href="#busses" title="Permalink to this headline">#</a></h1>
+<span id="sec-busses"></span><h1>Busses<a class="headerlink" href="#busses" title="Permalink to this headline">#</a></h1>
 <p>In many instances, you might simply wish to create a synth that delivers sound directly to your speaker. For this purpose, a single <a class="reference external" href="https://doc.sccode.org/Classes/SynthDef.html">SynthDef</a>, representing the entire <em>signal-flow</em> graph, is often sufficient.</p>
 <p>However, in numerous scenarios, we may want to construct multiple <a class="reference external" href="https://doc.sccode.org/Classes/SynthDef.html">SynthDef</a> rather than one extensive <a class="reference external" href="https://doc.sccode.org/Classes/SynthDef.html">SynthDefs</a>, enabling us to connect each synth with its unique function.
 This would be a more <em>modular</em> solution.
@@ -555,9 +566,9 @@ That is the reason why write <code class="docutils literal notranslate"><span cl
 A stereo signal requires two busses and the <a class="reference external" href="https://doc.sccode.org/Classes/Out.html">Out</a> unit generator takes care of that.</p>
 <p>Let’s construct a simple example using three synths:</p>
 <ol class="arabic simple">
-<li><p>an impulse,</p></li>
+<li><p>an <a class="reference internal" href="../../misc/terms.html#term-Impulse"><span class="xref std std-term">impulse</span></a>,</p></li>
 <li><p>a percussive saw wave triggered by the impulse, and</p></li>
-<li><p>a reverb effect.</p></li>
+<li><p>a <a class="reference internal" href="../../misc/terms.html#term-Reverb"><span class="xref std std-term">reverb</span></a> effect.</p></li>
 </ol>
 <p>The reverb effect should process the signal in the last stage.
 Therefore we have to position it at the tail.
@@ -729,6 +740,105 @@ If we replace all <a class="reference external" href="https://doc.sccode.org/Cla
                 </audio>
               </div></div>
 </div>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<p>Evaluate the first version of <code class="docutils literal notranslate"><span class="pre">\impulse</span></code>, <code class="docutils literal notranslate"><span class="pre">\saw</span></code>, and <code class="docutils literal notranslate"><span class="pre">\reverb</span></code> again before you begin, the one with <code class="docutils literal notranslate"><span class="pre">Out</span></code>.
+Stop all sound with <code class="docutils literal notranslate"><span class="pre">CMD</span></code> + <code class="docutils literal notranslate"><span class="pre">.</span></code> between the exercises.</p>
+<ol class="arabic simple">
+<li><p>We have seen that the three synths are silent if we create them in the order <code class="docutils literal notranslate"><span class="pre">\impulse</span></code>, <code class="docutils literal notranslate"><span class="pre">\saw</span></code>, <code class="docutils literal notranslate"><span class="pre">\reverb</span></code>. What about the order <code class="docutils literal notranslate"><span class="pre">\reverb</span></code>, <code class="docutils literal notranslate"><span class="pre">\impulse</span></code>, <code class="docutils literal notranslate"><span class="pre">\saw</span></code>? Draw the node tree first, and then listen.</p></li>
+<li><p>Give <code class="docutils literal notranslate"><span class="pre">\reverb</span></code> a named control <code class="docutils literal notranslate"><span class="pre">\mix</span></code>, and pass it to the argument <code class="docutils literal notranslate"><span class="pre">mix</span></code> of <code class="docutils literal notranslate"><span class="pre">FreeVerb</span></code>. Listen to the values 0, 0.3, and 1 while it plays.</p></li>
+<li><p>Play two instruments through the same reverb: <code class="docutils literal notranslate"><span class="pre">\saw</span></code> with its impulse, and a second <code class="docutils literal notranslate"><span class="pre">\saw</span></code> with its own impulse and another <code class="docutils literal notranslate"><span class="pre">\freq</span></code>. How many busses do you need? What would happen if <code class="docutils literal notranslate"><span class="pre">\saw</span></code> used <code class="docutils literal notranslate"><span class="pre">ReplaceOut</span></code>?</p></li>
+<li><p>Write a synth <code class="docutils literal notranslate"><span class="pre">\echo</span></code> and place it between <code class="docutils literal notranslate"><span class="pre">\saw</span></code> and <code class="docutils literal notranslate"><span class="pre">\reverb</span></code>. <em>Hint:</em> <code class="docutils literal notranslate"><span class="pre">CombL.ar(in,</span> <span class="pre">0.4,</span> <span class="pre">0.4,</span> <span class="pre">3)</span></code> repeats a signal every 0.4 seconds, and the repetitions fade out within 3 seconds.</p></li>
+<li><p>Busses can also carry control signals. Write a synth <code class="docutils literal notranslate"><span class="pre">\lfo</span></code> that writes a slow sine wave between 200 and 3000 to a control bus, and a synth <code class="docutils literal notranslate"><span class="pre">\wobble</span></code> that reads it and uses it as cutoff frequency for a saw wave. <em>Hint:</em> use <code class="docutils literal notranslate"><span class="pre">Out.kr</span></code>, <code class="docutils literal notranslate"><span class="pre">In.kr</span></code>, and <code class="docutils literal notranslate"><span class="pre">Bus.control(s,</span> <span class="pre">1)</span></code>.</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> It is silent, too. Each new synth is added to the head, so the order in the tree is <code class="docutils literal notranslate"><span class="pre">\saw</span></code>, <code class="docutils literal notranslate"><span class="pre">\impulse</span></code>, <code class="docutils literal notranslate"><span class="pre">\reverb</span></code>. The reverb is now at the right place, but <code class="docutils literal notranslate"><span class="pre">\saw</span></code> reads the bus before <code class="docutils literal notranslate"><span class="pre">\impulse</span></code> has written to it.</p>
+<p><strong>2.</strong> With 0 you hear only the dry sound, and with 1 only the reverb, as if the instrument were far away.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\reverb</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">sig</span><span class="p">,</span> <span class="nx">in</span><span class="p">;</span>
+    <span class="nx">in</span> <span class="o">=</span> <span class="nc">In</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="ss">\in</span><span class="p">.</span><span class="k">ir</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="na">numChannels:</span> <span class="mi">2</span><span class="p">);</span>
+    <span class="nx">sig</span> <span class="o">=</span> <span class="nc">FreeVerb</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">in</span><span class="p">,</span> <span class="na">mix:</span> <span class="ss">\mix</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mf">0.3</span><span class="p">),</span> <span class="na">room:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="na">damp:</span> <span class="mf">0.4</span><span class="p">);</span>
+    <span class="nc">Out</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="ss">\out</span><span class="p">.</span><span class="k">ir</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="nx">sig</span><span class="p">);</span>
+<span class="p">}).</span><span class="nx">add</span><span class="p">;</span>
+<span class="p">)</span>
+
+<span class="p">(</span>
+<span class="o">~</span><span class="nx">b_impulse</span> <span class="o">=</span> <span class="nc">Bus</span><span class="p">.</span><span class="nx">audio</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+<span class="o">~</span><span class="nx">b_fx</span> <span class="o">=</span> <span class="nc">Bus</span><span class="p">.</span><span class="nx">audio</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
+
+<span class="o">~</span><span class="nx">reverb</span> <span class="o">=</span> <span class="nc">Synth</span><span class="p">(</span><span class="ss">\reverb</span><span class="p">,</span> <span class="p">[</span><span class="ss">\in</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_fx</span><span class="p">,</span> <span class="ss">\out</span><span class="o">:</span> <span class="mi">0</span><span class="p">]);</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\saw</span><span class="p">,</span> <span class="p">[</span><span class="ss">\in</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impulse</span><span class="p">,</span> <span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_fx</span><span class="p">]);</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\impulse</span><span class="p">,</span> <span class="p">[</span><span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impulse</span><span class="p">]);</span>
+<span class="p">)</span>
+
+<span class="o">~</span><span class="nx">reverb</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="ss">\mix</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+<span class="o">~</span><span class="nx">reverb</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="ss">\mix</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>3.</strong> We need three busses: one for each impulse, and one that both instruments share. <code class="docutils literal notranslate"><span class="pre">Out</span></code> adds its signal to what is already there, so the bus works like a mixer. With <code class="docutils literal notranslate"><span class="pre">ReplaceOut</span></code>, the <code class="docutils literal notranslate"><span class="pre">\saw</span></code> that comes last in the node tree would overwrite the other one. This is the one you created <em>first</em>, because each new synth is added to the head.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="o">~</span><span class="nx">b_impulse1</span> <span class="o">=</span> <span class="nc">Bus</span><span class="p">.</span><span class="nx">audio</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+<span class="o">~</span><span class="nx">b_impulse2</span> <span class="o">=</span> <span class="nc">Bus</span><span class="p">.</span><span class="nx">audio</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+<span class="o">~</span><span class="nx">b_fx</span> <span class="o">=</span> <span class="nc">Bus</span><span class="p">.</span><span class="nx">audio</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
+
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\reverb</span><span class="p">,</span> <span class="p">[</span><span class="ss">\in</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_fx</span><span class="p">,</span> <span class="ss">\out</span><span class="o">:</span> <span class="mi">0</span><span class="p">]);</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\saw</span><span class="p">,</span> <span class="p">[</span><span class="ss">\in</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impulse1</span><span class="p">,</span> <span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_fx</span><span class="p">,</span> <span class="ss">\amp</span><span class="o">:</span> <span class="mf">0.5</span><span class="p">]);</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\saw</span><span class="p">,</span> <span class="p">[</span><span class="ss">\in</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impulse2</span><span class="p">,</span> <span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_fx</span><span class="p">,</span> <span class="ss">\amp</span><span class="o">:</span> <span class="mf">0.3</span><span class="p">,</span> <span class="ss">\freq</span><span class="o">:</span> <span class="mi">3000</span><span class="p">]);</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\impulse</span><span class="p">,</span> <span class="p">[</span><span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impulse1</span><span class="p">,</span> <span class="ss">\freq</span><span class="o">:</span> <span class="mi">1</span><span class="p">]);</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\impulse</span><span class="p">,</span> <span class="p">[</span><span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impulse2</span><span class="p">,</span> <span class="ss">\freq</span><span class="o">:</span> <span class="mi">4</span><span class="p">]);</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>4.</strong> The signal needs one more bus on its way. Since each synth is added to the head, we begin with the last one. Adding <code class="docutils literal notranslate"><span class="pre">in</span></code> keeps the original sound.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\echo</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">in</span> <span class="o">=</span> <span class="nc">In</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="ss">\in</span><span class="p">.</span><span class="k">ir</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="na">numChannels:</span> <span class="mi">2</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">sig</span> <span class="o">=</span> <span class="nc">CombL</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">in</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mi">3</span><span class="p">);</span>
+    <span class="nc">Out</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="ss">\out</span><span class="p">.</span><span class="k">ir</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="nx">in</span> <span class="o">+</span> <span class="p">(</span><span class="nx">sig</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">));</span>
+<span class="p">}).</span><span class="nx">add</span><span class="p">;</span>
+<span class="p">)</span>
+
+<span class="p">(</span>
+<span class="o">~</span><span class="nx">b_impulse</span> <span class="o">=</span> <span class="nc">Bus</span><span class="p">.</span><span class="nx">audio</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+<span class="o">~</span><span class="nx">b_echo</span> <span class="o">=</span> <span class="nc">Bus</span><span class="p">.</span><span class="nx">audio</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
+<span class="o">~</span><span class="nx">b_fx</span> <span class="o">=</span> <span class="nc">Bus</span><span class="p">.</span><span class="nx">audio</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
+
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\reverb</span><span class="p">,</span> <span class="p">[</span><span class="ss">\in</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_fx</span><span class="p">,</span> <span class="ss">\out</span><span class="o">:</span> <span class="mi">0</span><span class="p">]);</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\echo</span><span class="p">,</span> <span class="p">[</span><span class="ss">\in</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_echo</span><span class="p">,</span> <span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_fx</span><span class="p">]);</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\saw</span><span class="p">,</span> <span class="p">[</span><span class="ss">\in</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impulse</span><span class="p">,</span> <span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_echo</span><span class="p">,</span> <span class="ss">\amp</span><span class="o">:</span> <span class="mf">0.5</span><span class="p">]);</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\impulse</span><span class="p">,</span> <span class="p">[</span><span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_impulse</span><span class="p">,</span> <span class="ss">\freq</span><span class="o">:</span> <span class="mf">0.7</span><span class="p">]);</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>5.</strong> One LFO can now control as many instruments as you like, and all of them move together.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\lfo</span><span class="p">,</span> <span class="p">{</span>
+    <span class="nc">Out</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="ss">\out</span><span class="p">.</span><span class="k">ir</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="ss">\rate</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)).</span><span class="nx">range</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">3000</span><span class="p">));</span>
+<span class="p">}).</span><span class="nx">add</span><span class="p">;</span>
+
+<span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\wobble</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">cutoff</span> <span class="o">=</span> <span class="nc">In</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="ss">\in</span><span class="p">.</span><span class="k">ir</span><span class="p">(</span><span class="mi">0</span><span class="p">));</span>
+    <span class="kd">var</span> <span class="nx">sig</span> <span class="o">=</span> <span class="nc">LPF</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">Saw</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="ss">\freq</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">55</span><span class="p">)</span> <span class="o">*</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">1.01</span><span class="p">]),</span> <span class="nx">cutoff</span><span class="p">);</span>
+    <span class="nc">Out</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="ss">\out</span><span class="p">.</span><span class="k">ir</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="nx">sig</span> <span class="o">*</span> <span class="ss">\amp</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mf">0.2</span><span class="p">));</span>
+<span class="p">}).</span><span class="nx">add</span><span class="p">;</span>
+<span class="p">)</span>
+
+<span class="p">(</span>
+<span class="o">~</span><span class="nx">b_lfo</span> <span class="o">=</span> <span class="nc">Bus</span><span class="p">.</span><span class="nx">control</span><span class="p">(</span><span class="nx">s</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\wobble</span><span class="p">,</span> <span class="p">[</span><span class="ss">\in</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_lfo</span><span class="p">]);</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\wobble</span><span class="p">,</span> <span class="p">[</span><span class="ss">\in</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_lfo</span><span class="p">,</span> <span class="ss">\freq</span><span class="o">:</span> <span class="mf">82.5</span><span class="p">]);</span>
+<span class="o">~</span><span class="nx">lfo</span> <span class="o">=</span> <span class="nc">Synth</span><span class="p">(</span><span class="ss">\lfo</span><span class="p">,</span> <span class="p">[</span><span class="ss">\out</span><span class="o">:</span> <span class="o">~</span><span class="nx">b_lfo</span><span class="p">]);</span>
+<span class="p">)</span>
+
+<span class="o">~</span><span class="nx">lfo</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="ss">\rate</span><span class="p">,</span> <span class="mi">4</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>The order is less important here than for audio busses, because a control bus keeps its last value.</p>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -789,6 +899,20 @@ If we replace all <a class="reference external" href="https://doc.sccode.org/Cla
             </div>
             
             
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

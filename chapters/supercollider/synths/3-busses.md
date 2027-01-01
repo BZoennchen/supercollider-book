@@ -10,6 +10,7 @@ kernelspec:
   name: python3
 ---
 
+(sec-busses)=
 # Busses
 
 In many instances, you might simply wish to create a synth that delivers sound directly to your speaker. For this purpose, a single [SynthDef](https://doc.sccode.org/Classes/SynthDef.html), representing the entire *signal-flow* graph, is often sufficient.
@@ -50,9 +51,9 @@ A stereo signal requires two busses and the [Out](https://doc.sccode.org/Classes
 
 Let's construct a simple example using three synths:
 
-1. an impulse,
+1. an {term}`impulse <Impulse>`,
 2. a percussive saw wave triggered by the impulse, and
-3. a reverb effect.
+3. a {term}`reverb <Reverb>` effect.
    
 The reverb effect should process the signal in the last stage.
 Therefore we have to position it at the tail.
@@ -234,3 +235,111 @@ Synth(\impulse, [\out: 0]);
 audio_path = '../../../sounds/busses-replaceout.mp3'
 ipd.Audio(audio_path)
 ```
+
+## Exercises
+
+Evaluate the first version of ``\impulse``, ``\saw``, and ``\reverb`` again before you begin, the one with ``Out``.
+Stop all sound with ``CMD`` + ``.`` between the exercises.
+
+1. We have seen that the three synths are silent if we create them in the order ``\impulse``, ``\saw``, ``\reverb``. What about the order ``\reverb``, ``\impulse``, ``\saw``? Draw the node tree first, and then listen.
+2. Give ``\reverb`` a named control ``\mix``, and pass it to the argument ``mix`` of ``FreeVerb``. Listen to the values 0, 0.3, and 1 while it plays.
+3. Play two instruments through the same reverb: ``\saw`` with its impulse, and a second ``\saw`` with its own impulse and another ``\freq``. How many busses do you need? What would happen if ``\saw`` used ``ReplaceOut``?
+4. Write a synth ``\echo`` and place it between ``\saw`` and ``\reverb``. *Hint:* ``CombL.ar(in, 0.4, 0.4, 3)`` repeats a signal every 0.4 seconds, and the repetitions fade out within 3 seconds.
+5. Busses can also carry control signals. Write a synth ``\lfo`` that writes a slow sine wave between 200 and 3000 to a control bus, and a synth ``\wobble`` that reads it and uses it as cutoff frequency for a saw wave. *Hint:* use ``Out.kr``, ``In.kr``, and ``Bus.control(s, 1)``.
+
+````{admonition} Solutions
+:class: dropdown
+**1.** It is silent, too. Each new synth is added to the head, so the order in the tree is ``\saw``, ``\impulse``, ``\reverb``. The reverb is now at the right place, but ``\saw`` reads the bus before ``\impulse`` has written to it.
+
+**2.** With 0 you hear only the dry sound, and with 1 only the reverb, as if the instrument were far away.
+
+```isc
+(
+SynthDef(\reverb, {
+    var sig, in;
+    in = In.ar(\in.ir(1), numChannels: 2);
+    sig = FreeVerb.ar(in, mix: \mix.kr(0.3), room: 1.0, damp: 0.4);
+    Out.ar(\out.ir(0), sig);
+}).add;
+)
+
+(
+~b_impulse = Bus.audio(s, 1);
+~b_fx = Bus.audio(s, 2);
+
+~reverb = Synth(\reverb, [\in: ~b_fx, \out: 0]);
+Synth(\saw, [\in: ~b_impulse, \out: ~b_fx]);
+Synth(\impulse, [\out: ~b_impulse]);
+)
+
+~reverb.set(\mix, 0);
+~reverb.set(\mix, 1);
+```
+
+**3.** We need three busses: one for each impulse, and one that both instruments share. ``Out`` adds its signal to what is already there, so the bus works like a mixer. With ``ReplaceOut``, the ``\saw`` that comes last in the node tree would overwrite the other one. This is the one you created *first*, because each new synth is added to the head.
+
+```isc
+(
+~b_impulse1 = Bus.audio(s, 1);
+~b_impulse2 = Bus.audio(s, 1);
+~b_fx = Bus.audio(s, 2);
+
+Synth(\reverb, [\in: ~b_fx, \out: 0]);
+Synth(\saw, [\in: ~b_impulse1, \out: ~b_fx, \amp: 0.5]);
+Synth(\saw, [\in: ~b_impulse2, \out: ~b_fx, \amp: 0.3, \freq: 3000]);
+Synth(\impulse, [\out: ~b_impulse1, \freq: 1]);
+Synth(\impulse, [\out: ~b_impulse2, \freq: 4]);
+)
+```
+
+**4.** The signal needs one more bus on its way. Since each synth is added to the head, we begin with the last one. Adding ``in`` keeps the original sound.
+
+```isc
+(
+SynthDef(\echo, {
+    var in = In.ar(\in.ir(1), numChannels: 2);
+    var sig = CombL.ar(in, 0.4, 0.4, 3);
+    Out.ar(\out.ir(0), in + (sig * 0.5));
+}).add;
+)
+
+(
+~b_impulse = Bus.audio(s, 1);
+~b_echo = Bus.audio(s, 2);
+~b_fx = Bus.audio(s, 2);
+
+Synth(\reverb, [\in: ~b_fx, \out: 0]);
+Synth(\echo, [\in: ~b_echo, \out: ~b_fx]);
+Synth(\saw, [\in: ~b_impulse, \out: ~b_echo, \amp: 0.5]);
+Synth(\impulse, [\out: ~b_impulse, \freq: 0.7]);
+)
+```
+
+**5.** One LFO can now control as many instruments as you like, and all of them move together.
+
+```isc
+(
+SynthDef(\lfo, {
+    Out.kr(\out.ir(0), SinOsc.kr(\rate.kr(0.5)).range(200, 3000));
+}).add;
+
+SynthDef(\wobble, {
+    var cutoff = In.kr(\in.ir(0));
+    var sig = LPF.ar(Saw.ar(\freq.kr(55) * [1, 1.01]), cutoff);
+    Out.ar(\out.ir(0), sig * \amp.kr(0.2));
+}).add;
+)
+
+(
+~b_lfo = Bus.control(s, 1);
+
+Synth(\wobble, [\in: ~b_lfo]);
+Synth(\wobble, [\in: ~b_lfo, \freq: 82.5]);
+~lfo = Synth(\lfo, [\out: ~b_lfo]);
+)
+
+~lfo.set(\rate, 4);
+```
+
+The order is less important here than for audio busses, because a control bus keeps its last value.
+````

@@ -10,9 +10,10 @@ kernelspec:
   name: python3
 ---
 
+(sec-tidal)=
 # TidalCycles
 
-I aim to demonstrate how one can utilize other intriguing environments like [Sarine](https://sardine.raphaelforment.fr/) or [Sonic Pi](https://sonic-pi.net/) in conjunction with SuperCollider. I have specifically chosen to explore [*TidalCycles*](https://tidalcycles.org/) or *Tidal*.
+I aim to demonstrate how one can utilize other intriguing environments like [Sardine](https://sardine.raphaelforment.fr/) or [Sonic Pi](https://sonic-pi.net/) in conjunction with SuperCollider. I have specifically chosen to explore [*TidalCycles*](https://tidalcycles.org/) or *Tidal*.
 
 ## What is TidalCycles
 
@@ -83,7 +84,7 @@ There are different possibilities.
 If the *structure* comes from the left, then this would result in ``"6 8"``.
 If the structure comes from the right, then we get ``"6 7 9 "`` and if it comes from both sides (which is the default) we get ``"6 7 8 9"``.
 
-For example, in the following the cycle consists of 5 drum-, hh-, bd-events modified by different amount of a crush effect.
+For example, in the following the cycle consists of 6 drum-, hh-, bd-events modified by different amounts of a crush effect.
 The *structure* comes from both sides:
 
 ```haskell
@@ -147,7 +148,7 @@ SynthDef(\sine_beep, {
     var sig, env, rate;
 
     env = EnvGen.kr(
-        Env([0,1,0], [atk, sustain-atk], [5,-5]),
+        Env([0,1,0], [atk, 1-atk], [5,-5]),
         timeScale: sustain,
         doneAction: Done.freeSelf
     );
@@ -262,7 +263,7 @@ In Tidal, ``sine`` produces numbers ``x`` ranging from 0 to 1 (and not from -1 t
 x * (upper-lower) + lower
 ``` 
 
-resulting in a range of 0.8 to 1.2. The function ``speed 2`` raises the pitch of a sample by approximately one octave.
+resulting in a range of 0.8 to 1.2. The function ``speed 2`` raises the pitch of a sample by one octave.
 
 The structure of the pattern is defined by ``n "3 ~ 0 [~ 3]"``. Here, ``~`` represents a rest. 
 Thus, sample ``3`` is triggered at the onset of the cycle with a duration of 1/4 cycle. 
@@ -297,6 +298,90 @@ Thus first
 
 is evaluated.
 Then the ``# gain 1.4``.
-Then we are working us step by step up to ``d1``.
+Then we work our way step by step up to ``d1``.
 
 For further information, please look into the [official documentation](https://tidalcycles.org/docs/reference/even-more).
+
+## Exercises
+
+Work out the answers on paper first, then check them with Tidal.
+
+1. How long is one cycle after ``setcps (120/60/4)``?
+   Which value do you need for a cycle of exactly 3 seconds?
+2. Write a simple beat with the samples ``bd``, ``sn`` and ``hh``: the bass drum on beats 1 and 3, the snare on beats 2 and 4, and eight hi-hats per cycle.
+   Then replace the last hi-hat with a rest.
+3. What is the result of ``"1 2" + "10 20 30"``?
+   And what do you get with ``|+`` and with ``+|``, where the structure comes only from the left or only from the right?
+4. Which notes does ``iter 4 "0 2 4 7"`` play in the first four cycles?
+5. Take the melody ``n "0 2 4 7" # s "sine_beep"`` and change it in three steps: add a copy that comes a quarter of a cycle later and an octave higher, let the melody run backwards on the right side, and let the volume rise and fall over eight cycles.
+6. Write a SuperDirt synth ``\saw_tone`` with an argument ``bright`` of your own.
+   Play it in Tidal and change ``bright`` with each note.
+
+````{admonition} Solutions
+:class: dropdown
+
+**1.** ``120/60/4`` is 0.5 cycles per second, so one cycle lasts 2 seconds.
+This is one bar of four beats at 120 beats per minute.
+For 3 seconds you need a third of a cycle per second: ``setcps (1/3)``.
+
+**2.** ``hh*8`` squeezes eight events into the cycle, and ``~`` is a rest.
+
+```haskell
+d1 $ s "bd sn bd sn"
+d2 $ s "hh*8"
+
+d2 $ s "hh hh hh hh hh hh hh ~"
+```
+
+**3.** Draw the cycle as a line: the left pattern changes at 1/2, the right one at 1/3 and 2/3.
+
++ ``"1 2" + "10 20 30"`` gives four events: 11, 21, 22, 32.
++ ``"1 2" |+ "10 20 30"`` gives two events: 11 and 22.
++ ``"1 2" +| "10 20 30"`` gives three events: 11, 21, 32.
+
+**4.** Each cycle starts one step later:
+
++ first cycle: 0 2 4 7
++ second cycle: 2 4 7 0
++ third cycle: 4 7 0 2
++ fourth cycle: 7 0 2 4
+
+In the fifth cycle it begins from the start.
+
+**5.** Evaluate the steps one after another and listen to what each of them changes.
+
+```haskell
+d1 $ n "0 2 4 7" # s "sine_beep"
+
+d1 $ off 0.25 (|+ n 12) $ n "0 2 4 7" # s "sine_beep"
+
+d1 $ jux rev $ off 0.25 (|+ n 12) $ n "0 2 4 7" # s "sine_beep"
+
+d1 $ jux rev $ off 0.25 (|+ n 12) $ n "0 2 4 7" # s "sine_beep"
+    # gain (slow 8 $ range 0.7 1.1 sine)
+```
+
+**6.** ``bright`` says how many times higher than the tone the filter is.
+
+```isc
+(
+SynthDef(\saw_tone, {
+    arg out=0, pan=0, freq=440, sustain=1, bright=4;
+    var sig, env;
+    env = EnvGen.kr(
+        Env.perc(0.01, 0.99),
+        timeScale: sustain,
+        doneAction: Done.freeSelf
+    );
+    sig = RLPF.ar(Saw.ar(freq ! 2), (freq * bright).clip(50, 12000), 0.3);
+    OffsetOut.ar(out, DirtPan.ar(sig, ~dirt.numChannels, pan, env));
+}).add;
+)
+```
+
+In Tidal, the argument needs ``pF`` and its name in quotes:
+
+```haskell
+d1 $ n "0 3 7 10" # s "saw_tone" # pF "bright" "2 4 8 16"
+```
+````

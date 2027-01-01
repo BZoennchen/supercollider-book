@@ -237,6 +237,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -522,6 +523,7 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
             </nav>
         </div>
@@ -534,7 +536,7 @@ document.write(`
                 <article class="bd-article" role="main">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="node-proxy-definition">
-<span id="node-proxy-definitions"></span><h1>Node Proxy Definition<a class="headerlink" href="#node-proxy-definition" title="Permalink to this headline">#</a></h1>
+<span id="sec-node-proxy-defs"></span><span id="node-proxy-definitions"></span><h1>Node Proxy Definition<a class="headerlink" href="#node-proxy-definition" title="Permalink to this headline">#</a></h1>
 <p><a class="reference external" href="https://doc.sccode.org/Classes/Ndef.html">Ndef</a> is a node proxy definition.
 It gives us a handy way to define a new node proxy.
 <a class="reference external" href="https://doc.sccode.org/Classes/Ndef.html">Ndef</a> registers synths by key, i.e., all accesses to the registered synths go through the <a class="reference external" href="https://doc.sccode.org/Classes/Ndef.html">Ndef</a> class via that key.</p>
@@ -659,16 +661,16 @@ For a detailed discussion please look at section <a class="reference internal" h
 </div>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\beep</span><span class="p">,</span> <span class="p">{</span>
-    <span class="kd">arg</span> <span class="nx">freq</span> <span class="o">=</span> <span class="mi">440</span><span class="p">,</span> <span class="nx">bus</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="nx">gate</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="nx">amp</span><span class="o">=</span><span class="mf">0.3</span><span class="p">;</span>
+    <span class="kd">arg</span> <span class="nx">freq</span> <span class="o">=</span> <span class="mi">440</span><span class="p">,</span> <span class="nx">out</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="nx">gate</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="nx">amp</span><span class="o">=</span><span class="mf">0.3</span><span class="p">;</span>
     <span class="kd">var</span> <span class="nx">env</span><span class="p">,</span> <span class="nx">sig</span><span class="p">;</span>
     <span class="nx">env</span> <span class="o">=</span> <span class="nc">EnvGen</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">Env</span><span class="p">(</span><span class="na">times:</span> <span class="p">[</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">],</span> <span class="na">curve:</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">]),</span> <span class="na">gate:</span> <span class="nx">gate</span><span class="p">,</span> <span class="na">doneAction:</span> <span class="nc">Done</span><span class="p">.</span><span class="nx">freeSelf</span><span class="p">);</span>
     <span class="nx">sig</span> <span class="o">=</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">freq</span><span class="o">!</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="nx">env</span> <span class="o">*</span> <span class="nx">amp</span><span class="p">;</span>
-    <span class="nc">Out</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">bus</span><span class="p">,</span> <span class="nx">sig</span><span class="p">);</span>
+    <span class="nc">Out</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">out</span><span class="p">,</span> <span class="nx">sig</span><span class="p">);</span>
 <span class="p">}).</span><span class="nx">add</span><span class="p">;</span>
 <span class="p">)</span>
 
-<span class="nc">Ndef</span><span class="p">(</span><span class="ss">\test_beep</span><span class="p">,</span> <span class="nc">Synth</span><span class="p">(</span><span class="ss">\beep</span><span class="p">));</span>
 <span class="nc">Ndef</span><span class="p">(</span><span class="ss">\test_beep</span><span class="p">,</span> <span class="ss">\beep</span><span class="p">);</span>
+<span class="nc">Ndef</span><span class="p">(</span><span class="ss">\test_beep</span><span class="p">).</span><span class="nx">play</span><span class="p">;</span>
 
 <span class="p">(</span>
 <span class="nc">Ndef</span><span class="p">(</span><span class="ss">\test_beep</span><span class="p">,</span> 
@@ -679,6 +681,80 @@ For a detailed discussion please look at section <a class="reference internal" h
         <span class="ss">\legato</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">));</span>
 <span class="p">)</span>
 </pre></div>
+</div>
+</section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<ol class="arabic">
+<li><p>Translate these lines from a proxy space to <code class="docutils literal notranslate"><span class="pre">Ndef</span></code>:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="o">~</span><span class="nx">noise</span><span class="p">.</span><span class="nx">fadeTime</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
+<span class="o">~</span><span class="nx">noise</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="nc">PinkNoise</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mf">0.3</span> <span class="o">!</span> <span class="mi">2</span><span class="p">)};</span>
+<span class="o">~</span><span class="nx">noise</span><span class="p">[</span><span class="mi">10</span><span class="p">]</span> <span class="o">=</span> <span class="ss">\filter</span> <span class="o">-&gt;</span> <span class="p">{</span><span class="kd">arg</span> <span class="nx">in</span><span class="p">;</span> <span class="nc">RLPF</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">in</span><span class="p">,</span> <span class="ss">\cutoff</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">800</span><span class="p">),</span> <span class="mf">0.2</span><span class="p">)};</span>
+<span class="o">~</span><span class="nx">noise</span><span class="p">.</span><span class="nx">play</span><span class="p">;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Build a pad with the three arguments <code class="docutils literal notranslate"><span class="pre">\freq</span></code>, <code class="docutils literal notranslate"><span class="pre">\cutoff</span></code> and <code class="docutils literal notranslate"><span class="pre">\amp</span></code>.
+Give each of them a useful range and play it with the sliders of the GUI.
+Hint: with <code class="docutils literal notranslate"><span class="pre">[100,</span> <span class="pre">8000,</span> <span class="pre">\exp]</span></code> a slider moves in equal steps of pitch instead of hertz.</p></li>
+<li><p>Let a slow sine wave control the cutoff of your pad.
+Then replace the sine wave by random values without touching the pad.</p></li>
+<li><p>An <code class="docutils literal notranslate"><span class="pre">Ndef</span></code> can listen to itself.
+Build an echo in which the output comes back a little later and a little quieter, again and again.
+Why must the factor be smaller than 1?</p></li>
+<li><p>Fade out everything that you have defined with <code class="docutils literal notranslate"><span class="pre">Ndef</span></code>, with a single line.</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> The slot number stands directly behind <code class="docutils literal notranslate"><span class="pre">Ndef(\noise)</span></code>.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nc">Ndef</span><span class="p">(</span><span class="ss">\noise</span><span class="p">).</span><span class="nx">fadeTime</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
+<span class="nc">Ndef</span><span class="p">(</span><span class="ss">\noise</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="nc">PinkNoise</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mf">0.3</span> <span class="o">!</span> <span class="mi">2</span><span class="p">)};</span>
+<span class="nc">Ndef</span><span class="p">(</span><span class="ss">\noise</span><span class="p">)[</span><span class="mi">10</span><span class="p">]</span> <span class="o">=</span> <span class="ss">\filter</span> <span class="o">-&gt;</span> <span class="p">{</span><span class="kd">arg</span> <span class="nx">in</span><span class="p">;</span> <span class="nc">RLPF</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">in</span><span class="p">,</span> <span class="ss">\cutoff</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">800</span><span class="p">),</span> <span class="mf">0.2</span><span class="p">)};</span>
+<span class="nc">Ndef</span><span class="p">(</span><span class="ss">\noise</span><span class="p">).</span><span class="nx">play</span><span class="p">;</span>
+
+<span class="nc">Ndef</span><span class="p">(</span><span class="ss">\noise</span><span class="p">).</span><span class="nx">clear</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>2.</strong> Set the ranges first, because the GUI looks them up when it opens.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nc">Spec</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="ss">\freq</span><span class="p">,</span> <span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="ss">\exp</span><span class="p">]);</span>
+<span class="nc">Spec</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="ss">\cutoff</span><span class="p">,</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">8000</span><span class="p">,</span> <span class="ss">\exp</span><span class="p">]);</span>
+<span class="nc">Spec</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="ss">\amp</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]);</span>
+<span class="p">)</span>
+
+<span class="p">(</span>
+<span class="nc">Ndef</span><span class="p">(</span><span class="ss">\pad</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">sig</span> <span class="o">=</span> <span class="nc">Saw</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="ss">\freq</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">110</span><span class="p">)</span> <span class="o">*</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">1.005</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]).</span><span class="nx">sum</span> <span class="o">/</span> <span class="mi">3</span><span class="p">;</span>
+    <span class="nc">RLPF</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">sig</span><span class="p">,</span> <span class="ss">\cutoff</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">900</span><span class="p">),</span> <span class="mf">0.3</span><span class="p">)</span> <span class="o">*</span> <span class="ss">\amp</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mf">0.3</span><span class="p">)</span> <span class="o">!</span> <span class="mi">2</span>
+<span class="p">}).</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+
+<span class="nc">Ndef</span><span class="p">(</span><span class="ss">\pad</span><span class="p">).</span><span class="nx">gui</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>3.</strong> The pad only knows that its cutoff comes from <code class="docutils literal notranslate"><span class="pre">Ndef(\move)</span></code>.
+It doesn’t matter what is inside.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nc">Ndef</span><span class="p">(</span><span class="ss">\move</span><span class="p">,</span> <span class="p">{</span><span class="nc">SinOsc</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mf">0.2</span><span class="p">).</span><span class="nx">range</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">3000</span><span class="p">)});</span>
+<span class="nc">Ndef</span><span class="p">(</span><span class="ss">\pad</span><span class="p">)</span> <span class="o">&lt;&lt;&gt;</span><span class="p">.</span><span class="nx">cutoff</span> <span class="nc">Ndef</span><span class="p">(</span><span class="ss">\move</span><span class="p">);</span>
+
+<span class="nc">Ndef</span><span class="p">(</span><span class="ss">\move</span><span class="p">,</span> <span class="p">{</span><span class="nc">LFNoise0</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">6</span><span class="p">).</span><span class="nx">range</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">3000</span><span class="p">)});</span>
+</pre></div>
+</div>
+<p><strong>4.</strong> <code class="docutils literal notranslate"><span class="pre">Ndef(\echo).ar</span></code> inside the definition is the sound that the proxy made a moment ago.
+With 0.7, each echo is a bit quieter than the one before.
+With a factor above 1, each echo would be louder than the one before, and the sound would grow without end.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nc">Ndef</span><span class="p">(</span><span class="ss">\echo</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">ping</span> <span class="o">=</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">660</span><span class="p">)</span> <span class="o">*</span> <span class="nc">Decay</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nc">Impulse</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mf">0.25</span><span class="p">),</span> <span class="mf">0.1</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.3</span><span class="p">;</span>
+    <span class="nx">ping</span> <span class="o">+</span> <span class="nc">DelayN</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">Ndef</span><span class="p">(</span><span class="ss">\echo</span><span class="p">).</span><span class="k">ar</span> <span class="o">*</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">)</span>
+<span class="p">}).</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>5.</strong> <code class="docutils literal notranslate"><span class="pre">Ndef</span></code> keeps all its proxies in one proxy space, so it can clear them together.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nc">Ndef</span><span class="p">.</span><span class="nx">clear</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span>
+</pre></div>
+</div>
 </div>
 </section>
 </section>
@@ -751,6 +827,7 @@ For a detailed discussion please look at section <a class="reference internal" h
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
   </nav></div>
 

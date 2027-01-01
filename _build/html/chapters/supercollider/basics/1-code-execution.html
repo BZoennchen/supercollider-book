@@ -237,6 +237,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -524,6 +525,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#triggering-the-evaluation">Triggering the Evaluation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-of-c-code">Execution of C++ Code</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#order-of-execution">Order of Execution</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
             </nav>
         </div>
@@ -536,7 +538,7 @@ document.write(`
                 <article class="bd-article" role="main">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="code-execution">
-<h1>Code Execution<a class="headerlink" href="#code-execution" title="Permalink to this headline">#</a></h1>
+<span id="sec-code-execution"></span><h1>Code Execution<a class="headerlink" href="#code-execution" title="Permalink to this headline">#</a></h1>
 <p>The <a class="reference internal" href="../ecosystem.html#sec-scide"><span class="std std-ref">SuperCollider IDE</span></a> is designed for interactivity.
 If you’re familiar with the concept of notebooks, such as Jupyter or Mathematica notebooks, you’ll grasp what I mean.
 The idea is to execute code incrementally as you develop. Instead of writing a complete program all at once, you’re encouraged to run small code snippets. Each code execution alters your environment, that is, the state of your program. This dynamic interaction is especially evident in live coding, but it’s also a useful practice when learning and exploring SuperCollider in general.</p>
@@ -672,6 +674,50 @@ The following code prints <code class="docutils literal notranslate"><span class
 </pre></div>
 </div>
 </section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<p>Try to answer each question before you run the code.
+The solutions are hidden at the end.</p>
+<ol class="arabic">
+<li><p>Print your name in both ways: with <code class="docutils literal notranslate"><span class="pre">&quot;...&quot;.postln</span></code> and with <code class="docutils literal notranslate"><span class="pre">postln(&quot;...&quot;)</span></code>.</p></li>
+<li><p>What do these three lines return? Write down your guess first. Then add brackets so that you get the results you would expect from school.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="mi">4</span>
+<span class="mi">10</span> <span class="o">-</span> <span class="mi">4</span> <span class="o">/</span> <span class="mi">2</span>
+<span class="mi">2</span> <span class="o">*</span> <span class="mi">3</span> <span class="o">+</span> <span class="mi">4</span> <span class="o">*</span> <span class="mi">5</span>
+</pre></div>
+</div>
+</li>
+<li><p>A piece has a tempo of 120 beats per minute, and each bar has 4 beats. Calculate in one line how many seconds 8 bars last.</p></li>
+<li><p>Open the documentation of <code class="docutils literal notranslate"><span class="pre">String</span></code> and look up <code class="docutils literal notranslate"><span class="pre">post</span></code> and <code class="docutils literal notranslate"><span class="pre">postcln</span></code>. How do they differ from <code class="docutils literal notranslate"><span class="pre">postln</span></code>?</p></li>
+<li><p>Write a block that prints three lines, and let <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">+</span> <span class="pre">4</span></code> be its last statement. What appears in the post window at the very end, and why?</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> Both lines do the same. <code class="docutils literal notranslate"><span class="pre">postln</span></code> is called on the string, or gets the string as its first argument.</p>
+<p><strong>2.</strong> <code class="docutils literal notranslate"><span class="pre">sclang</span></code> works from left to right, so the lines return <code class="docutils literal notranslate"><span class="pre">20</span></code>, <code class="docutils literal notranslate"><span class="pre">3.0</span></code>, and <code class="docutils literal notranslate"><span class="pre">50</span></code>.
+With brackets we get the results from school:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="mi">4</span><span class="p">);</span>        <span class="c1">// 14</span>
+<span class="mi">10</span> <span class="o">-</span> <span class="p">(</span><span class="mi">4</span> <span class="o">/</span> <span class="mi">2</span><span class="p">);</span>       <span class="c1">// 8.0</span>
+<span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="mi">3</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="mi">5</span><span class="p">);</span>  <span class="c1">// 26</span>
+</pre></div>
+</div>
+<p>The first pair of brackets in the last line is not necessary, but it makes the line easier to read.</p>
+<p><strong>3.</strong> One beat lasts <code class="docutils literal notranslate"><span class="pre">60</span> <span class="pre">/</span> <span class="pre">120</span></code> seconds. This time the order from left to right is just what we need:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="mi">60</span> <span class="o">/</span> <span class="mi">120</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">*</span> <span class="mi">8</span><span class="p">;</span>   <span class="c1">// 16.0</span>
+</pre></div>
+</div>
+<p><strong>4.</strong> <code class="docutils literal notranslate"><span class="pre">post</span></code> does not begin a new line afterward. <code class="docutils literal notranslate"><span class="pre">postcln</span></code> writes <code class="docutils literal notranslate"><span class="pre">//</span></code> in front of the text, so that it looks like a comment.</p>
+<p><strong>5.</strong> The last line is <code class="docutils literal notranslate"><span class="pre">-&gt;</span> <span class="pre">7</span></code>, because the post window always shows the value of the last statement.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="s2">&quot;one&quot;</span><span class="p">.</span><span class="nx">postln</span><span class="p">;</span>
+<span class="s2">&quot;two&quot;</span><span class="p">.</span><span class="nx">postln</span><span class="p">;</span>
+<span class="s2">&quot;three&quot;</span><span class="p">.</span><span class="nx">postln</span><span class="p">;</span>
+<span class="mi">3</span> <span class="o">+</span> <span class="mi">4</span><span class="p">;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -744,6 +790,7 @@ The following code prints <code class="docutils literal notranslate"><span class
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#triggering-the-evaluation">Triggering the Evaluation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-of-c-code">Execution of C++ Code</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#order-of-execution">Order of Execution</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
   </nav></div>
 

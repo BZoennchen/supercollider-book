@@ -76,7 +76,7 @@ The composer
 3. creates a new instance, that is, a synth,
 4. and executes, controls, and terminates it.
 
-All those steps are done via the client-side interpreted programming language ``sclang``.
+All those steps are done via the {term}`client-side <Client>` interpreted programming language ``sclang``.
 It abstracts away thus simplifies the communication with the audio server such that we do not have to write pure OSC messages.
 
 ## The Language

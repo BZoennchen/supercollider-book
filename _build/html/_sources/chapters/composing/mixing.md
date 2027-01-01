@@ -35,7 +35,7 @@ At the end of this page, we export the result to a file that you can give to a f
 
 ## A Mixing Desk
 
-In a studio, each instrument arrives at its own *channel strip* of a mixing desk, with knobs for loudness, equalizer, compressor, and so on.
+In a studio, each instrument arrives at its own *channel strip* of a mixing desk, with knobs for loudness, {term}`equalizer <Equalizer (EQ)>`, {term}`compressor <Compressor>`, and so on.
 All strips flow together in the *master*.
 We build the same with [busses](../supercollider/synths/3-busses.md): the instruments no longer play to the loudspeakers but to a bus, where a strip picks up their sound.
 
@@ -166,12 +166,13 @@ We start the desk without any settings, i.e., ``()``, and it lets the sound pass
 ipd.Audio('../../sounds/mix-parts.mp3')
 ```
 
+(sec-mix-loudness)=
 ## Loudness
 
 Most of a good mix is the right balance.
 Do this first, before you touch any other knob, and take your time.
 
-We measure the level in [decibels](../misc/terms.md).
+We measure the level in [decibels](sec-intensity).
 In a computer, 0 dB is the largest possible value, i.e., an amplitude of 1, and everything else is negative:
 
 | Level | Amplitude | |
@@ -280,6 +281,7 @@ The change comes in the middle.
 The pad alone would now sound thin, but nobody hears it alone.
 **Do not judge a layer by itself.** What counts is the sum.
 
+(sec-compression)=
 ## Compression
 
 A **compressor** is a hand on the volume knob that is faster than any human.
@@ -373,6 +375,7 @@ ipd.Audio('../../sounds/mix-sidechain.mp3')
 If you use a little, nobody notices it, but the kick becomes clearer without being louder.
 If you use a lot, the whole piece begins to pump, the trademark of French house.
 
+(sec-mix-space)=
 ## Space
 
 **Left and right.** Things that carry the piece belong in the middle: kick, bass, and the most important melody.

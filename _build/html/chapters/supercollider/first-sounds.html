@@ -237,6 +237,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -564,7 +565,7 @@ The explanations follow in the next chapters.</p>
 </pre></div>
 </div>
 <p>We call this <em>evaluating</em> or <em>executing</em> a line.
-<code class="docutils literal notranslate"><span class="pre">s</span></code> is the audio <strong>server</strong>, the part of SuperCollider that makes the sound, and we have just started it.
+<code class="docutils literal notranslate"><span class="pre">s</span></code> is the audio <a class="reference internal" href="../misc/terms.html#term-Server"><span class="xref std std-term">server</span></a>, the part of SuperCollider that makes the sound, and we have just started it.
 The numbers at the bottom right of the window turn green as soon as it is ready.</p>
 <p>Now protect your ears.
 SuperCollider does what you tell it to do, no matter how loud it is.
@@ -638,7 +639,7 @@ Move it from left to right:</p>
 </div>
 <p>You have built an instrument!
 The next one sounds richer.
-It starts with a bright, buzzing sound called a <a class="reference internal" href="../sounddesign/additive-synthesis/1-waveforms.html#sec-sawtooth-wave"><span class="std std-ref">sawtooth wave</span></a>, and a <em>filter</em> removes the high frequencies.
+It starts with a bright, buzzing sound called a <a class="reference internal" href="../sounddesign/additive-synthesis/1-waveforms.html#sec-sawtooth-wave"><span class="std std-ref">sawtooth wave</span></a>, and a <a class="reference internal" href="../misc/terms.html#term-Filter"><span class="xref std std-term">filter</span></a> removes the high frequencies.
 The mouse determines how many of them survive:</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">{</span> <span class="nc">LPF</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">Saw</span><span class="p">.</span><span class="k">ar</span><span class="p">([</span><span class="mi">110</span><span class="p">,</span> <span class="mf">110.5</span><span class="p">],</span> <span class="mf">0.3</span><span class="p">),</span> <span class="nc">MouseX</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">5000</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span> <span class="p">}.</span><span class="nx">play</span><span class="p">;</span>
 </pre></div>
@@ -661,7 +662,7 @@ Two sounds that are almost the same are more alive than one.</p>
 <section id="from-a-tone-to-a-note">
 <h2>From a Tone to a Note<a class="headerlink" href="#from-a-tone-to-a-note" title="Permalink to this headline">#</a></h2>
 <p>A tone goes on forever, but a note begins and ends.
-We need an <em>envelope</em>, a curve that controls the loudness.
+We need an <a class="reference internal" href="../misc/terms.html#term-Envelope"><span class="xref std std-term">envelope</span></a>, a curve that controls the loudness.
 And we want to give our sound a <strong>name</strong> so that we can use it again.</p>
 <p>The following code consists of several lines.
 The parentheses around it hold it together: place your cursor anywhere between them, and evaluate the whole block at once.</p>
@@ -704,7 +705,7 @@ It also moves the filter, so each note starts bright and becomes darker, as if a
 <section id="a-melody">
 <h2>A Melody<a class="headerlink" href="#a-melody" title="Permalink to this headline">#</a></h2>
 <p>We could play a melody by evaluating many lines very quickly.
-It is easier to let SuperCollider do it, with a <em>pattern</em>:</p>
+It is easier to let SuperCollider do it, with a <a class="reference internal" href="../misc/terms.html#term-Pattern"><span class="xref std std-term">pattern</span></a>:</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="nc">Pbind</span><span class="p">(</span>
     <span class="ss">\instrument</span><span class="p">,</span> <span class="ss">\pling</span><span class="p">,</span>
@@ -727,9 +728,9 @@ It is easier to let SuperCollider do it, with a <em>pattern</em>:</p>
 <p>Read it line by line:</p>
 <ul class="simple">
 <li><p>Which <strong>instrument</strong> plays?</p></li>
-<li><p>Which <strong>notes</strong> does it play? The numbers are the steps of a scale: 0 is the first note (C), 1 the second (D), and so on. 7 is the C above, and negative numbers go below. In other words, 0 to 7 is <em>do, re, mi, fa, sol, la, ti, do</em>.</p></li>
-<li><p>How long, in <strong>beats</strong>, do we wait until the next note? The abbreviation stands for <em>duration</em>.</p></li>
-<li><p>How loud is it? The abbreviation stands for <em>amplitude</em>.</p></li>
+<li><p>Which <strong>notes</strong> does it play? The numbers are the steps of a <a class="reference internal" href="../misc/terms.html#term-Scale"><span class="xref std std-term">scale</span></a>: 0 is the first note (C), 1 the second (D), and so on. 7 is the C above, and negative numbers go below. In other words, 0 to 7 is <em>do, re, mi, fa, sol, la, ti, do</em>.</p></li>
+<li><p>How long, in <a class="reference internal" href="../misc/terms.html#term-Beat"><span class="xref std std-term">beats</span></a>, do we wait until the next note? The abbreviation stands for <em>duration</em>.</p></li>
+<li><p>How loud is it? The abbreviation stands for <a class="reference internal" href="../misc/terms.html#term-Amplitude"><span class="xref std std-term">amplitude</span></a>.</p></li>
 </ul>
 <p><code class="docutils literal notranslate"><span class="pre">Pseq</span></code> plays a list from the beginning to the end.</p>
 <p><strong>Try it:</strong> Write your own melody. Any numbers between 0 and 7 will do.</p>

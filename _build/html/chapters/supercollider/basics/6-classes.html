@@ -68,6 +68,8 @@ const thebe_selector_input = "pre"
 const thebe_selector_output = ".output, .cell_output"
 </script>
     <script async="async" src="../../../_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'chapters/supercollider/basics/6-classes';</script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
@@ -237,6 +239,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -524,6 +527,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#instantiation">Instantiation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-definition">Class Definition</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#getter-and-setter">Getter and Setter</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
             </nav>
         </div>
@@ -536,7 +540,7 @@ document.write(`
                 <article class="bd-article" role="main">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="classes-and-objects">
-<h1>Classes and Objects<a class="headerlink" href="#classes-and-objects" title="Permalink to this headline">#</a></h1>
+<span id="sec-classes"></span><h1>Classes and Objects<a class="headerlink" href="#classes-and-objects" title="Permalink to this headline">#</a></h1>
 <p><strong>Disclaimer</strong>: The book is not about programming in general. Therefore, this section contains only a short description of the topic and assumes that the reader is familiar with one or more object-orientated programming (OOP) languages.</p>
 <p>Before we start, note that we can not interactively define new classes.
 Thus, we can not use the interpreter window to define and execute the code that involves a new class.
@@ -705,6 +709,60 @@ Therefore, <code class="docutils literal notranslate"><span class="pre">+</span>
 <p>I may come back to object-oriented programming with <code class="docutils literal notranslate"><span class="pre">sclang</span></code> but for now we do not really need it.
 The best way to learn more about it is to look into the source code pressing <code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">+</span> <span class="pre">CMD</span></code>.</p>
 </section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<p>The first three exercises do not need a class file. For the last one, you have to write your own.</p>
+<ol class="arabic simple">
+<li><p>Each class knows its ancestors. Evaluate <code class="docutils literal notranslate"><span class="pre">Array.superclasses;</span></code> and <code class="docutils literal notranslate"><span class="pre">SinOsc.superclasses;</span></code>. Which class do both have in common?</p></li>
+<li><p>Look at the first version of <code class="docutils literal notranslate"><span class="pre">MyClass</span></code>. What does <code class="docutils literal notranslate"><span class="pre">MyClass(1,</span> <span class="pre">2,</span> <span class="pre">3).add;</span></code> return? And why does <code class="docutils literal notranslate"><span class="pre">MyClass(1,</span> <span class="pre">2,</span> <span class="pre">3).a;</span></code> lead to an error?</p></li>
+<li><p>Create the complex numbers <span class="math notranslate nohighlight">\(1 + 2i\)</span> and <span class="math notranslate nohighlight">\(3 + 4i\)</span>, and add them. Then set the real part of the result to 10.</p></li>
+<li><p>Write a class <code class="docutils literal notranslate"><span class="pre">MyNote</span></code> with a midi note and an amplitude. It should have a method <code class="docutils literal notranslate"><span class="pre">freq</span></code> that returns the frequency, and a method <code class="docutils literal notranslate"><span class="pre">transpose</span></code> that returns a <em>new</em> note a few semitones higher. <em>Hint:</em> <code class="docutils literal notranslate"><span class="pre">60.midicps</span></code> converts a midi note into a frequency.</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> Only the class <code class="docutils literal notranslate"><span class="pre">Object</span></code>. Everything in <code class="docutils literal notranslate"><span class="pre">sclang</span></code> is an object.</p>
+<p><strong>2.</strong> It returns <code class="docutils literal notranslate"><span class="pre">6</span></code>. The second line fails because there is no getter for <code class="docutils literal notranslate"><span class="pre">a</span></code>. If the class started with <code class="docutils literal notranslate"><span class="pre">var</span> <span class="pre">&lt;a,</span> <span class="pre">b,</span> <span class="pre">c;</span></code>, we could read <code class="docutils literal notranslate"><span class="pre">a</span></code>, and with <code class="docutils literal notranslate"><span class="pre">var</span> <span class="pre">&lt;&gt;a,</span> <span class="pre">b,</span> <span class="pre">c;</span></code> we could also change it.</p>
+<p><strong>3.</strong> Both parts have a getter and a setter.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">c</span> <span class="o">=</span> <span class="nc">Complex</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="nc">Complex</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">);</span>
+<span class="nx">c</span><span class="p">.</span><span class="nx">real</span><span class="p">;</span>        <span class="c1">// 4</span>
+<span class="nx">c</span><span class="p">.</span><span class="nx">real</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
+<span class="nx">c</span><span class="p">.</span><span class="nx">real</span><span class="p">;</span>        <span class="c1">// 10</span>
+<span class="nx">c</span><span class="p">.</span><span class="nx">imag</span><span class="p">;</span>        <span class="c1">// 6</span>
+</pre></div>
+</div>
+<p><strong>4.</strong> Save this code in a file <code class="docutils literal notranslate"><span class="pre">MyNote.sc</span></code>:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nc">MyNote</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="o">&lt;</span><span class="nx">midinote</span><span class="p">,</span> <span class="o">&lt;</span><span class="nx">amp</span><span class="p">;</span>
+
+    <span class="o">*</span><span class="k">new</span> <span class="p">{</span> <span class="kd">arg</span> <span class="nx">midinote</span> <span class="o">=</span> <span class="mi">60</span><span class="p">,</span> <span class="nx">amp</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">;</span>
+        <span class="o">^</span><span class="kr">super</span><span class="p">.</span><span class="nx">newCopyArgs</span><span class="p">(</span><span class="nx">midinote</span><span class="p">,</span> <span class="nx">amp</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="nx">freq</span> <span class="p">{</span>
+        <span class="o">^</span><span class="nx">midinote</span><span class="p">.</span><span class="nx">midicps</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="nx">transpose</span> <span class="p">{</span> <span class="kd">arg</span> <span class="nx">semitones</span><span class="p">;</span>
+        <span class="o">^</span><span class="nc">MyNote</span><span class="p">(</span><span class="nx">midinote</span> <span class="o">+</span> <span class="nx">semitones</span><span class="p">,</span> <span class="nx">amp</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The file belongs into your extension directory. This line opens it:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nc">Platform</span><span class="p">.</span><span class="nx">userExtensionDir</span><span class="p">.</span><span class="nx">openOS</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>If nothing opens, the directory does not exist yet. Then create it first with <code class="docutils literal notranslate"><span class="pre">File.mkdir(Platform.userExtensionDir);</span></code>.
+Now recompile the class library (menu <em>Language</em>, <em>Recompile Class Library</em>) and try your class:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">n</span> <span class="o">=</span> <span class="nc">MyNote</span><span class="p">(</span><span class="mi">69</span><span class="p">);</span>
+<span class="nx">n</span><span class="p">.</span><span class="nx">freq</span><span class="p">;</span>                  <span class="c1">// 440.0</span>
+<span class="nx">n</span><span class="p">.</span><span class="nx">transpose</span><span class="p">(</span><span class="mi">12</span><span class="p">).</span><span class="nx">freq</span><span class="p">;</span>    <span class="c1">// 880.0</span>
+<span class="nx">n</span><span class="p">.</span><span class="nx">midinote</span><span class="p">;</span>              <span class="c1">// 69, the old note has not changed</span>
+</pre></div>
+</div>
+<p>Did you forget a <code class="docutils literal notranslate"><span class="pre">^</span></code>? Then the method returns the note itself instead of the result.</p>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -777,6 +835,7 @@ The best way to learn more about it is to look into the source code pressing <co
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#instantiation">Instantiation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-definition">Class Definition</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#getter-and-setter">Getter and Setter</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
   </nav></div>
 

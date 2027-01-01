@@ -237,6 +237,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -498,7 +499,9 @@ document.write(`
   </button>
 `);
 </script>
-
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
 </div></div>
       
     </div>
@@ -514,6 +517,14 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -614,6 +625,65 @@ These variables are called <em>environment variables</em> and they are stored in
 </pre></div>
 </div>
 </div>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<p>Try to answer each question before you run the code.</p>
+<ol class="arabic">
+<li><p>Evaluate these lines one after another. Which one fails, and why?</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">t</span> <span class="o">=</span> <span class="mi">120</span><span class="p">;</span>
+<span class="o">~</span><span class="nx">tempo</span> <span class="o">=</span> <span class="mi">120</span><span class="p">;</span>
+<span class="nx">tempo</span> <span class="o">=</span> <span class="mi">120</span><span class="p">;</span>
+</pre></div>
+</div>
+</li>
+<li><p>First evaluate <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">1;</span></code>, then the block, then the last line. What does the last line return?</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">x</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+
+<span class="p">(</span>
+<span class="kd">var</span> <span class="nx">x</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span>
+<span class="nx">x</span> <span class="o">=</span> <span class="nx">x</span> <span class="o">*</span> <span class="mi">2</span><span class="p">;</span>
+<span class="p">)</span>
+
+<span class="nx">x</span><span class="p">;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">3</span></code> and <code class="docutils literal notranslate"><span class="pre">b</span> <span class="pre">=</span> <span class="pre">8</span></code>. Then write a block that swaps the two values. It should work for any two values.</p></li>
+<li><p>Three notes of a chord depend on the first one:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="o">~</span><span class="nx">root</span> <span class="o">=</span> <span class="mi">60</span><span class="p">;</span>
+<span class="o">~</span><span class="nx">third</span> <span class="o">=</span> <span class="o">~</span><span class="nx">root</span> <span class="o">+</span> <span class="mi">4</span><span class="p">;</span>
+<span class="o">~</span><span class="nx">fifth</span> <span class="o">=</span> <span class="o">~</span><span class="nx">root</span> <span class="o">+</span> <span class="mi">7</span><span class="p">;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Now evaluate <code class="docutils literal notranslate"><span class="pre">~root</span> <span class="pre">=</span> <span class="pre">62;</span></code>. What is the value of <code class="docutils literal notranslate"><span class="pre">~third</span></code>?</p>
+</li>
+<li><p>Make the mistake you should not make: evaluate <code class="docutils literal notranslate"><span class="pre">s</span> <span class="pre">=</span> <span class="pre">5;</span></code> and then <code class="docutils literal notranslate"><span class="pre">s.boot;</span></code>. Read the error. Can you repair <code class="docutils literal notranslate"><span class="pre">s</span></code> without restarting SuperCollider? <em>Hint:</em> the class <code class="docutils literal notranslate"><span class="pre">Server</span></code> still knows its default server.</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> The third line fails. <code class="docutils literal notranslate"><span class="pre">t</span></code> is already defined because it is a single character, and <code class="docutils literal notranslate"><span class="pre">~tempo</span></code> is an environment variable. But <code class="docutils literal notranslate"><span class="pre">tempo</span></code> has never been declared with <code class="docutils literal notranslate"><span class="pre">var</span></code>.</p>
+<p><strong>2.</strong> It returns <code class="docutils literal notranslate"><span class="pre">1</span></code>. The <code class="docutils literal notranslate"><span class="pre">x</span></code> inside the block is a local variable. It hides the global <code class="docutils literal notranslate"><span class="pre">x</span></code>, but it does not change it.</p>
+<p><strong>3.</strong> We need a third variable that remembers one of the values. A local variable is the best choice, since nobody needs it afterward.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">a</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span> <span class="nx">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span>
+
+<span class="p">(</span>
+<span class="kd">var</span> <span class="nx">old</span> <span class="o">=</span> <span class="nx">a</span><span class="p">;</span>
+<span class="nx">a</span> <span class="o">=</span> <span class="nx">b</span><span class="p">;</span>
+<span class="nx">b</span> <span class="o">=</span> <span class="nx">old</span><span class="p">;</span>
+<span class="p">)</span>
+
+<span class="p">[</span><span class="nx">a</span><span class="p">,</span> <span class="nx">b</span><span class="p">];</span> <span class="c1">// [ 8, 3 ]</span>
+</pre></div>
+</div>
+<p><strong>4.</strong> It is still <code class="docutils literal notranslate"><span class="pre">64</span></code>. The line <code class="docutils literal notranslate"><span class="pre">~third</span> <span class="pre">=</span> <span class="pre">~root</span> <span class="pre">+</span> <span class="pre">4</span></code> was calculated once, and only the result was stored. To move the whole chord, you have to evaluate the block again with a new root.</p>
+<p><strong>5.</strong> The error says that the message <code class="docutils literal notranslate"><span class="pre">boot</span></code> was not understood, because the number <code class="docutils literal notranslate"><span class="pre">5</span></code> can not boot. This line brings the server back:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">s</span> <span class="o">=</span> <span class="nc">Server</span><span class="p">.</span><span class="k">default</span><span class="p">;</span>
+</pre></div>
+</div>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -674,6 +744,20 @@ These variables are called <em>environment variables</em> and they are stored in
             </div>
             
             
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

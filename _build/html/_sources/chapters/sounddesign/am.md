@@ -14,7 +14,7 @@ kernelspec:
 # Amplitude Modulation
 
 If we modulate (change a value over time) the amplitude of an audible signal, we call this *amplitude modulation* (AM).
-We often speak of *amplitude modulation* when we modulate the amplitude within a value between 0 and 1 and use the term *ring modulation* if the modulator can also be negative.
+We often speak of *amplitude modulation* when we modulate the amplitude within a value between 0 and 1 and use the term *ring modulation* if the {term}`modulator <Modulator>` can also be negative.
 I put *amplitude* and [ring modulation](sec-rm) in the same basket.
 
 As we will see, the frequency range of the modulation has a significant effect on the result.
@@ -118,6 +118,22 @@ Snapshot of the stethoscope using a logarithmic frequency scale ($x$-axis).
 I use $A_\text{car} = A_\text{mod} = 1$ and $f_\text{car} = 400$ Hz, $f_\text{mod} = 250$ Hz. 
 ```
 
+(sec-lfo)=
+### Low Frequency Oscillators
+
+An oscillator with a frequency below the hearing range is called a *low frequency oscillator* (LFO).
+We do not listen to it.
+Instead, it controls an argument of something else, like a hand that slowly turns a knob.
+
+If an LFO moves the amplitude, we get a *tremolo*.
+If it moves the frequency, we get a *vibrato*, see [Frequency Modulation](sec-fm).
+It can also open and close a filter or move a sound from left to right.
+Since an LFO is slow, the control rate ``kr`` is good enough:
+
+```isc
+{ SinOsc.ar(400, 0, 0.3) * SinOsc.kr(5).range(0.3, 1) ! 2 }.play; // tremolo
+```
+
 ## Techniques
 
 In our example above, we used a fixed modulation frequency, i.e., if we change the carrier frequency the modulation frequency stays constant.
@@ -200,7 +216,7 @@ which results in frequencies $f_\text{car}$ and
 f_\text{car} \pm f_\text{mod} = f_\text{car} \pm r \cdot f_\text{car} = (1 \pm r) \cdot f_\text{car}.
 \end{equation}
 
-For $r > 1$ the lower sideband becomes negative and is reflected, i.e., we hear the frequency $|1 - r| \cdot f_\text{car}$.
+For $r > 1$ the lower {term}`sideband <Sideband>` becomes negative and is reflected, i.e., we hear the frequency $|1 - r| \cdot f_\text{car}$.
 
 ```isc
 (
@@ -262,6 +278,20 @@ ipd.Audio(audio_path)
 ```
 
 The effect is very similar.
+
+(sec-rm)=
+### Ring Modulation
+
+If the modulator is *bipolar*, i.e., if it takes positive and negative values with the same strength, we speak of *ring modulation* (RM).
+In our formula, this means $A_\text{car} = 0$.
+Therefore, the carrier frequency vanishes, and only the sum and the difference remain:
+
+```isc
+{ SinOsc.ar(400) * SinOsc.ar(250) * 0.3 ! 2 }.play; // 150 Hz and 650 Hz
+```
+
+Often, both terms are used for the same thing.
+I also stick to the term *amplitude modulation* for both, unless the difference matters.
 
 ### Complex Amplitude Modulation
 

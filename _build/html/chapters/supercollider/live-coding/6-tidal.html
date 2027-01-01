@@ -237,6 +237,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -527,6 +528,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#further-reading">Further Reading</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#synthesizers">Synthesizers</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#patterns-your-synth">Patterns Your Synth</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
             </nav>
         </div>
@@ -539,8 +541,8 @@ document.write(`
                 <article class="bd-article" role="main">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="tidalcycles">
-<h1>TidalCycles<a class="headerlink" href="#tidalcycles" title="Permalink to this headline">#</a></h1>
-<p>I aim to demonstrate how one can utilize other intriguing environments like <a class="reference external" href="https://sardine.raphaelforment.fr/">Sarine</a> or <a class="reference external" href="https://sonic-pi.net/">Sonic Pi</a> in conjunction with SuperCollider. I have specifically chosen to explore <a class="reference external" href="https://tidalcycles.org/"><em>TidalCycles</em></a> or <em>Tidal</em>.</p>
+<span id="sec-tidal"></span><h1>TidalCycles<a class="headerlink" href="#tidalcycles" title="Permalink to this headline">#</a></h1>
+<p>I aim to demonstrate how one can utilize other intriguing environments like <a class="reference external" href="https://sardine.raphaelforment.fr/">Sardine</a> or <a class="reference external" href="https://sonic-pi.net/">Sonic Pi</a> in conjunction with SuperCollider. I have specifically chosen to explore <a class="reference external" href="https://tidalcycles.org/"><em>TidalCycles</em></a> or <em>Tidal</em>.</p>
 <section id="what-is-tidalcycles">
 <h2>What is TidalCycles<a class="headerlink" href="#what-is-tidalcycles" title="Permalink to this headline">#</a></h2>
 <p>As hinted at in my discussion of <a class="reference internal" href="../pattern/pattern.html#sec-playing-pattern"><span class="std std-ref">pattern</span></a>, different syntaxes, environments, languages, or technology in general can unlock new possibilities while simultaneously limiting others. Therefore, remaining open to a variety of tools until we find what we envision is invaluable.</p>
@@ -595,7 +597,7 @@ The drawback of Tidal on the other hand might be that we have to stick to the ri
 There are different possibilities.
 If the <em>structure</em> comes from the left, then this would result in <code class="docutils literal notranslate"><span class="pre">&quot;6</span> <span class="pre">8&quot;</span></code>.
 If the structure comes from the right, then we get <code class="docutils literal notranslate"><span class="pre">&quot;6</span> <span class="pre">7</span> <span class="pre">9</span> <span class="pre">&quot;</span></code> and if it comes from both sides (which is the default) we get <code class="docutils literal notranslate"><span class="pre">&quot;6</span> <span class="pre">7</span> <span class="pre">8</span> <span class="pre">9&quot;</span></code>.</p>
-<p>For example, in the following the cycle consists of 5 drum-, hh-, bd-events modified by different amount of a crush effect.
+<p>For example, in the following the cycle consists of 6 drum-, hh-, bd-events modified by different amounts of a crush effect.
 The <em>structure</em> comes from both sides:</p>
 <div class="highlight-haskell notranslate"><div class="highlight"><pre><span></span><span class="nf">d1</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="s">&quot;drum hh bd&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">crush</span><span class="w"> </span><span class="s">&quot;2 2.2 10 2&quot;</span>
 </pre></div>
@@ -651,7 +653,7 @@ In addition, we have to replace the unit generator <a class="reference external"
     <span class="kd">var</span> <span class="nx">sig</span><span class="p">,</span> <span class="nx">env</span><span class="p">,</span> <span class="nx">rate</span><span class="p">;</span>
 
     <span class="nx">env</span> <span class="o">=</span> <span class="nc">EnvGen</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span>
-        <span class="nc">Env</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="nx">atk</span><span class="p">,</span> <span class="nx">sustain</span><span class="o">-</span><span class="nx">atk</span><span class="p">],</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span><span class="o">-</span><span class="mi">5</span><span class="p">]),</span>
+        <span class="nc">Env</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="nx">atk</span><span class="p">,</span> <span class="mi">1</span><span class="o">-</span><span class="nx">atk</span><span class="p">],</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span><span class="o">-</span><span class="mi">5</span><span class="p">]),</span>
         <span class="na">timeScale:</span> <span class="nx">sustain</span><span class="p">,</span>
         <span class="na">doneAction:</span> <span class="nc">Done</span><span class="p">.</span><span class="nx">freeSelf</span>
     <span class="p">);</span>
@@ -754,7 +756,7 @@ In Tidal, <code class="docutils literal notranslate"><span class="pre">sine</spa
 <div class="highlight-haskell notranslate"><div class="highlight"><pre><span></span><span class="nf">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">upper</span><span class="o">-</span><span class="n">lower</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">lower</span>
 </pre></div>
 </div>
-<p>resulting in a range of 0.8 to 1.2. The function <code class="docutils literal notranslate"><span class="pre">speed</span> <span class="pre">2</span></code> raises the pitch of a sample by approximately one octave.</p>
+<p>resulting in a range of 0.8 to 1.2. The function <code class="docutils literal notranslate"><span class="pre">speed</span> <span class="pre">2</span></code> raises the pitch of a sample by one octave.</p>
 <p>The structure of the pattern is defined by <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">&quot;3</span> <span class="pre">~</span> <span class="pre">0</span> <span class="pre">[~</span> <span class="pre">3]&quot;</span></code>. Here, <code class="docutils literal notranslate"><span class="pre">~</span></code> represents a rest.
 Thus, sample <code class="docutils literal notranslate"><span class="pre">3</span></code> is triggered at the onset of the cycle with a duration of 1/4 cycle.
 This is followed by a rest of the same length.
@@ -782,8 +784,82 @@ The order in which these transformations and functions are applied is determined
 </div>
 <p>is evaluated.
 Then the <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">gain</span> <span class="pre">1.4</span></code>.
-Then we are working us step by step up to <code class="docutils literal notranslate"><span class="pre">d1</span></code>.</p>
+Then we work our way step by step up to <code class="docutils literal notranslate"><span class="pre">d1</span></code>.</p>
 <p>For further information, please look into the <a class="reference external" href="https://tidalcycles.org/docs/reference/even-more">official documentation</a>.</p>
+</section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<p>Work out the answers on paper first, then check them with Tidal.</p>
+<ol class="arabic simple">
+<li><p>How long is one cycle after <code class="docutils literal notranslate"><span class="pre">setcps</span> <span class="pre">(120/60/4)</span></code>?
+Which value do you need for a cycle of exactly 3 seconds?</p></li>
+<li><p>Write a simple beat with the samples <code class="docutils literal notranslate"><span class="pre">bd</span></code>, <code class="docutils literal notranslate"><span class="pre">sn</span></code> and <code class="docutils literal notranslate"><span class="pre">hh</span></code>: the bass drum on beats 1 and 3, the snare on beats 2 and 4, and eight hi-hats per cycle.
+Then replace the last hi-hat with a rest.</p></li>
+<li><p>What is the result of <code class="docutils literal notranslate"><span class="pre">&quot;1</span> <span class="pre">2&quot;</span> <span class="pre">+</span> <span class="pre">&quot;10</span> <span class="pre">20</span> <span class="pre">30&quot;</span></code>?
+And what do you get with <code class="docutils literal notranslate"><span class="pre">|+</span></code> and with <code class="docutils literal notranslate"><span class="pre">+|</span></code>, where the structure comes only from the left or only from the right?</p></li>
+<li><p>Which notes does <code class="docutils literal notranslate"><span class="pre">iter</span> <span class="pre">4</span> <span class="pre">&quot;0</span> <span class="pre">2</span> <span class="pre">4</span> <span class="pre">7&quot;</span></code> play in the first four cycles?</p></li>
+<li><p>Take the melody <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">&quot;0</span> <span class="pre">2</span> <span class="pre">4</span> <span class="pre">7&quot;</span> <span class="pre">#</span> <span class="pre">s</span> <span class="pre">&quot;sine_beep&quot;</span></code> and change it in three steps: add a copy that comes a quarter of a cycle later and an octave higher, let the melody run backwards on the right side, and let the volume rise and fall over eight cycles.</p></li>
+<li><p>Write a SuperDirt synth <code class="docutils literal notranslate"><span class="pre">\saw_tone</span></code> with an argument <code class="docutils literal notranslate"><span class="pre">bright</span></code> of your own.
+Play it in Tidal and change <code class="docutils literal notranslate"><span class="pre">bright</span></code> with each note.</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> <code class="docutils literal notranslate"><span class="pre">120/60/4</span></code> is 0.5 cycles per second, so one cycle lasts 2 seconds.
+This is one bar of four beats at 120 beats per minute.
+For 3 seconds you need a third of a cycle per second: <code class="docutils literal notranslate"><span class="pre">setcps</span> <span class="pre">(1/3)</span></code>.</p>
+<p><strong>2.</strong> <code class="docutils literal notranslate"><span class="pre">hh*8</span></code> squeezes eight events into the cycle, and <code class="docutils literal notranslate"><span class="pre">~</span></code> is a rest.</p>
+<div class="highlight-haskell notranslate"><div class="highlight"><pre><span></span><span class="nf">d1</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="s">&quot;bd sn bd sn&quot;</span>
+<span class="nf">d2</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="s">&quot;hh*8&quot;</span>
+
+<span class="nf">d2</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="s">&quot;hh hh hh hh hh hh hh ~&quot;</span>
+</pre></div>
+</div>
+<p><strong>3.</strong> Draw the cycle as a line: the left pattern changes at 1/2, the right one at 1/3 and 2/3.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;1</span> <span class="pre">2&quot;</span> <span class="pre">+</span> <span class="pre">&quot;10</span> <span class="pre">20</span> <span class="pre">30&quot;</span></code> gives four events: 11, 21, 22, 32.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;1</span> <span class="pre">2&quot;</span> <span class="pre">|+</span> <span class="pre">&quot;10</span> <span class="pre">20</span> <span class="pre">30&quot;</span></code> gives two events: 11 and 22.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;1</span> <span class="pre">2&quot;</span> <span class="pre">+|</span> <span class="pre">&quot;10</span> <span class="pre">20</span> <span class="pre">30&quot;</span></code> gives three events: 11, 21, 32.</p></li>
+</ul>
+<p><strong>4.</strong> Each cycle starts one step later:</p>
+<ul class="simple">
+<li><p>first cycle: 0 2 4 7</p></li>
+<li><p>second cycle: 2 4 7 0</p></li>
+<li><p>third cycle: 4 7 0 2</p></li>
+<li><p>fourth cycle: 7 0 2 4</p></li>
+</ul>
+<p>In the fifth cycle it begins from the start.</p>
+<p><strong>5.</strong> Evaluate the steps one after another and listen to what each of them changes.</p>
+<div class="highlight-haskell notranslate"><div class="highlight"><pre><span></span><span class="nf">d1</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="s">&quot;0 2 4 7&quot;</span><span class="w"> </span><span class="o">#</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="s">&quot;sine_beep&quot;</span>
+
+<span class="nf">d1</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="n">off</span><span class="w"> </span><span class="mf">0.25</span><span class="w"> </span><span class="p">(</span><span class="o">|+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="mi">12</span><span class="p">)</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="s">&quot;0 2 4 7&quot;</span><span class="w"> </span><span class="o">#</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="s">&quot;sine_beep&quot;</span>
+
+<span class="nf">d1</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="n">jux</span><span class="w"> </span><span class="n">rev</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="n">off</span><span class="w"> </span><span class="mf">0.25</span><span class="w"> </span><span class="p">(</span><span class="o">|+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="mi">12</span><span class="p">)</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="s">&quot;0 2 4 7&quot;</span><span class="w"> </span><span class="o">#</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="s">&quot;sine_beep&quot;</span>
+
+<span class="nf">d1</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="n">jux</span><span class="w"> </span><span class="n">rev</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="n">off</span><span class="w"> </span><span class="mf">0.25</span><span class="w"> </span><span class="p">(</span><span class="o">|+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="mi">12</span><span class="p">)</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="s">&quot;0 2 4 7&quot;</span><span class="w"> </span><span class="o">#</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="s">&quot;sine_beep&quot;</span>
+<span class="w">    </span><span class="o">#</span><span class="w"> </span><span class="n">gain</span><span class="w"> </span><span class="p">(</span><span class="n">slow</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="n">range</span><span class="w"> </span><span class="mf">0.7</span><span class="w"> </span><span class="mf">1.1</span><span class="w"> </span><span class="n">sine</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>6.</strong> <code class="docutils literal notranslate"><span class="pre">bright</span></code> says how many times higher than the tone the filter is.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\saw_tone</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">arg</span> <span class="nx">out</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="nx">pan</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="nx">freq</span><span class="o">=</span><span class="mi">440</span><span class="p">,</span> <span class="nx">sustain</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="nx">bright</span><span class="o">=</span><span class="mi">4</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">sig</span><span class="p">,</span> <span class="nx">env</span><span class="p">;</span>
+    <span class="nx">env</span> <span class="o">=</span> <span class="nc">EnvGen</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span>
+        <span class="nc">Env</span><span class="p">.</span><span class="nx">perc</span><span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">),</span>
+        <span class="na">timeScale:</span> <span class="nx">sustain</span><span class="p">,</span>
+        <span class="na">doneAction:</span> <span class="nc">Done</span><span class="p">.</span><span class="nx">freeSelf</span>
+    <span class="p">);</span>
+    <span class="nx">sig</span> <span class="o">=</span> <span class="nc">RLPF</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">Saw</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">freq</span> <span class="o">!</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="nx">freq</span> <span class="o">*</span> <span class="nx">bright</span><span class="p">).</span><span class="nx">clip</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">12000</span><span class="p">),</span> <span class="mf">0.3</span><span class="p">);</span>
+    <span class="nc">OffsetOut</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">out</span><span class="p">,</span> <span class="nc">DirtPan</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">sig</span><span class="p">,</span> <span class="o">~</span><span class="nx">dirt</span><span class="p">.</span><span class="nx">numChannels</span><span class="p">,</span> <span class="nx">pan</span><span class="p">,</span> <span class="nx">env</span><span class="p">));</span>
+<span class="p">}).</span><span class="nx">add</span><span class="p">;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>In Tidal, the argument needs <code class="docutils literal notranslate"><span class="pre">pF</span></code> and its name in quotes:</p>
+<div class="highlight-haskell notranslate"><div class="highlight"><pre><span></span><span class="nf">d1</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="s">&quot;0 3 7 10&quot;</span><span class="w"> </span><span class="o">#</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="s">&quot;saw_tone&quot;</span><span class="w"> </span><span class="o">#</span><span class="w"> </span><span class="n">pF</span><span class="w"> </span><span class="s">&quot;bright&quot;</span><span class="w"> </span><span class="s">&quot;2 4 8 16&quot;</span>
+</pre></div>
+</div>
+</div>
 </section>
 </section>
 
@@ -860,6 +936,7 @@ Then we are working us step by step up to <code class="docutils literal notransl
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#further-reading">Further Reading</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#synthesizers">Synthesizers</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#patterns-your-synth">Patterns Your Synth</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
   </nav></div>
 

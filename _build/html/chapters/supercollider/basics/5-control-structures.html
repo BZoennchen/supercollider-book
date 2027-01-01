@@ -237,6 +237,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -523,6 +524,7 @@ document.write(`
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-cases">Use Cases</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iteration">Iteration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
             </nav>
         </div>
@@ -612,6 +614,77 @@ It allows us to define an additional <code class="docutils literal notranslate">
 The test checks for equality <code class="docutils literal notranslate"><span class="pre">==</span></code>.
 To be more flexible and to use different predicates one can use the <code class="docutils literal notranslate"><span class="pre">case</span></code>-function which is as efficient as <code class="docutils literal notranslate"><span class="pre">if</span></code>-statements.</p>
 </section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<p>The operator <code class="docutils literal notranslate"><span class="pre">%</span></code> returns the remainder of a division, for example <code class="docutils literal notranslate"><span class="pre">7</span> <span class="pre">%</span> <span class="pre">4</span></code> is 3.
+You will need it more than once, because music repeats itself.</p>
+<ol class="arabic">
+<li><p>Go through the steps 0 to 15 of a bar. Print <code class="docutils literal notranslate"><span class="pre">kick</span></code> at the steps 0 and 8, <code class="docutils literal notranslate"><span class="pre">snare</span></code> at the steps 4 and 12, and <code class="docutils literal notranslate"><span class="pre">hat</span></code> at all other steps.</p></li>
+<li><p>Write a function <code class="docutils literal notranslate"><span class="pre">~name</span></code> that gets a midi note and returns <code class="docutils literal notranslate"><span class="pre">&quot;C&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;E&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;G&quot;</span></code> if the note has this name, and <code class="docutils literal notranslate"><span class="pre">&quot;another</span> <span class="pre">note&quot;</span></code> otherwise. It should work in every octave: 60, 72, and 48 are all a C, 64 is an E, and 67 is a G.</p></li>
+<li><p>Humans hear up to about 20000 Hz. How often can you halve this frequency until it is below 20 Hz? Use <code class="docutils literal notranslate"><span class="pre">while</span></code> to count.</p></li>
+<li><p>Print a countdown from 10 to 0 in steps of two.</p></li>
+<li><p>This code should check whether <code class="docutils literal notranslate"><span class="pre">x</span></code> lies between 3 and 8. Try it with <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">5</span></code>, <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">10</span></code>, and <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">2</span></code>. What goes wrong, and how do you repair it?</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="k">if</span><span class="p">(</span><span class="nx">x</span> <span class="o">&gt;</span> <span class="mi">3</span> <span class="o">&amp;&amp;</span> <span class="nx">x</span> <span class="o">&lt;</span> <span class="mi">8</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;inside&quot;</span><span class="p">.</span><span class="nx">postln</span><span class="p">;},</span> <span class="p">{</span><span class="s2">&quot;outside&quot;</span><span class="p">.</span><span class="nx">postln</span><span class="p">;});</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> The bar repeats itself after 8 steps, so we only need the remainder of the division by 8.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="k">do</span><span class="p">((</span><span class="mi">0</span><span class="p">..</span><span class="mi">15</span><span class="p">),</span> <span class="p">{</span><span class="kd">arg</span> <span class="nx">step</span><span class="p">;</span>
+    <span class="k">switch</span><span class="p">(</span><span class="nx">step</span> <span class="o">%</span> <span class="mi">8</span><span class="p">,</span>
+        <span class="mi">0</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;kick&quot;</span><span class="p">.</span><span class="nx">postln</span><span class="p">;},</span>
+        <span class="mi">4</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;snare&quot;</span><span class="p">.</span><span class="nx">postln</span><span class="p">;},</span>
+           <span class="p">{</span><span class="s2">&quot;hat&quot;</span><span class="p">.</span><span class="nx">postln</span><span class="p">;}</span>
+    <span class="p">);</span>
+<span class="p">});</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>2.</strong> An octave has 12 semitones, so all notes with the same name have the same remainder. The function returns what <code class="docutils literal notranslate"><span class="pre">switch</span></code> returns.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="o">~</span><span class="nx">name</span> <span class="o">=</span> <span class="p">{</span><span class="kd">arg</span> <span class="nx">note</span><span class="p">;</span>
+    <span class="k">switch</span><span class="p">(</span><span class="nx">note</span> <span class="o">%</span> <span class="mi">12</span><span class="p">,</span>
+        <span class="mi">0</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;C&quot;</span><span class="p">},</span>
+        <span class="mi">4</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;E&quot;</span><span class="p">},</span>
+        <span class="mi">7</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;G&quot;</span><span class="p">},</span>
+           <span class="p">{</span><span class="s2">&quot;another note&quot;</span><span class="p">}</span>
+    <span class="p">);</span>
+<span class="p">};</span>
+<span class="p">)</span>
+
+<span class="o">~</span><span class="nx">name</span><span class="p">.(</span><span class="mi">72</span><span class="p">);</span>   <span class="c1">// C</span>
+<span class="o">~</span><span class="nx">name</span><span class="p">.(</span><span class="mi">67</span><span class="p">);</span>   <span class="c1">// G</span>
+<span class="o">~</span><span class="nx">name</span><span class="p">.(</span><span class="mi">61</span><span class="p">);</span>   <span class="c1">// another note</span>
+</pre></div>
+</div>
+<p><strong>3.</strong> The answer is 10. Halving a frequency means going one octave down, so we hear about 10 octaves.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="kd">var</span> <span class="nx">freq</span> <span class="o">=</span> <span class="mi">20000</span><span class="p">,</span> <span class="nx">count</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+<span class="k">while</span><span class="p">({</span><span class="nx">freq</span> <span class="o">&gt;=</span> <span class="mi">20</span><span class="p">},</span> <span class="p">{</span>
+    <span class="nx">freq</span> <span class="o">=</span> <span class="nx">freq</span> <span class="o">/</span> <span class="mi">2</span><span class="p">;</span>
+    <span class="nx">count</span> <span class="o">=</span> <span class="nx">count</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+<span class="p">});</span>
+<span class="nx">count</span><span class="p">;</span>   <span class="c1">// 10</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>4.</strong> The step can be negative.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="k">forBy</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="p">{</span><span class="kd">arg</span> <span class="nx">i</span><span class="p">;</span> <span class="nx">i</span><span class="p">.</span><span class="nx">postln</span><span class="p">;});</span>
+</pre></div>
+</div>
+<p><strong>5.</strong> With 5 and 10 the code seems to work, but with 2 we get the error <code class="docutils literal notranslate"><span class="pre">Message</span> <span class="pre">'&lt;'</span> <span class="pre">not</span> <span class="pre">understood</span></code>.
+The line is evaluated from left to right: first <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">&gt;</span> <span class="pre">3</span></code>, then <code class="docutils literal notranslate"><span class="pre">&amp;&amp;</span> <span class="pre">x</span></code>, and the result of this is compared with 8.
+For <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">2</span></code> the first part is <code class="docutils literal notranslate"><span class="pre">false</span></code>, and <code class="docutils literal notranslate"><span class="pre">false</span></code> can not be compared with a number.
+Brackets repair it:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="k">if</span><span class="p">((</span><span class="nx">x</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">)</span> <span class="o">&amp;&amp;</span> <span class="p">(</span><span class="nx">x</span> <span class="o">&lt;</span> <span class="mi">8</span><span class="p">),</span> <span class="p">{</span><span class="s2">&quot;inside&quot;</span><span class="p">.</span><span class="nx">postln</span><span class="p">;},</span> <span class="p">{</span><span class="s2">&quot;outside&quot;</span><span class="p">.</span><span class="nx">postln</span><span class="p">;});</span>
+</pre></div>
+</div>
+<p>The mistake is so nasty because the code works for many values. Always put each comparison in brackets.</p>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -683,6 +756,7 @@ To be more flexible and to use different predicates one can use the <code class=
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-cases">Use Cases</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iteration">Iteration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
   </nav></div>
 

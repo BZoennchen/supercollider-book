@@ -37,7 +37,7 @@ s.boot;
 ```
 
 We call this *evaluating* or *executing* a line.
-``s`` is the audio **server**, the part of SuperCollider that makes the sound, and we have just started it.
+``s`` is the audio {term}`server <Server>`, the part of SuperCollider that makes the sound, and we have just started it.
 The numbers at the bottom right of the window turn green as soon as it is ready.
 
 Now protect your ears.
@@ -96,7 +96,7 @@ Move it from left to right:
 
 You have built an instrument!
 The next one sounds richer.
-It starts with a bright, buzzing sound called a [sawtooth wave](sec-sawtooth-wave), and a *filter* removes the high frequencies.
+It starts with a bright, buzzing sound called a [sawtooth wave](sec-sawtooth-wave), and a {term}`filter <Filter>` removes the high frequencies.
 The mouse determines how many of them survive:
 
 ```isc
@@ -118,7 +118,7 @@ Two sounds that are almost the same are more alive than one.
 ## From a Tone to a Note
 
 A tone goes on forever, but a note begins and ends.
-We need an *envelope*, a curve that controls the loudness.
+We need an {term}`envelope <Envelope>`, a curve that controls the loudness.
 And we want to give our sound a **name** so that we can use it again.
 
 The following code consists of several lines.
@@ -163,7 +163,7 @@ It also moves the filter, so each note starts bright and becomes darker, as if a
 ## A Melody
 
 We could play a melody by evaluating many lines very quickly.
-It is easier to let SuperCollider do it, with a *pattern*:
+It is easier to let SuperCollider do it, with a {term}`pattern <Pattern>`:
 
 ```isc
 (
@@ -184,9 +184,9 @@ ipd.Audio('../../sounds/first-melody.mp3')
 Read it line by line:
 
 + Which **instrument** plays?
-+ Which **notes** does it play? The numbers are the steps of a scale: 0 is the first note (C), 1 the second (D), and so on. 7 is the C above, and negative numbers go below. In other words, 0 to 7 is *do, re, mi, fa, sol, la, ti, do*.
-+ How long, in **beats**, do we wait until the next note? The abbreviation stands for *duration*.
-+ How loud is it? The abbreviation stands for *amplitude*.
++ Which **notes** does it play? The numbers are the steps of a {term}`scale <Scale>`: 0 is the first note (C), 1 the second (D), and so on. 7 is the C above, and negative numbers go below. In other words, 0 to 7 is *do, re, mi, fa, sol, la, ti, do*.
++ How long, in {term}`beats <Beat>`, do we wait until the next note? The abbreviation stands for *duration*.
++ How loud is it? The abbreviation stands for {term}`amplitude <Amplitude>`.
 
 ``Pseq`` plays a list from the beginning to the end.
 

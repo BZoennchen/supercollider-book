@@ -150,3 +150,131 @@ Nathan is also quite opinionated when it comes to [pattern](sec-pattern).
 Interestingly, he prefers to stay away from them.
 
 >I haven't used Patterns in years. If they don't appeal to you for whatever reason then you can always use Routine and Synth. -- Nathan Ho
+
+## Exercises
+
+1. What does the last line of each pair return?
+   Think first, then try it out.
+
+   ```isc
+   r = Routine({ 3.do { |i| (i * 10).yield }; "end".yield });
+   5.collect { r.next };
+
+   r.reset;
+   r.next;
+   ```
+2. Why does the line ``1.wait; "Hello".postln;`` cause an error?
+   Repair it.
+3. Write a routine that returns an endless melody: each note is one step higher or lower than the one before, but always between 0 and 7.
+   Play the melody with a second routine.
+4. Play a melody and a bass line at the same time.
+   What happens if you write both into one routine, one after the other?
+5. Start a ``Task`` that plays a scale, and call ``pause`` in the middle.
+   What do you hear after ``resume``?
+   How do you begin again with the first note?
+6. In the examples above, the variable ``x`` always holds only one synth.
+   Play a broken chord in which a new note starts every quarter beat, but each note is held for 2 beats.
+   Why is ``x`` not enough any more?
+
+````{admonition} Solutions
+:class: dropdown
+
+**1.** The first line returns ``[0, 10, 20, end, nil]``: after the last ``yield`` the routine is finished and only returns ``nil``.
+``reset`` takes it back to the beginning, so the next value is ``0``.
+
+**2.** ``wait`` pauses a routine, but here there is no routine that could be paused.
+So SuperCollider complains: ``yield was called outside of a Routine``.
+With ``fork`` there is one.
+
+```isc
+fork { 1.wait; "Hello".postln; };
+```
+
+**3.** ``clip`` keeps the value between 0 and 7.
+Because of it, the melody sometimes repeats a note at the edges.
+
+```isc
+(
+~walk = Routine {
+    var degree = 4;
+    loop {
+        degree.yield;
+        degree = (degree + [-1, 1].choose).clip(0, 7);
+    }
+};
+
+~player = fork {
+    loop {
+        (degree: ~walk.next, dur: 0.25).play;
+        0.25.wait;
+    }
+};
+)
+
+~player.stop;
+```
+
+**4.** In one routine, the bass would begin when the melody is over, because a routine does one thing after another.
+For two things at the same time you need two routines.
+
+```isc
+(
+t = TempoClock(2);
+
+fork({
+    [4, 5, 7, 4, 2, 4, 0, 1].do { |degree|
+        (degree: degree, dur: 0.5).play;
+        0.5.wait;
+    }
+}, t);
+
+fork({
+    [0, 3].do { |degree|
+        (degree: degree, octave: 3, dur: 2).play;
+        2.wait;
+    }
+}, t);
+)
+```
+
+**5.** After ``resume`` the scale goes on where it stopped.
+``reset`` takes the task back to the first note.
+
+```isc
+(
+~scale = Task {
+    (0..14).do { |degree|
+        (degree: degree, dur: 0.25).play;
+        0.25.wait;
+    }
+};
+)
+
+~scale.play;
+~scale.pause;
+~scale.resume;
+
+~scale.reset; // again from the first note
+~scale.stop;
+```
+
+**6.** The notes overlap, so several synths are playing at the same time.
+``x`` only knows the newest one, and the older ones would never end.
+Here each note gets its own routine with its own variable ``synth``.
+
+```isc
+(
+fork {
+    [48, 55, 60, 64, 67, 72, 67, 64].do { |midi|
+        fork {
+            var synth;
+            s.bind { synth = Synth(\default, [\freq: midi.midicps]) };
+            2.wait;
+            s.bind { synth.set(\gate, 0) };
+        };
+        0.25.wait;
+    }
+};
+)
+```
+````

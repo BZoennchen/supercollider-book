@@ -237,6 +237,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -526,6 +527,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#access-of-elements">Access of Elements</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#manipulation">Manipulation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adverbs">Adverbs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
             </nav>
         </div>
@@ -585,9 +587,10 @@ Thinking about multidimensional arrays can be both mind bending and mind expandi
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]</span> <span class="o">++</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]</span> <span class="c1">// [ 1, 2, 3, 4, 5, 6 ]</span>
 </pre></div>
 </div>
-<p>We can also add all elements from one array to the other:</p>
+<p>The method <code class="docutils literal notranslate"><span class="pre">addAll</span></code> does the same.
+To keep the result, we have to assign it, because <code class="docutils literal notranslate"><span class="pre">a</span></code> itself might stay as it was:</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">];</span>
-<span class="nx">a</span><span class="p">.</span><span class="nx">addAll</span><span class="p">([</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]);</span> <span class="c1">// [ 1, 2, 3, 4, 5, 6 ]</span>
+<span class="nx">a</span> <span class="o">=</span> <span class="nx">a</span><span class="p">.</span><span class="nx">addAll</span><span class="p">([</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]);</span> <span class="c1">// [ 1, 2, 3, 4, 5, 6 ]</span>
 </pre></div>
 </div>
 </section>
@@ -623,10 +626,8 @@ Similar to <code class="docutils literal notranslate"><span class="pre">numpy</s
 </pre></div>
 </div>
 <p>We can also use <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> as a shorthand for <code class="docutils literal notranslate"><span class="pre">.at</span></code>:</p>
-<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
-<span class="nx">a</span> <span class="o">@</span> <span class="mi">3</span> <span class="c1">// 4</span>
-<span class="nx">a</span> <span class="o">@</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">]</span> <span class="c1">// [2, 4]</span>
-<span class="p">)</span>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">a</span> <span class="o">@</span> <span class="mi">3</span><span class="p">;</span> <span class="c1">// 4</span>
+<span class="nx">a</span> <span class="o">@</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">];</span> <span class="c1">// [2, 4]</span>
 </pre></div>
 </div>
 <p>In signal processing, we want to manipulate elements of such a sequence.
@@ -748,6 +749,64 @@ Adverbs can be applied to <strong>all</strong> binary operators.</p>
 </pre></div>
 </div>
 </section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<p>Many of these arrays are notes, written as <a class="reference internal" href="../../composing/music-theory/1-midinotes.html#sec-midi-notes"><span class="std std-ref">midi notes</span></a>: 60 is the middle C, and each step of 1 is a semitone.
+If you want to hear one of them, boot the server with <code class="docutils literal notranslate"><span class="pre">s.boot;</span></code>, store the notes in <code class="docutils literal notranslate"><span class="pre">a</span></code>, and evaluate this line:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nc">Pbind</span><span class="p">(</span><span class="ss">\midinote</span><span class="p">,</span> <span class="nc">Pseq</span><span class="p">(</span><span class="nx">a</span><span class="p">),</span> <span class="ss">\dur</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">).</span><span class="nx">play</span><span class="p">;</span>
+</pre></div>
+</div>
+<ol class="arabic">
+<li><p>Create these arrays without typing all the numbers:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">[</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">12</span> <span class="p">]</span>
+<span class="p">[</span> <span class="mi">110</span><span class="p">,</span> <span class="mi">220</span><span class="p">,</span> <span class="mi">440</span><span class="p">,</span> <span class="mi">880</span><span class="p">,</span> <span class="mi">1760</span> <span class="p">]</span>
+</pre></div>
+</div>
+</li>
+<li><p>The array <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">2,</span> <span class="pre">4,</span> <span class="pre">5,</span> <span class="pre">7,</span> <span class="pre">9,</span> <span class="pre">11]</span></code> contains the steps of a major scale. Turn it into midi notes that start at 60. Then create two octaves of this scale in one line. <em>Hint:</em> there is an adverb for the second part.</p></li>
+<li><p>Create the three major chords that start at 60, 65, and 67. The steps of a major chord are <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">4,</span> <span class="pre">7]</span></code>, and the result should be an array of three arrays.</p></li>
+<li><p>Create 16 notes that walk up and down the chord <code class="docutils literal notranslate"><span class="pre">[60,</span> <span class="pre">64,</span> <span class="pre">67,</span> <span class="pre">72]</span></code> again and again.</p></li>
+<li><p>What do these three lines return?</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+</span><span class="p">.</span><span class="nx">s</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+</span><span class="p">.</span><span class="nx">f</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> The first array grows by adding, the second by multiplying. The second one contains the octaves of the note A.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nc">Array</span><span class="p">.</span><span class="nx">series</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
+<span class="nc">Array</span><span class="p">.</span><span class="nx">geom</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>2.</strong> Adding a number to an array adds it to each element. The flat table adverb does this for two starting notes.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">11</span><span class="p">]</span> <span class="o">+</span> <span class="mi">60</span><span class="p">;</span>
+<span class="nx">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">60</span><span class="p">,</span> <span class="mi">72</span><span class="p">]</span> <span class="o">+</span><span class="p">.</span><span class="nx">x</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">11</span><span class="p">];</span>
+</pre></div>
+</div>
+<p><strong>3.</strong> This time we use the table adverb, because we want to keep the chords apart. If you play the result, you hear chords instead of single notes.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">60</span><span class="p">,</span> <span class="mi">65</span><span class="p">,</span> <span class="mi">67</span><span class="p">]</span> <span class="o">+</span><span class="p">.</span><span class="nx">t</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">];</span>
+<span class="c1">// [ [ 60, 64, 67 ], [ 65, 69, 72 ], [ 67, 71, 74 ] ]</span>
+</pre></div>
+</div>
+<p><strong>4.</strong> <code class="docutils literal notranslate"><span class="pre">foldAt</span></code> turns around at the end of the array.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="kd">var</span> <span class="nx">chord</span> <span class="o">=</span> <span class="p">[</span><span class="mi">60</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">67</span><span class="p">,</span> <span class="mi">72</span><span class="p">];</span>
+<span class="nx">a</span> <span class="o">=</span> <span class="mi">16</span><span class="p">.</span><span class="nx">collect</span> <span class="p">{</span> <span class="o">|</span><span class="nx">i</span><span class="o">|</span> <span class="nx">chord</span><span class="p">.</span><span class="nx">foldAt</span><span class="p">(</span><span class="nx">i</span><span class="p">)</span> <span class="p">};</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">wrapAt</span></code> the notes would jump back to 60 each time.</p>
+<p><strong>5.</strong> The zeros show us which element of the second array is used:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">[</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span> <span class="p">]</span>   <span class="c1">// starts again from the beginning</span>
+<span class="p">[</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span> <span class="p">]</span>         <span class="c1">// stops with the shorter array</span>
+<span class="p">[</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span> <span class="p">]</span>   <span class="c1">// goes backwards</span>
+</pre></div>
+</div>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -822,6 +881,7 @@ Adverbs can be applied to <strong>all</strong> binary operators.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#access-of-elements">Access of Elements</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#manipulation">Manipulation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adverbs">Adverbs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
   </nav></div>
 

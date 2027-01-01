@@ -80,7 +80,7 @@ SynthDef(\supersaw, {
 Note that the offsets are neither evenly spaced nor symmetric.
 If they were, many pairs would beat at the same speed, and we would hear a regular pulse again.
 
-Listen to the same note with a ``detune`` of 0, 0.1, 0.3 and 1 semitone:
+Listen to the same note with a ``detune`` of 0, 0.1, 0.3 and 1 {term}`semitone <Semitone>`:
 
 ```isc
 (

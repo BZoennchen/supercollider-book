@@ -13,7 +13,7 @@ kernelspec:
 # Playing Sound
 
 Let us create the most simple sound possible: the sound of a sine wave.
-First, we define a function that returns a so-called unit generator [UGen](sec-ugens) that starts when we call ``play()``.
+First, we define a function that returns a so-called {term}`unit generator <Unit generator (UGen)>` [UGen](sec-ugens) that starts when we call ``play()``.
 In fact ``play()`` is shorthand for
 
 1. transforming our [UGen](sec-ugens) into a full [SynthDef](sec-synths) (synth definition), 
@@ -100,3 +100,47 @@ For example, we can increase ``fadeTime``:
 
 ``play`` comes in handy if we want to just try something out -- if we want to explore sounds in a quick and dirty way.
 For complex synths, we will define our own [SynthDef](https://doc.sccode.org/Classes/SynthDef.html).
+
+## Exercises
+
+Boot the server, define ``~sine`` as above, and turn the volume down before you begin.
+
+1. Play ``~sine`` and store the synth in ``~sineplay``. Change its frequency while it sounds with ``~sineplay.set(\freq, 300);``. Then stop it softly with ``~sineplay.release(2);``.
+2. Evaluate ``~sineplay = ~sine.play();`` twice. What do you hear? Now evaluate ``~sineplay.free;``. Why is there still a sound, and how do you get rid of it?
+3. Write a function ``~two`` that adds two sine waves with 200 Hz and 203 Hz. What do you hear? Change the second frequency to 201 Hz, and then to 210 Hz.
+4. What is the difference between ``~sine.value;`` and ``~sine.play;``?
+5. Play ``~sine`` with a ``fadeTime`` of 4 seconds, and stop it with ``~sineplay.release;``. What does ``fadeTime`` do at the end?
+
+````{admonition} Solutions
+:class: dropdown
+**1.** ``set`` changes an argument of the function, and ``release`` fades the sound out within the given seconds.
+
+```isc
+~sineplay = ~sine.play();
+~sineplay.set(\freq, 300);
+~sineplay.release(2);
+```
+
+**2.** Two synths are playing, so the sound becomes louder or softer, depending on the moment when the second wave starts. But ``~sineplay`` only remembers the second one. Nobody has a name for the first one anymore, so only ``CMD`` + ``.`` can stop it.
+
+**3.** You hear a single tone that becomes louder and softer three times per second. This is called {term}`beating <Beating>`. It happens as often as the difference of the two frequencies: once per second with 201 Hz, and 10 times per second with 210 Hz.
+
+```isc
+(
+~two = {
+    var sig = SinOsc.ar(200) + SinOsc.ar(203);
+    sig * 0.1;
+};
+~twoplay = ~two.play();
+)
+```
+
+**4.** ``value`` evaluates the function and returns a [UGen](sec-ugens), but nothing sounds. Only ``play`` sends it to the server.
+
+**5.** It is also used for the end: the sound fades out within 4 seconds.
+
+```isc
+~sineplay = ~sine.play(fadeTime: 4);
+~sineplay.release;
+```
+````

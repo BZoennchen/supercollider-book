@@ -83,7 +83,7 @@ So if we move through the list, neighboring vowels blend naturally.
 The source is a series of pulses, made by [Blip](https://doc.sccode.org/Classes/Blip.html).
 In contrast to a [sawtooth wave](sec-sawtooth-wave), all of its harmonics are equally loud, so the volumes in our table alone determine the result.
 We add a vibrato, some small random deviations, and a bit of breath.
-The filter consists of five band-pass filters in parallel, one for each formant:
+The filter consists of five band-pass filters in parallel, one for each {term}`formant <Formant>`:
 
 ```isc
 (
@@ -327,7 +327,8 @@ It was invented in the 1930s at Bell Labs to transmit speech over telephone line
 4. Each band of the carrier gets the volume of the corresponding band of the voice.
 
 As a carrier we use a chord of sawtooth waves.
-We add some noise, otherwise the consonants *s*, *t*, and *f* would get lost, because they are made of noise themselves:
+We add some noise, otherwise the consonants *s*, *t*, and *f* would get lost, because they are made of noise themselves.
+To measure the loudness we need ``Amplitude.ar``, because ``Amplitude.kr`` [reacts too fast](sec-amplitude):
 
 ```isc
 (
@@ -341,11 +342,11 @@ SynthDef(\vocoder, {
 
     bands = Array.geom(24, 120, 1.18);  // 24 bands from 120 to 5400 Hz
     rq = 0.12;
-    levels = Amplitude.kr(BPF.ar(voice, bands, rq), 0.005, 0.04);
+    levels = Amplitude.ar(BPF.ar(voice, bands, rq), 0.005, 0.04);
     sig = BPF.ar(carrier, bands, rq) * levels;
 
     // neighboring bands to different speakers
-    sig = Splay.ar(sig.clump(2).flop.flatten, 0.6) * 150;
+    sig = Splay.ar(sig.clump(2).flop.flatten, 0.6) * 130;
     Out.ar(out, sig.tanh * amp);
 }).add;
 )

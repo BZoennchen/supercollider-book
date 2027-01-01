@@ -147,7 +147,7 @@ A longer observation leads to better frequency resolution, but poorer time local
 The DFT also implicitly assumes that the $N$ samples form **one period** of a periodic signal and if the signal is not periodic with period $N$, *spectral leakage* occurs.
 So $N$ also determines the "artificial" period the DFT wraps the signal around.
 
-Therefore, we expect limitations when dealing with inharmonic content: any frequency that lies between two bins has to be expressed by the harmonics of $f_s/N$, and its energy is spread over many of them.
+Therefore, we expect limitations when dealing with {term}`inharmonic <Inharmonic>` content: any frequency that lies between two bins has to be expressed by the harmonics of $f_s/N$, and its energy is spread over many of them.
 We will see an example [below](sec-dft-limitation).
 
 Similar to the *[Fourier transform](def-fourier-transform-exp)* there is an inverse transformation.

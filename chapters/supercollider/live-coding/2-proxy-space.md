@@ -108,7 +108,8 @@ by providing us the following message:
 
 ``NodeProxy.audio(localhost, 1): wrapped channels from 2 to 1 channels``
 
-The sound disappears after executing the third line.
+The sound does not become stereo.
+Instead, both channels are mixed into the one channel that the proxy has, so the tone gets louder.
 
 ```{admonition} Number of Channels
 :name: attention-proxy-number-of-channels
@@ -371,7 +372,7 @@ The change in cutoff resonance and cutoff frequency happens continuously.
 
 In combination, JITLib and the proxy space offer extreme versatility.
 They make live coding easier and very flexible.
-It gets more interesting when used with [pattern](sec-pattern), and one has multiple [Pbinds](https://doc.sccode.org/Classes/Pbinds.html) sounding together.
+It gets more interesting when used with [pattern](sec-pattern), and one has multiple [Pbinds](https://doc.sccode.org/Classes/Pbind.html) sounding together.
 
 ## SynthDefs and Pbinds
 
@@ -382,19 +383,24 @@ Let us first create the most simple synth definition we can come up with.
 ```isc
 (
 SynthDef(\sine, {
-    arg freq = 440, bus = 0, gate=1, amp=0.3;
+    arg freq = 440, out = 0, gate=1, amp=0.3;
     var env, sig;
     sig = SinOsc.ar(freq!2) * amp;
-    Out.ar(bus, sig);
+    Out.ar(out, sig);
 }).add;
 )
 ```
 
 We ``add`` the definition to the server.
+The argument for the output bus has to be called ``out``.
+The proxy uses this argument to lead the sound through its own bus.
+With any other name, the sound would go past the proxy, and ``stop`` or a filter slot would have no effect.
+
 Now bind the synth to a proxy node.
 
 ```isc
-~test_beep = \sine; // plays the synth
+~test_beep = \sine;
+~test_beep.play;
 ~test_beep.set(\freq, 200);
 ```
 
@@ -412,19 +418,19 @@ Let us create a gated more useful synth definition.
 ```isc
 (
 SynthDef(\beep, {
-    arg freq = 440, bus = 0, gate=1, amp=0.3;
+    arg freq = 440, out = 0, gate=1, amp=0.3;
     var env, sig;
     env = EnvGen.ar(
         Env(times: [0.01, 0.1], curve: [5, -5]), 
         gate: gate, 
         doneAction: Done.freeSelf);
     sig = SinOsc.ar(freq!2) * env * amp;
-    Out.ar(bus, sig);
+    Out.ar(out, sig);
 }).add;
 )
 ```
 
-Now we use a [Pbind](https://doc.sccode.org/Classes/Pbinds.html) to play a melody.
+Now we use a [Pbind](https://doc.sccode.org/Classes/Pbind.html) to play a melody.
 
 ```isc
 (
@@ -442,8 +448,8 @@ audio_path = '../../../sounds/lp-pbind.mp3'
 ipd.Audio(audio_path)
 ```
 
-Note that if you set an argument for the proxy node it will be used regardless of the argument with the same name of the [Pbind](https://doc.sccode.org/Classes/Pbinds.html).
-You cannot override it by re-evaluating the [Pbind](https://doc.sccode.org/Classes/Pbinds.html).
+Note that if you set an argument for the proxy node it will be used regardless of the argument with the same name of the [Pbind](https://doc.sccode.org/Classes/Pbind.html).
+You cannot override it by re-evaluating the [Pbind](https://doc.sccode.org/Classes/Pbind.html).
 
 ```isc
 ~test_beep.set(\freq, 200);
@@ -459,4 +465,129 @@ You can get rid of the 'parent' argument by setting it to ``nil``.
 
 In our second routing example we synchronized our envelopes and [TChoose](https://doc.sccode.org/Classes/TChoose.html) unit generator by a global clock realized by an [Impulse](https://doc.sccode.org/Classes/Impulse.html) unit generator.
 As you saw, this opens up yet another coding style.
-A more straightforward way is to use [Pbinds](https://doc.sccode.org/Classes/Pbinds.html) synchronized by a [TempoClock](https://doc.sccode.org/Classes/TempoClock.html) which I describe in section [Clocks](sec-clocks).
+A more straightforward way is to use [Pbinds](https://doc.sccode.org/Classes/Pbind.html) synchronized by a [TempoClock](https://doc.sccode.org/Classes/TempoClock.html) which I describe in section [Clocks](sec-clocks).
+
+## Exercises
+
+Push a proxy space before you start: ``p = ProxySpace.push(s);``.
+Exercise 6 needs the synth ``\beep`` from above.
+
+1. Build a drone from two slightly detuned saw waves behind a low pass filter.
+   Move it to another tone and back without a gap, and let it fade out in the end.
+2. Play a sine tone with an argument ``\freq`` and change the frequency with ``xset``.
+   Do you hear one tone that glides, or two tones?
+   How do you get a real glide?
+   Hint: ``\freq.kr(300, 2)`` needs 2 seconds to reach a new value.
+3. Play a low and a high tone that both get their tremolo from the same proxy ``~lfo``.
+   Make both tremolos faster with a single line.
+   Then remove the tremolo without stopping the tones.
+4. Build a chain with slots: a pulsing saw wave in slot 0, a low pass filter in slot 10 and a reverb in slot 20.
+   Put an echo between the filter and the reverb without touching the other slots.
+   Then take the reverb away again.
+5. Let one proxy ``~clock`` trigger a hi-hat on every pulse and a kick drum on every fourth pulse.
+   Make the beat faster while it is playing.
+   Why is this better than giving each drum its own ``Impulse``?
+6. Play a melody with a ``Pbind`` in a proxy and add a reverb in slot 10.
+   Then play a new melody.
+   Why does ``~melody = Pbind(...)`` remove the reverb, and how do you keep it?
+7. How do you end a whole session: fade everything out, and get your normal variables back?
+
+````{admonition} Solutions
+:class: dropdown
+
+**1.** The ``fadeTime`` makes the old and the new sound overlap.
+
+```isc
+~drone.fadeTime = 4;
+~drone = {LPF.ar(Saw.ar([55, 55.3]), 600) * 0.4};
+~drone.play;
+
+~drone = {LPF.ar(Saw.ar([82.5, 82.9]), 600) * 0.4};
+~drone = {LPF.ar(Saw.ar([55, 55.3]), 600) * 0.4};
+
+~drone = {};
+```
+
+**2.** With ``xset`` you hear two tones: the old one fades out while the new one fades in.
+For a glide, give the control a lag time and use ``set``.
+
+```isc
+~sine.fadeTime = 2;
+~sine = {SinOsc.ar(\freq.kr(300)) * 0.3 ! 2};
+~sine.play;
+~sine.xset(\freq, 450); // two tones
+
+~sine = {SinOsc.ar(\freq.kr(300, 2)) * 0.3 ! 2};
+~sine.set(\freq, 300);  // one tone that glides
+
+~sine = {};
+```
+
+**3.** Both tones listen to ``~lfo``, so there is only one thing to change.
+
+```isc
+~lfo = {SinOsc.kr(\rate.kr(3)).range(0, 1)};
+~low = {SinOsc.ar(110) * ~lfo * 0.3 ! 2};
+~high = {SinOsc.ar(440) * ~lfo * 0.1 ! 2};
+~low.play;
+~high.play;
+
+~lfo.set(\rate, 8);  // both get faster
+~lfo = {DC.kr(1)};   // no tremolo: always 1
+
+~low = {};
+~high = {};
+```
+
+**4.** Here the gaps between the slot numbers pay off: slot 15 was still free.
+Setting a slot to ``nil`` removes it.
+
+```isc
+~beat[0] = {Saw.ar([110, 110.5]) * Decay.kr(Impulse.kr(2), 0.2) * 0.3};
+~beat[10] = \filter -> {arg in; LPF.ar(in, \cutoff.kr(1200))};
+~beat[20] = \filter -> {arg in; FreeVerb.ar(in, 0.4, 0.8)};
+~beat.play;
+
+~beat[15] = \filter -> {arg in; in + CombL.ar(in, 0.375, 0.375, 2, 0.5)};
+~beat[20] = nil;
+
+~beat.stop(2);
+```
+
+**5.** The kick counts the pulses of the clock.
+So both drums always stay together, and one line changes the tempo of everything.
+Two separate ``Impulse`` generators would have to be changed at exactly the same moment.
+
+```isc
+~clock = {Impulse.kr(\rate.kr(8))};
+~hat = {HPF.ar(WhiteNoise.ar(0.2), 7000) * Decay.kr(~clock, 0.05) ! 2};
+~kick = {SinOsc.ar(55) * Decay.kr(PulseDivider.kr(~clock, 4), 0.3) * 0.5 ! 2};
+~hat.play;
+~kick.play;
+
+~clock.set(\rate, 11);
+
+~hat.stop;
+~kick.stop;
+```
+
+**6.** An assignment without a slot number replaces the whole proxy, with all its slots.
+If you assign the new melody to slot 0, the reverb stays.
+
+```isc
+~melody = Pbind(\instrument, \beep, \degree, Pseq([0, 2, 4, 7], inf), \dur, 0.25);
+~melody.play;
+~melody[10] = \filter -> {arg in; FreeVerb.ar(in, 0.5, 0.9)};
+
+~melody[0] = Pbind(\instrument, \beep, \degree, Pseq([0, 4, 5, 9], inf), \dur, 0.25);
+
+~melody.stop(2);
+```
+
+**7.** ``clear`` with a fade time ends all proxies of the space, and ``pop`` brings back the environment that you had before.
+
+```isc
+p.clear(4);
+p.pop;
+```
+````

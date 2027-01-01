@@ -107,7 +107,7 @@ In this example we use
 
 $$f_{\text{mod}} = f_\text{car} \cdot 10^{-2}$$
 
-such that the *modulator frequency* $f_{\text{mod}}$ is two magnitudes smaller than the *carrier frequency*.
+such that the *modulator frequency* $f_{\text{mod}}$ is two magnitudes smaller than the {term}`carrier frequency <Carrier>`.
 The effect is a cyclical squeezing and stretching of the carrier waveform.
 It is astonishing how sensitive human hearing is.
 We recognize the low frequency within the overall sine wave, i.e., we hear the slowly changing wave shape even if the change is very small.
@@ -241,6 +241,7 @@ Ndef(\fm_low_mod, {
 Ndef(\fm_low_mod).gui;
 ```
 
+(sec-sidebands)=
 ## Sideband Amplitudes
 
 The question is now: what about the amplitudes of the sidebands?
