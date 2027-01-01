@@ -177,6 +177,7 @@ Therefore, a *feedforward comb filter* is a *filter*!
 It has an *amplitude response* (which is one part of the [frequency response](sec-frequency-response)) that expresses the ratio of that amplification as a function of frequency.
 A *feedforward comb filter* is also a [finite impulse response filter](def-fir-filter).
 
+(sec-fb-comb-filter)=
 ## Feedback Comb Filter
 
 A *feedback comb filter* fulfills the following equation:

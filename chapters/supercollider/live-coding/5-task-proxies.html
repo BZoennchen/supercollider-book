@@ -237,6 +237,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -498,7 +499,9 @@ document.write(`
   </button>
 `);
 </script>
-
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
 </div></div>
       
     </div>
@@ -514,6 +517,14 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -524,14 +535,14 @@ document.write(`
                 <article class="bd-article" role="main">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="task-proxy">
-<h1>Task Proxy<a class="headerlink" href="#task-proxy" title="Permalink to this headline">#</a></h1>
+<span id="sec-task-proxies"></span><h1>Task Proxy<a class="headerlink" href="#task-proxy" title="Permalink to this headline">#</a></h1>
 <p><a class="reference external" href="https://github.com/sonic-pi-net/sonic-pi">Sonic Pi</a> uses the concept of <em>live loops</em>, i.e., named threaded loops that can be synchronized and updated on the fly.
 I found <em>live loops</em> extremely fun and useful, especially to explore new rhythms and melodies.
 Is there something similar in SuperCollider?
 The answer is yes!</p>
 <p><a class="reference external" href="https://doc.sccode.org/Classes/Tdef.html">Tdef</a> is part of the SuperCollider’s <a class="reference external" href="https://doc.sccode.org/Overviews/JITLib.html">Just In Time programming library (JITLib)</a> and allows us to register <em>tasks</em> by key.
-Registered tasks can be replaced with other task <strong>while playing</strong>.
-The old task and its replacement can automatically crossfade and the replacement time can be quantized.</p>
+Registered tasks can be replaced with other tasks <strong>while playing</strong>.
+The moment of the replacement can be quantized, e.g. to the beginning of the next bar.</p>
 <p>Evaluate the following code, change the message and re-evaluate the code.
 Observe the post window.</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
@@ -543,7 +554,8 @@ Observe the post window.</p>
 </pre></div>
 </div>
 <p>This is great!
-Let us combine <code class="docutils literal notranslate"><span class="pre">Tdef</span></code> with <a class="reference internal" href="../pattern/3-pattern.html#sec-pattern"><span class="std std-ref">Patterns</span></a> to play a melody that we can change on the fly:</p>
+Let us combine <code class="docutils literal notranslate"><span class="pre">Tdef</span></code> with <a class="reference internal" href="../pattern/3-pattern.html#sec-pattern"><span class="std std-ref">Patterns</span></a> to play a melody that we can change on the fly.
+It uses the synth <code class="docutils literal notranslate"><span class="pre">\beep</span></code> from section <a class="reference internal" href="2-proxy-space.html#sec-proxy-space"><span class="std std-ref">Proxy Space</span></a>:</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
 <span class="nc">Tdef</span><span class="p">(</span><span class="ss">\melody</span><span class="p">,</span> <span class="p">{</span>
     <span class="kd">var</span> <span class="nx">notes</span> <span class="o">=</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mi">65</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">63</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">70</span><span class="p">],</span> <span class="kc">inf</span><span class="p">).</span><span class="nb">asStream</span><span class="p">;</span>
@@ -568,6 +580,104 @@ Let us combine <code class="docutils literal notranslate"><span class="pre">Tdef
 <span class="p">)</span>
 </pre></div>
 </div>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<p>The exercises use the synth <code class="docutils literal notranslate"><span class="pre">\beep</span></code> from section <a class="reference internal" href="2-proxy-space.html#sec-proxy-space"><span class="std std-ref">Proxy Space</span></a>.</p>
+<ol class="arabic simple">
+<li><p>Give the melody from above a rhythm: take the waiting times from a second pattern.
+Change the rhythm while the melody is playing.</p></li>
+<li><p>Why must there be a <code class="docutils literal notranslate"><span class="pre">wait</span></code> inside the <code class="docutils literal notranslate"><span class="pre">loop</span></code>?
+Better think about it than try it out!</p></li>
+<li><p>Add a second <code class="docutils literal notranslate"><span class="pre">Tdef</span></code> with a bass note on every beat.
+Make sure that each change starts at the beginning of a bar of 4 beats.</p></li>
+<li><p>Build a small drum machine with 16 steps.
+Write the kick and the hi-hat as two lists of zeros and ones, and use <code class="docutils literal notranslate"><span class="pre">\beep</span></code> with a low and a high frequency.</p></li>
+<li><p>Every time you re-evaluate the melody from above, it starts again with the first note.
+Change the code so that it goes on where it was.</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> Both streams are asked for their next value in each round of the loop.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nc">Tdef</span><span class="p">(</span><span class="ss">\melody</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">notes</span> <span class="o">=</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mi">65</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">63</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">70</span><span class="p">],</span> <span class="kc">inf</span><span class="p">).</span><span class="nb">asStream</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">durs</span> <span class="o">=</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.375</span><span class="p">,</span> <span class="mf">0.375</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">],</span> <span class="kc">inf</span><span class="p">).</span><span class="nb">asStream</span><span class="p">;</span>
+    <span class="k">loop</span> <span class="p">{</span>
+        <span class="nc">Synth</span><span class="p">(</span><span class="ss">\beep</span><span class="p">,</span> <span class="p">[</span><span class="ss">\freq</span><span class="o">:</span> <span class="nx">notes</span><span class="p">.</span><span class="nx">next</span><span class="p">.</span><span class="nx">midicps</span><span class="p">]);</span>
+        <span class="nx">durs</span><span class="p">.</span><span class="nx">next</span><span class="p">.</span><span class="nb">wait</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}).</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+
+<span class="nc">Tdef</span><span class="p">(</span><span class="ss">\melody</span><span class="p">).</span><span class="nx">stop</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Change the numbers in <code class="docutils literal notranslate"><span class="pre">durs</span></code> and evaluate the block again.</p>
+<p><strong>2.</strong> Without <code class="docutils literal notranslate"><span class="pre">wait</span></code> the loop never pauses.
+It would create synths without end, in no time at all, and SuperCollider would freeze.
+You would have to force it to quit, and unsaved code would be lost.</p>
+<p><strong>3.</strong> With <code class="docutils literal notranslate"><span class="pre">quant</span></code> both tasks wait for the next multiple of 4 beats.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nc">Tdef</span><span class="p">(</span><span class="ss">\melody</span><span class="p">).</span><span class="nx">quant</span> <span class="o">=</span> <span class="mi">4</span><span class="p">;</span>
+<span class="nc">Tdef</span><span class="p">(</span><span class="ss">\bass</span><span class="p">).</span><span class="nx">quant</span> <span class="o">=</span> <span class="mi">4</span><span class="p">;</span>
+
+<span class="p">(</span>
+<span class="nc">Tdef</span><span class="p">(</span><span class="ss">\melody</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">notes</span> <span class="o">=</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mi">65</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">63</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">58</span><span class="p">,</span> <span class="mi">62</span><span class="p">],</span> <span class="kc">inf</span><span class="p">).</span><span class="nb">asStream</span><span class="p">;</span>
+    <span class="k">loop</span> <span class="p">{</span>
+        <span class="nc">Synth</span><span class="p">(</span><span class="ss">\beep</span><span class="p">,</span> <span class="p">[</span><span class="ss">\freq</span><span class="o">:</span> <span class="nx">notes</span><span class="p">.</span><span class="nx">next</span><span class="p">.</span><span class="nx">midicps</span><span class="p">]);</span>
+        <span class="mf">0.25</span><span class="p">.</span><span class="nb">wait</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}).</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+
+<span class="p">(</span>
+<span class="nc">Tdef</span><span class="p">(</span><span class="ss">\bass</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">notes</span> <span class="o">=</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mi">34</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="mi">39</span><span class="p">,</span> <span class="mi">41</span><span class="p">],</span> <span class="kc">inf</span><span class="p">).</span><span class="nb">asStream</span><span class="p">;</span>
+    <span class="k">loop</span> <span class="p">{</span>
+        <span class="nc">Synth</span><span class="p">(</span><span class="ss">\beep</span><span class="p">,</span> <span class="p">[</span><span class="ss">\freq</span><span class="o">:</span> <span class="nx">notes</span><span class="p">.</span><span class="nx">next</span><span class="p">.</span><span class="nx">midicps</span><span class="p">,</span> <span class="ss">\amp</span><span class="o">:</span> <span class="mf">0.5</span><span class="p">]);</span>
+        <span class="mi">1</span><span class="p">.</span><span class="nb">wait</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}).</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+
+<span class="nc">Tdef</span><span class="p">(</span><span class="ss">\melody</span><span class="p">).</span><span class="nx">stop</span><span class="p">;</span>
+<span class="nc">Tdef</span><span class="p">(</span><span class="ss">\bass</span><span class="p">).</span><span class="nx">stop</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>4.</strong> <code class="docutils literal notranslate"><span class="pre">do</span></code> counts the steps from 0 to 15, and <code class="docutils literal notranslate"><span class="pre">if</span></code> looks into the lists.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nc">Tdef</span><span class="p">(</span><span class="ss">\drums</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">kick</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">];</span>
+    <span class="kd">var</span> <span class="nx">hat</span>  <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">];</span>
+    <span class="k">loop</span> <span class="p">{</span>
+        <span class="mi">16</span><span class="p">.</span><span class="k">do</span> <span class="p">{</span> <span class="o">|</span><span class="nx">i</span><span class="o">|</span>
+            <span class="k">if</span><span class="p">(</span><span class="nx">kick</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="p">{</span> <span class="nc">Synth</span><span class="p">(</span><span class="ss">\beep</span><span class="p">,</span> <span class="p">[</span><span class="ss">\freq</span><span class="o">:</span> <span class="mi">60</span><span class="p">,</span> <span class="ss">\amp</span><span class="o">:</span> <span class="mf">0.6</span><span class="p">])</span> <span class="p">};</span>
+            <span class="k">if</span><span class="p">(</span><span class="nx">hat</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="p">{</span> <span class="nc">Synth</span><span class="p">(</span><span class="ss">\beep</span><span class="p">,</span> <span class="p">[</span><span class="ss">\freq</span><span class="o">:</span> <span class="mi">6000</span><span class="p">,</span> <span class="ss">\amp</span><span class="o">:</span> <span class="mf">0.05</span><span class="p">])</span> <span class="p">};</span>
+            <span class="mf">0.125</span><span class="p">.</span><span class="nb">wait</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}).</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+
+<span class="nc">Tdef</span><span class="p">(</span><span class="ss">\drums</span><span class="p">).</span><span class="nx">stop</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>5.</strong> In the code above, each evaluation creates a new stream, and a new stream starts at the beginning.
+Create the stream once, outside of the task.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="o">~</span><span class="nx">notes</span> <span class="o">=</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mi">65</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">63</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">70</span><span class="p">],</span> <span class="kc">inf</span><span class="p">).</span><span class="nb">asStream</span><span class="p">;</span>
+
+<span class="p">(</span>
+<span class="nc">Tdef</span><span class="p">(</span><span class="ss">\melody</span><span class="p">,</span> <span class="p">{</span>
+    <span class="k">loop</span> <span class="p">{</span>
+        <span class="nc">Synth</span><span class="p">(</span><span class="ss">\beep</span><span class="p">,</span> <span class="p">[</span><span class="ss">\freq</span><span class="o">:</span> <span class="o">~</span><span class="nx">notes</span><span class="p">.</span><span class="nx">next</span><span class="p">.</span><span class="nx">midicps</span><span class="p">]);</span>
+        <span class="mf">0.25</span><span class="p">.</span><span class="nb">wait</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}).</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -628,6 +738,20 @@ Let us combine <code class="docutils literal notranslate"><span class="pre">Tdef
             </div>
             
             
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

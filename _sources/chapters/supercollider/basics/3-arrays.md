@@ -55,11 +55,12 @@ First, we can concatenate two arrays without changing any of the two originals:
 [1,2,3] ++ [4,5,6] // [ 1, 2, 3, 4, 5, 6 ]
 ```
 
-We can also add all elements from one array to the other:
+The method ``addAll`` does the same.
+To keep the result, we have to assign it, because ``a`` itself might stay as it was:
 
 ```isc
 a = [1,2,3];
-a.addAll([4,5,6]); // [ 1, 2, 3, 4, 5, 6 ]
+a = a.addAll([4,5,6]); // [ 1, 2, 3, 4, 5, 6 ]
 ```
 
 ## Access of Elements
@@ -104,10 +105,8 @@ a[0]; // 1
 We can also use ``@`` as a shorthand for ``.at``:
 
 ```isc
-(
-a @ 3 // 4
-a @ [1,3] // [2, 4]
-)
+a @ 3; // 4
+a @ [1,3]; // [2, 4]
 ```
 
 In signal processing, we want to manipulate elements of such a sequence.
@@ -262,3 +261,73 @@ gives
 ```isc
 [ 11, 12, 13, 21, 22, 23, nil ]
 ```
+
+## Exercises
+
+Many of these arrays are notes, written as [midi notes](sec-midi-notes): 60 is the middle C, and each step of 1 is a semitone.
+If you want to hear one of them, boot the server with ``s.boot;``, store the notes in ``a``, and evaluate this line:
+
+```isc
+Pbind(\midinote, Pseq(a), \dur, 0.25).play;
+```
+
+1. Create these arrays without typing all the numbers:
+
+   ```isc
+   [ 0, 2, 4, 6, 8, 10, 12 ]
+   [ 110, 220, 440, 880, 1760 ]
+   ```
+
+2. The array ``[0, 2, 4, 5, 7, 9, 11]`` contains the steps of a major scale. Turn it into midi notes that start at 60. Then create two octaves of this scale in one line. *Hint:* there is an adverb for the second part.
+3. Create the three major chords that start at 60, 65, and 67. The steps of a major chord are ``[0, 4, 7]``, and the result should be an array of three arrays.
+4. Create 16 notes that walk up and down the chord ``[60, 64, 67, 72]`` again and again.
+5. What do these three lines return?
+
+   ```isc
+   [0, 0, 0, 0, 0] + [1, 2, 3]
+   [0, 0, 0, 0, 0] +.s [1, 2, 3]
+   [0, 0, 0, 0, 0] +.f [1, 2, 3]
+   ```
+
+````{admonition} Solutions
+:class: dropdown
+**1.** The first array grows by adding, the second by multiplying. The second one contains the octaves of the note A.
+
+```isc
+Array.series(7, 0, 2);
+Array.geom(5, 110, 2);
+```
+
+**2.** Adding a number to an array adds it to each element. The flat table adverb does this for two starting notes.
+
+```isc
+a = [0, 2, 4, 5, 7, 9, 11] + 60;
+a = [60, 72] +.x [0, 2, 4, 5, 7, 9, 11];
+```
+
+**3.** This time we use the table adverb, because we want to keep the chords apart. If you play the result, you hear chords instead of single notes.
+
+```isc
+a = [60, 65, 67] +.t [0, 4, 7];
+// [ [ 60, 64, 67 ], [ 65, 69, 72 ], [ 67, 71, 74 ] ]
+```
+
+**4.** ``foldAt`` turns around at the end of the array.
+
+```isc
+(
+var chord = [60, 64, 67, 72];
+a = 16.collect { |i| chord.foldAt(i) };
+)
+```
+
+With ``wrapAt`` the notes would jump back to 60 each time.
+
+**5.** The zeros show us which element of the second array is used:
+
+```isc
+[ 1, 2, 3, 1, 2 ]   // starts again from the beginning
+[ 1, 2, 3 ]         // stops with the shorter array
+[ 1, 2, 3, 2, 1 ]   // goes backwards
+```
+````

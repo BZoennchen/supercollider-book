@@ -356,3 +356,120 @@ However, we can only take advantage of this support if we name the arguments of 
 :class: attention
 Always use the appropriate names, such as ``amp`` and ``freq`` for your ``SynthDef`` arguments!
 ```
+
+## Exercises
+
+Exercise 2 needs the synth ``\snare`` from this page.
+
+1. Play the C major scale up and down again, twice in a row. The highest and the lowest note should not be repeated. *Hint:* ``++`` joins two arrays.
+2. Play this rhythm with the ``\snare``, over and over again. Each ``x`` is a hit, and each ``-`` is a rest. All steps have the same length.
+
+   ```
+   x - - x - - x -
+   ```
+
+3. Play random notes between the degrees 0 and 7. The higher a note, the shorter it should be held.
+4. *Frère Jacques* is a round: all voices sing the same melody, but each one starts 8 beats after the one before. Here are the degrees and the durations of the melody:
+
+   ```isc
+   (
+   ~degrees = [0, 1, 2, 0,  0, 1, 2, 0,  2, 3, 4,  2, 3, 4]
+       ++ [4, 5, 4, 3, 2, 0,  4, 5, 4, 3, 2, 0,  0, -3, 0,  0, -3, 0];
+   ~durs = [1, 1, 1, 1,  1, 1, 1, 1,  1, 1, 2,  1, 1, 2]
+       ++ [0.5, 0.5, 0.5, 0.5, 1, 1,  0.5, 0.5, 0.5, 0.5, 1, 1,  1, 1, 2,  1, 1, 2];
+   )
+   ```
+
+   First play the melody with one voice. Then let three voices play the round, each in another octave. *Hint:* ``Ptpar([0, a, 8, b])`` starts the pattern ``a`` at once, and ``b`` after 8 beats.
+5. Start the ``Pbindef`` of this page. While it plays, make it twice as fast. Then let it play the degrees 0, 2, 4, and 7 instead of the frequencies, without ever stopping it.
+6. Why does the sound go on after the last line, and how do you stop it?
+
+   ```isc
+   p = Pbind(\degree, Pseq([0, 2, 4], inf), \dur, 0.25);
+   p.play;
+   p.stop;
+   ```
+
+````{admonition} Solutions
+:class: dropdown
+**1.** The way down begins with the second highest note, and ends before the lowest one. Only the very last note is missing now. You can add it if you put the whole pattern into another one: ``Pseq([Pseq(..., 2), 0])``.
+
+```isc
+(
+Pbind(
+    \degree, Pseq((0..7) ++ [6, 5, 4, 3, 2, 1], 2),
+    \dur, 0.25
+).play;
+)
+```
+
+**2.** Any symbol makes a rest.
+
+```isc
+(
+Pbind(
+    \instrument, \snare,
+    \amp, Pseq([0.3, \r, \r, 0.3, \r, \r, 0.3, \r], inf),
+    \dur, 1/8
+).play;
+)
+```
+
+You can also describe the distances between the hits. Then you need no rests at all:
+
+```isc
+(
+Pbind(
+    \instrument, \snare,
+    \amp, 0.3,
+    \dur, Pseq([3/8, 3/8, 2/8], inf)
+).play;
+)
+```
+
+**3.** ``Pkey`` reads the degree of the current note. It has to come after ``\degree``.
+
+```isc
+(
+Pbind(
+    \degree, Prand((0..7), inf),
+    \legato, Pkey(\degree).linlin(0, 7, 1.5, 0.1),
+    \dur, 0.25
+).play;
+)
+```
+
+**4.** A function saves us from writing the melody three times. The clock makes the song twice as fast.
+
+```isc
+(
+~voice = {|octave|
+    Pbind(
+        \degree, Pseq(~degrees),
+        \dur, Pseq(~durs),
+        \octave, octave,
+        \amp, 0.1
+    );
+};
+)
+
+~voice.(5).play(TempoClock(2));
+
+Ptpar([0, ~voice.(5), 8, ~voice.(6), 16, ~voice.(4)]).play(TempoClock(2));
+```
+
+**5.** We only have to write what changes. Since ``\freq`` is stronger than ``\degree``, we have to remove it with ``nil``.
+
+```isc
+Pbindef(\melody, \dur, 0.2);
+Pbindef(\melody, \freq, nil, \degree, Pseq([0, 2, 4, 7], inf));
+Pbindef(\melody).stop;
+```
+
+**6.** ``p`` is only the pattern, and a pattern never plays. ``p.play`` returns the player, but nobody remembers it. ``p.stop`` does nothing, and it does not even complain. You can still press ``CMD`` + ``.``, but it is better to store the player:
+
+```isc
+q = p.play;
+q.stop;
+```
+````

@@ -239,6 +239,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="intro.html">Mathematical Foundation</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="complex.html">Complex Numbers</a></li>
@@ -595,7 +596,7 @@ Often, the need arises for a simple yet unique filter, different from the conven
 <figure class="align-default" id="fig-brick-wall-filter">
 <a class="reference internal image-reference" href="../../../_images/02b983631e68a10fbee300eebcc0327c71d884a47f52a3ee90a179d74724f92c.png"><img alt="../../../_images/02b983631e68a10fbee300eebcc0327c71d884a47f52a3ee90a179d74724f92c.png" src="../../../_images/02b983631e68a10fbee300eebcc0327c71d884a47f52a3ee90a179d74724f92c.png" style="width: 600px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 37 </span><span class="caption-text">Amplitude response (gain versus frequency) specification for the ideal lowpass filter.</span><a class="headerlink" href="#fig-brick-wall-filter" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 39 </span><span class="caption-text">Amplitude response (gain versus frequency) specification for the ideal lowpass filter.</span><a class="headerlink" href="#fig-brick-wall-filter" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -613,18 +614,18 @@ In practice this is impossible because the <a class="reference internal" href="#
 <h2>A Very Simple Filter<a class="headerlink" href="#a-very-simple-filter" title="Permalink to this headline">#</a></h2>
 <p>Another simple (and by no means ideal) lowpass filter that we can define by a simple formula is given by the difference equation:</p>
 <div class="math notranslate nohighlight" id="equation-eq-simple-filter">
-<span class="eqno">(46)<a class="headerlink" href="#equation-eq-simple-filter" title="Permalink to this equation">#</a></span>\[y[n] = x[n] + x[n-1]\]</div>
+<span class="eqno">(50)<a class="headerlink" href="#equation-eq-simple-filter" title="Permalink to this equation">#</a></span>\[y[n] = x[n] + x[n-1]\]</div>
 <p>where <span class="math notranslate nohighlight">\(x[n]\)</span> is the filter input amplitude at time (or sample) <span class="math notranslate nohighlight">\(n\)</span>, and <span class="math notranslate nohighlight">\(y[n]\)</span> is the output amplitude at time <span class="math notranslate nohighlight">\(n\)</span>.
 We can also draw a <em>signal flow graph</em> for this little filter:</p>
 <figure class="align-default" id="fig-sfg-simple-filter">
 <a class="reference internal image-reference" href="../../../_images/sfg-simple-filter.png"><img alt="../../../_images/sfg-simple-filter.png" src="../../../_images/sfg-simple-filter.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 38 </span><span class="caption-text">Signal flow graph of the difference equation filter.</span><a class="headerlink" href="#fig-sfg-simple-filter" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 40 </span><span class="caption-text">Signal flow graph of the difference equation filter.</span><a class="headerlink" href="#fig-sfg-simple-filter" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The <span class="math notranslate nohighlight">\(z^{-1}\)</span> symbol means a <em>delay</em> of one sample, since a delay by one sample is a multiplication by <span class="math notranslate nohighlight">\(z^{-1}\)</span> in the <a class="reference internal" href="z-transform.html#sec-z-transform"><span class="std std-ref"><span class="math notranslate nohighlight">\(z\)</span>-domain</span></a>.</p>
 <p>It is important when working with spectra to be able to convert time from sample-numbers to seconds.
-Thus, a more physical way of writing equation Eq. <a class="reference internal" href="#equation-eq-simple-filter">(46)</a> is given by</p>
+Thus, a more physical way of writing equation Eq. <a class="reference internal" href="#equation-eq-simple-filter">(50)</a> is given by</p>
 <div class="math notranslate nohighlight">
 \[y[n T] = x[n T] + x[(n-1) T] \quad n = 0, 1, 2, \ldots,\]</div>
 <p>where <span class="math notranslate nohighlight">\(T = 1/f_s\)</span> is the sampling interval in seconds.
@@ -651,7 +652,7 @@ It is convenient in digital signal processing to omit <span class="math notransl
 This filter is characterized as a <em>first-order filter</em> due to it having a single sample of state.
 It is essential to preserve the state of the filter after processing each segment of a signal.
 Therefore, the last input sample of block <span class="math notranslate nohighlight">\(m\)</span> has to be passed as <code class="docutils literal notranslate"><span class="pre">xm1</span></code> for processing the subsequent block <span class="math notranslate nohighlight">\(m+1\)</span>.</p>
-<p>You might suspect that since Eq. <a class="reference internal" href="#equation-eq-simple-filter">(46)</a> is the simplest possible low-pass filter, it is also somehow the worst possible low-pass filter.
+<p>You might suspect that since Eq. <a class="reference internal" href="#equation-eq-simple-filter">(50)</a> is the simplest possible low-pass filter, it is also somehow the worst possible low-pass filter.
 How bad is it?
 In what sense is it bad?
 How do we even know it is a low-pass at all?
@@ -660,7 +661,7 @@ The answers to these and related questions will become apparent when we find the
 Let</p>
 <div class="math notranslate nohighlight">
 \[x[n] = A_1 \sin(2 \pi f n T + \phi_1).\]</div>
-<p>If we apply Eq. <a class="reference internal" href="#equation-eq-simple-filter">(46)</a>, we get</p>
+<p>If we apply Eq. <a class="reference internal" href="#equation-eq-simple-filter">(50)</a>, we get</p>
 <div class="math notranslate nohighlight">
 \[y[n] = A_1 \sin(2 \pi f n T + \phi_1) + A_1 \sin(2 \pi f (n-1) T + \phi_1).\]</div>
 <p>Let us use <span class="math notranslate nohighlight">\(A_1 = 1\)</span> and <span class="math notranslate nohighlight">\(f = f_s/4 = 1/(4T)\)</span> and <span class="math notranslate nohighlight">\(\phi_1 = 0\)</span>.
@@ -750,8 +751,8 @@ A typical choice is</p>
 <div class="definition admonition" id="def-frequency-response">
 <p class="admonition-title">Frequency, Amplitude, and Phase Response</p>
 <p>The <em>frequency response</em> of a <em>linear time-invariant filter</em> can be represented in one formula:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-2e5cc466-c108-447e-b411-de462629d983">
-<span class="eqno">(47)<a class="headerlink" href="#equation-2e5cc466-c108-447e-b411-de462629d983" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-5bb3b99d-16bd-48e7-9bef-a98350cc2aef">
+<span class="eqno">(51)<a class="headerlink" href="#equation-5bb3b99d-16bd-48e7-9bef-a98350cc2aef" title="Permalink to this equation">#</a></span>\[\begin{equation}
 H(e^{i \omega T}) = \underbrace{G(\omega T)}_{\text{Amplitude}} \cdot \underbrace{e^{i \mathcal{\Theta}(\omega T)}}_{\text{Phase}},
 \end{equation}\]</div>
 <p>where <span class="math notranslate nohighlight">\(G(\omega T) := |H(e^{i \omega T})|\)</span> is the <em>amplitude (frequency) response</em> and <span class="math notranslate nohighlight">\(\mathcal{\Theta}(\omega T) := \angle H(e^{i \omega T})\)</span> the <em>phase response</em> of the filter.</p>
@@ -761,8 +762,8 @@ H(e^{i \omega T}) = \underbrace{G(\omega T)}_{\text{Amplitude}} \cdot \underbrac
 <span id="sec-analysis-simple-filter"></span><h2>Analysis of a Simple Filter<a class="headerlink" href="#analysis-of-a-simple-filter" title="Permalink to this headline">#</a></h2>
 <p>Let <span class="math notranslate nohighlight">\(x[n]\)</span> be an input signal, <span class="math notranslate nohighlight">\(y[n]\)</span> the output signal of the filter and <span class="math notranslate nohighlight">\(f_s = \frac{1}{T}\)</span> the sample rate.
 Let us start with a very <em>simple filter</em>:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a06dfaeb-2604-4d10-b90a-3d6d56ee8555">
-<span class="eqno">(48)<a class="headerlink" href="#equation-a06dfaeb-2604-4d10-b90a-3d6d56ee8555" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-269747f4-4192-4b8c-b608-0d0ceaee87a9">
+<span class="eqno">(52)<a class="headerlink" href="#equation-269747f4-4192-4b8c-b608-0d0ceaee87a9" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y[n] = x[n] + x[n-1], \quad n = 0, 1, 2, \ldots
 \end{equation}\]</div>
 <p>Note that <span class="math notranslate nohighlight">\(x[n]\)</span> is the value of the signal at the time <span class="math notranslate nohighlight">\(t = n T\)</span>.
@@ -888,8 +889,8 @@ This only works because the phase response is a straight line.</p>
 <div class="theorem admonition" id="def-form-lti-filter">
 <p class="admonition-title">Response of an LTI Filter to a Sinusoid</p>
 <p>If the input of an LTI filter is the complex sinusoid <span class="math notranslate nohighlight">\(x[n] = A \cdot e^{i (\omega n T + \phi)}\)</span>, its output is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f8275fce-4c88-416b-87a1-270e43185fbe">
-<span class="eqno">(49)<a class="headerlink" href="#equation-f8275fce-4c88-416b-87a1-270e43185fbe" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-e17607bb-90ca-4dc1-a179-eccafdb91d4e">
+<span class="eqno">(53)<a class="headerlink" href="#equation-e17607bb-90ca-4dc1-a179-eccafdb91d4e" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \begin{split}
 y[n] &amp;= \text{Frequency response} \cdot \text{Circular motion}\\
 &amp;= G(\omega T) \cdot e^{i \mathcal{\Theta}(\omega T)} \cdot A \cdot e^{i (\omega n T + \phi)}\\
@@ -925,7 +926,7 @@ Therefore,</p>
 <figure class="align-default" id="fig-one-zero">
 <a class="reference internal image-reference" href="../../../_images/ba833c92b55993dd948698727dce0c69e2cf395238d49194abd794b90420df34.png"><img alt="../../../_images/ba833c92b55993dd948698727dce0c69e2cf395238d49194abd794b90420df34.png" src="../../../_images/ba833c92b55993dd948698727dce0c69e2cf395238d49194abd794b90420df34.png" style="width: 600px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 39 </span><span class="caption-text">Gain of one zero filters with respect to the parameter <span class="math notranslate nohighlight">\(\alpha\)</span>. There is no parameter for the cutoff frequency.</span><a class="headerlink" href="#fig-one-zero" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 41 </span><span class="caption-text">Gain of one zero filters with respect to the parameter <span class="math notranslate nohighlight">\(\alpha\)</span>. There is no parameter for the cutoff frequency.</span><a class="headerlink" href="#fig-one-zero" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -942,7 +943,7 @@ This can be illustrated by using <span class="math notranslate nohighlight">\(f_
 <figure class="align-default" id="fig-one-zero-log-scale">
 <a class="reference internal image-reference" href="../../../_images/809f8a4d50be064156aed867fd006dcb3ee57afaac5508639bd6ab1b01dd5a0b.png"><img alt="../../../_images/809f8a4d50be064156aed867fd006dcb3ee57afaac5508639bd6ab1b01dd5a0b.png" src="../../../_images/809f8a4d50be064156aed867fd006dcb3ee57afaac5508639bd6ab1b01dd5a0b.png" style="width: 600px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 40 </span><span class="caption-text">Gain of one zero (lowpass) filters in dB with respect to the parameter <span class="math notranslate nohighlight">\(\alpha\)</span> on a log-scale using <span class="math notranslate nohighlight">\(T = 1 / 44100\)</span>. There is no parameter for the cutoff frequency.</span><a class="headerlink" href="#fig-one-zero-log-scale" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 42 </span><span class="caption-text">Gain of one zero (lowpass) filters in dB with respect to the parameter <span class="math notranslate nohighlight">\(\alpha\)</span> on a log-scale using <span class="math notranslate nohighlight">\(T = 1 / 44100\)</span>. There is no parameter for the cutoff frequency.</span><a class="headerlink" href="#fig-one-zero-log-scale" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -1002,7 +1003,7 @@ In section <a class="reference internal" href="poles-and-zeros.html#sec-pz-frequ
 <figure class="align-default" id="fig-one-pole">
 <a class="reference internal image-reference" href="../../../_images/6c6ffbd45e8a620df9eda2c90a7ca7abefcafec26d8aa6fe60e8f3947687526e.png"><img alt="../../../_images/6c6ffbd45e8a620df9eda2c90a7ca7abefcafec26d8aa6fe60e8f3947687526e.png" src="../../../_images/6c6ffbd45e8a620df9eda2c90a7ca7abefcafec26d8aa6fe60e8f3947687526e.png" style="width: 600px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 41 </span><span class="caption-text">Gain of one pole filters with respect to the parameter <span class="math notranslate nohighlight">\(\alpha\)</span>. There is no parameter for the cutoff frequency.</span><a class="headerlink" href="#fig-one-pole" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 43 </span><span class="caption-text">Gain of one pole filters with respect to the parameter <span class="math notranslate nohighlight">\(\alpha\)</span>. There is no parameter for the cutoff frequency.</span><a class="headerlink" href="#fig-one-pole" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -1024,7 +1025,7 @@ As you can see, we have to choose <span class="math notranslate nohighlight">\(\
 <figure class="align-default" id="fig-one-pole-log-scale">
 <a class="reference internal image-reference" href="../../../_images/12b27e3c99b5db15cd0d8f45030db437e1c6baa41efc0075f591bcec2f447e35.png"><img alt="../../../_images/12b27e3c99b5db15cd0d8f45030db437e1c6baa41efc0075f591bcec2f447e35.png" src="../../../_images/12b27e3c99b5db15cd0d8f45030db437e1c6baa41efc0075f591bcec2f447e35.png" style="width: 600px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 42 </span><span class="caption-text">Gain of one pole (lowpass) filters in dB with respect to the parameter <span class="math notranslate nohighlight">\(\alpha\)</span> on a log-scale using <span class="math notranslate nohighlight">\(T = 1 / 44100\)</span>. There is no parameter for the cutoff frequency.</span><a class="headerlink" href="#fig-one-pole-log-scale" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 44 </span><span class="caption-text">Gain of one pole (lowpass) filters in dB with respect to the parameter <span class="math notranslate nohighlight">\(\alpha\)</span> on a log-scale using <span class="math notranslate nohighlight">\(T = 1 / 44100\)</span>. There is no parameter for the cutoff frequency.</span><a class="headerlink" href="#fig-one-pole-log-scale" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -1083,14 +1084,14 @@ So in the Laplace domain:</p>
 <span class="math notranslate nohighlight">\(n\)</span> is the order as well as the number of <em>poles</em> of the filter.
 The higher the order, the closer we get to the <a class="reference internal" href="#sec-ideal-filter"><span class="std std-ref">ideal filter</span></a>.
 The filter reduces the gain (amplitude) for frequencies above the cutoff frequency and shifts their phases.
-Well, that is not entirely true because the gain at the cutoff frequency is already reduced by approximately 3 <a class="reference internal" href="../../misc/terms.html#sec-intensity"><span class="std std-ref">decibel (dB)</span></a>, so the reduction starts a little bit below the cutoff frequency.
+Well, that is not entirely true because the gain at the cutoff frequency is already reduced by approximately 3 <a class="reference internal" href="../sound.html#sec-intensity"><span class="std std-ref">decibel (dB)</span></a>, so the reduction starts a little bit below the cutoff frequency.
 A reduction by 3 dB means that the amplitude is multiplied by <span class="math notranslate nohighlight">\(1/\sqrt{2} \approx 0.707\)</span>, i.e., the intensity is halved.</p>
 <div class="cell tag_remove-input docutils container">
 <div class="cell_output docutils container">
 <figure class="align-default" id="fig-gain-butterworth">
 <a class="reference internal image-reference" href="../../../_images/50ef69cd36e8d1f77a086e569ff047613e2afeb909b95e9b32cf84d3262b3673.png"><img alt="../../../_images/50ef69cd36e8d1f77a086e569ff047613e2afeb909b95e9b32cf84d3262b3673.png" src="../../../_images/50ef69cd36e8d1f77a086e569ff047613e2afeb909b95e9b32cf84d3262b3673.png" style="width: 600px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 43 </span><span class="caption-text">Gain of the analog Butterworth filters of order <span class="math notranslate nohighlight">\(n\)</span> where the cutoff frequency is equal to 1.0.</span><a class="headerlink" href="#fig-gain-butterworth" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 45 </span><span class="caption-text">Gain of the analog Butterworth filters of order <span class="math notranslate nohighlight">\(n\)</span> where the cutoff frequency is equal to 1.0.</span><a class="headerlink" href="#fig-gain-butterworth" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -1103,7 +1104,7 @@ So <code class="docutils literal notranslate"><span class="pre">LPF</span></code
 <figure class="align-default" id="fig-gain-butterworth-log-scale">
 <a class="reference internal image-reference" href="../../../_images/e3f32686f386b1413a2e32cfea9f9b01da63d0af668c49192bbab04474ed1a4a.png"><img alt="../../../_images/e3f32686f386b1413a2e32cfea9f9b01da63d0af668c49192bbab04474ed1a4a.png" src="../../../_images/e3f32686f386b1413a2e32cfea9f9b01da63d0af668c49192bbab04474ed1a4a.png" style="width: 600px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 44 </span><span class="caption-text">Gain in dB of the analog Butterworth lowpass filters of order <span class="math notranslate nohighlight">\(n\)</span> on a log-scale where the cutoff frequency is equal to 1.0.</span><a class="headerlink" href="#fig-gain-butterworth-log-scale" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 46 </span><span class="caption-text">Gain in dB of the analog Butterworth lowpass filters of order <span class="math notranslate nohighlight">\(n\)</span> on a log-scale where the cutoff frequency is equal to 1.0.</span><a class="headerlink" href="#fig-gain-butterworth-log-scale" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -1160,7 +1161,7 @@ We will correct this in the next section.</p>
 <figure class="align-default" id="fig-gain-butterworth-digital">
 <a class="reference internal image-reference" href="../../../_images/2ef2ceeffcdea3bf6318bf06e479208229e83b39ea60fe3116f7cb6a9a29ebe4.png"><img alt="../../../_images/2ef2ceeffcdea3bf6318bf06e479208229e83b39ea60fe3116f7cb6a9a29ebe4.png" src="../../../_images/2ef2ceeffcdea3bf6318bf06e479208229e83b39ea60fe3116f7cb6a9a29ebe4.png" style="width: 600px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 45 </span><span class="caption-text">Gain of the digital Butterworth filters of order <span class="math notranslate nohighlight">\(n\)</span> for <span class="math notranslate nohighlight">\(T = 1\)</span> where the analog cutoff frequency is equal to 1.0.</span><a class="headerlink" href="#fig-gain-butterworth-digital" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 47 </span><span class="caption-text">Gain of the digital Butterworth filters of order <span class="math notranslate nohighlight">\(n\)</span> for <span class="math notranslate nohighlight">\(T = 1\)</span> where the analog cutoff frequency is equal to 1.0.</span><a class="headerlink" href="#fig-gain-butterworth-digital" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -1214,7 +1215,7 @@ We have</p>
 \[(s-s_1)(s-s_2) = s^2 - (s_1+s_2)s + s_1s_2 = s^2 + \sqrt{2}\Omega_c s + \Omega_c^2.\]</div>
 <p>Choosing the DC gain to be 1 gives the <strong>analog transfer</strong>:</p>
 <div class="math notranslate nohighlight" id="equation-eq-butterworth-example-1">
-<span class="eqno">(50)<a class="headerlink" href="#equation-eq-butterworth-example-1" title="Permalink to this equation">#</a></span>\[H(s) = \frac{\Omega_c^2}{s^2 + \sqrt{2}\Omega_c s + \Omega_c^2}.\]</div>
+<span class="eqno">(54)<a class="headerlink" href="#equation-eq-butterworth-example-1" title="Permalink to this equation">#</a></span>\[H(s) = \frac{\Omega_c^2}{s^2 + \sqrt{2}\Omega_c s + \Omega_c^2}.\]</div>
 <p>To implement digitally, map <span class="math notranslate nohighlight">\(s\)</span> to <span class="math notranslate nohighlight">\(z\)</span> with the <em>bilinear transform</em>:</p>
 <div class="math notranslate nohighlight">
 \[s = \frac{2}{T}\frac{1-z^{-1}}{1+z^{-1}}, \quad T = \frac{1}{f_s}.\]</div>
@@ -1225,9 +1226,9 @@ Instead, we choose the analog cutoff <span class="math notranslate nohighlight">
 <p>It’s convenient to set</p>
 <div class="math notranslate nohighlight">
 \[K = \tan\left( \frac{\omega_c T}{2} \right) = \tan\left( \pi \frac{f_c}{f_s} \right).\]</div>
-<p>Now we substitute <span class="math notranslate nohighlight">\(s = \frac{2}{T}\frac{1-z^{-1}}{1+z^{-1}}\)</span> and <span class="math notranslate nohighlight">\(\Omega_c = \frac{2}{T} K\)</span> into <a class="reference internal" href="#equation-eq-butterworth-example-1">(50)</a>, clear the <span class="math notranslate nohighlight">\((1+z^{-1})\)</span> factors, and collect powers of <span class="math notranslate nohighlight">\(z^{-1}\)</span>. After simplifying and normalizing so that <span class="math notranslate nohighlight">\(a_0 = 1\)</span>, we get a so-called <strong>biquad</strong>:</p>
+<p>Now we substitute <span class="math notranslate nohighlight">\(s = \frac{2}{T}\frac{1-z^{-1}}{1+z^{-1}}\)</span> and <span class="math notranslate nohighlight">\(\Omega_c = \frac{2}{T} K\)</span> into <a class="reference internal" href="#equation-eq-butterworth-example-1">(54)</a>, clear the <span class="math notranslate nohighlight">\((1+z^{-1})\)</span> factors, and collect powers of <span class="math notranslate nohighlight">\(z^{-1}\)</span>. After simplifying and normalizing so that <span class="math notranslate nohighlight">\(a_0 = 1\)</span>, we get a so-called <strong>biquad</strong>:</p>
 <div class="math notranslate nohighlight" id="equation-eq-butterworth-example-2">
-<span class="eqno">(51)<a class="headerlink" href="#equation-eq-butterworth-example-2" title="Permalink to this equation">#</a></span>\[H(z) = \frac{b_0 + b_1 z^{-1} + b_2 z^{-2}}{1 + a_1z^{-1} + a_2z^{-2}}\]</div>
+<span class="eqno">(55)<a class="headerlink" href="#equation-eq-butterworth-example-2" title="Permalink to this equation">#</a></span>\[H(z) = \frac{b_0 + b_1 z^{-1} + b_2 z^{-2}}{1 + a_1z^{-1} + a_2z^{-2}}\]</div>
 <p>with the Butterworth lowpass coefficients (unity DC gain):</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
@@ -1287,8 +1288,8 @@ One can define</p>
 <div class="definition admonition" id="def-kronecker-delta">
 <p class="admonition-title">Kronecker <span class="math notranslate nohighlight">\(\delta\)</span>-Function</p>
 <p>The <em>Kronecker delta function</em> <span class="math notranslate nohighlight">\(\delta : \mathbb{Z} \rightarrow \{0, 1\}\)</span> is defined by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-4f0607db-f331-4f86-8fb1-548f7d28b8df">
-<span class="eqno">(52)<a class="headerlink" href="#equation-4f0607db-f331-4f86-8fb1-548f7d28b8df" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-32bb4b83-dcbc-4261-ada8-eb0db203e5b8">
+<span class="eqno">(56)<a class="headerlink" href="#equation-32bb4b83-dcbc-4261-ada8-eb0db203e5b8" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \delta[n] = \begin{cases}
 1, &amp; \text{if } n = 0,\\
 0, &amp; \text{otherwise}.
@@ -1312,8 +1313,8 @@ And because of the linearity, we can scale and add these outputs:</p>
 <p class="admonition-title">FIR Filter</p>
 <p>A filter with a finite impulse response, e.g. a fixed number of echoes, is called a <em>finite impulse response (FIR)</em> filter.
 All filters of the form</p>
-<div class="amsmath math notranslate nohighlight" id="equation-4121de04-1383-46c9-bca0-ca489d2ebd77">
-<span class="eqno">(53)<a class="headerlink" href="#equation-4121de04-1383-46c9-bca0-ca489d2ebd77" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-1aa8e38b-4170-48a1-a7f6-0d3832e62f6b">
+<span class="eqno">(57)<a class="headerlink" href="#equation-1aa8e38b-4170-48a1-a7f6-0d3832e62f6b" title="Permalink to this equation">#</a></span>\[\begin{equation}
 y[n] = \sum\limits_{k=0}^M b_k x[n-k]
 \end{equation}\]</div>
 <p>are <em>FIR filters</em>.</p>

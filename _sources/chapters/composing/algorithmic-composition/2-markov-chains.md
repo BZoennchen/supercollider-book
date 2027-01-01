@@ -16,6 +16,7 @@ kernelspec:
 import IPython.display as ipd
 ```
 
+(sec-markov-chains)=
 # Markov Chain Music
 
 A *Markov chain* is a mathematical model for stochastic processes describing a sequence of possible events.

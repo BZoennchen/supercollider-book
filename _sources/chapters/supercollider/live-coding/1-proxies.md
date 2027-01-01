@@ -78,3 +78,60 @@ is no longer a standard ``sclang`` variable but a node proxy on the server!
 ## Lower Level Proxies
 
 We can also create our own low-level proxy object using [TaskProxy](https://doc.sccode.org/Classes/TaskProxy.html), [PatternProxy](https://doc.sccode.org/Classes/PatternProxy.html) or [NodeProxy](https://doc.sccode.org/Classes/NodeProxy.html) respectively.
+
+## Exercises
+
+These exercises are about the idea of a placeholder, so they need only a little code.
+
+1. Evaluate ``Pdef(\bass).play;`` before you have defined ``\bass``.
+   Do you get an error?
+   Then give ``\bass`` a melody while it is already playing, and change the melody once more.
+2. Write ``~tempo = 120`` without the tilde, and read the value again without the tilde.
+   Hint: the counterpart of ``put`` is called ``at``.
+3. Evaluate the following lines one after another.
+   What does the post window show for ``~a`` each time, and why?
+
+   ```isc
+   ~a = 4;
+   ~a;
+   p = ProxySpace.push(s);
+   ~a;
+   p.pop;
+   ~a;
+   ```
+4. Which proxy would you choose for each of these jobs: a melody made with ``Pbind``, a drone that never ends, and a loop that decides with ``if`` what comes next?
+   Which of the three run on the client, and which on the server?
+
+````{admonition} Solutions
+:class: dropdown
+
+**1.** There is no error, and you hear nothing.
+The placeholder is playing already, but it is still empty.
+Once you define it, the melody starts on the next beat.
+
+```isc
+Pdef(\bass).play;
+
+Pdef(\bass, Pbind(\octave, 3, \degree, Pseq([0, 3, 4, -3], inf), \dur, 0.5));
+
+Pdef(\bass, Pbind(\octave, 3, \degree, Pseq([0, 7, 4, 2], inf), \dur, 0.25));
+
+Pdef(\bass).stop;
+```
+
+**2.** The tilde is only a short way to write to and read from the current environment.
+
+```isc
+currentEnvironment.put(\tempo, 120);
+currentEnvironment.at(\tempo); // 120
+```
+
+**3.** First you see ``4``.
+Then you see a ``NodeProxy``: the proxy space is a new environment, so ``~a`` is a new, empty placeholder for the server.
+After ``p.pop`` the old environment is back, and with it the ``4``.
+It was never lost.
+
+**4.** For the melody take ``Pdef``, for the drone ``Ndef`` or a proxy space, and for the loop ``Tdef``.
+``Pdef`` and ``Tdef`` run on the client and tell the server what to play.
+``Ndef`` runs on the server.
+````

@@ -237,6 +237,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -498,7 +499,9 @@ document.write(`
   </button>
 `);
 </script>
-
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
 </div></div>
       
     </div>
@@ -514,6 +517,14 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -545,12 +556,11 @@ In fact <code class="docutils literal notranslate"><span class="pre">~number</sp
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="kc">currentEnvironment</span><span class="p">.</span><span class="nx">put</span><span class="p">(</span><span class="ss">\number</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>We can create a fresh environment and push it onto the stack of environments.
-In fact, that is more or less what happens when we call a function.</p>
+<p>We can create a fresh environment and push it onto the stack of environments.</p>
 <p>Let us create an environment by using a <em>global variable</em> <code class="docutils literal notranslate"><span class="pre">d</span></code>.
 Then we push it onto the stack.
 Additionally, let us create a new <em>environment variable</em> for the environment <code class="docutils literal notranslate"><span class="pre">d</span></code>.</p>
-<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">d</span> <span class="o">=</span> <span class="p">()</span>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">d</span> <span class="o">=</span> <span class="p">();</span>
 <span class="nx">d</span><span class="p">.</span><span class="nx">push</span><span class="p">;</span>
 <span class="o">~</span><span class="nx">number</span> <span class="o">=</span> <span class="mi">233</span><span class="p">;</span>
 </pre></div>
@@ -567,6 +577,50 @@ If we call</p>
 </div>
 <p>we remove <code class="docutils literal notranslate"><span class="pre">d</span></code> from the stack and <code class="docutils literal notranslate"><span class="pre">currentEnvironment</span></code> is equal to the environment before we pushed <code class="docutils literal notranslate"><span class="pre">d</span></code> onto the stack.
 <code class="docutils literal notranslate"><span class="pre">~number</span></code> is now equal to <code class="docutils literal notranslate"><span class="pre">100</span></code>.</p>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<p>Evaluate the code line by line, and make a guess before each line.</p>
+<ol class="arabic">
+<li><p>What do the lines marked with a question mark return?</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="o">~</span><span class="nx">tempo</span> <span class="o">=</span> <span class="mi">120</span><span class="p">;</span>
+<span class="nx">d</span> <span class="o">=</span> <span class="p">(</span><span class="na">tempo:</span> <span class="mi">90</span><span class="p">);</span>
+<span class="nx">d</span><span class="p">.</span><span class="nx">push</span><span class="p">;</span>
+<span class="o">~</span><span class="nx">tempo</span><span class="p">;</span>     <span class="c1">// ?</span>
+<span class="nx">d</span><span class="p">.</span><span class="nx">pop</span><span class="p">;</span>
+<span class="o">~</span><span class="nx">tempo</span><span class="p">;</span>     <span class="c1">// ?</span>
+</pre></div>
+</div>
+</li>
+<li><p>Evaluate <code class="docutils literal notranslate"><span class="pre">~tempo</span> <span class="pre">=</span> <span class="pre">120;</span></code> and then <code class="docutils literal notranslate"><span class="pre">~tmepo;</span></code>. Why is this kind of typo so hard to find? What happens if you evaluate <code class="docutils literal notranslate"><span class="pre">~tmepo</span> <span class="pre">+</span> <span class="pre">1;</span></code>?</p></li>
+<li><p>It is easy to forget <code class="docutils literal notranslate"><span class="pre">pop</span></code>. Look up the method <code class="docutils literal notranslate"><span class="pre">use</span></code> in the documentation of <a class="reference external" href="https://doc.sccode.org/Classes/Environment.html">Environment</a>, and use it to read <code class="docutils literal notranslate"><span class="pre">~tempo</span></code> from <code class="docutils literal notranslate"><span class="pre">d</span></code> without <code class="docutils literal notranslate"><span class="pre">push</span></code> and <code class="docutils literal notranslate"><span class="pre">pop</span></code>.</p></li>
+<li><p>Create two environments, <code class="docutils literal notranslate"><span class="pre">~calm</span></code> and <code class="docutils literal notranslate"><span class="pre">~wild</span></code>, for two versions of a piece. Both should contain a <code class="docutils literal notranslate"><span class="pre">tempo</span></code> and some <code class="docutils literal notranslate"><span class="pre">notes</span></code>. Then write one function that prints the tempo and the notes, and evaluate it in both environments.</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> First <code class="docutils literal notranslate"><span class="pre">90</span></code>, because <code class="docutils literal notranslate"><span class="pre">d</span></code> is now the current environment. After <code class="docutils literal notranslate"><span class="pre">d.pop</span></code>, it is <code class="docutils literal notranslate"><span class="pre">120</span></code> again. The two variables do not know each other.</p>
+<p><strong>2.</strong> <code class="docutils literal notranslate"><span class="pre">~tmepo</span></code> returns <code class="docutils literal notranslate"><span class="pre">nil</span></code>, without any error. SuperCollider can not know that you meant something else. The error comes later, when somebody tries to calculate with <code class="docutils literal notranslate"><span class="pre">nil</span></code>: <code class="docutils literal notranslate"><span class="pre">Message</span> <span class="pre">'+'</span> <span class="pre">not</span> <span class="pre">understood</span></code>. If you read this message together with <code class="docutils literal notranslate"><span class="pre">nil</span></code>, look for a typo in a name first.</p>
+<p><strong>3.</strong> <code class="docutils literal notranslate"><span class="pre">use</span></code> pushes the environment, evaluates the function, and pops the environment again, even if something goes wrong.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">d</span> <span class="o">=</span> <span class="p">(</span><span class="na">tempo:</span> <span class="mi">90</span><span class="p">);</span>
+<span class="nx">d</span><span class="p">.</span><span class="nx">use</span> <span class="p">{</span> <span class="o">~</span><span class="nx">tempo</span> <span class="p">};</span>   <span class="c1">// 90</span>
+</pre></div>
+</div>
+<p><strong>4.</strong> The function is written only once, but it finds other values in each environment.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="o">~</span><span class="nx">calm</span> <span class="o">=</span> <span class="p">(</span><span class="na">tempo:</span> <span class="mi">60</span><span class="p">,</span> <span class="na">notes:</span> <span class="p">[</span><span class="mi">60</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">67</span><span class="p">]);</span>
+<span class="o">~</span><span class="nx">wild</span> <span class="o">=</span> <span class="p">(</span><span class="na">tempo:</span> <span class="mi">180</span><span class="p">,</span> <span class="na">notes:</span> <span class="p">[</span><span class="mi">60</span><span class="p">,</span> <span class="mi">61</span><span class="p">,</span> <span class="mi">66</span><span class="p">,</span> <span class="mi">71</span><span class="p">]);</span>
+
+<span class="nx">p</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="p">(</span><span class="s2">&quot;tempo:&quot;</span> <span class="o">+</span> <span class="o">~</span><span class="nx">tempo</span><span class="p">).</span><span class="nx">postln</span><span class="p">;</span>
+    <span class="p">(</span><span class="s2">&quot;notes:&quot;</span> <span class="o">+</span> <span class="o">~</span><span class="nx">notes</span><span class="p">).</span><span class="nx">postln</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="o">~</span><span class="nx">calm</span><span class="p">.</span><span class="nx">use</span><span class="p">(</span><span class="nx">p</span><span class="p">);</span>
+<span class="o">~</span><span class="nx">wild</span><span class="p">.</span><span class="nx">use</span><span class="p">(</span><span class="nx">p</span><span class="p">);</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -627,6 +681,20 @@ If we call</p>
             </div>
             
             
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

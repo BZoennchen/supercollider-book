@@ -62,6 +62,7 @@ func.(11).postln;
 It is important to understand, that the function ``{rand(20);}`` is evaluated each time we call ``func.value(11);``.
 Again, we can either write ``rand(20);`` or ``20.rand;``.
 
+(sec-closures)=
 ## Closures
 
 If we want the ``func`` to return the same randomly chosen value each time it is called, we can use a [Closure](https://en.wikipedia.org/wiki/Closure_(computer_programming)).
@@ -227,3 +228,75 @@ To fix both problems, we have to use a function instead:
 Array.fill(5, {1.0.rand}); // all values are different
 Array.fill(5, {[]});       // all subarrays are different
 ```
+
+## Exercises
+
+Write the functions yourself before you look at the solutions.
+
+1. Write a function ``~beat`` that gets a tempo in beats per minute and returns the length of one beat in seconds. Without an argument, it should use 120 beats per minute.
+2. Write a function ``~chord`` that gets a root and returns a major chord, for example ``[60, 64, 67]`` for 60. Then add a second argument, so that ``~chord.(60, 3)`` returns a minor chord, ``[60, 63, 67]``.
+3. In which of these lines can the four numbers be different?
+
+   ```isc
+   Array.fill(4, 100.rand)
+   {100.rand}!4
+   100.rand!4
+   ```
+
+4. Write a function ``~makeCounter`` that returns another function. Each call of the returned function counts one further: 1, 2, 3, and so on. Two counters should not disturb each other. *Hint:* use a closure.
+5. The function ``f`` moves a midi note one octave up. The function ``g`` mirrors a note at the middle C:
+
+   ```isc
+   f = {|note| note + 12};
+   g = {|note| 120 - note};
+   ```
+
+   Does it matter in which order we compose them? Calculate ``(f <> g).(60)`` and ``(g <> f).(60)`` by hand, and then check your result.
+
+````{admonition} Solutions
+:class: dropdown
+**1.** A minute has 60 seconds.
+
+```isc
+~beat = {|bpm = 120| 60 / bpm};
+~beat.();     // 0.5
+~beat.(90);   // 0.66666666666667
+```
+
+**2.** Only the note in the middle changes. Its default value gives us the major chord.
+
+```isc
+~chord = {|root = 60, third = 4| root + [0, third, 7]};
+~chord.(60);      // [ 60, 64, 67 ]
+~chord.(60, 3);   // [ 60, 63, 67 ]
+```
+
+**3.** Only in the second line. There, the function is evaluated four times. In the other two lines, one random number is chosen first and then copied.
+
+**4.** Each call of ``~makeCounter`` creates a new variable ``count``. The returned function keeps it alive.
+
+```isc
+(
+~makeCounter = {
+    var count = 0;
+    {
+        count = count + 1;
+        count;
+    };
+};
+~first = ~makeCounter.();
+~second = ~makeCounter.();
+)
+
+~first.();    // 1
+~first.();    // 2
+~second.();   // 1
+```
+
+**5.** Yes, it matters. The function on the right side is evaluated first.
+
+```isc
+(f <> g).(60);   // mirror first, then up: 120 - 60 + 12 = 72
+(g <> f).(60);   // up first, then mirror: 120 - 72 = 48
+```
+````

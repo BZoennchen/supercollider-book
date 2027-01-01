@@ -68,6 +68,7 @@ ipd.Audio('../../../sounds/rhythm-scale.mp3')
 The first is an exercise, the second a Christmas carol.
 Nothing but the rhythm has changed.
 
+(sec-tempo)=
 ## Pulse and Tempo
 
 If we listen to music and tap with our foot, we have found the **beat**, or pulse.
@@ -183,6 +184,7 @@ fig.tight_layout();
 In a lot of popular music, the drums turn the accents around.
 The snare drum or the clap plays the weak beats two and four, the **backbeat**.
 
+(sec-syncopation)=
 ## Syncopation
 
 If all strokes fall on strong beats, the result is stable, clear, and soon boring.
@@ -262,6 +264,7 @@ Try the values in between!
 You can also swing sixteenth notes instead of eighth notes.
 Hip hop and house do this all the time, and so does the last groove in the section about the [drum kit](sec-drum-kit).
 
+(sec-polyrhythm)=
 ## Two Rhythms at Once
 
 A **polyrhythm** divides the same time into different numbers of equal parts.

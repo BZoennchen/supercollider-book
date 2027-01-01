@@ -237,6 +237,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -498,7 +499,9 @@ document.write(`
   </button>
 `);
 </script>
-
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
 </div></div>
       
     </div>
@@ -514,6 +517,14 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -729,7 +740,7 @@ I came up with the following code:</p>
 </div>
 <p>Musically this could be better.
 We can notice clashes of notes that lead to strong dissonance, but the concept is established, and it is interesting how a bunch of simple fragments can lead to a complex musical texture.
-You can easily introduce more fragments, constrains, instruments, and musicians and redefine fragments or play around with probabilities.</p>
+You can easily introduce more fragments, constraints, instruments, and musicians and redefine fragments or play around with probabilities.</p>
 <p>Let me explain the code above:
 Instead of using the sequence pattern for the pitches (in degree) and durations, I use two-dimensional <a class="reference internal" href="../basics/3-arrays.html#sec-array"><span class="std std-ref">arrays</span></a>, <code class="docutils literal notranslate"><span class="pre">degrees</span></code> and <code class="docutils literal notranslate"><span class="pre">durs</span></code> respectively, where the first dimension is the melodic fragment and the second dimension is the pitch or duration of a specific element within the fragment.
 <code class="docutils literal notranslate"><span class="pre">bars[k]</span></code> indicate the index of the fragment of the musician <code class="docutils literal notranslate"><span class="pre">k</span></code>.
@@ -749,6 +760,106 @@ If you are used to <em>imperative</em> programming, routines can be picked up ea
 I don’t know what the best way here is.
 It depends on your taste, experience, and background.
 For this example, plain routines worked better for me.</p>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<p>Exercises 2 to 4 belong together: each of them changes the program from above a bit more.</p>
+<ol class="arabic simple">
+<li><p>How many beats does each of the six fragments last?
+Let SuperCollider calculate it.
+Which fragment shifts a musician against the others?</p></li>
+<li><p>In the program above, a musician can leave a fragment in the middle.
+Change the code so that every fragment is played to its end before the next one begins.
+The piece is over when everyone has played the last fragment.</p></li>
+<li><p>Riley wants the musicians to stay within 2 or 3 patterns of each other.
+Add this rule: nobody may be more than 2 fragments ahead of the slowest musician.</p></li>
+<li><p>In many performances of <em>In C</em>, one musician plays a steady pulse on the note C.
+Add a pulse that ends together with the piece.</p></li>
+<li><p>Some notes clash strongly.
+Which intervals are responsible for this, and which scale avoids them?</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> Add up the durations of each fragment.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="p">[</span>
+    <span class="p">[</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span>
+    <span class="mf">0.25</span><span class="o">!</span><span class="mi">4</span><span class="p">,</span>
+    <span class="p">[</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">1.0</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">1.0</span><span class="p">]</span>
+<span class="p">].</span><span class="nx">collect</span> <span class="p">{</span> <span class="o">|</span><span class="nx">durs</span><span class="o">|</span> <span class="nx">durs</span><span class="p">.</span><span class="nx">sum</span> <span class="p">};</span>
+<span class="p">)</span>
+<span class="c1">// [1.5, 1.0, 1.0, 1.0, 1.0, 1.0]</span>
+</pre></div>
+</div>
+<p>The first fragment lasts one and a half beats.
+Whoever plays it an odd number of times is half a beat away from the main beat afterwards.</p>
+<p><strong>2. to 4.</strong> Each fragment is now a pair of degrees and durations, so both parts always stay together.
+The decision to move on is made only after the whole fragment.
+<code class="docutils literal notranslate"><span class="pre">bars.minItem</span></code> is the position of the slowest musician.
+For a longer piece, use a smaller number than 0.3.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="kd">var</span> <span class="nx">tempo</span> <span class="o">=</span> <span class="nc">TempoClock</span><span class="p">(</span><span class="mf">1.5</span><span class="p">);</span>
+<span class="kd">var</span> <span class="nx">n</span> <span class="o">=</span> <span class="mi">4</span><span class="p">;</span>
+<span class="kd">var</span> <span class="nx">bars</span> <span class="o">=</span> <span class="nc">Array</span><span class="p">.</span><span class="nx">fill</span><span class="p">(</span><span class="nx">n</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+<span class="kd">var</span> <span class="nx">octaves</span> <span class="o">=</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">];</span>
+<span class="kd">var</span> <span class="nx">finished</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+<span class="kd">var</span> <span class="nx">fragments</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]],</span>
+    <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]],</span>
+    <span class="p">[[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">]],</span>
+    <span class="p">[[</span><span class="o">-</span><span class="mi">6</span><span class="p">,</span> <span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="mi">6</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]],</span>
+    <span class="p">[[</span><span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]],</span>
+    <span class="p">[[</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]]</span>
+<span class="p">];</span>
+
+<span class="c1">// the musicians</span>
+<span class="nx">n</span><span class="p">.</span><span class="k">do</span> <span class="p">{</span> <span class="o">|</span><span class="nx">j</span><span class="o">|</span>
+    <span class="p">{</span>
+        <span class="p">(</span><span class="nx">j</span> <span class="o">*</span> <span class="mi">4</span><span class="p">).</span><span class="nb">wait</span><span class="p">;</span> <span class="c1">// one after another</span>
+        <span class="k">while</span> <span class="p">{</span> <span class="nx">bars</span><span class="p">[</span><span class="nx">j</span><span class="p">]</span> <span class="o">&lt;</span> <span class="nx">fragments</span><span class="p">.</span><span class="nx">size</span> <span class="p">}</span> <span class="p">{</span>
+            <span class="kd">var</span> <span class="nx">degrees</span> <span class="o">=</span> <span class="nx">fragments</span><span class="p">[</span><span class="nx">bars</span><span class="p">[</span><span class="nx">j</span><span class="p">]][</span><span class="mi">0</span><span class="p">];</span>
+            <span class="kd">var</span> <span class="nx">durs</span> <span class="o">=</span> <span class="nx">fragments</span><span class="p">[</span><span class="nx">bars</span><span class="p">[</span><span class="nx">j</span><span class="p">]][</span><span class="mi">1</span><span class="p">];</span>
+
+            <span class="nx">degrees</span><span class="p">.</span><span class="k">do</span> <span class="p">{</span> <span class="o">|</span><span class="nx">degree</span><span class="p">,</span> <span class="nx">i</span><span class="o">|</span>
+                <span class="p">(</span>
+                    <span class="na">instrument:</span> <span class="ss">\glockenspiel</span><span class="p">,</span>
+                    <span class="na">scale:</span> <span class="nc">Scale</span><span class="p">.</span><span class="nx">minor</span><span class="p">,</span>
+                    <span class="na">octave:</span> <span class="nx">octaves</span><span class="p">[</span><span class="nx">j</span><span class="p">],</span>
+                    <span class="na">pan:</span> <span class="nx">rrand</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span>
+                    <span class="na">degree:</span> <span class="nx">degree</span><span class="p">,</span>
+                    <span class="na">amp:</span> <span class="nx">rrand</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">)</span>
+                <span class="p">).</span><span class="nx">play</span><span class="p">;</span>
+                <span class="nx">durs</span><span class="p">[</span><span class="nx">i</span><span class="p">].</span><span class="nb">wait</span><span class="p">;</span>
+            <span class="p">};</span>
+
+            <span class="c1">// go on, but not too far ahead</span>
+            <span class="k">if</span><span class="p">(</span><span class="mf">0.3</span><span class="p">.</span><span class="nx">coin</span> <span class="na">and:</span> <span class="p">{</span> <span class="nx">bars</span><span class="p">[</span><span class="nx">j</span><span class="p">]</span> <span class="o">&lt;</span> <span class="p">(</span><span class="nx">bars</span><span class="p">.</span><span class="nx">minItem</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span> <span class="p">})</span> <span class="p">{</span>
+                <span class="nx">bars</span><span class="p">[</span><span class="nx">j</span><span class="p">]</span> <span class="o">=</span> <span class="nx">bars</span><span class="p">[</span><span class="nx">j</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+            <span class="p">};</span>
+        <span class="p">};</span>
+        <span class="nx">finished</span> <span class="o">=</span> <span class="nx">finished</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+    <span class="p">}.</span><span class="k">fork</span><span class="p">(</span><span class="nx">tempo</span><span class="p">);</span>
+<span class="p">};</span>
+
+<span class="c1">// the pulse</span>
+<span class="p">{</span>
+    <span class="k">while</span> <span class="p">{</span> <span class="nx">finished</span> <span class="o">&lt;</span> <span class="nx">n</span> <span class="p">}</span> <span class="p">{</span>
+        <span class="p">(</span><span class="na">instrument:</span> <span class="ss">\glockenspiel</span><span class="p">,</span> <span class="na">degree:</span> <span class="mi">0</span><span class="p">,</span> <span class="na">octave:</span> <span class="mi">7</span><span class="p">,</span> <span class="na">amp:</span> <span class="mf">0.2</span><span class="p">).</span><span class="nx">play</span><span class="p">;</span>
+        <span class="mf">0.5</span><span class="p">.</span><span class="nb">wait</span><span class="p">;</span>
+    <span class="p">};</span>
+<span class="p">}.</span><span class="k">fork</span><span class="p">(</span><span class="nx">tempo</span><span class="p">);</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>5.</strong> The strongest clashes come from notes that are only one semitone apart, e.g. the degrees 1 and 2 of the minor scale.
+A pentatonic scale has no semitones at all.
+Write <code class="docutils literal notranslate"><span class="pre">scale:</span> <span class="pre">Scale.minorPentatonic</span></code> in the event.
+The degrees then stand for other notes, because this scale has only 5 notes per octave, so the melodies change as well.</p>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -809,6 +920,20 @@ For this example, plain routines worked better for me.</p>
             </div>
             
             
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

@@ -10,6 +10,7 @@ kernelspec:
   name: python3
 ---
 
+(sec-frequency-filters)=
 # Frequency Filters
 
 When we talk about filters, we usually mean frequency filters.
@@ -147,9 +148,10 @@ name: fig-hpf-saw
 A sawtooth wave (top) filtered by a modulated highpass filter (bottom).
 ```
 
+(sec-bandpass-filter)=
 ## Bandpass Filter
 
-A *bandpass filter* filters frequency **outside** of its band defined by its *center frequency* and *bandwidth*.
+A *bandpass filter* filters frequency **outside** of its band defined by its *center frequency* and {term}`bandwidth <Bandwidth>`.
 It is a combination of a lowpass and highpass filter.
 
 ```{admonition} Combining filters

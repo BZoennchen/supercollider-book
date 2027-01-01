@@ -16,6 +16,7 @@ kernelspec:
 import IPython.display as ipd
 ```
 
+(sec-dice-music)=
 # Dice Music
 
 The Musikalisches Würfelspiel (German for *musical dice game*) was popular in the 18th century for adding an element of chance to music composition.

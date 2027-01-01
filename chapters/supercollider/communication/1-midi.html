@@ -239,6 +239,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -527,6 +528,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#playing-a-non-sustaining-synth">Playing a Non-Sustaining Synth</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#playing-sustainable-synth">Playing Sustainable Synth</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beyond-playing-synths">Beyond Playing Synths</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
             </nav>
         </div>
@@ -541,7 +543,7 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="midi">
 <span id="sec-midi"></span><h1>MIDI<a class="headerlink" href="#midi" title="Permalink to this headline">#</a></h1>
 <p>In the article <a class="reference external" href="https://web.archive.org/web/20120830211425/http://www.doc.ic.ac.uk/~nd/surprise_97/journal/vol1/aps2/">An introduction to MIDI</a>, <em>Andrew Swift</em> states that the musical instrument digital interface is a technical standard (a sort of agreement) that describes a communications protocol, digital interface, and electrical connectors that connect a wide variety of electronic musical instruments, computers, and related audio devices for playing, editing, and recording music.</p>
-<p>If a modern music producer presses a key on his MIDI device, such as a keyboard or launchpad, she sends a piece of information directly to the computer.
+<p>If a modern music producer presses a key on a MIDI device, such as a keyboard or launchpad, the device sends a piece of information directly to the computer.
 I have a little keyboard that I can connect to my computer via USB, and if I press a key on the keyboard, that is exactly what happens.
 However, since no program is listening to incoming MIDI commands, nothing is happening.
 If I start a digital workstation such as <a class="reference external" href="https://tytel.org/helm/">Helm</a> (after I connect my MIDI device to my computer), the application reacts to me playing the keyboard.</p>
@@ -613,8 +615,10 @@ We can use the <code class="docutils literal notranslate"><span class="pre">MIDI
 <h2>Playing Sustainable Synth<a class="headerlink" href="#playing-sustainable-synth" title="Permalink to this headline">#</a></h2>
 <p>If we wanna control the length of a note via keyboard we need a sustaining envelope within the <code class="docutils literal notranslate"><span class="pre">SynthDef</span></code>.
 Let us change the definition accordingly.
-I change only one line of the definition introducing an attack-sustain-release envelope using a fast attack, a sustain level at half the amplitude and a parameterized release.</p>
-<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">env</span> <span class="o">=</span> <span class="nc">EnvGen</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">Env</span><span class="p">.</span><span class="nx">asr</span><span class="p">(</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="nx">rel</span><span class="p">),</span> <span class="na">gate:</span> <span class="nx">gate</span><span class="p">,</span> <span class="na">doneAction:</span> <span class="nc">Done</span><span class="p">.</span><span class="nx">freeSelf</span><span class="p">);</span>
+I add the argument <code class="docutils literal notranslate"><span class="pre">gate=1</span></code> and change one line of the definition, introducing an attack-sustain-release envelope using a fast attack, a sustain level at half the amplitude and a parameterized release.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="kd">arg</span> <span class="nx">freq</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="nx">harm</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="nx">rel</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="nx">amp</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="nx">out</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="nx">gate</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span>
+<span class="c1">// ...</span>
+<span class="nx">env</span> <span class="o">=</span> <span class="nc">EnvGen</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nc">Env</span><span class="p">.</span><span class="nx">asr</span><span class="p">(</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="nx">rel</span><span class="p">),</span> <span class="na">gate:</span> <span class="nx">gate</span><span class="p">,</span> <span class="na">doneAction:</span> <span class="nc">Done</span><span class="p">.</span><span class="nx">freeSelf</span><span class="p">);</span>
 </pre></div>
 </div>
 <p>Most importantly, the envelope has a gate!
@@ -669,6 +673,150 @@ The MIDI key numbers on my keyboard range from 0 to 120.</p>
 For example, we could use different octaves for different synths.
 We could also trigger specific patterns using our MIDI device.
 The limits are our imagination.</p>
+</section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<p>Evaluate <code class="docutils literal notranslate"><span class="pre">MIDIIn.connectAll;</span></code> before you start.
+If you don’t have a MIDI device, you can simulate one.
+These lines have the same effect as pressing a key, releasing it and turning a knob:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="c1">// device, channel, number, value</span>
+<span class="nc">MIDIIn</span><span class="p">.</span><span class="nx">doNoteOnAction</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>
+<span class="nc">MIDIIn</span><span class="p">.</span><span class="nx">doNoteOffAction</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+<span class="nc">MIDIIn</span><span class="p">.</span><span class="nx">doControlAction</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">64</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Exercises 1 to 4 and 6 use the first version of <code class="docutils literal notranslate"><span class="pre">\tri</span></code>, and exercise 5 uses the version with the gate.</p>
+<ol class="arabic simple">
+<li><p>In the examples above, every note is equally loud.
+Make it louder when you hit the key harder.</p></li>
+<li><p>Split the keyboard: below the middle C (60) you play a dark bass, and from there on upwards a bright sound.</p></li>
+<li><p>Let one key play a whole major chord, with the key as its lowest note.</p></li>
+<li><p>Use the key 36 as a switch: it starts a pattern, and when you press it again, the pattern stops.</p></li>
+<li><p>Control the brightness <code class="docutils literal notranslate"><span class="pre">\harm</span></code> with a knob.
+It should change the notes that you are holding as well as the notes that come later.
+Hint: <code class="docutils literal notranslate"><span class="pre">MIDIdef.cc</span></code> listens to knobs, and <code class="docutils literal notranslate"><span class="pre">MIDIFunc.trace(true)</span></code> shows you the number of yours.</p></li>
+<li><p>Record what you play, and play it back twice as fast.
+Hint: <code class="docutils literal notranslate"><span class="pre">Main.elapsedTime</span></code> gives you the current time in seconds.</p></li>
+<li><p>After <code class="docutils literal notranslate"><span class="pre">CMD</span> <span class="pre">+</span> <span class="pre">.</span></code> your keyboard is silent.
+Why, and how do you prevent this?</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> <code class="docutils literal notranslate"><span class="pre">val</span></code> goes from 0 to 127.
+Our ears hear loudness in ratios, so <code class="docutils literal notranslate"><span class="pre">linexp</span></code> feels more natural than <code class="docutils literal notranslate"><span class="pre">linlin</span></code>.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nc">MIDIdef</span><span class="p">.</span><span class="nx">noteOn</span><span class="p">(</span><span class="ss">\on</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">arg</span> <span class="nx">val</span><span class="p">,</span> <span class="nx">num</span><span class="p">;</span>
+    <span class="nc">Synth</span><span class="p">(</span><span class="ss">\tri</span><span class="p">,</span> <span class="p">[</span><span class="ss">\freq</span><span class="p">,</span> <span class="nx">num</span><span class="p">.</span><span class="nx">midicps</span><span class="p">,</span> <span class="ss">\amp</span><span class="p">,</span> <span class="nx">val</span><span class="p">.</span><span class="nx">linexp</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">127</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">)]);</span>
+<span class="p">});</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>2.</strong> The key number decides which sound you hear.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nc">MIDIdef</span><span class="p">.</span><span class="nx">noteOn</span><span class="p">(</span><span class="ss">\on</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">arg</span> <span class="nx">val</span><span class="p">,</span> <span class="nx">num</span><span class="p">;</span>
+    <span class="k">if</span><span class="p">(</span><span class="nx">num</span> <span class="o">&lt;</span> <span class="mi">60</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nc">Synth</span><span class="p">(</span><span class="ss">\tri</span><span class="p">,</span> <span class="p">[</span><span class="ss">\freq</span><span class="p">,</span> <span class="nx">num</span><span class="p">.</span><span class="nx">midicps</span><span class="p">,</span> <span class="ss">\harm</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="ss">\rel</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="ss">\amp</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">]);</span>
+    <span class="p">}</span> <span class="p">{</span>
+        <span class="nc">Synth</span><span class="p">(</span><span class="ss">\tri</span><span class="p">,</span> <span class="p">[</span><span class="ss">\freq</span><span class="p">,</span> <span class="nx">num</span><span class="p">.</span><span class="nx">midicps</span><span class="p">,</span> <span class="ss">\harm</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="ss">\rel</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="ss">\amp</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">]);</span>
+    <span class="p">};</span>
+<span class="p">});</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>3.</strong> A major chord consists of the key itself and the notes 4 and 7 semitones above it.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nc">MIDIdef</span><span class="p">.</span><span class="nx">noteOn</span><span class="p">(</span><span class="ss">\on</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">arg</span> <span class="nx">val</span><span class="p">,</span> <span class="nx">num</span><span class="p">;</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">].</span><span class="k">do</span> <span class="p">{</span> <span class="o">|</span><span class="nx">interval</span><span class="o">|</span>
+        <span class="nc">Synth</span><span class="p">(</span><span class="ss">\tri</span><span class="p">,</span> <span class="p">[</span><span class="ss">\freq</span><span class="p">,</span> <span class="p">(</span><span class="nx">num</span> <span class="o">+</span> <span class="nx">interval</span><span class="p">).</span><span class="nx">midicps</span><span class="p">,</span> <span class="ss">\amp</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">]);</span>
+    <span class="p">};</span>
+<span class="p">});</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>4.</strong> The number 36 behind the function makes sure that only this key is the switch.
+<code class="docutils literal notranslate"><span class="pre">~player</span></code> is <code class="docutils literal notranslate"><span class="pre">nil</span></code> as long as nothing is playing.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="o">~</span><span class="nx">player</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">;</span>
+<span class="nc">MIDIdef</span><span class="p">.</span><span class="nx">noteOn</span><span class="p">(</span><span class="ss">\switch</span><span class="p">,</span> <span class="p">{</span>
+    <span class="k">if</span><span class="p">(</span><span class="o">~</span><span class="nx">player</span><span class="p">.</span><span class="nx">isNil</span><span class="p">)</span> <span class="p">{</span>
+        <span class="o">~</span><span class="nx">player</span> <span class="o">=</span> <span class="nc">Pbind</span><span class="p">(</span>
+            <span class="ss">\instrument</span><span class="p">,</span> <span class="ss">\tri</span><span class="p">,</span>
+            <span class="ss">\degree</span><span class="p">,</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="kc">inf</span><span class="p">),</span>
+            <span class="ss">\dur</span><span class="p">,</span> <span class="mf">0.25</span>
+        <span class="p">).</span><span class="nx">play</span><span class="p">;</span>
+    <span class="p">}</span> <span class="p">{</span>
+        <span class="o">~</span><span class="nx">player</span><span class="p">.</span><span class="nx">stop</span><span class="p">;</span>
+        <span class="o">~</span><span class="nx">player</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">;</span>
+    <span class="p">};</span>
+<span class="p">},</span> <span class="mi">36</span><span class="p">);</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>5.</strong> The knob changes the variable <code class="docutils literal notranslate"><span class="pre">~harm</span></code> for later notes and sets <code class="docutils literal notranslate"><span class="pre">\harm</span></code> for all synths that are still playing.
+Here the knob has the number 1, which is the modulation wheel on most keyboards.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="o">~</span><span class="nx">harm</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span>
+<span class="o">~</span><span class="nx">synths</span> <span class="o">=</span> <span class="nc">Array</span><span class="p">.</span><span class="nx">fill</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="kc">nil</span><span class="p">);</span>
+
+<span class="nc">MIDIdef</span><span class="p">.</span><span class="nx">noteOn</span><span class="p">(</span><span class="ss">\on</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">arg</span> <span class="nx">val</span><span class="p">,</span> <span class="nx">num</span><span class="p">;</span>
+    <span class="k">if</span><span class="p">(</span><span class="o">~</span><span class="nx">synths</span><span class="p">[</span><span class="nx">num</span><span class="p">].</span><span class="nx">isNil</span><span class="p">)</span> <span class="p">{</span>
+        <span class="o">~</span><span class="nx">synths</span><span class="p">[</span><span class="nx">num</span><span class="p">]</span> <span class="o">=</span> <span class="nc">Synth</span><span class="p">(</span><span class="ss">\tri</span><span class="p">,</span> <span class="p">[</span><span class="ss">\freq</span><span class="p">,</span> <span class="nx">num</span><span class="p">.</span><span class="nx">midicps</span><span class="p">,</span> <span class="ss">\harm</span><span class="p">,</span> <span class="o">~</span><span class="nx">harm</span><span class="p">,</span> <span class="ss">\amp</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">]);</span>
+    <span class="p">};</span>
+<span class="p">});</span>
+
+<span class="nc">MIDIdef</span><span class="p">.</span><span class="nx">noteOff</span><span class="p">(</span><span class="ss">\off</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">arg</span> <span class="nx">val</span><span class="p">,</span> <span class="nx">num</span><span class="p">;</span>
+    <span class="k">if</span><span class="p">(</span><span class="o">~</span><span class="nx">synths</span><span class="p">[</span><span class="nx">num</span><span class="p">].</span><span class="nx">notNil</span><span class="p">)</span> <span class="p">{</span>
+        <span class="o">~</span><span class="nx">synths</span><span class="p">[</span><span class="nx">num</span><span class="p">].</span><span class="nx">set</span><span class="p">(</span><span class="ss">\gate</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+        <span class="o">~</span><span class="nx">synths</span><span class="p">[</span><span class="nx">num</span><span class="p">]</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">;</span>
+    <span class="p">};</span>
+<span class="p">});</span>
+
+<span class="nc">MIDIdef</span><span class="p">.</span><span class="nx">cc</span><span class="p">(</span><span class="ss">\bright</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">arg</span> <span class="nx">val</span><span class="p">;</span>
+    <span class="o">~</span><span class="nx">harm</span> <span class="o">=</span> <span class="nx">val</span><span class="p">.</span><span class="nx">linexp</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">127</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">30</span><span class="p">);</span>
+    <span class="o">~</span><span class="nx">synths</span><span class="p">.</span><span class="k">do</span> <span class="p">{</span> <span class="o">|</span><span class="nx">synth</span><span class="o">|</span>
+        <span class="k">if</span><span class="p">(</span><span class="nx">synth</span><span class="p">.</span><span class="nx">notNil</span><span class="p">)</span> <span class="p">{</span> <span class="nx">synth</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="ss">\harm</span><span class="p">,</span> <span class="o">~</span><span class="nx">harm</span><span class="p">)</span> <span class="p">};</span>
+    <span class="p">};</span>
+<span class="p">},</span> <span class="mi">1</span><span class="p">);</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>6.</strong> Each note is stored together with its time.
+The distance between two notes, divided by 2, is the waiting time.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="o">~</span><span class="nx">notes</span> <span class="o">=</span> <span class="nc">List</span><span class="p">[];</span>
+<span class="nc">MIDIdef</span><span class="p">.</span><span class="nx">noteOn</span><span class="p">(</span><span class="ss">\on</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">arg</span> <span class="nx">val</span><span class="p">,</span> <span class="nx">num</span><span class="p">;</span>
+    <span class="o">~</span><span class="nx">notes</span><span class="p">.</span><span class="nx">add</span><span class="p">([</span><span class="nc">Main</span><span class="p">.</span><span class="nx">elapsedTime</span><span class="p">,</span> <span class="nx">num</span><span class="p">]);</span>
+    <span class="nc">Synth</span><span class="p">(</span><span class="ss">\tri</span><span class="p">,</span> <span class="p">[</span><span class="ss">\freq</span><span class="p">,</span> <span class="nx">num</span><span class="p">.</span><span class="nx">midicps</span><span class="p">,</span> <span class="ss">\amp</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">]);</span>
+<span class="p">});</span>
+<span class="p">)</span>
+
+<span class="c1">// play something, then evaluate this block</span>
+<span class="p">(</span>
+<span class="k">fork</span> <span class="p">{</span>
+    <span class="o">~</span><span class="nx">notes</span><span class="p">.</span><span class="k">do</span> <span class="p">{</span> <span class="o">|</span><span class="nx">note</span><span class="p">,</span> <span class="nx">i</span><span class="o">|</span>
+        <span class="kd">var</span> <span class="nx">next</span> <span class="o">=</span> <span class="o">~</span><span class="nx">notes</span><span class="p">[</span><span class="nx">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">];</span>
+        <span class="nc">Synth</span><span class="p">(</span><span class="ss">\tri</span><span class="p">,</span> <span class="p">[</span><span class="ss">\freq</span><span class="p">,</span> <span class="nx">note</span><span class="p">[</span><span class="mi">1</span><span class="p">].</span><span class="nx">midicps</span><span class="p">,</span> <span class="ss">\amp</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">]);</span>
+        <span class="k">if</span><span class="p">(</span><span class="nx">next</span><span class="p">.</span><span class="nx">notNil</span><span class="p">)</span> <span class="p">{</span> <span class="p">((</span><span class="nx">next</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="nx">note</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="mi">2</span><span class="p">).</span><span class="nb">wait</span> <span class="p">};</span>
+    <span class="p">}</span>
+<span class="p">};</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>7.</strong> <code class="docutils literal notranslate"><span class="pre">CMD</span> <span class="pre">+</span> <span class="pre">.</span></code> does not only stop all sounds, it also removes every <code class="docutils literal notranslate"><span class="pre">MIDIdef</span></code>.
+Make it permanent if it should survive.
+Later you can remove it with <code class="docutils literal notranslate"><span class="pre">free</span></code>.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nc">MIDIdef</span><span class="p">(</span><span class="ss">\on</span><span class="p">).</span><span class="nx">permanent_</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
+<span class="nc">MIDIdef</span><span class="p">(</span><span class="ss">\on</span><span class="p">).</span><span class="nx">free</span><span class="p">;</span>
+</pre></div>
+</div>
+</div>
 </section>
 </section>
 
@@ -743,6 +891,7 @@ The limits are our imagination.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#playing-a-non-sustaining-synth">Playing a Non-Sustaining Synth</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#playing-sustainable-synth">Playing Sustainable Synth</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beyond-playing-synths">Beyond Playing Synths</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
   </nav></div>
 

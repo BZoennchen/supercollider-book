@@ -1,3 +1,4 @@
+(sec-abstract-physical)=
 # Abstract and Physical Synthesis
 
 Before we dive into the topic of sound design via sound synthesis it is worth mentioning that there are two distinct methods for sound synthesis:

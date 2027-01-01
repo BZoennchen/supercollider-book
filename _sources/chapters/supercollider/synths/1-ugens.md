@@ -7,7 +7,7 @@ They are used for generating and processing signals on the SuperCollider synthes
 
 ## Definition
 
-A unit generator is a component for the synthesis server, defined in a plug-in, which can receive a number of floating-point inputs (audio- or control-rate signal or constant values) and produce a number of floating-point outputs, as well as *side effects* such as writing to the post window, accessing a buffer, or sending a message over the network.
+A unit generator is a component for the synthesis server, defined in a plug-in, which can receive a number of floating-point inputs (audio- or control-rate signal or constant values) and produce a number of floating-point outputs, as well as *side effects* such as writing to the post window, accessing a {term}`buffer <Buffer>`, or sending a message over the network.
 
 ```isc
 (
@@ -64,6 +64,7 @@ Any sound produced by *scsynth* is the result of a *unit generator*, and *unit g
 Therefore, a *unit generator* is realized by a combination of ``C++`` and ``sclang`` code.
 Because unit generators are executed by efficient compiled ``c++`` code, they are highly efficient.
 
+(sec-rates)=
 ## Sample Rates
 
 [UGens](https://doc.sccode.org/Classes/UGen.html) are used to analyse, synthesize, and process signals at audio ``ar``, control ``kr`` or initialization only ``ir`` rate.
@@ -72,7 +73,7 @@ This is reflected in the code since it is rather easy to spot a unit generator i
 We just have to look for the message ``.ar`` or ``.kr``.
 
 A unit generator runs at a specific rate, i.e. the rate it can spit out or process floating point numbers.
-If your machine runs at 44100 Hz sample rate, a ``SinOsc.ar`` will generate 44100 samples per second.
+If your machine runs at 44100 Hz {term}`sample rate <Sample rate>`, a ``SinOsc.ar`` will generate 44100 samples per second.
 Using ``kr`` will generate only 44100 / 64 $\approx$ 689 samples per second.
 
 ```{admonition} Usage of Control Rate
@@ -98,13 +99,13 @@ They can be categorized into:
 
 + sources (periodic, aperiodic)
 + filters (low pass, high pass, ...)
-+ distortion (tanh, clipping, ...)
++ distortion (tanh, {term}`clipping <Clipping>`, ...)
 + panning 
 + reverbs 
 + delays
 + buffers
 + [granular synthesis](sec-granular)
-+ control (envelopes, trigger, counters, gates, lags, decays)
++ control (envelopes, {term}`trigger <Trigger>`, counters, gates, lags, decays)
 + spectral
 
 Instead of discussing these different [UGens](https://doc.sccode.org/Classes/UGen.html) by listing them all at one place, I try to explain them under practical motivation.
@@ -159,3 +160,83 @@ Blip.ar(freq: 600, numharm: 5, mul: 0.1)
 
 By multichannel expansion one can create a large number of unit generators which in turn generate a rich sound by a few lines of code.
 
+## Exercises
+
+Boot the server before you begin, and keep the volume low.
+
+1. How many unit generators does this graph have? Draw it on paper, and mark the source. Then compare your drawing with what ``dumpUGens`` posts.
+
+   ```isc
+   (
+   SynthDef(\graph, {
+       var sig = LPF.ar(Saw.ar(110), 500);
+       Out.ar(0, sig * 0.2);
+   }).dumpUGens;
+   )
+   ```
+
+2. Which numbers does the inner ``SinOsc`` post? Guess the smallest and the largest one before you listen. Then change the code so that the tone moves between 200 and 1000 Hz.
+
+   ```isc
+   { SinOsc.ar(SinOsc.kr(0.5, mul: 100, add: 500).poll) * 0.1 }.play;
+   ```
+
+3. Would you use ``ar`` or ``kr`` for these signals: a tone with 440 Hz, a vibrato with 6 Hz, an envelope that lasts 3 seconds, and white noise?
+4. How many sine waves does each line create?
+
+   ```isc
+   SinOsc.ar([200, 201, 202])
+   SinOsc.ar([200, 300], 0, [0.1, 0.2, 0.3])
+   SinOsc.ar(200)!4
+   ```
+
+5. Play the following code. It creates 16 unit generators, but you hear only two of them. Why? Repair it with ``Splay.ar(...)``, which spreads all channels of an array between your two loudspeakers.
+
+   ```isc
+   { Blip.ar({rrand(200.0, 300.0)}!16, 8, 0.1) }.play;
+   ```
+
+6. Build a warm drone: many saw waves close to 55 Hz, a low-pass filter, and a slow LFO that moves the cutoff frequency.
+
+````{admonition} Solutions
+:class: dropdown
+**1.** There are four. ``Saw`` is the source, because no signal flows into it. ``LPF`` filters it, the multiplication is a unit generator as well, and ``Out`` sends the result to the loudspeaker.
+
+```isc
+[ 0_Saw, audio, [ 110 ] ]
+[ 1_LPF, audio, [ 0_Saw, 500 ] ]
+[ 2_*, audio, [ 1_LPF, 0.2 ] ]
+[ 3_Out, audio, [ 0, 2_* ] ]
+```
+
+**2.** A sine wave moves between -1 and 1. It is first multiplied by 100 and then 500 is added, so the numbers lie between 400 and 600. For 200 to 1000 we need the middle 600 and the distance 400, or we let ``range`` do the work:
+
+```isc
+{ SinOsc.ar(SinOsc.kr(0.5, mul: 400, add: 600)) * 0.1 }.play;
+{ SinOsc.ar(SinOsc.kr(0.5).range(200, 1000)) * 0.1 }.play;
+```
+
+**3.** The tone and the noise are sound, so they need ``ar``. The vibrato and the envelope change slowly, so ``kr`` is enough. Only if an envelope has a very short attack, ``ar`` is the better choice.
+
+**4.** The first line creates three. The second line also creates three, because the longest array decides, and the frequencies start again with 200. The last line returns an array with four channels, but here ``!4`` copies *one* sine wave. It only looks like four. With ``{SinOsc.ar(200)}!4`` you would get four unit generators.
+
+**5.** Each element of the array is sent to its own output. Your loudspeakers play the first two, and the other 14 channels are lost.
+
+```isc
+{ Splay.ar(Blip.ar({rrand(200.0, 300.0)}!16, 8, 0.1)) }.play;
+```
+
+**6.** This is only one of many possible drones. Change the numbers until you like it.
+
+```isc
+(
+{
+    var freqs, sig, cutoff;
+    freqs = {55 * rrand(-0.15, 0.15).midiratio}!12;
+    cutoff = SinOsc.kr(0.1).range(150, 900);
+    sig = LPF.ar(Saw.ar(freqs), cutoff);
+    Splay.ar(sig) * 0.4;
+}.play;
+)
+```
+````

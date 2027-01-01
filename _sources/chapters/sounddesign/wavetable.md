@@ -194,6 +194,7 @@ ipd.Audio(audio_path)
 
 It's crucial that the buffers we employ for interpolation are aligned in sequential order.
 
+(sec-waveshaping)=
 ## Waveshaping
 
 A waveshaper is an audio effect that changes an audio signal by mapping an input signal to the output signal by applying a fixed or variable mathematical function, called the shaping function or transfer function, to the input signal.

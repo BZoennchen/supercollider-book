@@ -237,6 +237,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -498,7 +499,9 @@ document.write(`
   </button>
 `);
 </script>
-
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
 </div></div>
       
     </div>
@@ -514,6 +517,14 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -644,6 +655,68 @@ We will see how we can replace threading by modeling a composition by a <em>disc
 <span class="p">)</span>
 </pre></div>
 </div>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">nextN</span></code> you get several values of a stream at once, for example <code class="docutils literal notranslate"><span class="pre">Pseq([1,</span> <span class="pre">2,</span> <span class="pre">3]).asStream.nextN(3);</span></code>.</p>
+<ol class="arabic">
+<li><p>Write down the values of this stream before you run the code:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nc">Pseq</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="mi">2</span><span class="p">),</span> <span class="mi">4</span><span class="p">]).</span><span class="nb">asStream</span><span class="p">.</span><span class="nx">nextN</span><span class="p">(</span><span class="mi">7</span><span class="p">);</span>
+</pre></div>
+</div>
+</li>
+<li><p>Evaluate the first line, and then the others one after another. What do they return, and what does this tell you about patterns and streams?</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">p</span> <span class="o">=</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]);</span> <span class="nx">q</span> <span class="o">=</span> <span class="nx">p</span><span class="p">.</span><span class="nb">asStream</span><span class="p">;</span> <span class="nx">r</span> <span class="o">=</span> <span class="nx">p</span><span class="p">.</span><span class="nb">asStream</span><span class="p">;</span>
+<span class="nx">q</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>
+<span class="nx">q</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>
+<span class="nx">r</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>
+<span class="nx">p</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Write a pattern that plays the midi notes 60, 62, and 64, followed by a random note out of 65, 67, and 69. It should do this four times. How many values does the stream have?</p></li>
+<li><p>Take the melody <code class="docutils literal notranslate"><span class="pre">Pseq([60,</span> <span class="pre">62,</span> <span class="pre">64,</span> <span class="pre">65])</span></code>. Move all notes one octave up. Then move only every second note one octave up.</p></li>
+<li><p>The example with the synth <code class="docutils literal notranslate"><span class="pre">\beep</span></code> waits 0.25 seconds after each note. Change it, so that the time between the notes comes from a second pattern. Invent your own melodies, too.</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> The inner pattern is played completely before the outer one goes on. After the last value, the stream returns <code class="docutils literal notranslate"><span class="pre">nil</span></code>.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">[</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="kc">nil</span> <span class="p">]</span>
+</pre></div>
+</div>
+<p><strong>2.</strong> They return <code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">2</span></code>, <code class="docutils literal notranslate"><span class="pre">1</span></code>, and the pattern <code class="docutils literal notranslate"><span class="pre">p</span></code> itself. Each stream remembers its own position. The pattern has no position: it is only the description, like a score that two musicians read at their own speed.</p>
+<p><strong>3.</strong> There are 16 values, and each fourth value is random.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">p</span> <span class="o">=</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mi">60</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="nc">Prand</span><span class="p">([</span><span class="mi">65</span><span class="p">,</span> <span class="mi">67</span><span class="p">,</span> <span class="mi">69</span><span class="p">])],</span> <span class="mi">4</span><span class="p">);</span>
+<span class="nx">p</span><span class="p">.</span><span class="nb">asStream</span><span class="p">.</span><span class="nx">nextN</span><span class="p">(</span><span class="mi">16</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>4.</strong> We can add a number, but also another pattern. The result ends with the shorter one.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">p</span> <span class="o">=</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mi">60</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">65</span><span class="p">]);</span>
+<span class="p">(</span><span class="nx">p</span> <span class="o">+</span> <span class="mi">12</span><span class="p">).</span><span class="nb">asStream</span><span class="p">.</span><span class="nx">nextN</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span>                  <span class="c1">// [ 72, 74, 76, 77 ]</span>
+<span class="p">(</span><span class="nx">p</span> <span class="o">+</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span> <span class="kc">inf</span><span class="p">)).</span><span class="nb">asStream</span><span class="p">.</span><span class="nx">nextN</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span>  <span class="c1">// [ 60, 74, 64, 77 ]</span>
+</pre></div>
+</div>
+<p><strong>5.</strong> The second stream delivers the waiting times. The <code class="docutils literal notranslate"><span class="pre">\beep</span></code> of the section has to be defined.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="kd">var</span> <span class="nx">mel1</span> <span class="o">=</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mi">60</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">65</span><span class="p">]);</span>
+<span class="kd">var</span> <span class="nx">mel2</span> <span class="o">=</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mi">67</span><span class="p">,</span> <span class="mi">65</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">70</span><span class="p">]);</span>
+<span class="kd">var</span> <span class="nx">notes</span> <span class="o">=</span> <span class="nc">Prand</span><span class="p">([</span><span class="nx">mel1</span><span class="p">,</span> <span class="nx">mel2</span><span class="p">],</span> <span class="kc">inf</span><span class="p">).</span><span class="nx">midicps</span><span class="p">.</span><span class="nb">asStream</span><span class="p">;</span>
+<span class="kd">var</span> <span class="nx">times</span> <span class="o">=</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.125</span><span class="p">,</span> <span class="mf">0.375</span><span class="p">],</span> <span class="kc">inf</span><span class="p">).</span><span class="nb">asStream</span><span class="p">;</span>
+
+<span class="nx">t</span> <span class="o">=</span> <span class="nc">Task</span><span class="p">({</span>
+    <span class="k">loop</span><span class="p">{</span>
+        <span class="nc">Synth</span><span class="p">(</span><span class="ss">\beep</span><span class="p">,</span> <span class="p">[</span><span class="ss">\freq</span><span class="p">,</span> <span class="nx">notes</span><span class="p">.</span><span class="nx">next</span><span class="p">]);</span>
+        <span class="nx">times</span><span class="p">.</span><span class="nx">next</span><span class="p">.</span><span class="nb">wait</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">});</span>
+<span class="nx">t</span><span class="p">.</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+
+<span class="nx">t</span><span class="p">.</span><span class="nx">stop</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>The melodies have three or four notes, the rhythm has five. So they meet differently each time.</p>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -704,6 +777,20 @@ We will see how we can replace threading by modeling a composition by a <em>disc
             </div>
             
             
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

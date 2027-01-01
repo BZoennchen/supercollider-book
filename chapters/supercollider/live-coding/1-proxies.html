@@ -237,6 +237,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -524,6 +525,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definition-classes">Definition Classes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#environments">Environments</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lower-level-proxies">Lower Level Proxies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
             </nav>
         </div>
@@ -599,6 +601,57 @@ As a consequence</p>
 <h2>Lower Level Proxies<a class="headerlink" href="#lower-level-proxies" title="Permalink to this headline">#</a></h2>
 <p>We can also create our own low-level proxy object using <a class="reference external" href="https://doc.sccode.org/Classes/TaskProxy.html">TaskProxy</a>, <a class="reference external" href="https://doc.sccode.org/Classes/PatternProxy.html">PatternProxy</a> or <a class="reference external" href="https://doc.sccode.org/Classes/NodeProxy.html">NodeProxy</a> respectively.</p>
 </section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<p>These exercises are about the idea of a placeholder, so they need only a little code.</p>
+<ol class="arabic">
+<li><p>Evaluate <code class="docutils literal notranslate"><span class="pre">Pdef(\bass).play;</span></code> before you have defined <code class="docutils literal notranslate"><span class="pre">\bass</span></code>.
+Do you get an error?
+Then give <code class="docutils literal notranslate"><span class="pre">\bass</span></code> a melody while it is already playing, and change the melody once more.</p></li>
+<li><p>Write <code class="docutils literal notranslate"><span class="pre">~tempo</span> <span class="pre">=</span> <span class="pre">120</span></code> without the tilde, and read the value again without the tilde.
+Hint: the counterpart of <code class="docutils literal notranslate"><span class="pre">put</span></code> is called <code class="docutils literal notranslate"><span class="pre">at</span></code>.</p></li>
+<li><p>Evaluate the following lines one after another.
+What does the post window show for <code class="docutils literal notranslate"><span class="pre">~a</span></code> each time, and why?</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="o">~</span><span class="nx">a</span> <span class="o">=</span> <span class="mi">4</span><span class="p">;</span>
+<span class="o">~</span><span class="nx">a</span><span class="p">;</span>
+<span class="nx">p</span> <span class="o">=</span> <span class="nc">ProxySpace</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">s</span><span class="p">);</span>
+<span class="o">~</span><span class="nx">a</span><span class="p">;</span>
+<span class="nx">p</span><span class="p">.</span><span class="nx">pop</span><span class="p">;</span>
+<span class="o">~</span><span class="nx">a</span><span class="p">;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Which proxy would you choose for each of these jobs: a melody made with <code class="docutils literal notranslate"><span class="pre">Pbind</span></code>, a drone that never ends, and a loop that decides with <code class="docutils literal notranslate"><span class="pre">if</span></code> what comes next?
+Which of the three run on the client, and which on the server?</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> There is no error, and you hear nothing.
+The placeholder is playing already, but it is still empty.
+Once you define it, the melody starts on the next beat.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nc">Pdef</span><span class="p">(</span><span class="ss">\bass</span><span class="p">).</span><span class="nx">play</span><span class="p">;</span>
+
+<span class="nc">Pdef</span><span class="p">(</span><span class="ss">\bass</span><span class="p">,</span> <span class="nc">Pbind</span><span class="p">(</span><span class="ss">\octave</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="ss">\degree</span><span class="p">,</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span><span class="p">],</span> <span class="kc">inf</span><span class="p">),</span> <span class="ss">\dur</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">));</span>
+
+<span class="nc">Pdef</span><span class="p">(</span><span class="ss">\bass</span><span class="p">,</span> <span class="nc">Pbind</span><span class="p">(</span><span class="ss">\octave</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="ss">\degree</span><span class="p">,</span> <span class="nc">Pseq</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="kc">inf</span><span class="p">),</span> <span class="ss">\dur</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">));</span>
+
+<span class="nc">Pdef</span><span class="p">(</span><span class="ss">\bass</span><span class="p">).</span><span class="nx">stop</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>2.</strong> The tilde is only a short way to write to and read from the current environment.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="kc">currentEnvironment</span><span class="p">.</span><span class="nx">put</span><span class="p">(</span><span class="ss">\tempo</span><span class="p">,</span> <span class="mi">120</span><span class="p">);</span>
+<span class="kc">currentEnvironment</span><span class="p">.</span><span class="nx">at</span><span class="p">(</span><span class="ss">\tempo</span><span class="p">);</span> <span class="c1">// 120</span>
+</pre></div>
+</div>
+<p><strong>3.</strong> First you see <code class="docutils literal notranslate"><span class="pre">4</span></code>.
+Then you see a <code class="docutils literal notranslate"><span class="pre">NodeProxy</span></code>: the proxy space is a new environment, so <code class="docutils literal notranslate"><span class="pre">~a</span></code> is a new, empty placeholder for the server.
+After <code class="docutils literal notranslate"><span class="pre">p.pop</span></code> the old environment is back, and with it the <code class="docutils literal notranslate"><span class="pre">4</span></code>.
+It was never lost.</p>
+<p><strong>4.</strong> For the melody take <code class="docutils literal notranslate"><span class="pre">Pdef</span></code>, for the drone <code class="docutils literal notranslate"><span class="pre">Ndef</span></code> or a proxy space, and for the loop <code class="docutils literal notranslate"><span class="pre">Tdef</span></code>.
+<code class="docutils literal notranslate"><span class="pre">Pdef</span></code> and <code class="docutils literal notranslate"><span class="pre">Tdef</span></code> run on the client and tell the server what to play.
+<code class="docutils literal notranslate"><span class="pre">Ndef</span></code> runs on the server.</p>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -671,6 +724,7 @@ As a consequence</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definition-classes">Definition Classes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#environments">Environments</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lower-level-proxies">Lower Level Proxies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
   </nav></div>
 

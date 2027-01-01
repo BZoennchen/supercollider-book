@@ -435,3 +435,90 @@ Pflatten(n: 1, pattern: Pseq([[[[1,2,3], [1,3,4]]], [1,1,1]], inf)).asStream.nex
 + [Pavaroh](https://doc.sccode.org/Classes/Pavaroh.html)
 + [Prorate](https://doc.sccode.org/Classes/Prorate.html)
 + [Pdiff](https://doc.sccode.org/Classes/Pdiff.html)
+
+## Exercises
+
+You will often find more than one solution. That is normal: with patterns, many ways lead to the same music.
+
+1. Which pattern creates which list? Write a pattern for each line, without typing all the numbers.
+
+   ```isc
+   [ 1, 3, 5, 7 ]
+   [ 1, 2, 4, 8 ]
+   [ 1, 1, 2, 2, 3, 3 ]
+   [ 1, 2, 3, 2, 3, 4, 3, 4, 5 ]
+   ```
+
+2. Play the degrees 0, 2, 4, and 7 in a random order, first with ``Prand``, then with ``Pxrand``, and then with ``Pshuf``. Can you hear the difference? Which one sounds most like a melody?
+3. Compare two random melodies with degrees between 0 and 14: one with ``Pwhite``, one with ``Pbrown`` and a step of 2. Which one could you sing?
+4. Write down the first nine values of this pattern before you run the code. Then use it as ``\degree`` of an arpeggio.
+
+   ```isc
+   Place([0, [2, 3], [4, 5, 7]], inf).asStream.nextN(9);
+   ```
+
+5. Create a hi-hat that plays steps of 0.25 beats most of the time, but sometimes divides a step into 2 or 4 fast hits. Use the ``\snare`` from the section [Event Player](sec-event-player), and make it short and bright with a high ``\lcutoff``.
+6. A ball falls on the floor and bounces faster and faster, until it lies still. Play this with the durations of a single pattern. The sound should also become softer.
+
+````{admonition} Solutions
+:class: dropdown
+**1.** Always check your result with ``asStream.all``.
+
+```isc
+Pseries(1, 2, 4).asStream.all;
+Pgeom(1, 2, 4).asStream.all;
+Pdup(2, Pseq([1, 2, 3])).asStream.all;
+Pslide([1, 2, 3, 4, 5], repeats: 3, len: 3, step: 1).asStream.all;
+```
+
+**2.** ``Prand`` sometimes repeats a note, and ``Pxrand`` never does. ``Pshuf`` chooses one order and keeps it. Our ears recognize the repetition, and so it becomes a melody.
+
+```isc
+Pbind(\degree, Prand([0, 2, 4, 7], 24), \dur, 0.2).play;
+Pbind(\degree, Pxrand([0, 2, 4, 7], 24), \dur, 0.2).play;
+Pbind(\degree, Pshuf([0, 2, 4, 7], 6), \dur, 0.2).play;
+```
+
+**3.** ``Pbrown`` moves in small steps, like most melodies that people sing. ``Pwhite`` jumps wildly.
+
+```isc
+Pbind(\degree, Pwhite(0, 14, 32), \dur, 0.2).play;
+Pbind(\degree, Pbrown(0, 14, 2, 32), \dur, 0.2).play;
+```
+
+**4.** The first value is always the same, the second one changes between two values, and the third one between three. So the pattern repeats itself only after 18 notes.
+
+```isc
+// [ 0, 2, 4, 0, 3, 5, 0, 2, 7 ]
+Pbind(\degree, Place([0, [2, 3], [4, 5, 7]], inf), \dur, 0.15).play;
+```
+
+**5.** ``Pwrand`` decides into how many parts a step is divided. The whole step always keeps its length, so the hi-hat stays in time.
+
+```isc
+(
+Pbind(
+    \instrument, \snare,
+    \dur, Psubdivide(
+        n: Pwrand([1, 2, 4], [0.7, 0.2, 0.1], inf),
+        pattern: 0.25),
+    \lcutoff, 12000,
+    \hcutoff, 16000,
+    \amp, 0.3
+).play;
+)
+```
+
+**6.** Each bounce takes 85 percent of the time of the one before. ``Pkey`` makes the short ones softer.
+
+```isc
+(
+Pbind(
+    \midinote, 48,
+    \dur, Pgeom(0.7, 0.85, 20),
+    \legato, 0.3,
+    \amp, Pkey(\dur) * 0.4
+).play;
+)
+```
+````

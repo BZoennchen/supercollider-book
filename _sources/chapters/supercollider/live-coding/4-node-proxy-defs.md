@@ -1,4 +1,5 @@
 (node-proxy-definitions)=
+(sec-node-proxy-defs)=
 # Node Proxy Definition
 
 [Ndef](https://doc.sccode.org/Classes/Ndef.html) is a node proxy definition.
@@ -143,16 +144,16 @@ Ndef(\out) <<>.cutofffreq Ndef(\randcutoff);
 
 (
 SynthDef(\beep, {
-    arg freq = 440, bus = 0, gate=1, amp=0.3;
+    arg freq = 440, out = 0, gate=1, amp=0.3;
     var env, sig;
     env = EnvGen.ar(Env(times: [0.01, 0.1], curve: [5, -5]), gate: gate, doneAction: Done.freeSelf);
     sig = SinOsc.ar(freq!2) * env * amp;
-    Out.ar(bus, sig);
+    Out.ar(out, sig);
 }).add;
 )
 
-Ndef(\test_beep, Synth(\beep));
 Ndef(\test_beep, \beep);
+Ndef(\test_beep).play;
 
 (
 Ndef(\test_beep, 
@@ -163,3 +164,86 @@ Ndef(\test_beep,
         \legato, 0.02));
 )
 ```
+
+## Exercises
+
+1. Translate these lines from a proxy space to ``Ndef``:
+
+   ```isc
+   ~noise.fadeTime = 3;
+   ~noise[0] = {PinkNoise.ar(0.3 ! 2)};
+   ~noise[10] = \filter -> {arg in; RLPF.ar(in, \cutoff.kr(800), 0.2)};
+   ~noise.play;
+   ```
+2. Build a pad with the three arguments ``\freq``, ``\cutoff`` and ``\amp``.
+   Give each of them a useful range and play it with the sliders of the GUI.
+   Hint: with ``[100, 8000, \exp]`` a slider moves in equal steps of pitch instead of hertz.
+3. Let a slow sine wave control the cutoff of your pad.
+   Then replace the sine wave by random values without touching the pad.
+4. An ``Ndef`` can listen to itself.
+   Build an echo in which the output comes back a little later and a little quieter, again and again.
+   Why must the factor be smaller than 1?
+5. Fade out everything that you have defined with ``Ndef``, with a single line.
+
+````{admonition} Solutions
+:class: dropdown
+
+**1.** The slot number stands directly behind ``Ndef(\noise)``.
+
+```isc
+Ndef(\noise).fadeTime = 3;
+Ndef(\noise)[0] = {PinkNoise.ar(0.3 ! 2)};
+Ndef(\noise)[10] = \filter -> {arg in; RLPF.ar(in, \cutoff.kr(800), 0.2)};
+Ndef(\noise).play;
+
+Ndef(\noise).clear(3);
+```
+
+**2.** Set the ranges first, because the GUI looks them up when it opens.
+
+```isc
+(
+Spec.add(\freq, [40, 1000, \exp]);
+Spec.add(\cutoff, [100, 8000, \exp]);
+Spec.add(\amp, [0, 0.5]);
+)
+
+(
+Ndef(\pad, {
+    var sig = Saw.ar(\freq.kr(110) * [1, 1.005, 0.5]).sum / 3;
+    RLPF.ar(sig, \cutoff.kr(900), 0.3) * \amp.kr(0.3) ! 2
+}).play;
+)
+
+Ndef(\pad).gui;
+```
+
+**3.** The pad only knows that its cutoff comes from ``Ndef(\move)``.
+It doesn't matter what is inside.
+
+```isc
+Ndef(\move, {SinOsc.kr(0.2).range(300, 3000)});
+Ndef(\pad) <<>.cutoff Ndef(\move);
+
+Ndef(\move, {LFNoise0.kr(6).range(300, 3000)});
+```
+
+**4.** ``Ndef(\echo).ar`` inside the definition is the sound that the proxy made a moment ago.
+With 0.7, each echo is a bit quieter than the one before.
+With a factor above 1, each echo would be louder than the one before, and the sound would grow without end.
+
+```isc
+(
+Ndef(\echo, {
+    var ping = SinOsc.ar(660) * Decay.kr(Impulse.kr(0.25), 0.1) * 0.3;
+    ping + DelayN.ar(Ndef(\echo).ar * 0.7, 0.4, 0.4)
+}).play;
+)
+```
+
+**5.** ``Ndef`` keeps all its proxies in one proxy space, so it can clear them together.
+
+```isc
+Ndef.clear(4);
+```
+````

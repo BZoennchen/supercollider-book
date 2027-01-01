@@ -237,6 +237,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -525,6 +526,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#workflow">Workflow</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#server-vs-client">Server vs Client</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#named-controls">Named Controls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
             </nav>
         </div>
@@ -631,7 +633,7 @@ Then we create an <a class="reference internal" href="envelopes.html#sec-envelop
 The envelope controls the amplitude of our sine wave over time.
 It goes from 0 to 1 to 0 within 0.41 seconds.
 We use <a class="reference internal" href="1-ugens.html#sec-mce"><span class="std std-ref">multichannel expension</span></a> to duplicate the signal.
-Finally, we send the audio signal <code class="docutils literal notranslate"><span class="pre">sig</span></code> to the output bus at channel <code class="docutils literal notranslate"><span class="pre">0</span></code>.
+Finally, we send the audio signal <code class="docutils literal notranslate"><span class="pre">sig</span></code> to the output <a class="reference internal" href="../../misc/terms.html#term-Bus"><span class="xref std std-term">bus</span></a> at channel <code class="docutils literal notranslate"><span class="pre">0</span></code>.
 Note that <code class="docutils literal notranslate"><span class="pre">Out</span></code> will automatically put the second signal to the second output bus, i.e. <code class="docutils literal notranslate"><span class="pre">sig[1]</span></code>.</p>
 <p>In the last executable line, the server <strong>scsynth</strong> executes a <code class="docutils literal notranslate"><span class="pre">Synth</span></code> defined by a <a class="reference external" href="https://doc.sccode.org/Classes/SynthDef.html">SynthDef</a> identified by its name <code class="docutils literal notranslate"><span class="pre">\sine_beep</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;sine_beep&quot;</span></code>.
 After 0.41 seconds, our envelope ends, and garbage collection is triggered.
@@ -785,6 +787,99 @@ Pressing “play” initializes all required ingredients. Pressing “send” wi
 </figcaption>
 </figure>
 </section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<p>Exercises 1 and 2 use <code class="docutils literal notranslate"><span class="pre">\sine_beep</span></code> from the beginning of this page.</p>
+<ol class="arabic">
+<li><p>Play a chord with <code class="docutils literal notranslate"><span class="pre">\sine_beep</span></code>: three synths at the same time with the midi notes 60, 64, and 67. Choose an amplitude such that the sum does not get too loud.</p></li>
+<li><p>Copy <code class="docutils literal notranslate"><span class="pre">\sine_beep</span></code>, call it <code class="docutils literal notranslate"><span class="pre">\sine_leak</span></code>, and remove the <code class="docutils literal notranslate"><span class="pre">doneAction</span></code>. Then play it ten times and watch the number of synths at the bottom of the IDE. What happens, and why is it a problem even if you hear nothing?</p></li>
+<li><p>The following block should define an instrument and play it at once. When you evaluate it for the first time, you will most likely get the error <code class="docutils literal notranslate"><span class="pre">SynthDef</span> <span class="pre">not</span> <span class="pre">found</span></code>. When you evaluate it again, it works. Why?</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\ping</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">env</span> <span class="o">=</span> <span class="nc">Env</span><span class="p">.</span><span class="nx">perc</span><span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="mi">1</span><span class="p">).</span><span class="k">ar</span><span class="p">(</span><span class="na">doneAction:</span> <span class="nc">Done</span><span class="p">.</span><span class="nx">freeSelf</span><span class="p">);</span>
+    <span class="nc">Out</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">880</span><span class="p">)</span> <span class="o">*</span> <span class="nx">env</span> <span class="o">*</span> <span class="mf">0.2</span><span class="o">!</span><span class="mi">2</span><span class="p">);</span>
+<span class="p">}).</span><span class="nx">add</span><span class="p">;</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\ping</span><span class="p">);</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>Design your own instrument <code class="docutils literal notranslate"><span class="pre">\bell</span></code> with the arguments <code class="docutils literal notranslate"><span class="pre">freq</span></code>, <code class="docutils literal notranslate"><span class="pre">amp</span></code>, and <code class="docutils literal notranslate"><span class="pre">rel</span></code> for the length. It should consist of at least two sine waves with different frequencies. Play a low, long note and a high, short one.</p></li>
+<li><p>Write an instrument <code class="docutils literal notranslate"><span class="pre">\drop</span></code> that sounds a little different each time it is played: another pitch and another length. You are not allowed to give it any arguments. Then replace your random unit generators by <code class="docutils literal notranslate"><span class="pre">rrand</span></code>. What changes?</p></li>
+<li><p>Write an instrument <code class="docutils literal notranslate"><span class="pre">\hum</span></code> that never ends by itself. Use the named controls <code class="docutils literal notranslate"><span class="pre">\freq</span></code> and <code class="docutils literal notranslate"><span class="pre">\cutoff</span></code>, and change both while it sounds. Can you make the pitch glide slowly to its new value?</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> Each synth is a process of its own, so we can start as many as we like.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="p">[</span><span class="mi">60</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">67</span><span class="p">].</span><span class="k">do</span> <span class="p">{</span> <span class="o">|</span><span class="nx">note</span><span class="o">|</span>
+    <span class="nc">Synth</span><span class="p">(</span><span class="ss">\sine_beep</span><span class="p">,</span> <span class="p">[</span><span class="na">freq:</span> <span class="nx">note</span><span class="p">.</span><span class="nx">midicps</span><span class="p">,</span> <span class="na">amp:</span> <span class="mf">0.15</span><span class="p">]);</span>
+<span class="p">};</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>2.</strong> The number grows with each note and never shrinks. The envelope is at 0, so the synths are silent, but the server still calculates all of them. After some hundreds or thousands of notes, the sound begins to crackle. Press <code class="docutils literal notranslate"><span class="pre">CMD</span></code> + <code class="docutils literal notranslate"><span class="pre">.</span></code> to remove them.</p>
+<p><strong>3.</strong> <code class="docutils literal notranslate"><span class="pre">add</span></code> sends the definition to the server, but <code class="docutils literal notranslate"><span class="pre">sclang</span></code> does not wait until it has arrived. So <code class="docutils literal notranslate"><span class="pre">Synth(\ping)</span></code> comes too early. The second time, the definition of the first time is already there.
+The simplest solution is to evaluate the two steps separately. You can also tell <code class="docutils literal notranslate"><span class="pre">sclang</span></code> to wait:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="k">fork</span> <span class="p">{</span>
+    <span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\ping</span><span class="p">,</span> <span class="p">{</span>
+        <span class="kd">var</span> <span class="nx">env</span> <span class="o">=</span> <span class="nc">Env</span><span class="p">.</span><span class="nx">perc</span><span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="mi">1</span><span class="p">).</span><span class="k">ar</span><span class="p">(</span><span class="na">doneAction:</span> <span class="nc">Done</span><span class="p">.</span><span class="nx">freeSelf</span><span class="p">);</span>
+        <span class="nc">Out</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">880</span><span class="p">)</span> <span class="o">*</span> <span class="nx">env</span> <span class="o">*</span> <span class="mf">0.2</span><span class="o">!</span><span class="mi">2</span><span class="p">);</span>
+    <span class="p">}).</span><span class="nx">add</span><span class="p">;</span>
+    <span class="nx">s</span><span class="p">.</span><span class="nx">sync</span><span class="p">;</span>         <span class="c1">// wait for the server</span>
+    <span class="nc">Synth</span><span class="p">(</span><span class="ss">\ping</span><span class="p">);</span>
+<span class="p">};</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Be careful when you change the definition in the first version: without waiting, you might hear the <em>old</em> sound.</p>
+<p><strong>4.</strong> The factors are no whole numbers, and that makes it sound like metal. The higher sine waves are softer.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\bell</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">arg</span> <span class="nx">freq</span> <span class="o">=</span> <span class="mi">440</span><span class="p">,</span> <span class="nx">amp</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">,</span> <span class="nx">rel</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">sig</span><span class="p">,</span> <span class="nx">env</span><span class="p">;</span>
+    <span class="nx">env</span> <span class="o">=</span> <span class="nc">Env</span><span class="p">.</span><span class="nx">perc</span><span class="p">(</span><span class="mf">0.005</span><span class="p">,</span> <span class="nx">rel</span><span class="p">).</span><span class="k">ar</span><span class="p">(</span><span class="na">doneAction:</span> <span class="nc">Done</span><span class="p">.</span><span class="nx">freeSelf</span><span class="p">);</span>
+    <span class="nx">sig</span> <span class="o">=</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">freq</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">freq</span> <span class="o">*</span> <span class="mf">2.76</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">freq</span> <span class="o">*</span> <span class="mf">5.4</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.25</span><span class="p">);</span>
+    <span class="nc">Out</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nx">sig</span> <span class="o">*</span> <span class="nx">env</span> <span class="o">*</span> <span class="nx">amp</span><span class="o">!</span><span class="mi">2</span><span class="p">);</span>
+<span class="p">}).</span><span class="nx">add</span><span class="p">;</span>
+<span class="p">)</span>
+
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\bell</span><span class="p">,</span> <span class="p">[</span><span class="na">freq:</span> <span class="mi">220</span><span class="p">,</span> <span class="na">rel:</span> <span class="mi">5</span><span class="p">]);</span>
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\bell</span><span class="p">,</span> <span class="p">[</span><span class="na">freq:</span> <span class="mi">880</span><span class="p">,</span> <span class="na">rel:</span> <span class="mf">0.5</span><span class="p">]);</span>
+</pre></div>
+</div>
+<p><strong>5.</strong> <code class="docutils literal notranslate"><span class="pre">Rand</span></code> works on the server and chooses a new number for each synth.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\drop</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">freq</span> <span class="o">=</span> <span class="nc">Rand</span><span class="p">(</span><span class="mi">70</span><span class="p">,</span> <span class="mi">90</span><span class="p">).</span><span class="nx">round</span><span class="p">.</span><span class="nx">midicps</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">env</span> <span class="o">=</span> <span class="nc">Env</span><span class="p">.</span><span class="nx">perc</span><span class="p">(</span><span class="mf">0.005</span><span class="p">,</span> <span class="nc">Rand</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)).</span><span class="k">ar</span><span class="p">(</span><span class="na">doneAction:</span> <span class="nc">Done</span><span class="p">.</span><span class="nx">freeSelf</span><span class="p">);</span>
+    <span class="nc">Out</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nc">SinOsc</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">freq</span><span class="p">)</span> <span class="o">*</span> <span class="nx">env</span> <span class="o">*</span> <span class="mf">0.2</span><span class="o">!</span><span class="mi">2</span><span class="p">);</span>
+<span class="p">}).</span><span class="nx">add</span><span class="p">;</span>
+<span class="p">)</span>
+
+<span class="nc">Synth</span><span class="p">(</span><span class="ss">\drop</span><span class="p">);</span>   <span class="c1">// evaluate this line several times</span>
+</pre></div>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">rrand(70,</span> <span class="pre">90)</span></code> all notes are the same, because <code class="docutils literal notranslate"><span class="pre">sclang</span></code> chooses the number only once, when the definition is created. Another number needs a new definition.</p>
+<p><strong>6.</strong> The second argument of a named control is the lag time in seconds. It makes the pitch glide.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nc">SynthDef</span><span class="p">(</span><span class="ss">\hum</span><span class="p">,</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">sig</span> <span class="o">=</span> <span class="nc">Saw</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="ss">\freq</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">110</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">1.005</span><span class="p">]);</span>
+    <span class="nx">sig</span> <span class="o">=</span> <span class="nc">LPF</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="nx">sig</span><span class="p">,</span> <span class="ss">\cutoff</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">));</span>
+    <span class="nc">Out</span><span class="p">.</span><span class="k">ar</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nx">sig</span> <span class="o">*</span> <span class="mf">0.2</span><span class="p">);</span>
+<span class="p">}).</span><span class="nx">add</span><span class="p">;</span>
+<span class="p">)</span>
+
+<span class="o">~</span><span class="nx">hum</span> <span class="o">=</span> <span class="nc">Synth</span><span class="p">(</span><span class="ss">\hum</span><span class="p">);</span>
+<span class="o">~</span><span class="nx">hum</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="ss">\freq</span><span class="p">,</span> <span class="mi">165</span><span class="p">);</span>
+<span class="o">~</span><span class="nx">hum</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="ss">\cutoff</span><span class="p">,</span> <span class="mi">2000</span><span class="p">);</span>
+<span class="o">~</span><span class="nx">hum</span><span class="p">.</span><span class="nx">free</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>At the end you might hear a click, because <code class="docutils literal notranslate"><span class="pre">free</span></code> stops the sound in the middle of the wave. How to end a sound softly is explained in the section <a class="reference internal" href="envelopes.html#sec-envelopes"><span class="std std-ref">Envelopes</span></a>.</p>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -858,6 +953,7 @@ Pressing “play” initializes all required ingredients. Pressing “send” wi
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#workflow">Workflow</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#server-vs-client">Server vs Client</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#named-controls">Named Controls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
   </nav></div>
 

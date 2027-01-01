@@ -239,6 +239,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Sound Design</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sounddesign/sound.html">What Is Sound?</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sounddesign/math/intro.html">Mathematical Foundation</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/sampling.html">Sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sounddesign/math/complex.html">Complex Numbers</a></li>
@@ -525,6 +526,8 @@ document.write(`
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#receiving-messages">Receiving Messages</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sending-messages">Sending Messages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#machine-learning-in-the-middle">Machine Learning in the Middle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
             </nav>
         </div>
@@ -554,7 +557,7 @@ As long as the instance understands OSC, we can integrate it into our performanc
 </figure>
 <p>You can download the sketch <a class="reference external" href="http://www.doc.gold.ac.uk/~mas01rf/WekinatorDownloads/wekinator_examples/all_source_zips/Simple_MouseXY_2Inputs.zip">here</a>.
 It was created by <a class="reference external" href="https://researchers.arts.ac.uk/1594-rebecca-fiebrink/">Rebecca Fiebrink</a> to use it as an example for her incredible project of Creative Computing, i.e., making machine learning techniques more accessible for artists.
-We will later use her <a class="reference external" href="http://www.wekinator.org/">Wekinator</a> in combination with SuperCollider.</p>
+Her program <a class="reference external" href="http://www.wekinator.org/">Wekinator</a> appears again in section <a class="reference internal" href="#sec-wekinator"><span class="std std-ref">Machine Learning in the Middle</span></a>.</p>
 <p>We can see that messages are sent to <code class="docutils literal notranslate"><span class="pre">/wek/inputs</span></code> and port <code class="docutils literal notranslate"><span class="pre">6448</span></code>.
 If we do not specify a port, SuperCollider listens at</p>
 <div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nc">NetAddr</span><span class="p">.</span><span class="nx">langPort</span><span class="p">;</span> <span class="c1">// default is 57120</span>
@@ -624,7 +627,7 @@ Let’s send a message from the client to the client.</p>
 <span class="p">)</span>
 
 <span class="o">~</span><span class="nx">me</span> <span class="o">=</span> <span class="nc">NetAddr</span><span class="p">(</span><span class="s2">&quot;localhost&quot;</span><span class="p">,</span> <span class="nc">NetAddr</span><span class="p">.</span><span class="nx">langPort</span><span class="p">);</span>
-<span class="o">~</span><span class="nx">me</span><span class="p">.</span><span class="nx">sendMsg</span><span class="p">(</span><span class="s1">&#39;\self&#39;</span><span class="p">,</span> <span class="mi">42</span><span class="p">);</span>
+<span class="o">~</span><span class="nx">me</span><span class="p">.</span><span class="nx">sendMsg</span><span class="p">(</span><span class="s1">&#39;/self&#39;</span><span class="p">,</span> <span class="mi">42</span><span class="p">);</span>
 </pre></div>
 </div>
 <p>After executing this code you should see the sent message</p>
@@ -654,6 +657,146 @@ Again, we are listening via <a class="reference external" href="https://doc.scco
 </pre></div>
 </div>
 <p>Note that the fourth value in the array is the actual amplitude.</p>
+</section>
+<section id="machine-learning-in-the-middle">
+<span id="sec-wekinator"></span><h2>Machine Learning in the Middle<a class="headerlink" href="#machine-learning-in-the-middle" title="Permalink to this headline">#</a></h2>
+<p>In the example with the square, I decided by hand which coordinate changes which argument.
+With <a class="reference external" href="http://www.wekinator.org/">Wekinator</a> we can replace this decision by a small machine learning model.
+You move the square to a few positions and choose the sound that you want to hear there.
+From these examples, Wekinator learns what to do at all the positions in between.</p>
+<p>Wekinator sits between the two programs and talks to both of them via OSC:</p>
+<ol class="arabic simple">
+<li><p>The sketch sends its 2 inputs to <code class="docutils literal notranslate"><span class="pre">/wek/inputs</span></code> on port <code class="docutils literal notranslate"><span class="pre">6448</span></code>, as before.</p></li>
+<li><p>Wekinator calculates 3 outputs, each between 0 and 1.</p></li>
+<li><p>Wekinator sends them to <code class="docutils literal notranslate"><span class="pre">/wek/outputs</span></code> on port <code class="docutils literal notranslate"><span class="pre">7448</span></code>, and SuperCollider listens there.</p></li>
+</ol>
+<p>The number of inputs and outputs and the port for the outputs are set when you create a new Wekinator project.
+Restart the interpreter of SuperCollider before you start Wekinator, because after the example above SuperCollider still occupies port <code class="docutils literal notranslate"><span class="pre">6448</span></code>.</p>
+<p>The code for the synth <code class="docutils literal notranslate"><span class="pre">\fireworks</span></code> stays the same.
+Only the listener changes:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="o">~</span><span class="nx">fireworks</span> <span class="o">=</span> <span class="nc">Synth</span><span class="p">(</span><span class="ss">\fireworks</span><span class="p">);</span>
+
+<span class="p">(</span>
+<span class="nc">OSCdef</span><span class="p">(</span>
+    <span class="ss">\getOutputs</span><span class="p">,</span>
+    <span class="p">{</span>
+        <span class="kd">arg</span> <span class="nx">val</span><span class="p">;</span>
+        <span class="o">~</span><span class="nx">fireworks</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="ss">\density</span><span class="p">,</span> <span class="nx">val</span><span class="p">[</span><span class="mi">1</span><span class="p">].</span><span class="nx">linlin</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mi">10</span><span class="p">));</span>
+        <span class="o">~</span><span class="nx">fireworks</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="ss">\freq</span><span class="p">,</span> <span class="nx">val</span><span class="p">[</span><span class="mi">2</span><span class="p">].</span><span class="nx">linexp</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">700</span><span class="p">));</span>
+        <span class="o">~</span><span class="nx">fireworks</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="ss">\cutofffreq</span><span class="p">,</span> <span class="nx">val</span><span class="p">[</span><span class="mi">3</span><span class="p">].</span><span class="nx">linexp</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">20000</span><span class="p">));</span>
+    <span class="p">},</span>
+    <span class="s1">&#39;/wek/outputs&#39;</span><span class="p">,</span>
+    <span class="na">recvPort:</span> <span class="mi">7448</span>
+<span class="p">);</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Two coordinates now control three arguments, and nobody had to write down a formula for it.
+You can test the listener without Wekinator by sending the outputs yourself:</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nc">NetAddr</span><span class="p">(</span><span class="s2">&quot;localhost&quot;</span><span class="p">,</span> <span class="mi">7448</span><span class="p">).</span><span class="nx">sendMsg</span><span class="p">(</span><span class="s1">&#39;/wek/outputs&#39;</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>In my blog post <a class="reference external" href="https://bzoennchen.github.io/Pages/2023/04/23/wekinator.html">Replacing Code with ML Models</a>, I go through a larger version of this example with six outputs.
+It also explains the idea of replacing code with a model in more detail.</p>
+</section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<p>You don’t need a second computer or program: SuperCollider can send the messages to itself.
+The exercises use the address <code class="docutils literal notranslate"><span class="pre">~me</span></code> from above.</p>
+<ol class="arabic simple">
+<li><p>Build a small instrument that listens to the address <code class="docutils literal notranslate"><span class="pre">/note</span></code>.
+Each message contains a MIDI note and an amplitude.
+Then play a short melody by sending messages.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Synth(\default,</span> <span class="pre">[\freq,</span> <span class="pre">300])</span></code> is translated into an OSC message to the server.
+Send this message yourself, without using <code class="docutils literal notranslate"><span class="pre">Synth</span></code>, then change the frequency and end the sound.
+Hint: the server calls these commands <code class="docutils literal notranslate"><span class="pre">/s_new</span></code> and <code class="docutils literal notranslate"><span class="pre">/n_set</span></code>.</p></li>
+<li><p>In the example with the square, <code class="docutils literal notranslate"><span class="pre">linlin</span></code> turns the position <code class="docutils literal notranslate"><span class="pre">y</span></code> into a frequency between 100 and 600 Hz.
+Which frequency do you get in the middle, at <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">230</span></code>?
+Which one do you get with <code class="docutils literal notranslate"><span class="pre">linexp</span></code>, and why does it sound more like the middle?</p></li>
+<li><p>Let the server give the beat: a synth sends a message at random moments, and for each message the client plays a random note of a pentatonic scale.</p></li>
+<li><p>Play on a friend’s computer: every key on your MIDI keyboard should sound there.
+What do you have to know about the other computer, and what does <code class="docutils literal notranslate"><span class="pre">&quot;localhost&quot;</span></code> mean?</p></li>
+<li><p>Evaluate <code class="docutils literal notranslate"><span class="pre">OSCFunc.trace(true)</span></code> while the server is running.
+Which message arrives again and again, and how do you hide it?</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<p><strong>1.</strong> The first entry of <code class="docutils literal notranslate"><span class="pre">msg</span></code> is the address, so the values begin at index 1.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nc">OSCdef</span><span class="p">(</span><span class="ss">\note</span><span class="p">,</span> <span class="p">{</span> <span class="o">|</span><span class="nx">msg</span><span class="o">|</span>
+    <span class="p">(</span><span class="na">midinote:</span> <span class="nx">msg</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="na">amp:</span> <span class="nx">msg</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="na">dur:</span> <span class="mf">0.3</span><span class="p">).</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">},</span> <span class="s1">&#39;/note&#39;</span><span class="p">);</span>
+<span class="p">)</span>
+
+<span class="p">(</span>
+<span class="k">fork</span> <span class="p">{</span>
+    <span class="p">[</span><span class="mi">60</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">67</span><span class="p">,</span> <span class="mi">72</span><span class="p">].</span><span class="k">do</span> <span class="p">{</span> <span class="o">|</span><span class="nx">midi</span><span class="o">|</span>
+        <span class="o">~</span><span class="nx">me</span><span class="p">.</span><span class="nx">sendMsg</span><span class="p">(</span><span class="s1">&#39;/note&#39;</span><span class="p">,</span> <span class="nx">midi</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">);</span>
+        <span class="mf">0.25</span><span class="p">.</span><span class="nb">wait</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">};</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>2.</strong> <code class="docutils literal notranslate"><span class="pre">/s_new</span></code> needs the name of the synth, a free number for it, and the place where it is added: 0 means at the beginning, here of group 1.
+Then follow the arguments.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nx">x</span> <span class="o">=</span> <span class="nx">s</span><span class="p">.</span><span class="nx">nextNodeID</span><span class="p">;</span>
+<span class="nx">s</span><span class="p">.</span><span class="nx">sendMsg</span><span class="p">(</span><span class="s1">&#39;/s_new&#39;</span><span class="p">,</span> <span class="ss">\default</span><span class="p">,</span> <span class="nx">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="ss">\freq</span><span class="p">,</span> <span class="mi">300</span><span class="p">);</span>
+<span class="nx">s</span><span class="p">.</span><span class="nx">sendMsg</span><span class="p">(</span><span class="s1">&#39;/n_set&#39;</span><span class="p">,</span> <span class="nx">x</span><span class="p">,</span> <span class="ss">\freq</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+<span class="nx">s</span><span class="p">.</span><span class="nx">sendMsg</span><span class="p">(</span><span class="s1">&#39;/n_set&#39;</span><span class="p">,</span> <span class="nx">x</span><span class="p">,</span> <span class="ss">\gate</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>3.</strong> <code class="docutils literal notranslate"><span class="pre">linlin</span></code> gives 350 Hz, and <code class="docutils literal notranslate"><span class="pre">linexp</span></code> gives about 245 Hz.
+We hear pitch in ratios: from 100 to 245 Hz is the same interval as from 245 to 600 Hz.
+350 Hz is much closer to the upper end for our ears.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="mi">230</span><span class="p">.</span><span class="nx">linlin</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">460</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">600</span><span class="p">);</span> <span class="c1">// 350.0</span>
+<span class="mi">230</span><span class="p">.</span><span class="nx">linexp</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">460</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">600</span><span class="p">);</span> <span class="c1">// 244.94897427832</span>
+</pre></div>
+</div>
+<p><strong>4.</strong> <code class="docutils literal notranslate"><span class="pre">Dust</span></code> creates pulses at random moments, and each pulse makes <code class="docutils literal notranslate"><span class="pre">SendReply</span></code> send a message.
+The synth itself is silent.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="nc">OSCdef</span><span class="p">(</span><span class="ss">\hit</span><span class="p">,</span> <span class="p">{</span>
+    <span class="p">(</span><span class="na">scale:</span> <span class="nc">Scale</span><span class="p">.</span><span class="nx">minorPentatonic</span><span class="p">,</span> <span class="na">degree:</span> <span class="nx">rrand</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">9</span><span class="p">),</span> <span class="na">dur:</span> <span class="mf">0.5</span><span class="p">).</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">},</span> <span class="s1">&#39;/hit&#39;</span><span class="p">);</span>
+<span class="p">)</span>
+
+<span class="p">(</span>
+<span class="o">~</span><span class="nx">pulse</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="nc">SendReply</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="nc">Dust</span><span class="p">.</span><span class="k">kr</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="s1">&#39;/hit&#39;</span><span class="p">);</span>
+    <span class="nc">Silent</span><span class="p">.</span><span class="k">ar</span><span class="p">;</span>
+<span class="p">}.</span><span class="nx">play</span><span class="p">;</span>
+<span class="p">)</span>
+
+<span class="o">~</span><span class="nx">pulse</span><span class="p">.</span><span class="nx">free</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>5.</strong> You need the IP address of the other computer in your network and the port on which its SuperCollider is listening.
+Your friend finds the port with <code class="docutils literal notranslate"><span class="pre">NetAddr.langPort</span></code>.
+<code class="docutils literal notranslate"><span class="pre">&quot;localhost&quot;</span></code> always means the computer itself.
+Your friend also needs the <code class="docutils literal notranslate"><span class="pre">OSCdef</span></code> from exercise 1.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="c1">// use the address of the other computer here</span>
+<span class="o">~</span><span class="nx">friend</span> <span class="o">=</span> <span class="nc">NetAddr</span><span class="p">(</span><span class="s2">&quot;192.168.1.23&quot;</span><span class="p">,</span> <span class="mi">57120</span><span class="p">);</span>
+
+<span class="p">(</span>
+<span class="nc">MIDIdef</span><span class="p">.</span><span class="nx">noteOn</span><span class="p">(</span><span class="ss">\send</span><span class="p">,</span> <span class="p">{</span> <span class="o">|</span><span class="nx">val</span><span class="p">,</span> <span class="nx">num</span><span class="o">|</span>
+    <span class="o">~</span><span class="nx">friend</span><span class="p">.</span><span class="nx">sendMsg</span><span class="p">(</span><span class="s1">&#39;/note&#39;</span><span class="p">,</span> <span class="nx">num</span><span class="p">,</span> <span class="nx">val</span> <span class="o">/</span> <span class="mi">127</span> <span class="o">*</span> <span class="mf">0.3</span><span class="p">);</span>
+<span class="p">});</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>If nothing arrives, a firewall is often the reason.</p>
+<p><strong>6.</strong> The server sends <code class="docutils literal notranslate"><span class="pre">/status.reply</span></code> more than once per second.
+In this way the client knows that the server is still alive, and how busy it is.
+The second argument hides these messages.</p>
+<div class="highlight-isc notranslate"><div class="highlight"><pre><span></span><span class="nc">OSCFunc</span><span class="p">.</span><span class="nx">trace</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
+<span class="nc">OSCFunc</span><span class="p">.</span><span class="nx">trace</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+
+<span class="nc">OSCFunc</span><span class="p">.</span><span class="nx">trace</span><span class="p">(</span><span class="kc">true</span><span class="p">,</span> <span class="kc">true</span><span class="p">);</span> <span class="c1">// without /status.reply</span>
+<span class="nc">OSCFunc</span><span class="p">.</span><span class="nx">trace</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
 </section>
 </section>
 
@@ -726,6 +869,8 @@ Again, we are listening via <a class="reference external" href="https://doc.scco
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#receiving-messages">Receiving Messages</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sending-messages">Sending Messages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#machine-learning-in-the-middle">Machine Learning in the Middle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
   </nav></div>
 
